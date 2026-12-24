@@ -1,0 +1,584 @@
+{
+  "principios": [
+    {
+      "regra": "O gnomo tem 15 cm e 1 unidade do motor vale 1 cm.",
+      "porque": "15 cm é tamanho de boneco de stop-motion: o Morph tem 12,7 cm, e uma pessoa de 1,70 m na escala 1:10 do Harold Halibut teria 17 cm. Com a medida real, lápis, lata e botão entram na cena já na proporção certa.",
+      "numero": "Adulto: 15 cm sem gorro, 21 cm com gorro. Para saber como um objeto parece para o gnomo, multiplicar por 11,33 (170 ÷ 15): um lápis de 19 cm vira um tronco de 2,15 m.",
+      "nao_fazer": "Esticar objeto humano para caber na cena. Se não serve, trocar de objeto.",
+      "referencia": "Harold Halibut, Morph (Aardman), livro Gnomos",
+      "origem_numero": "15 cm, 1:10, 1:12 e 12,7 cm vêm das fontes; 17 cm é conta. Os 21 cm com gorro são proposta.",
+      "confianca": "alta",
+      "fontes": [
+        { "url": "https://www.inverse.com/gaming/harold-halibut-interview", "data": "2021-06-18", "diz": "Os cenários foram construídos em escala 1:10." },
+        { "url": "https://en.wikipedia.org/wiki/Stop_motion", "data": "2026-12-23", "diz": "Morph tem 5 polegadas (12,7 cm)." },
+        { "url": "https://en.wikipedia.org/wiki/Gnomes_(book)", "data": "2026-11-07", "diz": "No livro, o gnomo tem 6 polegadas (15 cm)." },
+        { "url": "https://en.wikipedia.org/wiki/Dollhouse", "data": "2026-11-09", "diz": "1:12 é a escala mais comum entre colecionadores adultos; casa de boneca de criança costuma ser 1:18." }
+      ]
+    },
+    {
+      "regra": "O desfoque segue a distância de cada ponto até o foco.",
+      "porque": "Num estudo com observadores, desfoque alinhado com a distância fez a cena parecer miniatura. Desfoque de lado a lado fez bem menos efeito.",
+      "numero": "Diâmetro em px = min(teto, 76 × max(0, |z − foco| ÷ z − 0,12)) × altura da tela ÷ 1080. Na câmera padrão isso deixa 43% da altura nítida e 12 px de desfoque na borda. Capturas do Tiny Glade têm de 45% a 50% da altura nítida, com o centro da faixa entre 50% e 52%, contando de cima.",
+      "nao_fazer": "Só borrar o topo e a base da tela: torre e árvore alta ficam metade nítidas, metade borradas.",
+      "referencia": "Foto de miniatura falsa, Tiny Glade",
+      "origem_numero": "Faixa nítida medida em duas capturas; a medição mistura desfoque com detalhe de textura. O 76 e o 0,12 são proposta: equivalem a olhar a maquete a uns 23 cm do olho, dentro dos 6 a 36 cm do estudo (conta para tela de 24 polegadas vista a 60 cm).",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3088122/", "data": "2010", "diz": "Desfoque alinhado à distância reduz o tamanho percebido. Foco simulado de 6 a 36 cm, com pupila de 4,6 mm." },
+        { "url": "https://en.wikipedia.org/wiki/Miniature_faking", "data": "2026-11-14", "diz": "Objetos altos quebram o efeito quando só topo e base são borrados." },
+        { "url": "https://store.steampowered.com/app/2198150/", "data": "2026-12-24", "diz": "Capturas 4 e 8 da página, usadas na medição da faixa nítida." }
+      ]
+    },
+    {
+      "regra": "O desfoque tem teto: 12 px na câmera de jogo, 20 px na de perto.",
+      "porque": "Quem filma stop-motion fecha a lente para ter mais coisa em foco, não menos. Desfoque demais parece filtro de celular e esconde gnomo e ladrão.",
+      "numero": "Diâmetro máximo em 1080p: 12 px (1,1% da altura) nas câmeras de gestão e padrão, 20 px (1,9%) na de perto. Com filtro gaussiano, sigma = diâmetro ÷ 4. Em meia resolução os 12 px viram 6. Opção no menu: 0%, 50% e 100%.",
+      "nao_fazer": "Borrar a interface, a mão com um gnomo preso ou o aviso do lado de onde vem o ladrão.",
+      "referencia": "Ilha dos Cachorros, guia da Canon para stop-motion",
+      "origem_numero": "f/16 vem da fonte. Os tetos são proposta. Comparação por conta: lente de 50 mm focada a 60 cm, com objeto ao dobro da distância, borra 8 px em f/16 e 15 px em f/8 numa imagem de 1920 px.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://www.canon-europe.com/pro/stories/stop-motion-secrets/", "data": "2026-12-24 (consulta; página sem data)", "diz": "Usam aberturas como f/16 e exposição de vários segundos para ganhar profundidade de campo." },
+        { "url": "https://www.cartoonbrew.com/feature-film/isle-of-dogs-cinematography-tristan-oliver-157383.html", "data": "2018-04-04", "diz": "Aberturas quase de furo de agulha, para o boneco parecer filmado em tamanho real." }
+      ]
+    },
+    {
+      "regra": "O sol fica baixo: nunca passa de 38°.",
+      "porque": "Luz rasante desenha costura, amassado e quina. Sol alto apaga o relevo e encolhe a sombra.",
+      "numero": "Elevação: amanhecer 6°, manhã 22°, tarde 38°, entardecer 9°. Sombra = altura ÷ tan(elevação): 9,5×, 2,5×, 1,3× e 6,3× a altura do objeto. Cor: perto de 3.500 K com sol baixo, 5.500 K no meio do dia. No mapa de sombra, travar em 12° (4,7×) para a sombra não sair da área calculada.",
+      "nao_fazer": "Sol acima de 45°: a sombra fica menor que o objeto.",
+      "referencia": "South of Midnight, Trüberbrook, hora dourada na fotografia",
+      "origem_numero": "Temperaturas e faixa da hora dourada vêm da fonte. Tamanho de sombra é conta. Os ângulos por momento e a trava de 12° são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)", "data": "2026-10-28", "diz": "Perto de 2.000 K logo após o nascer do sol, 3.500 K na hora dourada e 5.500 K ao meio-dia. Sol entre 0° e 6° ou entre 0° e 10°, conforme a definição." }
+      ]
+    },
+    {
+      "regra": "Sombra tem cor e nunca chega ao preto.",
+      "porque": "Sombra preta recorta o boneco do fundo e esconde o gnomo dormindo. Sombra azulada ou roxa mantém o volume e o clima leve.",
+      "numero": "De dia, os 5% de pixels mais escuros ficam entre 45 e 55 (de 0 a 255). Medido: Tiny Glade 45 a 52, Smalland 40 a 52, cenas claras de South of Midnight 45 a 50. Abaixo de 25 o clima pesa (Trüberbrook 20, Ghost of a Tale 23). À noite, 20 a 25. Nas paletas, 'sombra' é a cor que um cinza médio mostra fora do sol.",
+      "nao_fazer": "Escurecer multiplicando por cinza ou usar #000000.",
+      "referencia": "Tiny Glade, Smalland, South of Midnight",
+      "origem_numero": "Medição própria em capturas de divulgação da Steam, não em jogo rodando.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://store.steampowered.com/app/2198150/", "data": "2026-12-24", "diz": "Tiny Glade: capturas 1, 2, 6 e 8." },
+        { "url": "https://store.steampowered.com/app/768200/", "data": "2026-12-24", "diz": "Smalland: capturas 3 e 4." },
+        { "url": "https://store.steampowered.com/app/1934570/", "data": "2026-12-24", "diz": "South of Midnight: capturas 8 e 12." },
+        { "url": "https://store.steampowered.com/app/757300/", "data": "2026-12-24", "diz": "Trüberbrook: captura 3." },
+        { "url": "https://store.steampowered.com/app/417290/", "data": "2026-12-24", "diz": "Ghost of a Tale: captura 1." }
+      ]
+    },
+    {
+      "regra": "Uma luz principal, de lado, com borda de sombra definida.",
+      "porque": "Sombra mais dura e contraste alto fazem parte do truque da foto de miniatura, e a sombra mostra costura e amassado. Ilha dos Cachorros fez o contrário: luz chapada, quase sem sol. É escolha de estilo, não regra do stop-motion.",
+      "numero": "Luz principal de 35° a 55° para o lado da câmera. Borda da sombra de 2° a 3°: 0,35 a 0,5 cm de transição para cada 10 cm de distância. Preenchimento frio com 20% a 30% da força da principal. Contraste e saturação +10%.",
+      "nao_fazer": "Luz ambiente forte vinda de todos os lados: tudo vira plástico liso.",
+      "referencia": "Foto de miniatura falsa",
+      "origem_numero": "Sombra dura, contraste e saturação vêm da fonte. A direção de lado, os ângulos e as porcentagens são proposta. A borda da sombra é conta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://www.cartoonbrew.com/feature-film/isle-of-dogs-cinematography-tristan-oliver-157383.html", "data": "2018-04-04", "diz": "Contraexemplo: luz bem chapada e quase nenhum sol direcional. O diretor de fotografia chama isso de volta à luz macia de cima da TV infantil." },
+        { "url": "https://en.wikipedia.org/wiki/Miniature_faking", "data": "2026-11-14", "diz": "Ângulo alto, mais contraste, sombra mais escura e dura, mais saturação." }
+      ]
+    },
+    {
+      "regra": "Toda quina é redonda e toda peça é um pouco torta.",
+      "porque": "Nada feito à mão tem aresta viva. A quina redonda pega um fio de luz e separa a peça do fundo.",
+      "numero": "Bisel de 0,15 a 0,4 cm com 2 segmentos: 1 a 3 px na câmera padrão. Menos de 0,15 cm some. Por peça: giro de 2° a 4° para qualquer lado e tamanho com variação de 3% a 6%.",
+      "nao_fazer": "Repetir a mesma peça com o mesmo giro lado a lado.",
+      "referencia": "Yoshi's Crafted World, Harold Halibut",
+      "origem_numero": "A regra vem das fontes. Os valores são proposta, conferidos contra o tamanho em pixels.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://nintendoeverything.com/yoshis-crafted-world-devs-on-the-art-style-kindergarten-inspiration-flip-side-gimmick-more/3/", "data": "2019-04-27", "diz": "A Nintendo pediu bordas mais ásperas e menos perfeitas, porque o material tinha ficado preciso demais." },
+        { "url": "https://www.killscreen.com/harold-halibut.md", "data": "2026-12-24 (consulta; página sem data)", "diz": "Perna de mesa desigual e borrão de tinta nem sempre são defeito." }
+      ]
+    },
+    {
+      "regra": "A marca do dedo aparece, em tamanho exagerado.",
+      "porque": "É o sinal mais forte de que alguém fez aquilo com a mão. A Aardman aperta digitais em silicone liso só para manter esse efeito.",
+      "numero": "Amassado oval de 1,2 × 1,8 cm, com 0,05 a 0,1 cm de fundo, em 5% a 12% da área de argila. No dedo real as linhas ficam a uns 0,045 cm uma da outra: 0,3 px na câmera padrão. Desenhar com 0,14 cm (3× maior) e só na câmera de perto, onde dá 3 px.",
+      "nao_fazer": "Espalhar digital por igual, como papel de parede. Ela fica onde a mão pega: cintura, gola, tampa.",
+      "referencia": "Aardman, Harold Halibut",
+      "origem_numero": "Distância entre linhas vem da fonte. Tamanho do amassado e área são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://www.nybooks.com/online/2026/12/15/the-myth-of-fingerprints-aardman-animations/", "data": "2026-12-15", "diz": "Digitais são apertadas em silicone liso; açúcar de confeiteiro tira o brilho da calça de silicone." },
+        { "url": "https://www.inverse.com/gaming/harold-halibut-interview", "data": "2021-06-18", "diz": "Uma digital de verdade ficou marcada numa parede do cenário." },
+        { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10428107/", "data": "2023-07-26", "diz": "Em mulheres a partir dos 40 anos, a média é de 0,45 mm por linha da digital." }
+      ]
+    },
+    {
+      "regra": "Ponto de costura e de tricô é maior que o real.",
+      "porque": "A tricoteira de Coraline faz miniaturas com mais de 31 pontos por cm. No jogo isso daria 0,2 px por ponto e viraria chuvisco. Boneco de verdade encolhe a trama, como na calça da Hazel em South of Midnight; na tela é preciso aumentar.",
+      "numero": "Pesponto: traço de 0,7 cm e vão de 0,3 cm (5 px na câmera padrão). Tricô: 3 pontos por cm (2,4 px na padrão, 7 px na de perto). Apagar o relevo quando o desenho repetir em menos de 2 px.",
+      "nao_fazer": "Trama fina em escala real.",
+      "referencia": "Coraline, South of Midnight, Harold Halibut",
+      "origem_numero": "31 e 1,5 pontos por cm vêm da fonte. Os valores do jogo são proposta; os pixels são conta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://en.wikipedia.org/wiki/Althea_Crome", "data": "2025-09-19", "diz": "Fez o tricô de Coraline. Suas miniaturas passam de 31 pontos por cm, contra 1,5 numa blusa comum." },
+        { "url": "https://microsoft.design/articles/weaving-the-strange-the-art-and-alchemy-of-xboxs-south-of-midnight/", "data": "2025-04-10", "diz": "Encolher a trama do tecido da calça da Hazel foi difícil; a equipe se perguntava como a altura do personagem define o tamanho do detalhe." }
+      ]
+    },
+    {
+      "regra": "Até 5 materiais por construção, em 70 / 20 / 10.",
+      "porque": "Poucos materiais repetidos dão unidade e pedem menos textura. Em Lost in Random, os artistas partiram de materiais como argila, metal e madeira.",
+      "numero": "1 material cobre 70% da área, 1 cobre 20% e até 3 dividem os 10% finais. No jogo inteiro: 14 materiais num só shader, com uma tabela de parâmetros.",
+      "nao_fazer": "Criar textura nova para cada casa.",
+      "referencia": "Lost in Random",
+      "origem_numero": "Os três materiais vêm da fonte. A divisão 70 / 20 / 10 é proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://unity.com/resources/case-study-lost-in-random", "data": "2023-10-31", "diz": "Os artistas começaram a modelar o mundo com materiais como argila, metal e madeira." }
+      ]
+    },
+    {
+      "regra": "Cada canto da vila tem 4 cores e 1 destaque.",
+      "porque": "Em Link Perdido cada lugar tem paleta bem limitada e lugares vizinhos nunca usam a mesma. Com pouca cor em volta, o olho acha o gnomo mais rápido.",
+      "numero": "Destaque em até 8% dos pixels (medido: laranja do Smalland 8%, terracota do The Midnight Walk 8%). Contraste entre destaque e chão de pelo menos 2:1, para funcionar também com daltonismo.",
+      "nao_fazer": "Usar a cor do aviso de ladrão em enfeite.",
+      "referencia": "Link Perdido (Laika), Smalland, The Midnight Walk",
+      "origem_numero": "8% é medição própria em capturas. O limite de 2:1 é proposta e vale nas cinco paletas deste arquivo.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://www.slashfilm.com/565038/missing-link-set-visit-report/", "data": "2019-03-18", "diz": "Paleta muito limitada por lugar, sem repetir entre vizinhos." },
+        { "url": "https://store.steampowered.com/app/768200/", "data": "2026-12-24", "diz": "Smalland, captura 3: #F56A15 em 8% da imagem." },
+        { "url": "https://store.steampowered.com/app/2863640/", "data": "2026-12-24", "diz": "The Midnight Walk, captura 4: #AE6151 em 8% da imagem." }
+      ]
+    },
+    {
+      "regra": "O gnomo troca de pose 12 vezes por segundo; o resto corre a 60.",
+      "porque": "Stop-motion vive entre 12 e 24 quadros por segundo; acima disso o movimento fica leitoso. Mas mão, câmera e interface precisam responder na hora.",
+      "numero": "Acordado: pose nova a cada 83 ms, sem interpolar. Dormindo: a cada 167 ms. Mão, câmera, física, luz e interface: 60 quadros por segundo. Atualizar 1 em cada 5 gnomos por quadro já dá os 12 por segundo e divide o custo.",
+      "nao_fazer": "Câmera em passos. Em South of Midnight o efeito pesado demais deu enjoo em algumas pessoas. Deixar opção de animação lisa.",
+      "referencia": "Harold Halibut, The Midnight Walk, South of Midnight",
+      "origem_numero": "12 a 24, 12, 90 e 60 vêm das fontes. O passo de 167 ms e o rodízio de 1 em 5 são proposta.",
+      "confianca": "alta",
+      "fontes": [
+        { "url": "https://www.creativebloq.com/features/making-harold-halibut", "data": "2024-01-03", "diz": "Stop-motion funciona de 12 a 24 quadros por segundo." },
+        { "url": "https://www.creativebloq.com/3d/video-game-design/the-midnight-walk-is-a-cosy-stop-motion-horror-game-completely-made-by-hand", "data": "2025-04-24", "diz": "Mãos e pernas calculadas a 90 quadros por segundo; cenas a 12." },
+        { "url": "https://blog.siggraph.org/2026/04/stop-motion-southern-gothic-and-games-the-visual-language-of-south-of-midnight.html/", "data": "2026-04-09", "diz": "60 quadros estáveis fazem o efeito parecer intencional; exagero causou enjoo." },
+        { "url": "https://www.gamesradar.com/games/action/yes-south-of-midnight-will-still-run-at-60fps-despite-its-stop-motion-animation-youre-still-in-this-crafted-world-without-making-it-you-know-too-nauseating/", "data": "2025-02-11", "diz": "Efeito reduzido no movimento da heroína e no combate; mais forte no resto, sobretudo no cenário." }
+      ]
+    },
+    {
+      "regra": "A superfície treme só em quem se mexe.",
+      "porque": "O tremidinho da argila vem de alguém mexer no boneco entre uma foto e outra. Se a parede treme, o olho sai do gnomo. É escolha nossa: South of Midnight deixa o efeito mais forte no cenário.",
+      "numero": "Trocar a semente do ruído de relevo 6 vezes por segundo, com até 0,02 cm de altura, só enquanto o gnomo se move. Cenário e gnomo dormindo: 0.",
+      "nao_fazer": "Tremer barba e feltro. A Laika colocou de 200 a 300 placas de pelo à mão no Link para o pelo ficar parado.",
+      "referencia": "South of Midnight, Link Perdido",
+      "origem_numero": "A técnica e as placas de pelo vêm das fontes. Tremer só quem se mexe, 6 vezes por segundo e 0,02 cm são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://www.gamesradar.com/games/action/yes-south-of-midnight-will-still-run-at-60fps-despite-its-stop-motion-animation-youre-still-in-this-crafted-world-without-making-it-you-know-too-nauseating/", "data": "2025-02-11", "diz": "A equipe imita o tremido que o polegar deixa no material; por igual em tudo, incomoda." },
+        { "url": "https://nerdist.com/article/missing-link-laika-studios-what-we-learned/", "data": "2019-04-10", "diz": "200 a 300 placas de pelo colocadas à mão." }
+      ]
+    },
+    {
+      "regra": "Queda e balanço usam a gravidade de verdade.",
+      "porque": "Coisa pequena cai e balança rápido. Se o gnomo cai devagar, ele parece gigante. O cinema faz o contrário: filma maquete em alta velocidade para ela parecer grande.",
+      "numero": "Gravidade de 981 cm/s². Queda de 30 cm: 0,25 s. Gnomo pendurado balança a cada 0,63 a 0,78 s (pêndulo de 10 a 15 cm). A mesma pose em tamanho de gente levaria de 2,1 a 2,6 s.",
+      "nao_fazer": "Gravidade baixa ou câmera lenta para dar peso.",
+      "referencia": "Efeito de maquete no cinema",
+      "origem_numero": "Conta de física: t = √(2h ÷ g) e T = 2π√(L ÷ g).",
+      "confianca": "alta",
+      "fontes": [
+        { "url": "https://en.wikipedia.org/wiki/Miniature_effect", "data": "2025-11-26", "diz": "Maquetes são filmadas em alta velocidade para a gravidade parecer convincente." }
+      ]
+    },
+    {
+      "regra": "Objeto humano só entra na função que o tamanho permite.",
+      "porque": "O jogador conhece o tamanho das coisas. Em Yoshi's Crafted World, uma caixa de leite em tamanho real deixava o Yoshi minúsculo, e as peças foram reduzidas.",
+      "numero": "Casa: pelo menos 2,5 gnomos de altura (38 cm). Porta: 17 a 18 cm. Móvel: 4,5 a 9 cm. Ferramenta de mão: 5 a 15 cm. Variação aceita sobre o tamanho real: 20% para mais ou para menos.",
+      "nao_fazer": "Lata de sardinha como casa: ela tem 3 cm de altura. Serve de banheira, cocho ou canteiro.",
+      "referencia": "Yoshi's Crafted World, O Mundo dos Pequeninos",
+      "origem_numero": "Tamanho da lata vem da fonte. Os limites por função são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://nintendoeverything.com/yoshis-crafted-world-devs-on-the-art-style-kindergarten-inspiration-flip-side-gimmick-more/2", "data": "2019-04-27", "diz": "A caixa de leite em tamanho real deixava o Yoshi pequeno demais." },
+        { "url": "https://mundolatas.com/en/what-are-the-most-common-dimensions-formats-of-seafood-cans/", "data": "2024-01-31", "diz": "Lata 1/4 club: 105 × 60 × 29 mm." },
+        { "url": "https://en.wikipedia.org/wiki/Arrietty", "data": "2026-12-19", "diz": "Agulha como arma, prendedor pequeno no cabelo e bule como barco marcam a escala." }
+      ]
+    },
+    {
+      "regra": "Planta é fingida e um pouco grande demais.",
+      "porque": "Em Moominvalley, cabeças de semente pintadas e flores artificiais viraram arbusto e árvore, e ao ar livre as plantas ficam um pouco acima da escala dos personagens.",
+      "numero": "Planta de 1,2 a 1,5× a escala certa. Três alturas: rasteira de 1 a 3 cm; moita-esconderijo de 14 a 18 cm, que cobre o gnomo agachado e deixa 3 a 4 cm de gorro de fora; árvore de 60 a 120 cm. O que fica fora da vila vira placa plana virada para a câmera.",
+      "nao_fazer": "Grama realista, folha por folha.",
+      "referencia": "Moominvalley, Kena",
+      "origem_numero": "A regra vem das fontes. As medidas são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://www.skwigly.co.uk/moominvalley-sarah-hauldren/", "data": "2020-11-04", "diz": "Plantas levemente maiores que a escala dos personagens nas cenas externas." },
+        { "url": "https://80.lv/articles/visual-identity-development-of-kena-bridge-of-spirits", "data": "2026-04-23", "diz": "Placas planas no cenário distante." }
+      ]
+    },
+    {
+      "regra": "Neblina só atrás da vila, em duas cores.",
+      "porque": "Harold Halibut usa névoa como a de máquina de palco, soprada de lado. Névoa na frente faz o contrário do que queremos: a cena parece maior e mais longe.",
+      "numero": "Zero até 1,5 m atrás do foco. Depois, 1 − exp(−0,18 × metros): 30% em 2 m, 51% em 4 m, 76% em 8 m. Cor de baixo (0 cm) e cor de cima (60 cm) misturadas pela altura.",
+      "nao_fazer": "Névoa volumétrica. Em Lost in Random ela pesou no Switch e ganhou uma versão de tela, com conta de altura e distância.",
+      "referencia": "Harold Halibut, Lost in Random",
+      "origem_numero": "A fórmula exponencial com cor por altura vem da fonte. 0,18, 1,5 m e 60 cm são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://www.cartoonbrew.com/tech/behind-the-scenes-of-harold-halibut-a-handcrafted-stop-motion-inspired-video-game-241868.html", "data": "2024-07-09", "diz": "Névoa como a de máquina de fumaça soprada de lado." },
+        { "url": "https://agentlien.github.io/fog/", "data": "2021-09-09", "diz": "Versão de tela: densidade exponencial e cor em degradê pela altura, feita para o Switch." },
+        { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3088122/", "data": "2010", "diz": "Menos saturação e menos contraste, como o ar causa à distância, fazem a cena parecer longe e grande." }
+      ]
+    },
+    {
+      "regra": "Noite azul com poucos pontos quentes e pequenos.",
+      "porque": "O contraste entre azul e âmbar mostra onde há abrigo, cochilo e perigo sem precisar de ícone.",
+      "numero": "Ambiente entre #1A2A4A e #26405A. Vela e janela: 1.850 a 2.000 K, já misturadas em #FFC46B, com alcance de 30 cm e queda pelo quadrado da distância. Vaga-lume: 2,5 cm, #C9F26B, alcance de 12 cm. Pontos quentes em até 8% da tela.",
+      "nao_fazer": "Escurecer tudo por igual. O ladrão precisa de contorno de lua (#8FA9D6) no lado de onde ele vem.",
+      "referencia": "The Midnight Walk, Tiny Glade, South of Midnight",
+      "origem_numero": "Temperatura da vela, tamanho e cor do vaga-lume vêm das fontes. Alcances e cores finais são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://en.wikipedia.org/wiki/Color_temperature", "data": "2026-12-09", "diz": "Chama de vela: 1.850 K." },
+        { "url": "https://en.wikipedia.org/wiki/Firefly", "data": "2026-12-11", "diz": "Até 25 mm; luz de 510 a 670 nm, amarela, verde ou vermelho-clara." },
+        { "url": "https://softwareengineeringdaily.com/wp-content/uploads/2024/08/SED1729-Harold-Halibut.txt", "data": "2024-08", "diz": "Sem queda pelo inverso do quadrado, a luz da maquete não convencia." },
+        { "url": "https://store.steampowered.com/app/2863640/", "data": "2026-12-24", "diz": "The Midnight Walk, captura 4: terracota em 8% de uma cena azul-escura." }
+      ]
+    },
+    {
+      "regra": "Cada mania tem uma silhueta que se lê em preto.",
+      "porque": "Na câmera de gestão o gnomo tem uns 80 px com o gorro. O rosto some; gorro, barriga e inclinação ficam.",
+      "numero": "Teste: pintar de preto a 80 px de altura e acertar a mania em menos de 1 segundo. Entre duas manias, pelo menos 15% de diferença na altura ou na largura.",
+      "nao_fazer": "Diferenciar só pela cor do gorro: à noite a cor some.",
+      "referencia": "Team Fortress 2",
+      "origem_numero": "A ideia vem da fonte. 80 px é conta da câmera; 1 segundo e 15% são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://wiki.teamfortress.com/wiki/Artstyle", "data": "2026-12-24 (consulta)", "diz": "Cada um dos nove personagens tem silhueta própria, reconhecível mesmo sem luz." }
+      ]
+    },
+    {
+      "regra": "A textura guarda só a cor do material, sem preto nem branco puros.",
+      "porque": "A luz do jogo já faz claro e escuro. Sombra pintada na textura briga com o sol que se move.",
+      "numero": "Cor base entre 0,02 (carvão) e 0,81 (neve fresca) em valor linear, ou 39 a 232 em sRGB. Terra: 0,13 (101). Grama: 0,21 (126).",
+      "nao_fazer": "Usar #000000, #FFFFFF ou sombra desenhada na cor base.",
+      "referencia": "Tabela de materiais da Unreal",
+      "origem_numero": "Valores lineares vêm da fonte. A conversão para sRGB é conta.",
+      "confianca": "alta",
+      "fontes": [
+        { "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/physically-based-materials-in-unreal-engine", "data": "2026-12-24 (consulta)", "diz": "Carvão 0,02; terra 0,13; grama 0,21; areia 0,36; concreto 0,51; neve fresca 0,81." }
+      ]
+    },
+    {
+      "regra": "Fumaça, água e fogo são feitos de algodão, resina e papel.",
+      "porque": "Na Aardman, névoa, fumaça, fogo e leite nunca escondem a escala verdadeira. Material sólido evita o problema.",
+      "numero": "Fumaça: bolotas de algodão de 2 a 5 cm, com pose nova 12 vezes por segundo. Gota: conta de vidro de 0,4 a 0,6 cm. Poça: placa lisa, rugosidade de 0,05 a 0,15 e borda redonda de 0,2 cm. Fogo: 3 a 5 línguas de papel com luz dentro.",
+      "nao_fazer": "Partícula de fumaça realista ou simulação de água.",
+      "referencia": "Wallace & Gromit: Vengeance Most Fowl",
+      "origem_numero": "O problema vem da fonte. Os valores são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://beforesandafters.com/2025/01/17/a-mix-of-old-and-new/", "data": "2025-01-17", "diz": "Névoa, fumaça, fogo e leite sempre denunciam o tamanho real." }
+      ]
+    },
+    {
+      "regra": "A luz atravessa nariz, orelha, folha e vela.",
+      "porque": "Peça fina e translúcida acende na contraluz e mostra que o boneco é pequeno.",
+      "numero": "Somar de 10% a 20% da luz que vem de trás em nariz, orelha, folha, cera e feltro fino. Na pele, puxar essa luz para #D9694A.",
+      "nao_fazer": "Deixar o corpo inteiro translúcido: vira cera.",
+      "referencia": "Link Perdido, Smalland",
+      "origem_numero": "O nariz translúcido vem da fonte. As porcentagens e a cor são proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://www.slashfilm.com/565038/missing-link-set-visit-report/", "data": "2019-03-18", "diz": "O nariz do boneco é translúcido e brilha com a luz." }
+      ]
+    }
+  ],
+  "paletas": [
+    {
+      "momento": "amanhecer",
+      "sol": "#F5C9A0",
+      "sombra": "#4B4A68",
+      "neblina": "#D9BFB2",
+      "chao": "#6B5A48",
+      "destaque": "#E58A5B",
+      "elevacao_graus": 6,
+      "sombra_x_altura": 9.5,
+      "temperatura_k": 3500,
+      "contraste_destaque_chao": 2.55,
+      "clima": "Névoa rasa e gorro molhado de orvalho. Ninguém quer levantar.",
+      "origem": "Cores propostas, a partir da hora dourada (perto de 3.500 K).",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)", "data": "2026-10-28", "diz": "Sol até 6° ou 10°; perto de 3.500 K." }
+      ]
+    },
+    {
+      "momento": "manhã",
+      "sol": "#FFE9C4",
+      "sombra": "#4C5E4D",
+      "neblina": "#C9D6C4",
+      "chao": "#6A7B5B",
+      "destaque": "#E2A23B",
+      "elevacao_graus": 22,
+      "sombra_x_altura": 2.5,
+      "temperatura_k": 4800,
+      "contraste_destaque_chao": 2.06,
+      "clima": "Luz limpa e verde claro. É a hora em que o trabalho rende.",
+      "origem": "Sombra e chão medidos na captura 1 do Tiny Glade. O resto é proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://store.steampowered.com/app/2198150/", "data": "2026-12-24", "diz": "Captura 1: #4C5E4D em 23% da imagem, com #6A7B5B entre as cores principais." }
+      ]
+    },
+    {
+      "momento": "tarde",
+      "sol": "#FFF1D6",
+      "sombra": "#4B5A5E",
+      "neblina": "#D3D6C6",
+      "chao": "#ADA574",
+      "destaque": "#A93A28",
+      "elevacao_graus": 38,
+      "sombra_x_altura": 1.3,
+      "temperatura_k": 5500,
+      "contraste_destaque_chao": 2.53,
+      "clima": "Calor parado e grama seca. Metade da vila procura sombra para cochilar.",
+      "origem": "Cores propostas. O chão é claro para o destaque vermelho aparecer também com daltonismo.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://en.wikipedia.org/wiki/Golden_hour_(photography)", "data": "2026-10-28", "diz": "Perto de 5.500 K no meio do dia." }
+      ]
+    },
+    {
+      "momento": "entardecer",
+      "sol": "#FFB36B",
+      "sombra": "#4A3B4F",
+      "neblina": "#C9A189",
+      "chao": "#895B42",
+      "destaque": "#F09A3E",
+      "elevacao_graus": 9,
+      "sombra_x_altura": 6.3,
+      "temperatura_k": 2900,
+      "contraste_destaque_chao": 2.58,
+      "clima": "Sombra comprida e cor de mel. Último aviso antes dos ladrões.",
+      "origem": "Neblina e chão medidos na captura 12 do South of Midnight. O resto é proposta.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://store.steampowered.com/app/1934570/", "data": "2026-12-24", "diz": "Captura 12: #895B42 e #C9A189 entre as seis cores principais." }
+      ]
+    },
+    {
+      "momento": "noite",
+      "sol": "#8FA9D6",
+      "sombra": "#1A2A4A",
+      "neblina": "#26405A",
+      "chao": "#1E2F3F",
+      "destaque": "#FFC46B",
+      "elevacao_graus": -8,
+      "lua_elevacao_graus": 32,
+      "sombra_x_altura": 1.6,
+      "contraste_destaque_chao": 8.71,
+      "vaga_lume": "#C9F26B",
+      "clima": "Azul fundo com pontos quentes. Onde houve cochilo, há luz.",
+      "origem": "Cores propostas. O sol fica preso em −8°, fim da hora azul, para o azul continuar legível. 'sol' aqui é a luz da lua, a 32°. Lua azul é convenção de cinema, não medida.",
+      "confianca": "média",
+      "fontes": [
+        { "url": "https://en.wikipedia.org/wiki/Blue_hour", "data": "2026-11-30", "diz": "Hora azul: sol de 4° a 8° abaixo do horizonte." },
+        { "url": "https://store.steampowered.com/app/2198150/", "data": "2026-12-24", "diz": "Captura 5: noite azul com os 5% mais escuros em 25 de 255." }
+      ]
+    }
+  ],
+  "gnomo": {
+    "altura_cm": 15,
+    "altura_com_gorro_cm": 21,
+    "cabecas": 3.25,
+    "cabeca_cm": 4.6,
+    "linguagem_de_forma": "Tudo sai de três formas: pera (corpo), batata (nariz, mãos, botas) e cone mole (gorro). Nenhuma linha reta com mais de 2 cm. Lado esquerdo e direito diferem de 3% a 6%.",
+    "proporcoes": [
+      { "parte": "cabeça", "cabecas": 1, "cm": 4.6, "nota": "31% da altura. Estilo chibi usa de 33% a 50%; uma pessoa tem 7,5 cabeças." },
+      { "parte": "tronco", "cabecas": 1.35, "cm": 6.2, "nota": "Sem pescoço: a cabeça encaixa no cachecol ou na barba." },
+      { "parte": "pernas", "cabecas": 0.9, "cm": 4.2, "nota": "Curtas, para o passo parecer trabalhoso." },
+      { "parte": "largura dos ombros", "cabecas": 1.15, "cm": 5.3, "nota": "Mais estreita que a barriga." },
+      { "parte": "largura da barriga", "cabecas": 1.3, "cm": 6, "nota": "É o ponto mais largo do corpo." },
+      { "parte": "braço, do ombro ao punho", "cabecas": 1.2, "cm": 5.5, "nota": "A mão chega ao joelho quando o braço cai." },
+      { "parte": "gorro acima da cabeça", "cabecas": 1.3, "cm": 6, "nota": "É a parte mais visível de cima." }
+    ],
+    "leitura_de_cima": "Tamanho na tela, câmera de gestão / padrão: gorro 30 / 43 px, cabeça 23 / 33 px, mão 13 / 18 px, nariz 8 / 11 px, olho 2 / 3 px. O olho não comunica nada de longe: humor fica no gorro, na inclinação do corpo e nas mãos.",
+    "maos": "Luva de 3 dedos e polegar, com 2,5 cm (0,55 cabeça) e dedos de 0,5 cm. Bastam 4 formas de mão: aberta, fechada, segurando e mole. Mão enorme também é marca dos bonecos da Aardman; aqui ela serve para o gesto ser lido de longe.",
+    "pes": "Bota de 3,5 × 1,8 cm (0,75 cabeça), sola de 0,4 cm, bico 10° para cima e pontas abertas de 15° a 25°. É a única parte que sobra para fora do barril.",
+    "nariz": "Batata de 1,5 cm (0,32 cabeça), a maior massa do rosto, com luz atravessando. Cresce com a idade: 1,1 cm no jovem, 1,5 no adulto, 1,9 no velho.",
+    "olhos": "Contas de vidro pretas de 0,4 cm, a 1 cm uma da outra. Pálpebra de argila em 3 posições: aberta, meia e fechada.",
+    "barba": "Bloco sólido com 5 a 7 gomos e 3 a 6 lâminas finas na ponta. Cobre a boca: a fala vira balanço de 0,2 cm na barba e dispensa boca animada. Gnomo sem barba usa trança ou xale com a mesma massa (0,8 a 1,2 cabeça), para a silhueta não perder peso.",
+    "gorro": "Cone de feltro de 6 cm, costura atrás e 1 ou 2 dobras. A ponta cai de 15° a 25° e atrasa 2 poses (167 ms) em relação à cabeça. Em pé: acordado. Murcho: com sono. Tremendo: mentindo.",
+    "roupa_camadas": [
+      { "camada": "camisa", "material": "linho", "espessura_cm": 0.1, "detalhe": "Aparece 0,5 cm no punho e na gola." },
+      { "camada": "suéter", "material": "tricô", "espessura_cm": 0.25, "detalhe": "3 pontos por cm e barra enrolada." },
+      { "camada": "casaco ou avental", "material": "feltro ou couro", "espessura_cm": 0.2, "detalhe": "Pesponto claro na borda e 1 botão humano de 1 cm." },
+      { "camada": "cinto", "material": "couro", "espessura_cm": 0.15, "detalhe": "Clipe de papel ou elo de zíper como fivela." },
+      { "camada": "cachecol", "material": "tricô", "espessura_cm": 0.4, "detalhe": "Esconde a emenda da cabeça e balança 2 poses depois do corpo." }
+    ],
+    "silhuetas": [
+      { "nome": "Dorminhoco", "forma": "pera caída", "altura_cabecas": 3, "altura_cm": 13.8, "largura_cm": 6.4, "inclinacao_graus": 8, "gorro": "1,7 cabeça, dobrado na frente dos olhos", "corpo": "Ombros caídos e braços soltos até o joelho.", "reconhece_por": "Gorro comprido tapando o rosto." },
+      { "nome": "Teimoso", "forma": "bloco", "altura_cabecas": 3, "altura_cm": 13.8, "largura_cm": 7.4, "inclinacao_graus": -5, "gorro": "0,7 cabeça, em pé e duro", "corpo": "Braços cruzados, pés a 5 cm um do outro, corpo para trás.", "reconhece_por": "Quadrado, mais largo em cima." },
+      { "nome": "Fingidor", "forma": "vara", "altura_cabecas": 3.7, "altura_cm": 17, "largura_cm": 4.1, "inclinacao_graus": 5, "gorro": "1,3 cabeça, fino, ponta em gancho de 90°", "corpo": "Ferramenta na mão e cabeça virada para o outro lado.", "reconhece_por": "O mais alto e fino; nunca olha para o que faz." },
+      { "nome": "Fujão", "forma": "gota inclinada", "altura_cabecas": 2.8, "altura_cm": 12.9, "largura_cm": 4.6, "inclinacao_graus": 15, "gorro": "1,2 cabeça, deitado para trás", "corpo": "Botas de 4,4 cm e cachecol solto de 6 cm.", "reconhece_por": "Inclinado como quem já está saindo." },
+      { "nome": "Ancião", "forma": "arco", "altura_cabecas": 2.9, "altura_cm": 13.3, "largura_cm": 5.5, "inclinacao_graus": 18, "gorro": "1 cabeça, murcho e remendado", "corpo": "Barba de 8,3 cm até o chão e bengala de 10 cm.", "reconhece_por": "Costas curvas e três apoios no chão." }
+    ],
+    "sinais_idade": [
+      { "fase": "jovem", "cabecas": 2.8, "altura_cm": 12, "barba": "Nenhuma, ou penugem de 0,5 cm", "gorro": "7 cm, grande demais, cobre as orelhas", "rugas": 0, "remendos": 0, "passo_s": 0.42, "detalhe": "Roupa limpa, herdada e com a barra dobrada." },
+      { "fase": "adulto", "cabecas": 3.25, "altura_cm": 15, "barba": "4 a 5,5 cm, castanha ou ruiva", "gorro": "6 cm, com 1 dobra", "rugas": 2, "remendos": 1, "passo_s": 0.58, "detalhe": "Barriga cheia e ferramenta no cinto." },
+      { "fase": "velho", "cabecas": 2.9, "altura_cm": 13.3, "barba": "6,5 a 8,3 cm, branca (#E9E4D8)", "gorro": "5 cm, desbotado, com 3 dobras", "rugas": 5, "remendos": 3, "passo_s": 1, "detalhe": "Costas curvas de 15° a 20°, passo com metade do tamanho e bolinhas em 25% do feltro." }
+    ],
+    "poses": [
+      { "nome": "Estrela no chão", "corpo": "De costas, braços e pernas abertos de 50° a 60°. A barriga sobe 0,4 cm a cada 3,5 s.", "leitura": "Um X no chão: a mais fácil de ver de cima." },
+      { "nome": "Em pé na enxada", "corpo": "Queixo na mão, mão no cabo. Inclinação de 12° a 18°, com balanço de 2° a cada 4 s.", "leitura": "Ferramenta parada com um gnomo grudado nela." },
+      { "nome": "Botas fora do barril", "corpo": "Só as botas de 3,5 cm aparecem, balançando 15° para cada lado.", "leitura": "Um vaga-lume saindo da tampa entrega o esconderijo." },
+      { "nome": "Moita com gorro", "corpo": "Agachado, com 9 cm. Sobram de 3 a 4 cm de gorro. A moita treme 0,3 cm a cada ronco.", "leitura": "Ponta vermelha em cima do verde." },
+      { "nome": "Martelo no ar", "corpo": "O martelo para 2 cm antes do prego. A cada 3 batidas a cabeça vira 60° para vigiar a mão do jogador.", "leitura": "Batida sem barulho e sem lasca." },
+      { "nome": "Bocejo de corpo inteiro", "corpo": "Braços de 140° a 160°, costas 10° para trás e boca de 1,2 cm. Dura 14 poses (1,2 s).", "leitura": "Aviso de que ele vai parar: hora de cutucar ou deixar." },
+      { "nome": "Sentado de gorro baixo", "corpo": "Costas na parede, de 35° a 45°, pernas cruzadas e gorro até o nariz.", "leitura": "Só gorro e botas, sem rosto." },
+      { "nome": "Mole na mão", "corpo": "Preso pela gola, braços e pernas soltos, balanço de 20° a cada 0,7 s.", "leitura": "Não acorda nem carregado." },
+      { "nome": "Caixa vazia em círculo", "corpo": "Anda numa roda de 40 cm de diâmetro. A caixa pula 1 cm a cada passo, leve demais.", "leitura": "Volta sempre ao mesmo lugar." },
+      { "nome": "Bumbum para cima", "corpo": "Joelhos e testa no chão, quadril a 6 cm de altura e braços para trás.", "leitura": "Caiu no meio da tarefa e ficou." }
+    ],
+    "cuidado": "O livro de Huygen e Poortvliet serve para proporção e modo de vida. O desenho dele é protegido: não copiar roupa, rosto nem página.",
+    "origem": "Medidas do livro, proporção chibi, mãos grandes da Aardman, nariz translúcido e cabelo em volume sólido vêm das fontes. O resto é proposta, ainda sem teste no jogo. Altura do gorro no livro: não encontrei fonte.",
+    "confianca": "média",
+    "fontes": [
+      { "url": "https://en.wikipedia.org/wiki/Gnomes_(book)", "data": "2026-11-07", "diz": "15 cm, mais de 400 anos de vida; a mulher é menor e veste cinza no lugar do azul." },
+      { "url": "https://www.deccanherald.com/features/journey-into-gnome-land-1030922.html", "data": "2021-09-19", "diz": "Homem com 300 g, mulher de 250 a 275 g; moram com os pais até os 100 anos." },
+      { "url": "https://en.wikipedia.org/wiki/Chibi_(style)", "data": "2026-12-19", "diz": "Cabeça entre um terço e metade da altura." },
+      { "url": "https://en.wikipedia.org/wiki/Body_proportions", "data": "2026-10-23", "diz": "Uma pessoa média tem 7,5 cabeças." },
+      { "url": "https://www.nybooks.com/online/2026/12/15/the-myth-of-fingerprints-aardman-animations/", "data": "2026-12-15", "diz": "Mãos enormes, de cinco dedos, fazem parte do estilo da Aardman." },
+      { "url": "https://www.cartoonbrew.com/tech/behind-the-scenes-of-harold-halibut-a-handcrafted-stop-motion-inspired-video-game-241868.html", "data": "2024-07-09", "diz": "Olhos grandes de vidro e roupa pequena de tecido de verdade." },
+      { "url": "https://blog.playstation.com/?p=353595", "data": "2021-09-15", "diz": "Cabelo de Kena: volume sólido, que pega bem a luz, com placas transparentes para os fios." },
+      { "url": "https://www.slashfilm.com/565038/missing-link-set-visit-report/", "data": "2019-03-18", "diz": "Nariz translúcido." }
+    ]
+  },
+  "objetos": [
+    { "objeto": "Bota de cano alto", "vira": "Casa de família", "tamanho_cm": "35 de altura no mínimo; usar 42", "maior_lado_cm": 42, "em_gnomos": 2.8, "parece_ter_m": 4.76, "detalhe": "Sala no pé, quarto no cano. O mínimo de 35 é da norma britânica para galocha masculina até o joelho; 42 é proposta. A de cano curto, com 27,5, dá só 1,8 gnomo e não serve de casa.", "fonte": "https://en.wikipedia.org/wiki/Wellington_boot", "data": "2026-12-19", "confianca": "média" },
+    { "objeto": "Lápis", "vira": "Poste e mourão de cerca", "tamanho_cm": "19 × 0,7", "maior_lado_cm": 19, "em_gnomos": 1.27, "parece_ter_m": 2.15, "detalhe": "Cravado 4 cm no chão, sobra a altura de um gnomo. Ponta para cima e marca de dente.", "fonte": "https://en.wikipedia.org/wiki/Pencil", "data": "2026-12-21", "confianca": "alta" },
+    { "objeto": "Régua de 30 cm", "vira": "Ponte", "tamanho_cm": "30 de comprimento; largura de 3 é estimativa", "maior_lado_cm": 30, "em_gnomos": 2, "parece_ter_m": 3.4, "detalhe": "Vão livre de 24 cm, com 3 cm de apoio em cada margem. Passa um por vez. Os números impressos mostram a escala ao jogador.", "fonte": "https://en.wikipedia.org/wiki/Ruler", "data": "2026-12-15", "confianca": "alta" },
+    { "objeto": "Lata de sardinha", "vira": "Banheira, cocho ou canteiro", "tamanho_cm": "10,5 × 6 × 2,9", "maior_lado_cm": 10.5, "em_gnomos": 0.7, "parece_ter_m": 1.19, "detalhe": "Tem 3 cm de altura, abaixo do joelho. A tampa enrolada vira encosto.", "fonte": "https://mundolatas.com/en/what-are-the-most-common-dimensions-formats-of-seafood-cans/", "data": "2024-01-31", "confianca": "alta" },
+    { "objeto": "Livro aberto", "vira": "Telhado ou tenda", "tamanho_cm": "15,2 × 22,9 (formato octavo)", "maior_lado_cm": 22.9, "em_gnomos": 1.53, "parece_ter_m": 2.6, "detalhe": "Aberto a 90°, de lombada para cima. The Midnight Walk usa a mesma ideia.", "fonte": "https://en.wikipedia.org/wiki/Book_size", "data": "2026-11-18", "confianca": "alta" },
+    { "objeto": "Guarda-chuva grande", "vira": "Cobertura do mercado", "tamanho_cm": "157 de diâmetro; usar um gomo, com 78 de raio", "maior_lado_cm": 78, "em_gnomos": 5.2, "parece_ter_m": 8.84, "detalhe": "Inteiro, esconde a praça na vista de cima. Usar um gomo, ou só as varetas com retalhos.", "fonte": "https://en.wikipedia.org/wiki/Umbrella", "data": "2026-12-13", "confianca": "alta" },
+    { "objeto": "Latinha de refrigerante", "vira": "Caldeira e caixa-d'água", "tamanho_cm": "12,3 × 6,6", "maior_lado_cm": 12.3, "em_gnomos": 0.82, "parece_ter_m": 1.39, "detalhe": "Um gnomo em pé dentro dela fica com o gorro para fora.", "fonte": "https://en.wikipedia.org/wiki/Drink_can", "data": "2026-12-12", "confianca": "alta" },
+    { "objeto": "Lâmpada queimada", "vira": "Poste de vaga-lumes", "tamanho_cm": "11 × 6; rosca de 2,6", "maior_lado_cm": 11, "em_gnomos": 0.73, "parece_ter_m": 1.25, "detalhe": "Vidro fosco cheio de vaga-lumes. A rosca encaixa num carretel de linha.", "fonte": "https://en.wikipedia.org/wiki/A-series_light_bulb", "data": "2026-10-16", "confianca": "alta" },
+    { "objeto": "Fita cassete", "vira": "Balcão e enroladeira de linha", "tamanho_cm": "10,2 × 6,35 × 1,27", "maior_lado_cm": 10.2, "em_gnomos": 0.68, "parece_ter_m": 1.16, "detalhe": "Boa para máquina automática: os dois carretéis giram sozinhos.", "fonte": "https://en.wikipedia.org/wiki/Cassette_tape", "data": "2026-12-18", "confianca": "alta" },
+    { "objeto": "Rei de xadrez", "vira": "Estátua da praça", "tamanho_cm": "8,8 a 11,4 de altura", "maior_lado_cm": 10, "em_gnomos": 0.67, "parece_ter_m": 1.13, "detalhe": "Bate no queixo do gnomo. Os velhos se encostam nela.", "fonte": "https://en.wikipedia.org/wiki/Staunton_chess_set", "data": "2026-07-19", "confianca": "alta" },
+    { "objeto": "Disquete", "vira": "Porta de correr", "tamanho_cm": "9,4 × 9", "maior_lado_cm": 9.4, "em_gnomos": 0.63, "parece_ter_m": 1.07, "detalhe": "A chapinha de metal corre e vira janela de vigia. Baixo demais para porta de casa: usar no porão ou no depósito.", "fonte": "https://en.wikipedia.org/wiki/Floppy_disk", "data": "2026-12-23", "confianca": "alta" },
+    { "objeto": "Carta de baralho", "vira": "Telha e biombo", "tamanho_cm": "8,9 × 6,4", "maior_lado_cm": 8.9, "em_gnomos": 0.59, "parece_ter_m": 1.01, "detalhe": "4 cartas cobrem uma área de 17 × 12 cm.", "fonte": "https://en.wikipedia.org/wiki/Standard_52-card_deck", "data": "2026-12-07", "confianca": "alta" },
+    { "objeto": "Bola de tênis", "vira": "Duas camas redondas", "tamanho_cm": "6,54 a 6,86 de diâmetro", "maior_lado_cm": 6.7, "em_gnomos": 0.45, "parece_ter_m": 0.76, "detalhe": "Cortada ao meio. O gnomo dorme encolhido, com as botas para fora.", "fonte": "https://en.wikipedia.org/wiki/Tennis_ball", "data": "2026-12-23", "confianca": "alta" },
+    { "objeto": "Pilha AA", "vira": "Bateria das máquinas", "tamanho_cm": "5,05 × 1,45", "maior_lado_cm": 5.05, "em_gnomos": 0.34, "parece_ter_m": 0.57, "detalhe": "Dois gnomos carregam uma no ombro, como tora.", "fonte": "https://en.wikipedia.org/wiki/AA_battery", "data": "2026-08-07", "confianca": "alta" },
+    { "objeto": "Caixa de fósforos", "vira": "Berço do herdeiro e gaveta do depósito", "tamanho_cm": "5 × 3,5 × 1,5", "maior_lado_cm": 5, "em_gnomos": 0.33, "parece_ter_m": 0.57, "detalhe": "Empilhada de 3 em 3, vira cômoda.", "fonte": "https://en.wikipedia.org/wiki/Matchbox", "data": "2026-06-06", "confianca": "alta" },
+    { "objeto": "Bola de golfe", "vira": "Mó do moinho", "tamanho_cm": "4,27 de diâmetro", "maior_lado_cm": 4.27, "em_gnomos": 0.28, "parece_ter_m": 0.48, "detalhe": "Furada no meio, gira num palito. As covinhas mostram o giro.", "fonte": "https://en.wikipedia.org/wiki/Golf_ball", "data": "2026-12-17", "confianca": "alta" },
+    { "objeto": "Bola de gude grande", "vira": "Luminária da praça", "tamanho_cm": "0,5 a 3,5 de diâmetro", "maior_lado_cm": 3.5, "em_gnomos": 0.23, "parece_ter_m": 0.4, "detalhe": "Com um vaga-lume embaixo, joga cor no chão.", "fonte": "https://en.wikipedia.org/wiki/Marble_(toy)", "data": "2026-12-23", "confianca": "alta" },
+    { "objeto": "Botão de casaco", "vira": "Prato e roda de carrinho", "tamanho_cm": "2,03 de diâmetro", "maior_lado_cm": 2.03, "em_gnomos": 0.14, "parece_ter_m": 0.23, "detalhe": "Quatro furos no centro deixam o giro visível.", "fonte": "https://en.wikipedia.org/wiki/Button", "data": "2026-11-26", "confianca": "alta" },
+    { "objeto": "Dado", "vira": "Banquinho", "tamanho_cm": "1,6 de lado", "maior_lado_cm": 1.6, "em_gnomos": 0.11, "parece_ter_m": 0.18, "detalhe": "Dois empilhados dão a altura certa para sentar.", "fonte": "https://en.wikipedia.org/wiki/Dice", "data": "2026-12-11", "confianca": "alta" },
+    { "objeto": "Rolha de vinho", "vira": "Banco e boia", "tamanho_cm": "4,5 × 2,4; gargalo de 1,85 a 2,1 confirmado", "maior_lado_cm": 4.5, "em_gnomos": 0.3, "parece_ter_m": 0.51, "detalhe": "Cortada ao comprido, vira banco de dois lugares.", "fonte": "https://en.wikipedia.org/wiki/Wine_bottle", "data": "2026-10-15", "confianca": "baixa" },
+    { "objeto": "Pote de vidro", "vira": "Depósito de vaga-lumes", "tamanho_cm": "17 de altura (estimativa); boca de 7,6 confirmada", "maior_lado_cm": 17, "em_gnomos": 1.13, "parece_ter_m": 1.93, "detalhe": "A boca larga deixa um gnomo entrar. A luz do pote mede o estoque da noite.", "fonte": "https://en.wikipedia.org/wiki/Mason_jar", "data": "2026-12-23", "confianca": "baixa" },
+    { "objeto": "Estojo de óculos", "vira": "Cama com tampa", "tamanho_cm": "16 × 6 × 4", "maior_lado_cm": 16, "em_gnomos": 1.07, "parece_ter_m": 1.81, "detalhe": "Cabe um gnomo deitado. Fechado, vira esconderijo do fujão.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Bule", "vira": "Casa de banho", "tamanho_cm": "15 de altura", "maior_lado_cm": 15, "em_gnomos": 1, "parece_ter_m": 1.7, "detalhe": "O bico serve de chaminé. Um bule flutuante vira barco em O Mundo dos Pequeninos.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Colher de chá", "vira": "Escorregador e pá", "tamanho_cm": "14 de comprimento", "maior_lado_cm": 14, "em_gnomos": 0.93, "parece_ter_m": 1.59, "detalhe": "Quase da altura do gnomo: pá para dois.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Lata de conserva", "vira": "Barril-esconderijo", "tamanho_cm": "11 × 7,3", "maior_lado_cm": 11, "em_gnomos": 0.73, "parece_ter_m": 1.25, "detalhe": "Agachado, o gnomo some. De cabeça para baixo, sobram as botas.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Gaita de boca", "vira": "Alarme de vento", "tamanho_cm": "10 de comprimento", "maior_lado_cm": 10, "em_gnomos": 0.67, "parece_ter_m": 1.13, "detalhe": "Presa num mastro, toca no lado de onde vem o ladrão.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Caneca", "vira": "Ofurô", "tamanho_cm": "9,5 × 8", "maior_lado_cm": 9.5, "em_gnomos": 0.63, "parece_ter_m": 1.08, "detalhe": "Água até o peito. A alça vira escada.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Prendedor de roupa", "vira": "Cancela e armadilha", "tamanho_cm": "7,5 de comprimento", "maior_lado_cm": 7.5, "em_gnomos": 0.5, "parece_ter_m": 0.85, "detalhe": "A mola fecha sozinha: segura portão ou a meia do ladrão.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Chave antiga", "vira": "Alavanca de máquina", "tamanho_cm": "6 de comprimento", "maior_lado_cm": 6, "em_gnomos": 0.4, "parece_ter_m": 0.68, "detalhe": "Dá corda na máquina: meia volta por turno.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Relógio de bolso", "vira": "Relógio da vila", "tamanho_cm": "5 de diâmetro", "maior_lado_cm": 5, "em_gnomos": 0.33, "parece_ter_m": 0.57, "detalhe": "Pendurado num lápis, mostra a hora do jogo.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Carretel de linha", "vira": "Mesa e guincho", "tamanho_cm": "4,5 × 3", "maior_lado_cm": 4.5, "em_gnomos": 0.3, "parece_ter_m": 0.51, "detalhe": "Em pé é mesa. Deitado, com linha, puxa carga.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Agulha de costura", "vira": "Lança do vigia", "tamanho_cm": "4,5 de comprimento", "maior_lado_cm": 4.5, "em_gnomos": 0.3, "parece_ter_m": 0.51, "detalhe": "Fio vermelho no buraco, para ser vista de longe.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Palito de fósforo", "vira": "Tocha e lenha", "tamanho_cm": "4,3 de comprimento; cabe na caixa de 5", "maior_lado_cm": 4.3, "em_gnomos": 0.29, "parece_ter_m": 0.49, "detalhe": "Um palito aceso é a fogueira da noite.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Tampinha de garrafa", "vira": "Fogareiro e bandeja", "tamanho_cm": "3,2 de diâmetro", "maior_lado_cm": 3.2, "em_gnomos": 0.21, "parece_ter_m": 0.36, "detalhe": "Com três brasas dentro, aquece a praça.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Dedal", "vira": "Balde", "tamanho_cm": "2,3 × 1,8", "maior_lado_cm": 2.3, "em_gnomos": 0.15, "parece_ter_m": 0.26, "detalhe": "Alça de linha. As covinhas do metal brilham de longe.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." },
+    { "objeto": "Meia de lã", "vira": "Túnel do cochilo", "tamanho_cm": "35 de comprimento", "maior_lado_cm": 35, "em_gnomos": 2.33, "parece_ter_m": 3.97, "detalhe": "Dormitório para três, com um furo no dedão como janela.", "fonte": "", "data": "2026-12-24", "confianca": "baixa", "nota": "Tamanho estimado, sem fonte." }
+  ],
+  "materiais": [
+    { "material": "Argila", "uso": "Rosto, mãos, parede rebocada", "cor_de": "#553F27", "cor_ate": "#EDD1C4", "rugosidade": [0.6, 0.8], "metal": 0, "relevo_altura_cm": 0.07, "relevo_repete_cm": 1.5, "desgaste": "Digital na cintura e na gola, fiapo grudado, dobra mais escura. Nariz mais liso (0,45).", "ruido": "Duas camadas de ruído suave (3 e 1,5 cm) e amassados ovais em células de 3 cm, com marca em uma de cada três. Linhas da digital: seno em volta do centro da célula, só na câmera de perto.", "origem": "Faixa de cor vem de tons de pele medidos, com rugosidade 0,5. A rugosidade sobe porque a Aardman tira o brilho do silicone com açúcar de confeiteiro.", "confianca": "média", "fonte": "https://api.physicallybased.info/materials" },
+    { "material": "Feltro", "uso": "Gorro, casaco, folha grande", "cor_de": "#7C2E25", "cor_ate": "#C8523B", "rugosidade": [0.9, 1], "metal": 0, "relevo_altura_cm": 0.04, "relevo_repete_cm": 0.15, "desgaste": "Bolinha de 0,15 cm no cotovelo, topo desbotado, beirada puída.", "ruido": "Ruído esticado 6 para 1 em três direções somadas. Brilho de veludo na borda: (1 − n·v)³ × 0,25. Bolinhas: 5% das células de 0,15 cm.", "origem": "Proposta. A Nintendo preferiu superfície aveludada no Yoshi depois de testar argila e plástico.", "confianca": "média", "fonte": "https://nintendoeverything.com/yoshis-crafted-world-devs-on-the-art-style-kindergarten-inspiration-flip-side-gimmick-more/3/" },
+    { "material": "Tricô de lã", "uso": "Suéter, cachecol, cobertor", "cor_de": "#8A6A48", "cor_ate": "#E3D3B0", "rugosidade": [0.9, 1], "metal": 0, "relevo_altura_cm": 0.08, "relevo_repete_cm": 0.33, "desgaste": "Fio puxado, remendo de outra cor, cotovelo ralo.", "ruido": "Ponto em V: seno na altura somado a |fração(u) − 0,5|. A largura do ponto varia 8% e a cor 3% por fileira.", "origem": "Proposta. O ponto é bem mais grosso que os 31 por cm das miniaturas da tricoteira de Coraline, para sobreviver na tela.", "confianca": "média", "fonte": "https://en.wikipedia.org/wiki/Althea_Crome" },
+    { "material": "Linho cru", "uso": "Camisa, toldo, saco", "cor_de": "#C9BC9C", "cor_ate": "#EFE6CF", "rugosidade": [0.85, 0.95], "metal": 0, "relevo_altura_cm": 0.01, "relevo_repete_cm": 0.15, "desgaste": "Barra suja até 1 cm do chão, vinco de dobra, parte de cima clareada pelo sol.", "ruido": "Dois senos cruzados, com grossura do fio sorteada por linha. Sujeira: degradê pela altura × ruído. Só aparece na câmera de perto.", "origem": "Proposta.", "confianca": "baixa", "fonte": "" },
+    { "material": "Madeira crua", "uso": "Viga, cerca, mesa", "cor_de": "#7A5638", "cor_ate": "#C49A6C", "rugosidade": [0.6, 0.8], "metal": 0, "relevo_altura_cm": 0.03, "relevo_repete_cm": 0.35, "desgaste": "Topo cinza de sol, ponta lascada, parte onde a mão pega mais lisa e escura.", "ruido": "Anéis: fração da distância ao eixo, entortada por ruído e esticada 8 para 1 no comprimento. Um nó a cada 6 cm.", "origem": "Proposta.", "confianca": "baixa", "fonte": "" },
+    { "material": "Madeira pintada descascada", "uso": "Porta, janela, placa", "cor_de": "#4E6E78", "cor_ate": "#C9A25A", "rugosidade": [0.45, 0.6], "metal": 0, "relevo_altura_cm": 0.02, "relevo_repete_cm": 2, "desgaste": "Descasca na quina e até 3 cm do chão, mostrando a madeira crua.", "ruido": "Máscara = três camadas de ruído + curvatura da quina + altura do chão, com corte seco em 0,6. Degrau de 0,02 cm na beirada da tinta.", "origem": "Proposta. Em Harold Halibut a peça era pintada, envelhecida com química e suja de pó.", "confianca": "média", "fonte": "https://www.inverse.com/gaming/harold-halibut-interview" },
+    { "material": "Couro", "uso": "Bota-casa, cinto, avental", "cor_de": "#4A2E1E", "cor_ate": "#9A6238", "rugosidade": [0.45, 0.7], "metal": 0, "relevo_altura_cm": 0.02, "relevo_repete_cm": 0.1, "desgaste": "Vinco fundo no tornozelo, bico claro e fosco, canto escuro.", "ruido": "Grão: borda de células de 0,1 cm. Vinco: de 4 a 6 ondas de 0,5 cm entortadas por ruído, com 0,08 cm de altura, só onde a malha dobra.", "origem": "Proposta.", "confianca": "baixa", "fonte": "" },
+    { "material": "Lata com ferrugem", "uso": "Banheira, caldeira, telhado", "cor_de": "#8A4B2A", "cor_ate": "#D6D1CB", "rugosidade": [0.3, 0.9], "metal": 1, "relevo_altura_cm": 0.15, "relevo_repete_cm": 2, "desgaste": "Ferrugem na emenda e na beirada, escorrido de 2 a 4 cm. Na ferrugem, metal = 0 e rugosidade 0,9.", "ruido": "Amassado: ruído suave de 2 cm. Ferrugem: corte de quatro camadas de ruído a partir da emenda. Escorrido: o mesmo ruído esticado 6 para 1 para baixo.", "origem": "Aço inox #D6D1CB e ferro #C0BEBB medidos. A cor da ferrugem é proposta.", "confianca": "média", "fonte": "https://api.physicallybased.info/materials" },
+    { "material": "Latão", "uso": "Relógio, sino, engrenagem", "cor_de": "#8F7B45", "cor_ate": "#F5E4AE", "rugosidade": [0.2, 0.45], "metal": 1, "relevo_altura_cm": 0.01, "relevo_repete_cm": 0.5, "desgaste": "Reentrância esverdeada (#5D5A3A) e parte tocada brilhando.", "ruido": "Escurecer pela oclusão × ruído de 1 cm. Riscos finos numa direção só, visíveis de perto.", "origem": "Latão limpo #F5E4AE medido. O tom velho é proposta.", "confianca": "média", "fonte": "https://api.physicallybased.info/materials" },
+    { "material": "Papel e papelão", "uso": "Telhado, cartaz, fogo", "cor_de": "#B08A5E", "cor_ate": "#E0E5EC", "rugosidade": [0.8, 0.95], "metal": 0, "relevo_altura_cm": 0.02, "relevo_repete_cm": 0.7, "desgaste": "Canto dobrado, mancha de água com borda escura, onda aparecendo no corte.", "ruido": "Fibra: ruído esticado 20 para 1, com 3% de contraste. Mancha: anel onde o ruído cruza 0,5. Onda: seno de 0,7 cm só na borda cortada do papelão.", "origem": "Papel de escritório medido em #E6EBF2, com rugosidade 0,8; escurecido aqui para ficar abaixo do teto de 0,81. Papelão é proposta.", "confianca": "média", "fonte": "https://api.physicallybased.info/materials" },
+    { "material": "Cortiça", "uso": "Banco, boia, piso", "cor_de": "#9C6F45", "cor_ate": "#D2A878", "rugosidade": [0.9, 1], "metal": 0, "relevo_altura_cm": 0.08, "relevo_repete_cm": 0.3, "desgaste": "Farelo na beirada, furo de saca-rolha, mancha de vinho numa ponta.", "ruido": "Células invertidas em dois tamanhos (0,15 e 0,4 cm). 8% delas viram furo escuro.", "origem": "Proposta.", "confianca": "baixa", "fonte": "" },
+    { "material": "Vidro e resina", "uso": "Pote, lâmpada, bola de gude, água parada", "cor_de": "#9FC4B8", "cor_ate": "#DCE6E0", "rugosidade": [0.05, 0.4], "metal": 0, "relevo_altura_cm": 0.02, "relevo_repete_cm": 3, "desgaste": "Poeira em cima, digital engordurada (rugosidade +0,2), bolha de 0,1 cm.", "ruido": "Sem refração: uma camada transparente de 25% a 35%, reflexo por ângulo e uma faixa clara fixa, como janela. Ondulação: ruído de 3 cm.", "origem": "Índice de refração 1,52 medido. O truque é proposta para vídeo integrado; o custo não foi medido.", "confianca": "média", "fonte": "https://api.physicallybased.info/materials" },
+    { "material": "Musgo e serragem tingida", "uso": "Chão, moita, telhado velho", "cor_de": "#3E4F2A", "cor_ate": "#8C9A4F", "rugosidade": [0.95, 1], "metal": 0, "relevo_altura_cm": 0.25, "relevo_repete_cm": 0.2, "desgaste": "Trilha de 5 cm pisada: mais baixa, lisa e clara (#8A7A55).", "ruido": "Três camadas (2, 0,6 e 0,2 cm) e tufos repetidos a cada 1 a 2 cm, com giro sorteado.", "origem": "Cor proposta. Claridade comparada com grama (0,21) e terra (0,13) da tabela da Unreal.", "confianca": "média", "fonte": "https://dev.epicgames.com/documentation/en-us/unreal-engine/physically-based-materials-in-unreal-engine" },
+    { "material": "Lã cardada", "uso": "Barba, sobrancelha, fumaça", "cor_de": "#5B4632", "cor_ate": "#E9E4D8", "rugosidade": [0.9, 1], "metal": 0, "relevo_altura_cm": 0.1, "relevo_repete_cm": 0.25, "desgaste": "Migalha presa, ponta suja, lado amassado de travesseiro.", "ruido": "Bloco com 5 a 7 gomos. Fio: ruído esticado 10 para 1 no sentido da queda, com onda a cada 1,2 cm. Ponta: 3 a 6 lâminas recortadas.", "origem": "Volume sólido com placas transparentes vem do cabelo de Kena. Os valores são proposta.", "confianca": "média", "fonte": "https://blog.playstation.com/?p=353595" }
+  ],
+  "camera": {
+    "resumo": "Lente longa, câmera alta, foco no meio da tela e horizonte fora do quadro.",
+    "abertura_vertical_graus": 22,
+    "lente_equivalente_mm": 62,
+    "por_que_lente_longa": "Ilha dos Cachorros usou grande-angular, câmera bem perto do boneco e lente fechada; a cena parece de tamanho real. Aqui queremos o contrário: a lente longa achata a perspectiva e a vila parece maquete.",
+    "posicoes": [
+      { "nome": "gestão", "distancia_cm": 550, "inclinacao_graus": 40, "quadro_cm": "380 × 214", "px_por_cm": 5.1, "gnomo_com_gorro_px": 81, "gnomo_pct_da_altura": 7.5, "faixa_nitida_pct": 52, "desfoque_na_borda_px": 8.5, "uso": "Ver a vila toda e soltar gnomo no posto." },
+      { "nome": "padrão", "distancia_cm": 385, "inclinacao_graus": 35, "quadro_cm": "266 × 150", "px_por_cm": 7.2, "gnomo_com_gorro_px": 124, "gnomo_pct_da_altura": 11.5, "faixa_nitida_pct": 43, "desfoque_na_borda_px": 12, "uso": "Cutucar, pegar e ler poses." },
+      { "nome": "perto", "distancia_cm": 130, "inclinacao_graus": 20, "quadro_cm": "90 × 51", "px_por_cm": 21.4, "gnomo_com_gorro_px": 422, "gnomo_pct_da_altura": 39, "faixa_nitida_pct": 22, "desfoque_na_borda_px": 20, "uso": "Ver dormir, nascer e se despedir. Modo foto." }
+    ],
+    "desfoque": {
+      "formula": "d = min(teto, 76 × max(0, |z − foco| ÷ z − 0,12)) × altura da tela ÷ 1080",
+      "teto_px": { "gestao": 12, "padrao": 12, "perto": 20 },
+      "gaussiana": "sigma = d ÷ 4",
+      "custo": "Calcular em meia resolução: o teto de 12 px vira 6. O tempo em vídeo integrado não foi medido.",
+      "foco": "Fica no meio da tela, a 52% da altura contando de cima. Com um gnomo na mão, segue o gnomo. Troca em 0,4 s, sem ir e voltar.",
+      "fora_do_desfoque": ["interface", "mão com gnomo preso", "gnomo sob o cursor", "aviso do lado do ladrão"],
+      "comparacao": "Lente real de 62 mm em f/2,8 a 3,85 m borraria só 4,5 px na borda. O desfoque do jogo é um exagero de propósito."
+    },
+    "enquadramento": [
+      "O horizonte nunca aparece: a borda de cima aponta 29°, 24° e 9° para baixo em cada posição. Não é preciso desenhar céu.",
+      "O chão precisa existir até 640, 500 e 280 cm do pé da câmera, nas posições de gestão, padrão e perto.",
+      "A ação fica entre 30% e 75% da altura da tela, onde a imagem é nítida.",
+      "A bota-casa (42 cm) ocupa 163 px na gestão e 248 px na padrão: é o marco que orienta o jogador.",
+      "Objeto na frente do foco, como folha ou caneca, ocupa no máximo 10% da tela."
+    ],
+    "movimento": [
+      "Câmera sempre a 60 quadros por segundo, sem tremor e sem passos de animação.",
+      "Giro de 90° em 90°, em 0,5 s, com norte fixo na tela: o jogador não perde de onde vem o ladrão.",
+      "Zoom em 0,4 s. A inclinação muda junto com a distância: 20° de perto, 35° no meio, 40° de longe."
+    ],
+    "mao_do_jogador": "Comprimento de 19 cm, ou 1,3 gnomo: 137 px na câmera padrão. Pega pela gola, entre polegar e indicador de 1,8 cm. Medidas da mão sem fonte (confiança baixa).",
+    "origem": "Faixa nítida do Tiny Glade é medição própria. Pixels, quadro e desfoque na borda são conta para 1080p e chão plano. Distâncias, inclinações e tetos são proposta, sem teste no jogo.",
+    "confianca": "média",
+    "fontes": [
+      { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3088122/", "data": "2010", "diz": "Desfoque alinhado à distância faz a cena parecer pequena; foco simulado de 6 a 36 cm." },
+      { "url": "https://en.wikipedia.org/wiki/Miniature_faking", "data": "2026-11-14", "diz": "Ponto de vista alto e desfoque em cima e embaixo." },
+      { "url": "https://www.cartoonbrew.com/feature-film/isle-of-dogs-cinematography-tristan-oliver-157383.html", "data": "2018-04-04", "diz": "Lentes bem grande-angulares; câmera perto do limite mínimo de foco; quadros em 0° e 90°, simétricos." },
+      { "url": "https://www.canon-europe.com/pro/stories/stop-motion-secrets/", "data": "2026-12-24 (consulta; página sem data)", "diz": "Abertura como f/16 para ganhar profundidade de campo." },
+      { "url": "https://store.steampowered.com/app/2198150/", "data": "2026-12-24", "diz": "Tiny Glade, capturas 4 e 8: de 45% a 50% da altura nítida." }
+    ]
+  },
+  "referencias": [
+    { "titulo": "Móvel vira prédio", "licao": "Uma luminária comum já dá a escala: ninguém precisa explicar nada.", "obra": "Tinykin", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1599020/ss_a2beb6a28dc775403399e1add5c37d17ac2e4cb8.1920x1080.jpg?t=1784211806", "pagina_url": "https://store.steampowered.com/app/1599020/", "secao": "mundo", "credito": "Captura da loja Steam" },
+    { "titulo": "Brinquedo de mesa como castelo", "licao": "Bloco de montar e bandeirinha fazem castelo sem esculpir uma pedra.", "obra": "The Plucky Squire (O Escudeiro Valente)", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1627570/ss_34b384fd8ed9697726f54d1a4671251efbf3ae4e.1920x1080.jpg?t=1757545827", "pagina_url": "https://store.steampowered.com/app/1627570/", "secao": "mundo", "credito": "Captura da loja Steam" },
+    { "titulo": "Livro aberto é tenda", "licao": "Um objeto só, virado, já é abrigo. Fogo dentro mostra que mora gente.", "obra": "The Midnight Walk", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2863640/ss_80e873fa9f710e63c87f819582238da281ca20b4.1920x1080.jpg?t=1796653695", "pagina_url": "https://store.steampowered.com/app/2863640/", "secao": "mundo", "credito": "Captura da loja Steam" },
+    { "titulo": "Barco que virou casa", "licao": "Barco inteiro e reconhecível servindo de casa: troca a função, não a forma.", "obra": "Lumino City", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/205020/ss_6b79f468f98cb7f746eecf7bb24e3673d786dfe1.1920x1080.jpg?t=1717770049", "pagina_url": "https://store.steampowered.com/app/205020/", "secao": "mundo", "credito": "Captura da loja Steam" },
+    { "titulo": "Uma casa como marco", "licao": "Casa alta azul e vermelha orienta o jogador de qualquer ponto.", "obra": "Snufkin: Melodia do Vale dos Moomins", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808680/ss_7b8df4e8746ed3461fc9aaba4af0e158c94dcd5f.1920x1080.jpg?t=1797583853", "pagina_url": "https://store.steampowered.com/app/1808680/", "secao": "mundo", "credito": "Captura da loja Steam" },
+    { "titulo": "Inseto do tamanho de pônei", "licao": "Um bicho conhecido mede o mundo melhor que qualquer placa.", "obra": "Smalland: Survive the Wilds", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/768200/ss_1631e81472ca4a096db003bebe8554386ea89f62.1920x1080.jpg?t=1787165670", "pagina_url": "https://store.steampowered.com/app/768200/", "secao": "mundo", "credito": "Captura da loja Steam" },
+    { "titulo": "Cenário de parede aberta", "licao": "Duas paredes e um chão bastam; poucos móveis pequenos dão a escala.", "obra": "Wallace & Gromit: Vengeance Most Fowl", "tipo": "filme", "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/FeathersSet2024.jpg/1280px-FeathersSet2024.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:FeathersSet2024.jpg", "secao": "mundo", "credito": "Humbledaisy, CC BY-SA 4.0, 2024" },
+    { "titulo": "Gorro, nariz e barba", "licao": "Três massas bastam. O corpo some dentro da barba até o chão.", "obra": "Jultomten, capa de 1911 (John Bauer)", "tipo": "livro", "imagem_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/John_Bauer_Jultomten_1911.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:John_Bauer_Jultomten_1911.jpg", "secao": "gnomos", "credito": "John Bauer, domínio público" },
+    { "titulo": "Multidão sem rosto repetido", "licao": "Muda o nariz, a barba e a curva das costas; a cor fica.", "obra": "Ilustração de tomtes (John Bauer)", "tipo": "livro", "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Men_hur_kommer_man_in_i_berget%2C_fr%C3%A5gade_tomtepojken.jpg/1280px-Men_hur_kommer_man_in_i_berget%2C_fr%C3%A5gade_tomtepojken.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:Men_hur_kommer_man_in_i_berget,_fr%C3%A5gade_tomtepojken.jpg", "secao": "gnomos", "credito": "John Bauer, domínio público" },
+    { "titulo": "Corpo simples, olho grande", "licao": "Bicho de uma forma só, lido de longe. Repete bem em bando.", "obra": "Kena: Bridge of Spirits", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1954200/ss_5ab02f025a146aa99a748350fb599e95ee17f613.1920x1080.jpg?t=1772142684", "pagina_url": "https://store.steampowered.com/app/1954200/", "secao": "gnomos", "credito": "Captura da loja Steam" },
+    { "titulo": "Silhueta pelo chapéu", "licao": "Chapéu pontudo contra o lago claro: dá para reconhecer em preto.", "obra": "Snufkin: Melodia do Vale dos Moomins", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808680/ss_de3102a99281141312f2ab5888a581565e4877cf.1920x1080.jpg?t=1797583853", "pagina_url": "https://store.steampowered.com/app/1808680/", "secao": "gnomos", "credito": "Captura da loja Steam" },
+    { "titulo": "Boneco e mobília juntos", "licao": "Mão e nariz grandes; mobília inteira na mesma escala do boneco.", "obra": "Wallace & Gromit: Vengeance Most Fowl", "tipo": "filme", "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/VengeanceMostFowlModels2024.jpg/1280px-VengeanceMostFowlModels2024.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:VengeanceMostFowlModels2024.jpg", "secao": "gnomos", "credito": "Humbledaisy, CC BY-SA 4.0, 2024" },
+    { "titulo": "Argila com gesto claro", "licao": "Sem roupa nem detalhe: a pose dos braços conta tudo.", "obra": "Morph (Aardman)", "tipo": "filme", "imagem_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Morph-NMM-Bradford.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:Morph-NMM-Bradford.jpg", "secao": "gnomos", "credito": "Giles Farrington, domínio público, 2009" },
+    { "titulo": "Sol baixo no campo", "licao": "Luz rasante cor de mel; sombra marrom, nunca preta.", "obra": "South of Midnight", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1934570/ss_94b26f4edcf561ad7392be25fe4833e50cfa27f1.1920x1080.jpg?t=1791208700", "pagina_url": "https://store.steampowered.com/app/1934570/", "secao": "luz", "credito": "Captura da loja Steam" },
+    { "titulo": "Contraluz atravessa o cogumelo", "licao": "Luz por trás acende as bordas finas e mostra o material.", "obra": "Smalland: Survive the Wilds", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/768200/ss_a9a574425cbf492f9a56f68a6c5bf2aa7a9d63d5.1920x1080.jpg?t=1787165670", "pagina_url": "https://store.steampowered.com/app/768200/", "secao": "luz", "credito": "Captura da loja Steam" },
+    { "titulo": "Desfoque separa a maquete", "licao": "Metade da altura nítida; topo e base borrados. Parece objeto na mesa.", "obra": "Tiny Glade", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_83248b45f1431127f94ab7bcfc246e5efb26848e.1920x1080.jpg?t=1797256555", "pagina_url": "https://store.steampowered.com/app/2198150/", "secao": "luz", "credito": "Captura da loja Steam" },
+    { "titulo": "Raio de sol na mata", "licao": "Feixe de luz aponta o caminho; o resto fica na penumbra.", "obra": "Ghost of a Tale", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/417290/ss_9b333f1e0414a41a14bb486cfa3fc64f5b2159dc.1920x1080.jpg?t=1667033370", "pagina_url": "https://store.steampowered.com/app/417290/", "secao": "luz", "credito": "Captura da loja Steam" },
+    { "titulo": "Refletores em volta da maquete", "licao": "Poucas luzes fortes de lado e fundo preto fora do quadro.", "obra": "Shaun, o Carneiro: O Filme", "tipo": "filme", "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Filmset_aus_einem_Aardman_Animations_Film.jpg/1280px-Filmset_aus_einem_Aardman_Animations_Film.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:Filmset_aus_einem_Aardman_Animations_Film.jpg", "secao": "luz", "credito": "Jan Hagelskamp1, CC BY 4.0, 2016" },
+    { "titulo": "Maquete real e jogo", "licao": "Papel, madeira e lâmpada de verdade ao lado da imagem final.", "obra": "Lumino City", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/205020/ss_37fa521e7b109a9b5382366490eaf8220c890269.1920x1080.jpg?t=1717770049", "pagina_url": "https://store.steampowered.com/app/205020/", "secao": "materia", "credito": "Captura da loja Steam" },
+    { "titulo": "Camisa de tecido no boneco", "licao": "Costura grossa e botão grande continuam visíveis na escala do boneco.", "obra": "Harold Halibut", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/924750/ss_9460183dafa62fb460e8ff61405e0464c4fcb11b.1920x1080.jpg?t=1757956874", "pagina_url": "https://store.steampowered.com/app/924750/", "secao": "materia", "credito": "Captura da loja Steam" },
+    { "titulo": "Resina que parece madeira", "licao": "Resina pintada passa por madeira: quem faz o trabalho é o veio.", "obra": "Pinóquio de Guillermo del Toro (modelo de colecionador)", "tipo": "filme", "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Del_Toro%27s_Pinocchio_by_Lizardi_Saucedo.jpg/1280px-Del_Toro%27s_Pinocchio_by_Lizardi_Saucedo.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:Del_Toro%27s_Pinocchio_by_Lizardi_Saucedo.jpg", "secao": "materia", "credito": "Lizardi Saucedo, CC BY-SA 4.0, 2022" },
+    { "titulo": "Vila construída em maquete", "licao": "Telhado torto, parede manchada e pedra irregular contam a idade.", "obra": "Trüberbrook", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/757300/ss_cd57e1fdf36114f9561b50b076a7c8ed32fed53d.1920x1080.jpg?t=1717681834", "pagina_url": "https://store.steampowered.com/app/757300/", "secao": "materia", "credito": "Captura da loja Steam" },
+    { "titulo": "Argila, tecido, vidro e louça", "licao": "Cada material brilha de um jeito; é isso que convence.", "obra": "Wallace & Gromit: Vengeance Most Fowl", "tipo": "filme", "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/GromitCrop2024.jpg/1280px-GromitCrop2024.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:GromitCrop2024.jpg", "secao": "materia", "credito": "Humbledaisy, CC BY-SA 4.0, 2024" },
+    { "titulo": "Azul com janelas acesas", "licao": "Tudo azul, menos a janela: o olho vai direto ao abrigo.", "obra": "Tiny Glade", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_ed5a338f98da1acd76d232e581e7ca0c2e088958.1920x1080.jpg?t=1797256555", "pagina_url": "https://store.steampowered.com/app/2198150/", "secao": "noite", "credito": "Captura da loja Steam" },
+    { "titulo": "Lampiões na névoa", "licao": "Luz pequena com halo curto; o resto continua legível em azul.", "obra": "South of Midnight", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1934570/ss_e4708af1f2f56baf18f19f7f7c37152a0b29e947.1920x1080.jpg?t=1791208700", "pagina_url": "https://store.steampowered.com/app/1934570/", "secao": "noite", "credito": "Captura da loja Steam" },
+    { "titulo": "Clareira emoldurada pela mata", "licao": "Moldura escura em volta, centro claro. A ação acontece no meio.", "obra": "Moomintroll: Calor do Inverno", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3256150/f17685012ab6062858ed94e2f5338e08256d7e61/ss_f17685012ab6062858ed94e2f5338e08256d7e61.1920x1080.jpg?t=1797583203", "pagina_url": "https://store.steampowered.com/app/3256150/", "secao": "noite", "credito": "Captura da loja Steam" },
+    { "titulo": "Varal de luzes", "licao": "Muitos pontos quentes pequenos valem mais que um holofote.", "obra": "It Takes Two", "tipo": "jogo", "imagem_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_6f7b65b8613afbcb2616bff8ed0283d0629b6572.1920x1080.jpg?t=1796999535", "pagina_url": "https://store.steampowered.com/app/1426210/", "secao": "noite", "credito": "Captura da loja Steam" },
+    { "titulo": "Casinhas ao pé da montanha", "licao": "Massa preta enorme e duas casas claras: medo e abrigo num quadro.", "obra": "Bland tomtar och troll, 1914 (John Bauer)", "tipo": "livro", "imagem_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/John_Bauer-Stugan_vid_bergets_fot.jpg/1280px-John_Bauer-Stugan_vid_bergets_fot.jpg", "pagina_url": "https://commons.wikimedia.org/wiki/File:John_Bauer-Stugan_vid_bergets_fot.jpg", "secao": "noite", "credito": "John Bauer, domínio público" }
+  ]
+}

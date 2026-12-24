@@ -1,0 +1,672 @@
+{
+  "licoes": [
+    {
+      "tema": "Repetir a mesma ação um por um",
+      "evidencia": "Cult of the Lamb 1.1.0 (20/01/2023) passou a deixar o jogador abençoar, inspirar ou intimidar vários seguidores de uma vez, por área; a notícia trata a mudança como conserto do microgerenciamento. Pikmin 4 tem um item que chama todos os Pikmin parados até o jogador (wiki, lida em 24/12/2026).",
+      "regra_para_nos": "Cutucar um por um só nos primeiros dias. No dia 3 entra a sineta, que acorda o grupo em volta dela.",
+      "numero_sugerido": "Média de até 8 ações por minuto, com pico de 11. Conta nossa: 8 gnomos com 2 dormindo já dão isso; 12 gnomos todos acordados pediriam 15,6 por minuto.",
+      "fontes": [
+        "https://nichegamer.com/cult-of-the-lamb-huge-qol-update/",
+        "https://www.pikminwiki.com/Idler%27s_Alert"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Trabalhador esperto demais deixa o jogador sem função",
+      "evidencia": "Will Wright contou que, nas primeiras versões de The Sims, quase tudo que o jogador fazia era pior do que deixar os Sims no automático, e que eles precisaram ficar menos espertos (PC Gamer e GamesRadar, 05/02/2025).",
+      "regra_para_nos": "A vila anda sozinha, só que devagar. A mão faz diferença visível, sem castigar quem foi tomar café.",
+      "numero_sugerido": "Vila sozinha rende 51% do máximo; com a mão, 92%. Simulação nossa, com 30 a 50 s de trabalho e 30 a 50 s de folga.",
+      "fontes": [
+        "https://www.pcgamer.com/games/the-sims/will-wright-says-the-original-sims-ai-was-actually-too-good-almost-anything-the-player-did-was-worse-than-the-sims-running-on-autopilot/",
+        "https://www.gamesradar.com/games/the-sims/the-sims-design-mastermind-will-wright-says-the-first-sims-ever-made-were-too-good-at-staying-alive-and-needed-to-be-stupider-for-the-game-to-be-fun/"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Atrair em vez de mandar",
+      "evidencia": "Em Majesty (março de 2000) os heróis não recebem ordem: seguem prioridades próprias e o jogador só influencia oferecendo recompensa (Wikipédia, lida em 24/12/2026; Escapist, março de 2009).",
+      "regra_para_nos": "Além da mão, existe a isca: uma migalha largada num posto chama quem está perto, sem obrigar.",
+      "numero_sugerido": "1 migalha atrai até 2 gnomos num raio de 4 passos e dura 40 s.",
+      "fontes": [
+        "https://en.wikipedia.org/wiki/Majesty:_The_Fantasy_Kingdom_Sim",
+        "https://www.escapistmagazine.com/majesty-is-dead-long-live-majesty-2/"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "O tapa precisa ter custo",
+      "evidencia": "No Dungeon Keeper, a criatura estapeada fica com o dobro da velocidade, perde vida e ganha irritação, em quantidade diferente por espécie: 200 pontos no Arqueiro, 350 na Bruxa, 2.250 no Avatar. A mão segura no máximo 8 criaturas (wiki, lida em 24/12/2026).",
+      "regra_para_nos": "Cutucão acelera por pouco tempo. Insistir no mesmo gnomo gera birra, e cada mania tem o seu limite.",
+      "numero_sugerido": "Velocidade 2x por 20 s. Terceiro cutucão no mesmo gnomo em 30 s: birra de 15 s. A mão leva 1 gnomo por vez; 3 depois de uma melhoria.",
+      "fontes": [
+        "https://dungeonkeeper.fandom.com/wiki/Hand_of_Evil"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "A mão é a interface",
+      "evidencia": "No post-mortem de Black & White (13/06/2001), a Lionhead diz que não queria painel de ícones e que o do Dungeon Keeper tinha passado do ponto. Na resenha da Salon (10/04/2001): largar um aldeão no campo já faz dele lavrador.",
+      "regra_para_nos": "Soltar no lugar é dar o emprego. Sem menu de profissão.",
+      "numero_sugerido": "5 gestos no jogo inteiro: cutucar, pegar, soltar, arremessar de leve e varrer. Nenhum painel aberto durante o serviço.",
+      "fontes": [
+        "https://www.gamedeveloper.com/design/postmortem-lionhead-studios-i-black-white-i-",
+        "https://www.salon.com/2001/04/10/black_and_white_2/"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Falha engraçada é falha com a mão do jogador junto",
+      "evidencia": "Estudo com 36 adultos jovens jogando Super Monkey Ball 2 (2006): até eventos ruins provocaram reação positiva, conforme a participação ativa do jogador. No artigo de 2005 do mesmo grupo, receber a notícia ruim de forma passiva gerou emoção negativa.",
+      "regra_para_nos": "O gnomo erra na frente do jogador, na hora e por causa de um gesto dele. Nunca contar o erro depois, em texto.",
+      "numero_sugerido": "Cena de falha de até 3 s, perda máxima de 1 peça, zero aviso de falha fora da tela.",
+      "fontes": [
+        "https://doi.org/10.1207/s1532785xmep0804_2",
+        "https://dl.digra.org/index.php/dl/article/view/180"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Crise que se espalha",
+      "evidencia": "No Dwarf Fortress, um anão em surto quebra coisas e fere outros, que também surtam; a wiki chama isso de espiral (lida em 24/12/2026). Num fórum do RimWorld (08/02/2024), um jogador reclama de surto leve que passa por cima até de incêndio.",
+      "regra_para_nos": "Preguiça pega em 1 vizinho e para aí. Quem acabou de descansar fica imune. Perigo de verdade interrompe qualquer corpo mole.",
+      "numero_sugerido": "1 vizinho contagiado por vez; 60 s de imunidade.",
+      "fontes": [
+        "https://dwarffortresswiki.org/index.php/Tantrum_spiral",
+        "https://steamcommunity.com/app/294100/discussions/0/4204742223858868112"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "Humor que o jogador entende",
+      "evidencia": "Against the Storm trocou o sistema de ânimo em 03/02/2022 porque, segundo o estúdio, o antigo era difícil de explicar e quase impossível de usar com precisão. Virou um número de 0 a 50; com o mouse sobre a barra, aparecem os segundos que faltam para alguém ir embora.",
+      "regra_para_nos": "Um número só por gnomo: disposição. Ela aparece no corpo (orelha, gorro, passo), não em barra.",
+      "numero_sugerido": "Disposição de 0 a 10, em 4 poses. O corpo avisa 5 s antes de ele parar.",
+      "fontes": [
+        "https://eremitegames.com/resolve-revamp-update/"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Só existe o que dá para ver",
+      "evidencia": "Tynan Sylvester, autor do RimWorld, escreveu em junho de 2013 que o valor de uma simulação está no modelo que ela forma na cabeça do jogador; o que ele não percebe não conta.",
+      "regra_para_nos": "Toda mania tem 1 sinal visível e 1 som próprio. Se não cabe em sinal e som, sai do jogo.",
+      "numero_sugerido": "2 pistas por mania. Meta de teste: 4 de 5 pessoas reconhecem a mania até o segundo dia em que ela aparece.",
+      "fontes": [
+        "https://tynansylvester.com/2013/06/the-simulation-dream/"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Retorno na medida",
+      "evidencia": "Com 3.018 participantes (2020), a versão sem efeitos e a exagerada reduziram tempo de jogo, experiência e motivação em relação às intermediárias. Com 1.699 (2024), efeito ligado ao acerto ajudou, efeito apenas aumentado atrapalhou, e só a curiosidade previu o tempo de jogo.",
+      "regra_para_nos": "Todo cutucão responde com amassado, som e poeira. Cutucão na hora certa responde mais. Sem tremer a tela.",
+      "numero_sugerido": "3 camadas por cutucão. A resposta forte fica para o acerto, perto de 1 em cada 5.",
+      "fontes": [
+        "https://doi.org/10.1016/j.entcom.2020.100359",
+        "https://doi.org/10.1145/3613904.3642656"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Fala repetida irrita",
+      "evidencia": "Horizon Forbidden West 1.06 (02/03/2022) reduziu a frequência de uma fala da heroína sobre o baú de itens. The Sims usa língua inventada porque ação repetida levaria a diálogo repetido (Vice, 03/12/2019). Hades 2 tem mais de 30 mil falas gravadas (GamesRadar, 13/12/2025). Não achei estudo com um limite exato.",
+      "regra_para_nos": "Voz inventada e curta em todo cutucão; texto só às vezes. Nenhuma fala fica presa a uma ação que se repete o dia todo.",
+      "numero_sugerido": "1 balão a cada 12 s na vila, 45 s de espera por gnomo, texto em 1 de cada 4 cutucões. Para não repetir em 18 min são 90 falas.",
+      "fontes": [
+        "https://www.engadget.com/horizon-forbidden-west-patch-1-06-194432455.html",
+        "https://www.vice.com/en/article/learning-simlish-sims-language-game/",
+        "https://www.gamesradar.com/games/hades/hades-2-has-an-epic-script-of-over-400-000-words-and-30-000-voice-lines-around-50-percent-more-than-the-original-roguelike/"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "Tamanho do dia e da sessão",
+      "evidencia": "Dia no Kingdom: cerca de 4 min. No Stardew Valley: 14 min. No Pikmin: 13 a 18 min (wikis, lidas em 24/12/2026). Sessão mediana no PC: 18 min; os 25% melhores jogos costumam passar de 30 min (GameAnalytics, 3.582 jogos, resumo de 04/06/2026).",
+      "regra_para_nos": "Dia curto, com fim claro. Uma sessão comum fecha 3 dias, e o jogo salva todo amanhecer.",
+      "numero_sugerido": "Dia de 330 s (5 min 30 s). Em 18 min cabem 3,3 dias.",
+      "fontes": [
+        "https://kingdomthegame.fandom.com/wiki/Day",
+        "https://stardewvalleywiki.com/Day_Cycle",
+        "https://www.pikminwiki.com/Day",
+        "https://gamedevreports.substack.com/p/gameanalytics-mobile-and-pc-game"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "Ensinar jogando",
+      "evidencia": "George Fan, de Plants vs. Zombies, recomendou na GDC de 2012 (texto de 09/03/2012) no máximo 8 palavras na tela, aprender fazendo e espalhar as novidades. No Thronefall, 99,4% dos jogadores começam o tutorial, 97,7% terminam e 89,5% vencem a primeira fase (conquistas da Steam, lidas em 24/12/2026).",
+      "regra_para_nos": "Nenhuma tela de texto. Cada ideia nova aparece quando faz falta, uma por dia.",
+      "numero_sugerido": "Primeiro cutucão até 10 s; 8 palavras no máximo; 1 novidade por dia até o dia 10.",
+      "fontes": [
+        "https://www.gamedeveloper.com/design/gdc-2012-10-tutorial-tips-from-i-plants-vs-zombies-i-creator-george-fan",
+        "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=2239150&format=json"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Morte por velhice sem castigo",
+      "evidencia": "Wildermyth retirou a morte por velhice em 14/03/2019 e guarda os heróis para outras partidas, para o jogador não ter medo de se apegar (entrevista, 22/06/2019). Spiritfarer, em que levar cada um até a despedida é o objetivo, chegou a 1 milhão de cópias até dezembro de 2021.",
+      "regra_para_nos": "A despedida é marcada, avisada na véspera e escolhida pelo velho. Nunca vem de surpresa nem por erro do jogador.",
+      "numero_sugerido": "Aviso 1 dia antes; cena de 40 s que dá para pular; nenhuma perda de estoque.",
+      "fontes": [
+        "https://wildermyth.itch.io/wildermyth/devlog/71770/patch-notes-0328-maykin-storm",
+        "https://turnbasedlovers.com/10-turns-interview/with-wildermyth-developer",
+        "https://en.wikipedia.org/wiki/Spiritfarer"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Velho com função",
+      "evidencia": "No Cult of the Lamb, o seguidor vira idoso entre 40 e 55 dias, para de trabalhar e morre 3,5 dias depois (wiki, lida em 24/12/2026).",
+      "regra_para_nos": "Aqui o velho ganha o melhor cargo: senta no banquinho e acorda quem cochila em volta. A vila sente falta quando ele se vai.",
+      "numero_sugerido": "8 dias de velhice, 4 vizinhos por velho. Conta nossa: 12 gnomos caem de 15,6 para 10,6 ações por minuto com 1 velho, e para 5,4 com 2.",
+      "fontes": [
+        "https://cult-of-the-lamb.fandom.com/wiki/Followers"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "Vida longa o bastante para criar apego",
+      "evidencia": "A IGN criticou o Massive Chalice por ter personagens demais envelhecendo rápido demais para as decisões pesarem (citada na Wikipédia, lida em 24/12/2026).",
+      "regra_para_nos": "Elenco pequeno e vida longa. O jogo escolhe a idade de quem chega para espalhar as despedidas.",
+      "numero_sugerido": "Até 12 gnomos, 48 dias de vida (4,4 h) e no mínimo 3 dias entre despedidas. Simulação nossa: 1 a cada 23 min, em média.",
+      "fontes": [
+        "https://en.wikipedia.org/wiki/Massive_Chalice"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "O bando rouba a cena",
+      "evidencia": "Nas resenhas de Overlord (2007), os lacaios são tratados como as verdadeiras estrelas, e a 1UP notou que o jogador se apega a eles mesmo podendo chamar outros (citações na Wikipédia, lida em 24/12/2026).",
+      "regra_para_nos": "Nenhum gnomo genérico. Cada um tem nome, gorro e mania, e o nome aparece quando a mão o pega.",
+      "numero_sugerido": "12 gnomos, 8 manias, 1 objeto de estimação por gnomo.",
+      "fontes": [
+        "https://en.wikipedia.org/wiki/Overlord_(2007_video_game)"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "Noite perdida sem fim de jogo",
+      "evidencia": "No Thronefall, tudo que foi destruído volta de graça de manhã, mas prédio de renda não paga naquele dia (entrevista, 13/07/2023). No Kingdom Two Crowns, quem perde a coroa segue com um herdeiro nas mesmas ilhas, com desgaste de 100 dias (wiki, lida em 24/12/2026).",
+      "regra_para_nos": "Ladrão leva coisa, nunca gnomo de vez nem prédio. O que foi levado pode ser buscado no dia seguinte.",
+      "numero_sugerido": "No máximo 20% de um recurso por noite, e só do que ficou fora do galpão. Metade volta se alguém for buscar.",
+      "fontes": [
+        "https://www.gamedeveloper.com/design/mastering-minimalism-and-layering-complexity-with-strategy-game-thronefall",
+        "https://kingdomthegame.fandom.com/wiki/Decay"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Noite não pode ser espera",
+      "evidencia": "Paul Schnepf, do Thronefall, disse que o que o frustrava no Kingdom era ficar parado a noite inteira enquanto o reino era atacado (13/07/2023).",
+      "regra_para_nos": "A mão trabalha à noite: cada ladrão pede um gesto diferente.",
+      "numero_sugerido": "75 s de noite, 4 ladrões, 4 gestos. No máximo 8 s seguidos sem nada para fazer.",
+      "fontes": [
+        "https://www.gamedeveloper.com/design/mastering-minimalism-and-layering-complexity-with-strategy-game-thronefall"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Aviso antes e folga depois",
+      "evidencia": "No Kingdom, em noite de lua vermelha, a música muda no pôr do sol e a onda chega uns 40 s depois; em seguida há uma noite sem ataque. No Pikmin há aviso minutos antes do pôr do sol e contagem a partir de 10 (wikis, lidas em 24/12/2026).",
+      "regra_para_nos": "O lado do ataque aparece no começo da tarde, no próprio cenário. Depois de noite pesada, noite calma.",
+      "numero_sugerido": "Aviso 60 s antes; 1 noite de trégua depois de cada noite grande.",
+      "fontes": [
+        "https://kingdomthegame.fandom.com/wiki/Blood_Moon",
+        "https://www.pikminwiki.com/Day"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "Automatizar o que já perdeu a graça",
+      "evidencia": "No Stardew Valley, regar à mão some em três passos: irrigador de 4, 8 e 24 quadros, nos níveis 2, 6 e 9 de cultivo (wiki, lida em 24/12/2026).",
+      "regra_para_nos": "Toda tarefa passa primeiro pela mão. A ajuda só chega depois que o jogador já sabe fazer.",
+      "numero_sugerido": "Pelo menos 2 dias à mão antes de cada automação; 4 níveis no total.",
+      "fontes": [
+        "https://stardewvalleywiki.com/Sprinkler",
+        "https://stardewvalleywiki.com/Quality_Sprinkler",
+        "https://stardewvalleywiki.com/Iridium_Sprinkler"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Automação total esvazia o jogo",
+      "evidencia": "O diretor de arte de Cult of the Lamb disse que, no fim do jogo, com o culto grande e automatizado, deixar essa parte como estava ficaria um pouco chato; por isso entrou o inverno (PC Gamer, 10/02/2026).",
+      "regra_para_nos": "Máquina trabalha, mas não cochila; então não dá luz. Sempre sobra motivo para ter gnomo.",
+      "numero_sugerido": "Máquina rende 60% de um gnomo bem cuidado e nenhum vaga-lume. Até 3 máquinas no primeiro mapa.",
+      "fontes": [
+        "https://www.pcgamer.com/games/roguelike/cult-of-the-lamb-woolhaven-presented-a-great-opportunity-to-make-the-game-harder-but-the-devs-promise-they-werent-necessarily-trying-to-stress-players-out/"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Jogo que aceita ficar no canto da tela",
+      "evidencia": "Rusty's Retirement, uma faixa estreita sobre a área de trabalho, vendeu cerca de 550 mil cópias até julho de 2025 (GamesRadar, 30/07/2025).",
+      "regra_para_nos": "Modo companhia: janela baixa, vila no próprio ritmo, sem ladrões. Quem volta encontra tudo inteiro.",
+      "numero_sugerido": "Faixa de 1/4 da altura da tela; produção no ritmo da vila sozinha (51%); nenhuma perda nesse modo.",
+      "fontes": [
+        "https://www.gamesradar.com/games/simulation/where-eric-barone-used-his-indie-bucks-to-buy-a-proper-pc-creator-of-stardew-valley-inspired-hit-rustys-retirement-says-hes-got-the-same-usd1-000-rig-after-selling-half-a-million-copies-weve-literally-done-nothing-else-differently/",
+        "https://en.wikipedia.org/wiki/Rusty%27s_Retirement"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Brinquedo primeiro, meta depois",
+      "evidencia": "Tiny Glade, sem objetivos, vendeu 616 mil cópias em menos de um mês, com tempo mediano de jogo de 1 h 04 min. Pilares do time: muito com pouco esforço, nenhuma resposta errada, mundo vivo (GameDiscoverCo, 29/10/2024). O autor de Townscaper chama o jogo mais de brinquedo que de jogo (Wikipédia, lida em 24/12/2026).",
+      "regra_para_nos": "Pegar, balançar e soltar um gnomo tem que divertir sem meta. A meta vem logo depois, porque brinquedo puro segura pouco tempo.",
+      "numero_sugerido": "Teste: 3 min só com a mão e 1 gnomo, sem objetivo, e a pessoa ainda não largou.",
+      "fontes": [
+        "https://newsletter.gamediscover.co/p/how-tiny-glade-built-its-way-to-600k",
+        "https://en.wikipedia.org/wiki/Townscaper"
+      ],
+      "confianca": "alta"
+    },
+    {
+      "tema": "Custo que cresce devagar",
+      "evidencia": "No AdVenture Capitalist, cada barraca de limonada custa 1,07 vez a anterior, enquanto a produção sobe em linha reta (Game Developer, 13/10/2016). No Cookie Clicker, o biscoito dourado aparece com pelo menos 5 min de intervalo e some em 13 s (wiki, lida em 24/12/2026).",
+      "regra_para_nos": "Cópia do mesmo prédio fica um pouco mais cara; quem puxa o progresso é prédio novo. De vez em quando surge algo raro para pegar com a mão.",
+      "numero_sugerido": "Cada cópia custa 1,15x a anterior. 1 surpresa a cada 5 a 8 min, visível por 15 s.",
+      "fontes": [
+        "https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i",
+        "https://cookieclicker.fandom.com/wiki/Golden_Cookie"
+      ],
+      "confianca": "média"
+    },
+    {
+      "tema": "Trilha resolve transporte, não preguiça",
+      "evidencia": "Em Oddsparks, o jogador coloca caminhos e as criaturas levam material por eles, com peças para organizar o trânsito; ainda assim a prévia aponta microgerência no combate e em alguns materiais (FullCleared, 14/05/2024).",
+      "regra_para_nos": "Deixar trilha fora da primeira versão. Quem faz a peça leva sozinho até o galpão.",
+      "numero_sugerido": "Nenhuma trilha; galpão a no máximo 10 s de caminhada de qualquer posto.",
+      "fontes": [
+        "https://fullcleared.com/features/oddsparks-an-automation-adventure-first-impressions/"
+      ],
+      "confianca": "média"
+    }
+  ],
+  "manias": [
+    {
+      "nome": "Pestana (dorminhoco)",
+      "comportamento": "Trabalha 30 s e cochila onde estiver. Sinal: gorro caído no olho. Som: bocejo comprido.",
+      "truque_do_jogador": "Deixar dormir perto do varal de luz. Se precisar dele em outro lugar, carregar devagar, sem acordar.",
+      "recompensa": "O cochilo dele solta o dobro de vaga-lumes.",
+      "falas": [
+        "Fechei os olhos pra pensar melhor.",
+        "Cinco minutinhos. Dos compridos.",
+        "Sonhei que trabalhava. Acordei exausto.",
+        "Já vou. Só falta eu levantar."
+      ]
+    },
+    {
+      "nome": "Empacado (teimoso)",
+      "comportamento": "Ignora o cutucão, finca o pé e cruza os braços. Depois que começa, não para. Sinal: sobrancelha grossa e pés enterrados. Som: bufada.",
+      "truque_do_jogador": "Não insistir no cutucão. Pegar, soltar no posto e deixar quieto.",
+      "recompensa": "Turno de 80 s sem precisar da mão, o dobro do normal.",
+      "falas": [
+        "Cutuca de novo que eu finco o pé.",
+        "Vou. Mas porque eu quis.",
+        "Daqui não saio nem puxado por formiga.",
+        "Agora que comecei, ninguém me para."
+      ]
+    },
+    {
+      "nome": "Faz-de-Conta (enrolão)",
+      "comportamento": "Imita o trabalho: martela sem encostar, serra o ar. Sinal: não sai poeira. Som: falta a batida.",
+      "truque_do_jogador": "Olhar e escutar antes. Cutucar no meio do teatro. Se ele estiver trabalhando de verdade, o cutucão atrapalha.",
+      "recompensa": "Pego no flagra, trabalha com o dobro da velocidade por 20 s.",
+      "falas": [
+        "Estou conferindo se o martelo martela.",
+        "Esse suor é de concentração.",
+        "Já terminei a parte de começar.",
+        "Quase quebrei essa pedra com o olhar."
+      ]
+    },
+    {
+      "nome": "Sebo-nas-Canelas (fujão)",
+      "comportamento": "Larga tudo e corre para a borda do mapa, olhando para trás. Sinal: trouxinha nas costas. Som: passinho rápido.",
+      "truque_do_jogador": "Deixar fugir de dia com o cesto vazio, ou soltar direto na borda, no posto de coleta.",
+      "recompensa": "Volta na manhã seguinte com um achado: botão, moeda ou chave.",
+      "falas": [
+        "Fui ali. Se demorar, é longe.",
+        "Não fugi. Fui embora devagarinho.",
+        "Volto antes de você notar. Notou?",
+        "Trouxe um botão. Estamos quites?"
+      ]
+    },
+    {
+      "nome": "Matraca (tagarela)",
+      "comportamento": "Para e puxa conversa; o vizinho para junto. Sinal: mãos abanando e balão rabiscado. Som: resmungo em sequência.",
+      "truque_do_jogador": "De dia, colocar longe dos outros. À noite, deixar ao lado de quem está de vigia.",
+      "recompensa": "À noite, a conversa dele mantém até 3 vigias acordados.",
+      "falas": [
+        "Nem te conto. Senta que eu conto.",
+        "Falo trabalhando. Só falta a segunda parte.",
+        "Psiu, deixa eu acabar essa história.",
+        "Resumindo: tudo começou no tempo do meu avô."
+      ]
+    },
+    {
+      "nome": "Capricho (perfeccionista)",
+      "comportamento": "Refaz a mesma peça e não entrega. Sinal: dá um passo para trás e inclina a cabeça. Som: hum de dúvida.",
+      "truque_do_jogador": "Cutucar só quando ele se afasta para admirar. Antes disso, ele recomeça do zero.",
+      "recompensa": "Entrega uma peça caprichada, que vale por 3.",
+      "falas": [
+        "Ficou quase bom. Vou começar do zero.",
+        "Esse prego está meio triste.",
+        "Não encosta! A cola está pensando.",
+        "Perfeito. Agora só falta refazer."
+      ]
+    },
+    {
+      "nome": "Do-Avesso (do contra)",
+      "comportamento": "Faz o contrário: cutucado, dorme; posto na cama, levanta para trabalhar. Sinal: roupa do avesso, com a costura à mostra. Som: risadinha.",
+      "truque_do_jogador": "Deitar na cama para ele trabalhar. Cutucar quando faltar vaga-lume.",
+      "recompensa": "É o único que produz à noite.",
+      "falas": [
+        "Mandou dormir? Agora vou martelar.",
+        "Descansar cansa. Prefiro carregar pedra.",
+        "Se é pra ir, eu fico.",
+        "Boa noite pra você. Bom dia pra mim."
+      ]
+    },
+    {
+      "nome": "Treme-Treme (medroso)",
+      "comportamento": "Com qualquer barulho, entra no barril ou na moita mais perto. Sinal: barril tremendo, com dois olhos. Som: dentes batendo.",
+      "truque_do_jogador": "Soltar no mirante no fim da tarde. De dia, manter longe da serra e da sineta.",
+      "recompensa": "Percebe o ladrão 10 s antes dos outros e aponta o lado certo.",
+      "falas": [
+        "Ouviu isso? Era eu? Que susto.",
+        "Só entrei no barril pra conferir o barril.",
+        "Não é medo. É pressa parada.",
+        "Já foram embora? Pergunta você pra eles."
+      ]
+    }
+  ],
+  "economia": {
+    "recursos": [
+      {
+        "nome": "Lascas",
+        "de_onde_vem": "Posto do lápis: gnomo apontando e serrando lápis perdido.",
+        "para_que_serve": "Erguer e consertar construções."
+      },
+      {
+        "nome": "Vaga-lumes",
+        "de_onde_vem": "Cochilo de verdade: 1 a cada 10 s de sono. Vila toda acordada quase não junta nenhum (simulação nossa).",
+        "para_que_serve": "Acender a noite. A vila pede 3 por gnomo, o que dá mais ou menos 1 em cada 5 dormindo do serviço até o pôr do sol (simulação nossa). Com menos, alguns cantos ficam escuros."
+      },
+      {
+        "nome": "Mingau",
+        "de_onde_vem": "Panela na lata de sardinha: semente e cogumelo.",
+        "para_que_serve": "1 tigela por gnomo por dia. Faltou, a disposição cai 2 pontos; ninguém adoece nem morre de fome."
+      },
+      {
+        "nome": "Achados",
+        "de_onde_vem": "Fujão que volta, passeio pela ponte de régua e bolso de ladrão espantado.",
+        "para_que_serve": "Cada construção nova pede 1 objeto humano perdido: chave, botão, moeda."
+      },
+      {
+        "nome": "Retalhos",
+        "de_onde_vem": "Ateliê do dedal: desfiar meia e costurar feltro.",
+        "para_que_serve": "Gorro de herdeiro, coberta (cochilo rende mais) e toldo que protege estoque fora do galpão."
+      }
+    ],
+    "ritmo_por_dia": [
+      {
+        "dia": 1,
+        "desbloqueia": "Bota-casa e posto do lápis. 3 gnomos, um deles já velho: o fundador.",
+        "objetivo": "Juntar 6 lascas e pôr a porta na bota.",
+        "tensao": "Nenhum ladrão. De manhã há pegadas de meia na borda."
+      },
+      {
+        "dia": 2,
+        "desbloqueia": "Varal de luz, que guarda vaga-lumes.",
+        "objetivo": "Escolher quem cochila e acender a noite toda.",
+        "tensao": "Um ladrão sozinho. Leva no máximo 1 lasca."
+      },
+      {
+        "dia": 3,
+        "desbloqueia": "Sineta, que acorda quem está em volta.",
+        "objetivo": "Dar conta de 5 gnomos sem correr atrás de cada um.",
+        "tensao": "Aparece o primeiro enrolão, e a sineta não resolve o caso dele."
+      },
+      {
+        "dia": 4,
+        "desbloqueia": "Panela na lata de sardinha.",
+        "objetivo": "Servir a primeira janta para todos.",
+        "tensao": "Noite calma. De dia, o tagarela para 2 postos de uma vez."
+      },
+      {
+        "dia": 5,
+        "desbloqueia": "Mirante de carretel.",
+        "objetivo": "Pôr alguém de vigia antes do pôr do sol.",
+        "tensao": "Primeira noite grande: 3 ladrões do mesmo lado, e um deles leva barril inteiro."
+      },
+      {
+        "dia": 6,
+        "desbloqueia": "Banquinho do velho, que acorda 4 vizinhos.",
+        "objetivo": "Sentar o fundador onde há mais corpo mole.",
+        "tensao": "Noite de trégua. A vila chega a 8 gnomos e não cabe mais só na mão."
+      },
+      {
+        "dia": 7,
+        "desbloqueia": "Ponte de régua para o outro lado do riacho.",
+        "objetivo": "Mandar um fujão explorar e trazer 1 achado.",
+        "tensao": "O bando pode vir de 2 lados. A luz só cobre bem um deles."
+      },
+      {
+        "dia": 8,
+        "desbloqueia": "Canto do cochilo: a primeira despedida.",
+        "objetivo": "Levar o fundador até o lugar que ele escolheu.",
+        "tensao": "Noite sem ataque, garantida. De manhã chega o herdeiro, e o banquinho está vazio."
+      },
+      {
+        "dia": 9,
+        "desbloqueia": "Moinho de corda, que trabalha sozinho com 1 corda por dia.",
+        "objetivo": "Dar corda e ver sair a primeira peça sem ninguém.",
+        "tensao": "Máquina não cochila. Trocar gente demais por máquina deixa a noite escura."
+      },
+      {
+        "dia": 10,
+        "desbloqueia": "Ateliê do dedal e o mapa da próxima estação.",
+        "objetivo": "Passar a noite das quatro meias.",
+        "tensao": "Os 4 tipos de ladrão na mesma noite, de 2 lados. No dia seguinte, trégua e festa."
+      }
+    ],
+    "duracao_do_dia_s": {
+      "manha": 45,
+      "servico": 150,
+      "tarde": 60,
+      "noite": 75
+    }
+  },
+  "noite": {
+    "ameacas": [
+      {
+        "nome": "Meia-Fina",
+        "o_que_faz": "Ladrão rápido e leve do bando Meia-Noite, que usa meia perdida como capuz. Pega 1 peça solta e corre.",
+        "como_se_defende": "Cutucar: ele larga a peça e foge."
+      },
+      {
+        "nome": "Meião",
+        "o_que_faz": "Grande e lento. Carrega um barril inteiro sem olhar dentro, às vezes com um gnomo escondido.",
+        "como_se_defende": "Pegar com a mão e arremessar para fora da vila. O barril cai no chão e fica."
+      },
+      {
+        "nome": "Pé-Frio",
+        "o_que_faz": "Apaga lamparina por onde passa e abre caminho escuro para os outros.",
+        "como_se_defende": "Soltar vaga-lumes em volta dele. No claro, ele perde a graça e vai embora."
+      },
+      {
+        "nome": "Chulé",
+        "o_que_faz": "Não rouba nada. O cheiro faz vigia largar o posto e gnomo sair da cama.",
+        "como_se_defende": "Varrer a tela com a mão para espalhar o cheiro até ele desistir."
+      }
+    ],
+    "derrota_sem_game_over": "O bando leva no máximo 20% de um recurso por noite, e só do que ficou fora do galpão. Não machuca gnomo nem quebra construção. O que sumiu fica 2 dias no ninho deles, na borda do mapa: um gnomo mandado até lá traz metade de volta. Depois de uma noite ruim vem uma noite de trégua. Gnomo levado dentro do barril volta de manhã, descansado e com um achado."
+  },
+  "geracoes": {
+    "idades": {
+      "crianca": 3,
+      "adulto": 37,
+      "velho": 8
+    },
+    "heranca": "O herdeiro chega na manhã seguinte. Tem 1 mania: metade das vezes a do velho, metade sorteada. Herda o gorro, grande demais por 3 dias, e o objeto de estimação, que dá 10% a mais no ofício em que o velho mais trabalhou. O nome do velho fica bordado no gorro.",
+    "despedida": "Na véspera, o velho avisa que amanhã vai dormir até mais tarde. À tarde ele aponta um canto da vila, e o jogador o leva na mão. Os outros se juntam sem ser chamados. Ele deita, e sobem os vaga-lumes dos cochilos que tirou na vida: quanto mais preguiçoso, mais luz. No lugar nasce um cogumelo que acende sozinho toda noite. Dura 40 s, dá para pular, e nessa noite não há ataque."
+  },
+  "automacao": [
+    {
+      "nivel": 1,
+      "nome": "Na mão",
+      "exemplo": "Cutucar cada gnomo ou soltar no posto.",
+      "custo_de_atencao": "1 ação por gnomo a cada 45 s, mais ou menos. 8 gnomos com 2 dormindo pedem 8 ações por minuto."
+    },
+    {
+      "nivel": 2,
+      "nome": "Sineta",
+      "exemplo": "Uma batida acorda até 5 gnomos em volta. Pode tocar a cada 30 s.",
+      "custo_de_atencao": "1 ação por grupo. Não pega enrolão e assusta o medroso."
+    },
+    {
+      "nivel": 3,
+      "nome": "Banquinho do velho",
+      "exemplo": "Um idoso sentado acorda até 4 vizinhos por conta própria.",
+      "custo_de_atencao": "1 ação por dia para sentar o velho e 1 cutucão quando ele mesmo cochila. Vale enquanto ele viver: até 8 dias."
+    },
+    {
+      "nivel": 4,
+      "nome": "Moinho de corda",
+      "exemplo": "Brinquedo de corda que serra, mói ou costura sem ninguém.",
+      "custo_de_atencao": "1 corda por dia: segurar e girar por 3 s. Rende 60% de um gnomo bem cuidado e nenhum vaga-lume."
+    }
+  ],
+  "diferenciais": [
+    {
+      "ideia": "Máquina não sonha: automatizar dá produto e tira luz. Vila só de máquina rende de dia e fica no escuro à noite.",
+      "por_que_e_novo": "Nos jogos lidos, não achei automação que cobre um preço em luz ou defesa. No Stardew Valley ela apaga a tarefa (wiki, lida em 24/12/2026). No Cult of the Lamb, com tudo automatizado no fim do jogo, o estúdio achou que ficaria chato e trouxe o inverno (PC Gamer, 10/02/2026).",
+      "custo": "Baixo. É regra de número; as máquinas já estavam previstas.",
+      "risco": "O jogador achar a máquina inútil. Ela precisa compensar para as primeiras 3.",
+      "fontes": [
+        "https://stardewvalleywiki.com/Sprinkler",
+        "https://www.pcgamer.com/games/roguelike/cult-of-the-lamb-woolhaven-presented-a-great-opportunity-to-make-the-game-harder-but-the-devs-promise-they-werent-necessarily-trying-to-stress-players-out/"
+      ]
+    },
+    {
+      "ideia": "O último cochilo: o velho vira um ponto de luz fixo, e quem mais cochilou na vida ilumina mais.",
+      "por_que_e_novo": "No Cult of the Lamb o funeral dá +20 de fé e a lápide +2 a cada seguidor que passa, igual para todos (wiki, lida em 24/12/2026). No Wildermyth o herói volta em outra partida (entrevista, 22/06/2019). Nenhum dos dois transforma o defeito da vida em presente.",
+      "custo": "Baixo a médio. 1 cena de 40 s, 1 modelo de cogumelo e 1 contador por gnomo.",
+      "risco": "Luz fixa demais acaba com a escolha entre trabalho e sono. Limitar a 3 vaga-lumes por canto e a 10 cantos.",
+      "fontes": [
+        "https://cult-of-the-lamb.fandom.com/wiki/Funeral",
+        "https://cult-of-the-lamb.fandom.com/wiki/Grave",
+        "https://turnbasedlovers.com/10-turns-interview/with-wildermyth-developer"
+      ]
+    },
+    {
+      "ideia": "Carregar sem acordar: gnomo dormindo pode ser levado para onde falta luz, se a mão for devagar. Balançou, ele acorda de mau humor.",
+      "por_que_e_novo": "Em Dungeon Keeper a mão pega e estapeia (wiki, lida em 24/12/2026); em Black & White, pega e arremessa (Salon, 10/04/2001). Não achei jogo que peça delicadeza com quem dorme.",
+      "custo": "Baixo. Medir a velocidade da mão, 1 animação de pêndulo e 3 sons.",
+      "risco": "Difícil em touchpad: precisa de limite folgado e opção de desligar. A mão que pega bonecos, sozinha, já existe em Loafing Town (lançado em 06/11/2025) e aparece em Ornelia (ainda sem data), segundo as páginas da Steam lidas em 24/12/2026.",
+      "fontes": [
+        "https://dungeonkeeper.fandom.com/wiki/Hand_of_Evil",
+        "https://www.salon.com/2001/04/10/black_and_white_2/",
+        "https://store.steampowered.com/app/3625210/",
+        "https://store.steampowered.com/app/3842050/"
+      ]
+    },
+    {
+      "ideia": "Flagrante pelo som: o enrolão se entrega pelo que falta, sem batida e sem poeira. O jogador aprende a escutar a vila.",
+      "por_que_e_novo": "Nos jogos lidos, quem está parado aparece em número ou barra: contador de ociosos no Pikmin 4 (wiki, lida em 24/12/2026), medidor de sanidade no Palworld (Windows Central, 25/01/2024).",
+      "custo": "Baixo. O som de trabalho sai da animação, com uma versão muda.",
+      "risco": "Quem joga sem som precisa da pista visual, que é a falta de poeira.",
+      "fontes": [
+        "https://www.pikminwiki.com/Gear",
+        "https://www.windowscentral.com/gaming/palworld-how-to-increase-sanity-and-stop-pals-from-slacking-off"
+      ]
+    },
+    {
+      "ideia": "Barril com surpresa: o ladrão grande leva barril sem olhar dentro. Se havia gnomo escondido, ele volta de manhã com um achado e conta o lado do próximo ataque.",
+      "por_que_e_novo": "No Kingdom o roubo só tira: moeda, ferramenta e coroa (wiki, lida em 24/12/2026). Aqui a preguiça pode virar espionagem.",
+      "custo": "Baixo. Junta sistemas já previstos: barril, esconderijo, ladrão e achado.",
+      "risco": "Virar tática fixa. Limitar a 1 por noite e variar o que ele traz.",
+      "fontes": [
+        "https://kingdomthegame.fandom.com/wiki/Crown"
+      ]
+    },
+    {
+      "ideia": "Gorro-birruta: no começo da tarde, a ponta dos gorros e a roupa no varal apontam para o lado de onde vem o bando.",
+      "por_que_e_novo": "Nos jogos lidos, o aviso vem em música, céu vermelho ou contagem (Kingdom e Pikmin, wikis lidas em 24/12/2026). Aqui ele está nos personagens e dá para ler em qualquer foto.",
+      "custo": "Baixo. Girar um osso do gorro e o tecido do varal.",
+      "risco": "Passar despercebido. Ter um reforço opcional na borda da tela.",
+      "fontes": [
+        "https://kingdomthegame.fandom.com/wiki/Blood_Moon",
+        "https://www.pikminwiki.com/Day"
+      ]
+    }
+  ],
+  "primeiros_5_minutos": [
+    {
+      "segundo": 0,
+      "o_que_acontece": "A câmera desce sobre a bota-casa ao amanhecer. Um gnomo dorme na chaminé. O cursor já é a mão.",
+      "o_que_ensina": "O jogador é a mão. Não há menu antes."
+    },
+    {
+      "segundo": 8,
+      "o_que_acontece": "O gnomo ronca e mexe o pé. Cutucado, acorda, resmunga e desce.",
+      "o_que_ensina": "Cutucar acorda."
+    },
+    {
+      "segundo": 25,
+      "o_que_acontece": "O posto do lápis pega um raio de sol. Ao segurar o gnomo, ele fica pendurado pelo gorro, balançando.",
+      "o_que_ensina": "Segurar pega. A mão tem peso."
+    },
+    {
+      "segundo": 35,
+      "o_que_acontece": "Solto no posto, ele começa a apontar o lápis. Cai a primeira lasca, com som de madeira.",
+      "o_que_ensina": "Soltar no lugar é dar o emprego."
+    },
+    {
+      "segundo": 60,
+      "o_que_acontece": "Ele olha para os lados, larga tudo e deita. O velho, sentado, ri.",
+      "o_que_ensina": "Eles param sozinhos, e isso é normal."
+    },
+    {
+      "segundo": 80,
+      "o_que_acontece": "Do gorro de quem dorme sai um vaga-lume, que pousa na mão.",
+      "o_que_ensina": "Cochilo também rende."
+    },
+    {
+      "segundo": 105,
+      "o_que_acontece": "Falta um gnomo. Um barril treme e tem dois olhos. Cutucado, ele pula para fora.",
+      "o_que_ensina": "Gnomo sumido está escondido por perto."
+    },
+    {
+      "segundo": 140,
+      "o_que_acontece": "Com 6 lascas, a mão encaixa a porta na bota. Uma luz acende lá dentro.",
+      "o_que_ensina": "Trabalho vira construção."
+    },
+    {
+      "segundo": 180,
+      "o_que_acontece": "O sol baixa. O velho mostra a lamparina vazia. Texto na tela: Quem vai dormir para acender?",
+      "o_que_ensina": "A escolha do dia: quem trabalha e quem cochila."
+    },
+    {
+      "segundo": 215,
+      "o_que_acontece": "Anoitece. Os vaga-lumes juntados acendem a vila. Quem juntou pouco vê só um canto aceso.",
+      "o_que_ensina": "A luz da noite vem do sono do dia. Faltar não pune."
+    },
+    {
+      "segundo": 250,
+      "o_que_acontece": "Olhos brilham na borda, do lado para onde os gorros apontam. Nada ataca.",
+      "o_que_ensina": "O perigo tem lado, e o lado é avisado."
+    },
+    {
+      "segundo": 275,
+      "o_que_acontece": "Amanhece. Na borda há pegadas de meia e um botão esquecido. O jogo salva. Este dia dura 275 s; os outros, 330 s.",
+      "o_que_ensina": "O dia fecha em poucos minutos."
+    },
+    {
+      "segundo": 300,
+      "o_que_acontece": "Chega um gnomo novo, de trouxa nas costas. A construção do dia 2 pede o botão.",
+      "o_que_ensina": "Cada dia traz uma novidade só."
+    }
+  ]
+}

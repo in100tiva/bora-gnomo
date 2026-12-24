@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Bora, Gnomo!
+Comment=Uma vila de gnomos preguiçosos que só trabalham se você cutucar
+Exec=/usr/games/bora-gnomo
+Icon=bora-gnomo
+Terminal=false
+Categories=Game;Simulation;
+Keywords=gnomo;vila;construir;
+StartupWMClass=bora-gnomo

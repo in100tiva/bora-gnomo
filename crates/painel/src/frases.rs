@@ -1,0 +1,336 @@
+//! Frases tiradas do mundo: o que cada um está fazendo, como está cada lugar, quem vem de noite.
+//! Nada aqui entrega o que o jogador ainda não descobriu.
+use forja::ruido::Dado;
+pub use simula::falas::{conta, falta, juntar, porcao};
+use simula::ladrao::{QUATRO_MEIAS, planejar};
+use simula::mapa::LADOS;
+use simula::{Fazer, Gnomo, Ladrao, Lugar, Meia, Motivo, Mundo, Parte, Recurso, Tipo, Trama};
+
+/// Segundos para ler uma frase sem pressa.
+pub fn leitura(s: &str) -> f32 {
+    2.2 + 0.045 * s.chars().count() as f32
+}
+
+/// "no lenheiro", "na bota velha".
+pub fn no(t: Tipo) -> String {
+    format!("{} {}", if t.dela() { "na" } else { "no" }, t.nome().to_lowercase())
+}
+fn o(t: Tipo) -> String {
+    format!("{} {}", if t.dela() { "a" } else { "o" }, t.nome().to_lowercase())
+}
+fn segundos(s: f32) -> String {
+    let s = s.ceil() as u32;
+    if s > 90 { format!("{} min", (s + 30) / 60) } else { format!("{s} s") }
+}
+
+fn servico(m: &Mundo, g: &Gnomo) -> String {
+    match g.posto.and_then(|p| m.lugar(p.lugar)).map(|l| l.tipo) {
+        Some(Tipo::Lenheiro) => "Cortando lenha".into(),
+        Some(Tipo::Canteiro) => "Colhendo cogumelo".into(),
+        Some(Tipo::Toca) => "Revirando a toca".into(),
+        Some(Tipo::Pedra) => "Lustrando a pedra das runas".into(),
+        Some(Tipo::Banquinho) => "De olho em quem cochila".into(),
+        Some(t) => format!("Trabalhando {}", no(t)),
+        None => "Trabalhando".into(),
+    }
+}
+
+pub fn fazendo(m: &Mundo, g: &Gnomo) -> String {
+    let lugar = |id: u32| m.lugar(id).map(|l| l.tipo);
+    match g.fazer {
+        Fazer::Parado if m.costurando(g) => "Remendando um gorro".into(),
+        Fazer::Parado => "À toa".into(),
+        Fazer::Andar(q) => match q {
+            Motivo::Posto => "A caminho do posto".into(),
+            Motivo::Entrega(_) => match g.carga {
+                Some((r, n)) => format!("Levando {} para o galpão", porcao(r, n)),
+                None => "Indo para o galpão".into(),
+            },
+            Motivo::Cama(_) | Motivo::Casa => "Indo deitar".into(),
+            Motivo::Conversa(_) => "Procurando conversa".into(),
+            Motivo::Mesa => "Indo comer".into(),
+            Motivo::Fogueira => "Indo para a fogueira".into(),
+            Motivo::Obra(id) => lugar(id).map_or("A caminho da obra".into(), |t| format!("Indo erguer {}", o(t))),
+            Motivo::Esconder(_) | Motivo::Passeio => "Andando por aí".into(),
+            Motivo::Fuga => "De saída para a mata".into(),
+            Motivo::Chegada => "Chegando de mudança".into(),
+            Motivo::Despedida => "A caminho do último cochilo".into(),
+        },
+        Fazer::Trabalhar => servico(m, g),
+        // Quem ainda não descobriu a mania lê o que a cena finge.
+        Fazer::Fingir if g.revelado => "Fazendo teatro de trabalho".into(),
+        Fazer::Fingir => servico(m, g),
+        Fazer::Vigiar => "De vigia".into(),
+        Fazer::Descarregar(_) => "Descarregando no galpão".into(),
+        Fazer::Construir(id) => lugar(id).map_or("Na obra".into(), |t| format!("Erguendo {}", o(t))),
+        Fazer::Bocejar => "Bocejando. Vai parar já, já".into(),
+        Fazer::Cochilar => "Cochilando".into(),
+        Fazer::Espreguicar => "Se espreguiçando".into(),
+        Fazer::Empacar => "Fincou o pé e não sai".into(),
+        Fazer::Esconder(_) => "Sumiu de vista".into(),
+        Fazer::Conversar(id) => m.gnomo(id).map_or("De conversa".into(), |q| format!("De conversa com {}", q.nome)),
+        Fazer::Admirar => "Admirando a própria obra".into(),
+        Fazer::Birra => "Fazendo birra".into(),
+        Fazer::Comer => "Comendo".into(),
+        Fazer::Sentar => "Na roda da fogueira".into(),
+        Fazer::Comemorar => "Comemorando".into(),
+        Fazer::Assustar => "Levou um susto".into(),
+        Fazer::Acordar => "Acordando".into(),
+        Fazer::Mao => if g.dormindo { "Na sua mão, dormindo" } else { "Na sua mão" }.into(),
+        Fazer::Voar => "No ar".into(),
+        Fazer::Tombo => "De cara no chão".into(),
+        Fazer::Dormir(Some(c)) => lugar(c).map_or("Dormindo".into(), |t| format!("Dormindo {}", no(t))),
+        Fazer::Dormir(None) => "Dormindo no relento".into(),
+        Fazer::Fora => "Sumiu na mata".into(),
+        Fazer::Levado(_) => "O bando levou no barril".into(),
+        Fazer::Despedir => "No último cochilo".into(),
+    }
+}
+
+/// Disposição em palavras, sem gênero, para ler depois de "Humor:".
+pub fn humor(d: f32) -> &'static str {
+    match d {
+        d if d < 2.0 => "de mal com a vida",
+        d if d < 4.0 => "sem ânimo",
+        d if d < 6.5 => "vai levando",
+        d if d < 8.5 => "bom",
+        _ => "nas nuvens",
+    }
+}
+
+/// Quem trabalha (ou vigia) neste lugar.
+pub fn turma(m: &Mundo, l: &Lugar) -> Vec<String> {
+    m.gnomos.iter().filter(|g| g.posto.is_some_and(|p| p.lugar == l.id)).map(|g| g.nome.clone()).collect()
+}
+fn deitado<'a>(m: &'a Mundo, l: &Lugar) -> Option<&'a Gnomo> {
+    m.gnomos.iter().find(|g| g.cama == Some(l.id) && matches!(g.fazer, Fazer::Cochilar | Fazer::Dormir(_)))
+}
+
+/// Como o lugar está agora.
+pub fn estado(m: &Mundo, l: &Lugar) -> String {
+    if !l.pronto() {
+        let n = m.gnomos.iter().filter(|g| g.fazer == Fazer::Construir(l.id)).count() as u32;
+        let quanto = (l.obra * 100.0) as u32;
+        return if n == 0 { format!("{quanto}% pronto. Obra quase parada, falta gente.") } else { format!("{quanto}% pronto, {} na obra.", conta(n, "gnomo", "gnomos")) };
+    }
+    if l.tipo.vagas() > 0 {
+        let quem = turma(m, l);
+        let vigia = if l.tipo.vigia() { "de vigia" } else { "no posto" };
+        return match quem.len() {
+            0 => "Ninguém no posto.".into(),
+            n if n < l.tipo.vagas() as usize => format!("{} {vigia}. Cabe mais um.", juntar(&quem)),
+            _ => format!("{} {vigia}. Sem vaga.", juntar(&quem)),
+        };
+    }
+    match l.tipo {
+        Tipo::Fogueira => "Aqui a vila come, conversa e enrola.".into(),
+        Tipo::Bota | Tipo::CasaCogumelo => format!("{}{}.", conta(l.tipo.camas() as u32, "cama", "camas"), if l.aceso { ", com a luz acesa" } else { "" }),
+        Tipo::Galpao => "Guarda tudo que a vila junta. É para cá que o bando vem.".into(),
+        Tipo::Rede | Tipo::Cama => deitado(m, l).map_or("Cochilo aqui rende metade a mais.".into(), |g| format!("{} cochila aqui.", g.nome)),
+        Tipo::Ponte => "Régua velha por cima do riacho.".into(),
+        Tipo::Barril | Tipo::BarrilDeitado | Tipo::Moita => "Cabe um gnomo sem vontade.".into(),
+        Tipo::Lampiao => match (l.aceso, m.parte) {
+            (true, _) => "Aceso.".into(),
+            (_, Parte::Noite) => "Apagado.".into(),
+            _ => "Acende de noite, com um vaga-lume.".into(),
+        },
+        Tipo::Sineta if l.conta > 0.0 => format!("Ainda balança. Espere {}.", segundos(l.conta)),
+        Tipo::Sineta => "Parada, pronta para tocar.".into(),
+        Tipo::Moinho if l.conta > 0.0 => format!("Com corda para {}.", segundos(l.conta)),
+        Tipo::Moinho => "Sem corda.".into(),
+        Tipo::CogumeloLuz => format!("Nasceu onde {} deu o último cochilo.", l.de),
+        t => t.ficha().map_or(String::new(), |f| f.linha.into()),
+    }
+}
+
+/// O que dá para fazer com este lugar, em poucas palavras. Vazio quando não há nada.
+pub fn uso(m: &Mundo, l: &Lugar) -> &'static str {
+    if !l.pronto() {
+        return "Solte alguém aqui para ajudar.";
+    }
+    match l.tipo {
+        t if t.esconde() => "Clique para espiar dentro.",
+        Tipo::Sineta if l.conta <= 0.0 => "Clique toca e acorda quem está em volta.",
+        Tipo::Moinho => "Clique dá corda.",
+        t if t.macio() && deitado(m, l).is_none() => "Solte alguém aqui para cochilar.",
+        t if turma(m, l).len() < t.vagas() as usize => "Solte alguém aqui e ele assume.",
+        _ => "",
+    }
+}
+
+/// O que acontece se a mão soltar `g` aqui.
+pub fn soltar(m: &Mundo, g: &Gnomo, l: Option<&Lugar>) -> String {
+    if m.partida == Some(g.id) && m.parte == Parte::Tarde {
+        return "O último cochilo pode ser aqui.".into();
+    }
+    let Some(l) = l else { return if g.dormindo { "Continua dormindo no chão." } else { "Fica por aqui mesmo." }.into() };
+    if !l.pronto() {
+        return format!("Ajuda a erguer {}.", o(l.tipo));
+    }
+    if l.tipo.macio() {
+        return if deitado(m, l).is_some() { "Já tem alguém deitado.".into() } else { format!("Cochila {}.", no(l.tipo)) };
+    }
+    let meu = g.posto.is_some_and(|p| p.lugar == l.id);
+    if l.tipo == Tipo::Catapulta && m.parte < Parte::Noite && l.conta <= 0.0 && !meu && g.posto.and_then(|p| m.lugar(p.lugar)).is_some_and(|q| q.tipo.rende().is_some()) {
+        return "Vai voando para o posto.".into();
+    }
+    match l.tipo.vagas() as usize {
+        0 => "Fica por aqui mesmo.".into(),
+        n if !meu && turma(m, l).len() >= n => "Sem vaga aqui.".into(),
+        _ if l.tipo.vigia() => format!("Fica de vigia {}.", no(l.tipo)),
+        _ => format!("Trabalha {}.", no(l.tipo)),
+    }
+}
+
+pub fn ladrao(l: &Ladrao) -> &'static str {
+    match l.fazer {
+        Trama::Espiar => "Só espia. Volta outra noite.",
+        Trama::Fugir => "Está fugindo.",
+        Trama::Tonto => "Vendo estrelas.",
+        _ => l.meia.truque(),
+    }
+}
+
+/// "duas Meias-Finas, um Pé-Frio e um Chulé".
+fn nomes(meias: impl Iterator<Item = Meia> + Clone) -> String {
+    const ATE_DEZ: [&str; 8] = ["três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
+    let v: Vec<String> = Meia::TODAS
+        .iter()
+        .filter_map(|q| {
+            let (um, dois, varios) = match q {
+                Meia::Fina => ("uma", "duas", "Meias-Finas"),
+                Meia::Meiao => ("um", "dois", "Meiões"),
+                Meia::PeFrio => ("um", "dois", "Pés-Frios"),
+                Meia::Chule => ("um", "dois", "Chulés"),
+            };
+            match meias.clone().filter(|m| m == q).count() {
+                0 => None,
+                1 => Some(format!("{um} {}", q.nome())),
+                2 => Some(format!("{dois} {varios}")),
+                n => Some(format!("{} {varios}", ATE_DEZ.get(n - 3).map_or(n.to_string(), |s| s.to_string()))),
+            }
+        })
+        .collect();
+    juntar(&v)
+}
+/// Começo de frase: só a primeira letra sobe.
+fn frase(s: String) -> String {
+    let mut c = s.chars();
+    c.next().map_or(String::new(), |a| a.to_uppercase().chain(c).collect())
+}
+
+/// O aviso da meia listrada: título e quem é. `None` quando ninguém vem.
+pub fn bando(m: &Mundo) -> Option<(String, String)> {
+    m.vento_do_bando()?;
+    let fila = m.trama.fila.iter().map(|f| f.1);
+    let mut lados: Vec<String> = vec![];
+    for f in &m.trama.fila {
+        let l = format!("pelo {}", LADOS[f.2].0);
+        if !lados.contains(&l) {
+            lados.push(l);
+        }
+    }
+    if m.parte != Parte::Noite {
+        let quem = if m.trama.espia { format!("{}, só para espiar", nomes(fila)) } else { nomes(fila) };
+        return Some((format!("Visita hoje {}", juntar(&lados)), frase(quem)));
+    }
+    // De noite só aparece aqui quem a vila já percebeu.
+    let vistos = m.ladroes.iter().filter(|l| l.percebido || l.visto > 0.5).map(|l| l.meia);
+    let faltam = m.trama.fila.len() as u32;
+    let a_caminho = if faltam > 0 { format!("Mais {faltam} a caminho") } else { "Não vem mais ninguém".into() };
+    Some(match (vistos.clone().count(), m.ladroes.len()) {
+        (0, 0) => (format!("{} {}", if faltam == 1 { "Vem" } else { "Vêm" }, juntar(&lados)), frase(nomes(fila))),
+        (0, _) => ("Algo se mexe no escuro".into(), a_caminho),
+        _ => (format!("Na vila: {}", nomes(vistos)), a_caminho),
+    })
+}
+
+/// Dia em que cada meia aparece pela primeira vez, tirado do próprio plano das noites.
+pub fn estreia(q: Meia) -> u32 {
+    (1..=QUATRO_MEIAS).find(|d| planejar(*d, false, 0, &mut Dado::novo(0)).fila.iter().any(|f| f.1 == q)).unwrap_or(QUATRO_MEIAS)
+}
+pub fn conhecida(m: &Mundo, q: Meia) -> bool {
+    m.dia > estreia(q) || m.ladroes.iter().any(|l| l.meia == q)
+}
+
+/// Quantos vaga-lumes a vila pede ao escurecer: um por lampião, um por casa.
+pub fn pede_luz(m: &Mundo) -> u32 {
+    [Tipo::Lampiao, Tipo::Bota, Tipo::CasaCogumelo].iter().map(|t| m.prontos(*t)).sum()
+}
+/// O que dizer ao lado dos vaga-lumes guardados: a conta desta noite ou, já no escuro, para que servem.
+pub fn luz(tem: u32, pede: u32, p: Parte) -> String {
+    let conta = |n: u32, um, varios| format!("{} {n}", if n == 1 { um } else { varios });
+    match tem.checked_sub(pede) {
+        _ if p == Parte::Noite => "para soltar".into(),
+        None => conta(pede - tem, "falta", "faltam"),
+        Some(0) => "na conta".into(),
+        Some(n) => conta(n, "sobra", "sobram"),
+    }
+}
+
+/// De onde vem e para onde vai cada recurso.
+pub fn sobre(m: &Mundo, r: Recurso) -> String {
+    match r {
+        Recurso::Lenha => "Vem do lenheiro. Quase toda obra pede.".into(),
+        Recurso::Cogumelo => format!("Cada boca come um no café e outro na janta: {} por dia.", 2 * m.gnomos.len()),
+        Recurso::Tralha => "Sai da toca. Prende uma coisa na outra.".into(),
+        Recurso::Vagalume => format!("Cochilo de dia rende vaga-lume. Ao escurecer, a vila acende {}.", pede_luz(m)),
+        Recurso::Fe => "Vem de pedido atendido, esconderijo achado e ladrão espantado. Paga as runas da pedra.".into(),
+    }
+}
+pub fn parte(m: &Mundo) -> &'static str {
+    match m.parte {
+        Parte::Manha => "A vila levanta, come e procura o posto. Uns procuram mais que outros.",
+        Parte::Servico => "Hora de render. Quem cochila agora vira luz de noite.",
+        Parte::Tarde => "Os vigias assumem. Repare para onde os gorros apontam.",
+        Parte::Noite => "A vila dorme. O bando, não.",
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use simula::Moldes;
+
+    #[test]
+    fn lista_e_plural() {
+        let v = |s: &[&str]| juntar(&s.iter().map(|x| x.to_string()).collect::<Vec<_>>());
+        assert_eq!((v(&[]), v(&["a"]), v(&["a", "b"]), v(&["a", "b", "c"])), ("".into(), "a".into(), "a e b".into(), "a, b e c".into()));
+        assert_eq!((conta(1, "cama", "camas"), conta(6, "cama", "camas")), ("1 cama".into(), "6 camas".into()));
+        assert_eq!((porcao(Recurso::Lenha, 3), porcao(Recurso::Cogumelo, 1)), ("3 de lenha".into(), "1 cogumelo".into()));
+        let todas = [(Meia::Fina, 1), (Meia::Meiao, 2), (Meia::PeFrio, 4), (Meia::Chule, 12)].into_iter().flat_map(|(q, n)| std::iter::repeat_n(q, n));
+        assert_eq!(nomes(todas), "uma Meia-Fina, dois Meiões, quatro Pés-Frios e 12 Chulés");
+    }
+
+    #[test]
+    fn luz_conta_a_noite_que_vem() {
+        let de_dia = |tem, pede| luz(tem, pede, Parte::Servico);
+        assert_eq!([de_dia(9, 11), de_dia(0, 1), de_dia(4, 4), de_dia(5, 4), de_dia(31, 11)], ["faltam 2", "falta 1", "na conta", "sobra 1", "sobram 20"]);
+        assert_eq!(luz(14, 7, Parte::Noite), "para soltar");
+    }
+
+    #[test]
+    fn meias_estreiam_uma_por_vez_e_o_aviso_soma_as_iguais() {
+        let mut dias = Meia::TODAS.map(estreia);
+        dias.sort();
+        assert!(dias[0] == 1 && dias.windows(2).all(|d| d[0] < d[1]), "{dias:?}");
+
+        let mut m = Mundo::novo(7, Moldes::de_teste());
+        assert!(bando(&m).is_none(), "aviso cedo demais");
+        m.parte = Parte::Tarde;
+        m.trama.espia = false;
+        m.trama.fila = vec![(9.0, Meia::Fina, 0), (12.0, Meia::Chule, 2), (15.0, Meia::Fina, 0)];
+        assert_eq!(bando(&m), Some(("Visita hoje pelo norte e pelo sul".into(), "Duas Meias-Finas e um Chulé".into())));
+        m.trama.fila.clear();
+        assert!(bando(&m).is_none());
+    }
+
+    #[test]
+    fn quem_finge_so_e_entregue_depois_de_descoberto() {
+        let mut m = Mundo::novo(7, Moldes::de_teste());
+        let i = m.gnomos.iter().position(|g| g.fazer == Fazer::Fingir).unwrap();
+        assert!(!m.gnomos[i].revelado && fazendo(&m, &m.gnomos[i]) == "Cortando lenha");
+        m.gnomos[i].revelado = true;
+        assert!(fazendo(&m, &m.gnomos[i]).contains("teatro"));
+    }
+}

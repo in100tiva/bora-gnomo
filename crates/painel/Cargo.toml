@@ -1,0 +1,23 @@
+[package]
+name = "painel"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+forja = { path = "../forja" }
+motor = { path = "../motor" }
+simula = { path = "../simula" }
+som = { path = "../som" }
+tela = { path = "../tela" }
+glam.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+casas = { path = "../casas" }
+engenhocas = { path = "../engenhocas" }
+gente = { path = "../gente" }
+mata = { path = "../mata" }
+postos = { path = "../postos" }
+praca = { path = "../praca" }
+vitrine = { path = "../vitrine" }
+wgpu.workspace = true

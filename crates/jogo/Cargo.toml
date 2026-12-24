@@ -1,0 +1,35 @@
+[package]
+name = "jogo"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+default-run = "bora-gnomo"
+
+[[bin]]
+name = "bora-gnomo"
+path = "src/main.rs"
+
+[dependencies]
+casas = { path = "../casas" }
+engenhocas = { path = "../engenhocas" }
+forja = { path = "../forja" }
+gente = { path = "../gente" }
+gestos = { path = "../gestos" }
+letreiro = { path = "../letreiro" }
+mata = { path = "../mata" }
+motor = { path = "../motor" }
+painel = { path = "../painel" }
+postos = { path = "../postos" }
+praca = { path = "../praca" }
+simula = { path = "../simula" }
+som = { path = "../som" }
+tela = { path = "../tela" }
+glam.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wgpu.workspace = true
+winit = { workspace = true, features = ["rwh_06"] }
+
+[build-dependencies]
+winresource = "0.1"

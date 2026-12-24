@@ -1,0 +1,692 @@
+{
+  "generos": [
+    {
+      "nome": "Simulação de colônia",
+      "jogos_ano": "151 em 2024, 221 em 2025, 251 até 27/09/2026",
+      "pct_mil_avaliacoes": 13.7,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index)",
+      "receita_tipica": "Mediana de 45 avaliações, ou 1.350 a 2.700 cópias (conta nossa, 30 a 60 vendas por avaliação). Entre os que passam de 100 avaliações, US$ 150 mil a 400 mil brutos (estimativa).",
+      "preco_tipico": "Mediana de US$ 10,99. Chance de 1.000 avaliações: menos de 5% até US$ 15; 13,3% de US$ 15 a 20; 55,8% acima disso.",
+      "leitura": "É a melhor chance desta lista e recebe menos jogos que cozy, idle ou automação. Com construção de base, 23,1%; com gestão, 22%. Na conta do HTMAG, que põe cada acerto em um gênero só e mede mais cedo, foram 2 acertos em 193 em 2025. Vence quem tem morador com vontade própria e sistemas que se cruzam, como RimWorld e Timberborn. É gênero caro e demorado. Para nós: gênero principal da página, com mapa pequeno e poucos gnomos.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Steam Niche Index: Colony Sim", "url": "https://www.steampageanalyzer.com/niches/colony-sim", "data": "2026-09-27" },
+        { "titulo": "What the hell happened in 2025? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/", "data": "2026-01-27" },
+        { "titulo": "Steam Revenue by Genre (Steam Page Analyzer, estimativa)", "url": "https://www.steampageanalyzer.com/blog/steam-revenue-by-genre", "data": "2026-03-03" },
+        { "titulo": "The optimistic view that indie games are in a golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2025/11/04/the-optimistic-case-that-indie-games-are-in-a-golden-age-right-now/", "data": "2025-11-04" }
+      ]
+    },
+    {
+      "nome": "Cozy (aconchegante)",
+      "jogos_ano": "382 em 2024, 632 em 2025, 1.041 até 27/09/2026",
+      "pct_mil_avaliacoes": 11,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index)",
+      "receita_tipica": "Mediana de 50 avaliações, ou 1.500 a 3.000 cópias pela conta da própria fonte.",
+      "preco_tipico": "Mediana de US$ 4,99. Chance de 1.000 avaliações: 2,7% abaixo de US$ 5; 7,8% de US$ 5 a 10; 17,3% de US$ 10 a 15; 13,7% de US$ 15 a 20; 45,2% a partir de US$ 20.",
+      "leitura": "Lançamentos subiram 143% em 2026 sobre as mesmas semanas de 2025, e a chance ainda é 2,6 vezes a média da Steam (4,2%). Com construção, 23,4%; com gestão, 16,2%; com quebra-cabeça, 5,9%. Os que estouraram no último ano têm um verbo na descrição: consertar, carimbar, costurar, varrer. Spirit City tinha 3 pessoas e deu certo ao trocar uma aventura por um quarto. Para nós: cozy é o clima. O verbo é cutucar.",
+      "confianca": "alta",
+      "fontes": [
+        { "titulo": "Cozy Games on Steam in 2026: 1,041 Releases and Where the Odds Are (Steam Page Analyzer)", "url": "https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report", "data": "2026-09-27" },
+        { "titulo": "Steam Niche Index: Cozy", "url": "https://www.steampageanalyzer.com/niches/cozy", "data": "2026-09-27" },
+        { "titulo": "Spirit City: Lofi Sessions. How shrinking down lead to huge success (How To Market A Game)", "url": "https://howtomarketagame.com/2024/04/15/spirit-city-lofi-sessions-how-shrinking-down-lead-to-huge-success/", "data": "2024-04-15" }
+      ]
+    },
+    {
+      "nome": "Simulação de ofício (fazer com a mão)",
+      "jogos_ano": "1.048 em 2025",
+      "pct_mil_avaliacoes": 4.1,
+      "base_pct": "43 de 1.048 lançados em 2025, contados em 04/01/2026 (HTMAG: cada acerto em um gênero só, total contado por etiqueta). Não comparar com as linhas do Niche Index.",
+      "receita_tipica": "Mediana não publicada. Chegar a 1.000 avaliações vale perto de US$ 150 mil brutos.",
+      "preco_tipico": "US$ 5,99 a 19,99 nos acertos recentes: Leaf it Alone, Cat Mail Co., Dressmaker e ReStory.",
+      "leitura": "Em 2025, 43 jogos chegaram a 1.000 avaliações, contra 19 de gestão. A diferença é a mão: na gestão um botão limpa o banheiro, na simulação você limpa. Cat Mail Co., sobre carimbar cartas, abriu a página dias antes do Next Fest de junho de 2026 e ganhou 42 mil na lista de desejos. Para nós: a mão do céu é a melhor carta. Um gesto próprio por tarefa vale mais que um painel.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "What the hell happened in 2025? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/", "data": "2026-01-27" },
+        { "titulo": "2026 Q1 Games (How To Market A Game)", "url": "https://howtomarketagame.com/2026/05/14/2026-q1-games/", "data": "2026-05-14" },
+        { "titulo": "Games that used momentum for Steam Next Fest Success (How To Market A Game)", "url": "https://howtomarketagame.com/2026/07/14/games-that-used-momentum-for-steam-next-fest-success/", "data": "2026-07-14" },
+        { "titulo": "Cozy Games on Steam in 2026 (preços dos acertos recentes)", "url": "https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report", "data": "2026-09-27" }
+      ]
+    },
+    {
+      "nome": "Defesa com dia e noite (tower defense)",
+      "jogos_ano": "535 em 2024, 548 em 2025, 652 até 27/09/2026",
+      "pct_mil_avaliacoes": 3.5,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index)",
+      "receita_tipica": "Mediana abaixo de 10 avaliações, ou menos de 600 cópias (conta nossa). No topo, Gnomes: US$ 367.484 brutos em 4 meses, com US$ 700 de gasto.",
+      "preco_tipico": "Mediana de US$ 5,99. Chance de 1.000 avaliações: 4,8% de US$ 10 a 15; 15,8% de US$ 15 a 20.",
+      "leitura": "Defesa pura fica abaixo da média da Steam. O HTMAG diz que ela só se sustenta com outra camada, como erguer base. Thronefall (24.376 avaliações, 96%) e Kingdom Two Crowns (42.886, 90%) fazem isso: de dia você prepara, de noite segura. Gnomes, escrito em Rust por 2 pessoas em 10 meses, foi fundo na estratégia para fã do gênero. Para nós: o ladrão é o prazo do dia. Poucos ladrões, lado avisado, nenhuma torre para administrar.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Steam Niche Index: Tower Defense", "url": "https://www.steampageanalyzer.com/niches/tower-defense", "data": "2026-09-27" },
+        { "titulo": "Gnomes: Tower Defense with 10-month dev time hits $367,484 (How To Market A Game)", "url": "https://howtomarketagame.com/2025/08/13/gnomes-tower-defense-with-10-month-dev-time-hits-367484/", "data": "2025-08-13" },
+        { "titulo": "Crafty Buildy Strategy Simulation Buyers Guide (How To Market A Game)", "url": "https://howtomarketagame.com/2025/07/02/crafty-buildy-strategy-simulation-buyers-guide/", "data": "2025-07-02" },
+        { "titulo": "Raijin: Thronefall", "url": "https://raijin.gg/app/2239150", "data": "2026-12-24" },
+        { "titulo": "Raijin: Kingdom Two Crowns", "url": "https://raijin.gg/app/701160", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "nome": "Idle e incremental",
+      "jogos_ano": "572 em 2024, 940 em 2025, 1.566 até 27/09/2026",
+      "pct_mil_avaliacoes": 5.6,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index). No HTMAG, 27 de 965 em 2025 (2,8%).",
+      "receita_tipica": "Mediana de 22 avaliações, ou 660 a 1.320 cópias (conta nossa). Nos acertos de julho de 2026, US$ 163.842 e US$ 361.657 nas primeiras 24 horas.",
+      "preco_tipico": "Mediana de US$ 3,99. A maioria custa de US$ 3 a 15.",
+      "leitura": "É onde equipe pequena acertou mais rápido em 2026. Bills Must Be Paid (2 pessoas, 7 meses) vendeu 330 mil cópias em 20 dias; Sir, We Have an Orc Problem (2 pessoas, pouco mais de 4 meses), 200 mil. Também é o gênero com mais lançamentos desta lista: 1.566 em nove meses. Com gestão de recursos a chance é 19,5%; com a etiqueta Incremental, 6,7%. Para nós: usar o laço curto entre um dia e outro, com uma compra por noite.",
+      "confianca": "alta",
+      "fontes": [
+        { "titulo": "Steam Niche Index: Idler", "url": "https://www.steampageanalyzer.com/niches/idler", "data": "2026-09-27" },
+        { "titulo": "The week of the golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/18/the-week-of-the-golden-age/", "data": "2026-08-18" },
+        { "titulo": "Part 2: The Week of the Golden Age (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/20/part-2-the-week-of-the-golden-age/", "data": "2026-08-20" },
+        { "titulo": "Idle Games in 2026: Home, Steam Home (AppMagic)", "url": "https://appmagic.rocks/research/idle-steam-games-2026", "data": "2026-04-28" },
+        { "titulo": "What the hell happened in 2025? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/", "data": "2026-01-27" }
+      ]
+    },
+    {
+      "nome": "Companheiro de tela (idle no canto do monitor)",
+      "jogos_ano": "9 em 2024, 82 em 2025, 526 até 24/12/2026",
+      "pct_mil_avaliacoes": 3,
+      "base_pct": "7 de 232 lançados de janeiro a setembro de 2026. Contagem nossa na busca da Steam, vista dos EUA, em 24/12/2026. Com todas as línguas, pela API da Valve, são 10 de 232 (4,3%).",
+      "receita_tipica": "Mediana de 9 avaliações nos 526 de 2026, contando todas as línguas. No topo, Rusty's Retirement: mais de US$ 4,5 milhões e 880 mil cópias até abril de 2026.",
+      "preco_tipico": "US$ 7 no Rusty's Retirement. Dos 7 acertos de 2026, 4 são grátis.",
+      "leitura": "Ideia boa que já foi copiada. Chegaram a 1.000 avaliações 12 dos 82 lançados em 2025 e 7 dos 232 lançados de janeiro a setembro de 2026 (18 e 10 contando todas as línguas). A etiqueta é de maio de 2026, o que infla parte do salto, mas os lançamentos seguiram subindo: 21 em junho, 144 em novembro. O Rusty's Retirement nasceu de um protótipo de 2 semanas, de 1 pessoa, e é um dos 9 jogos de 2024 com ela. Vence quem ocupa pouco espaço e não cobra atenção. Para nós: modo extra depois do lançamento, nunca o produto.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Busca da Steam: etiqueta Desktop Companion, por data", "url": "https://store.steampowered.com/search/?tags=1320952&category1=998&sort_by=Released_DESC", "data": "2026-12-24" },
+        { "titulo": "Steam Niche Index: Idler (nota: etiqueta Desktop Companion criada em maio de 2026)", "url": "https://www.steampageanalyzer.com/niches/idler", "data": "2026-09-27" },
+        { "titulo": "Idle Games in 2026: Home, Steam Home (AppMagic)", "url": "https://appmagic.rocks/research/idle-steam-games-2026", "data": "2026-04-28" },
+        { "titulo": "How Rusty's Retirement idle-farmed its way to 300k+ Steam sales! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-rustys-retirement-idle-farmed", "data": "2024-08-28" }
+      ]
+    },
+    {
+      "nome": "Automação",
+      "jogos_ano": "298 em 2024, 450 em 2025, 822 até 27/09/2026",
+      "pct_mil_avaliacoes": 8.4,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index). No HTMAG, 5 de 420 em 2025 (1,2%).",
+      "receita_tipica": "Mediana de 27 avaliações, ou 810 a 1.620 cópias (conta nossa). Entre os que passam de 100 avaliações, US$ 200 mil a 500 mil brutos (estimativa), a maior faixa da tabela da fonte.",
+      "preco_tipico": "Mediana de US$ 5,99. Chance de 1.000 avaliações: 5,3% de US$ 10 a 15; 17,6% de US$ 15 a 20; 52% acima disso.",
+      "leitura": "Lançamentos subiram 170% em 2026 sobre as mesmas semanas de 2025. Entre os jogos que passam de US$ 100 mil, a palavra factory na descrição cresceu 325% em cinco anos. Acerta quem cobra mais e entrega muitas horas: 52% acima de US$ 20, 1,2% abaixo de US$ 5. Tower Factory (1 pessoa, 16 meses) vendeu 52 mil cópias em 1 ano. Para nós: a máquina é o prêmio do meio do jogo e fica fora da capa.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Steam Niche Index: Automation", "url": "https://www.steampageanalyzer.com/niches/automation", "data": "2026-09-27" },
+        { "titulo": "Steam Revenue by Genre (Steam Page Analyzer, estimativa)", "url": "https://www.steampageanalyzer.com/blog/steam-revenue-by-genre", "data": "2026-03-03" },
+        { "titulo": "The cozy game boom is the clearest trend on Steam over five years of data (PC Gamer, dados GameDiscoverCo)", "url": "https://www.pcgamer.com/games/life-sim/the-cozy-game-boom-is-the-clearest-trend-on-steam-over-five-years-of-data/", "data": "2026-02-16" },
+        { "titulo": "Leftover research from 2025 (How To Market A Game)", "url": "https://howtomarketagame.com/2025/12/15/leftover-research-from-2025/", "data": "2025-12-15" },
+        { "titulo": "What the hell happened in 2025? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/", "data": "2026-01-27" }
+      ]
+    },
+    {
+      "nome": "Construtor de cidade",
+      "jogos_ano": "342 em 2024, 436 em 2025, 415 até 27/09/2026",
+      "pct_mil_avaliacoes": 10.5,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index). No HTMAG, 2 de 397 em 2025 (0,5%).",
+      "receita_tipica": "Mediana de 25 avaliações, ou 750 a 1.500 cópias (conta nossa). Entre os que passam de 100 avaliações, US$ 75 mil a 250 mil brutos (estimativa).",
+      "preco_tipico": "Mediana de US$ 9,99. Chance de 1.000 avaliações: 8,1% de US$ 10 a 15; 14,8% de US$ 15 a 20; 46,5% acima disso.",
+      "leitura": "Caiu 5 posições entre os jogos com mais de 50 mil cópias de 2021 a 2025 e ainda é o 7º. No Next Fest de outubro de 2026, 11,4% das demos de cidade chegaram a 10 jogadores ao mesmo tempo, contra 7,6% no geral. Quem escapa tem cara própria: Super Fantasy Kingdom (1 pessoa, 4 anos) pôs partidas curtas na cidade; Town to City (7.992 avaliações, 98%) vive da praça bonita. Para nós: prédio novo é recompensa do dia, sem planilha.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Steam Niche Index: City Builder", "url": "https://www.steampageanalyzer.com/niches/city-builder", "data": "2026-09-27" },
+        { "titulo": "How have the genres of hit PC games changed since 2021? (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-have-the-genres-of-hit-pc-games", "data": "2026-08-25" },
+        { "titulo": "How sloppy is the October 2026 Steam Next Fest (How To Market A Game)", "url": "https://howtomarketagame.com/2026/10/21/how-sloppy-is-the-october-2026-steam-next-fest/", "data": "2026-10-21" },
+        { "titulo": "Super Fantasy Kingdom has been a big success (PC Gamer)", "url": "https://www.pcgamer.com/games/strategy/roguelite-city-builder-super-fantasy-kingdom-has-been-a-big-success-and-now-its-developer-can-afford-a-luxury-hes-always-dreamed-of-a-real-winter-jacket/", "data": "2025-12-22" },
+        { "titulo": "Steam Revenue by Genre (Steam Page Analyzer, estimativa)", "url": "https://www.steampageanalyzer.com/blog/steam-revenue-by-genre", "data": "2026-03-03" },
+        { "titulo": "Raijin: Town to City", "url": "https://raijin.gg/app/3115220", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "nome": "God game",
+      "jogos_ano": "179 em 2024, 142 em 2025, 252 até 24/12/2026",
+      "pct_mil_avaliacoes": 5.6,
+      "base_pct": "14 de 252 lançados de jan/2024 a jun/2025. Contagem nossa na busca da Steam, vista dos EUA, em 24/12/2026.",
+      "receita_tipica": "Mediana de 11 avaliações, igual à da Steam inteira. Masters of Albion: perto de US$ 268 mil em 8 meses. Fata Deum: perto de US$ 195 mil em 15 meses. Estimativas do Raijin.",
+      "preco_tipico": "R$ 49,99 a R$ 83,99 a preço cheio em cinco jogos lidos na loja em 24/12/2026: Reus 2, The Universim, Fata Deum, WorldBox e Masters of Albion.",
+      "leitura": "A etiqueta não ajuda: 5,6% contra 4,2% da Steam inteira, contando jogos de outro tipo, como SMITE 2. Os dois mais parecidos com a nossa mão foram mal. Fata Deum abriu com 250 mil na lista de desejos e tem 474 avaliações, 60% positivas. Masters of Albion, que também ergue de dia e defende de noite, tem 691 e 66%. WorldBox foge à regra (58.505, 95%) como caixa de areia sem missão. Para nós: a mão fica, o rótulo sai da frente.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Busca da Steam: etiqueta God Game, por data", "url": "https://store.steampowered.com/search/?tags=5300&category1=998&sort_by=Released_DESC", "data": "2026-12-24" },
+        { "titulo": "Raijin: Masters of Albion", "url": "https://raijin.gg/app/3165650", "data": "2026-12-24" },
+        { "titulo": "Steam: Masters of Albion (avaliações e preço)", "url": "https://store.steampowered.com/app/3165650/", "data": "2026-12-24" },
+        { "titulo": "Steam: Reus 2 (preço)", "url": "https://store.steampowered.com/app/1875060/", "data": "2026-12-24" },
+        { "titulo": "Raijin: Fata Deum", "url": "https://raijin.gg/app/1330360", "data": "2026-12-24" },
+        { "titulo": "Raijin: WorldBox", "url": "https://raijin.gg/app/1206560", "data": "2026-12-24" },
+        { "titulo": "Fata Deum Has Been Summoned on PC Stores Today (Games Press, anúncio da editora)", "url": "https://www.gamespress.com/Fata-Deum---The-God-Sim-Has-Been-Summoned-on-PC-Stores-Today", "data": "2025-09-15" }
+      ]
+    },
+    {
+      "nome": "Colecionador de criaturas",
+      "jogos_ano": "431 em 2024, 552 em 2025, 516 até 27/09/2026",
+      "pct_mil_avaliacoes": 5.9,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index)",
+      "receita_tipica": "Mediana de 27 avaliações, ou 810 a 1.620 cópias (conta nossa).",
+      "preco_tipico": "Mediana de US$ 4,99. Creature Kitchen custa US$ 7,99.",
+      "leitura": "Cresce mais devagar: 34% em 2026. Com a etiqueta Cozy junto, a chance vai a 12,7% ou 15,8%, conforme a página da fonte. Creature Kitchen, de alimentar bicho estranho, saiu em fevereiro de 2026 e tem 12.359 avaliações. Mewgenics, de cruzar gatos, vendeu 1 milhão de cópias em uma semana, depois de quase 14 anos de idas e vindas. Vence o bicho com jeito próprio, que vira história para contar. Para nós: gnomo com mania e família já faz esse papel.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Steam Niche Index: Creature Collector", "url": "https://www.steampageanalyzer.com/niches/creature-collector", "data": "2026-09-27" },
+        { "titulo": "Cozy Games on Steam in 2026 (cozy com criaturas: 12,7%)", "url": "https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report", "data": "2026-09-27" },
+        { "titulo": "Mewgenics Hits 1 Million Copies Sold (Game Informer)", "url": "https://gameinformer.com/2026/02/17/mewgenics-hits-1-million-copies-sold", "data": "2026-02-17" },
+        { "titulo": "Mewgenics pounces to 1M sold (Alinea)", "url": "https://alineaanalytics.substack.com/p/mewgenics-pounces-to-1m-sold", "data": "2026-02-17" },
+        { "titulo": "Raijin: Creature Kitchen", "url": "https://raijin.gg/app/3097300", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "nome": "Survivors-like (bullet heaven)",
+      "jogos_ano": "69 em 2024, 103 em 2025, 329 até 27/09/2026",
+      "pct_mil_avaliacoes": 13.1,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index). Etiqueta criada em maio de 2026: número inflado.",
+      "receita_tipica": "Mediana de 75 avaliações, ou 2.250 a 4.500 cópias (conta nossa).",
+      "preco_tipico": "Mediana de US$ 5,99.",
+      "leitura": "A porcentagem engana: a etiqueta existe desde maio de 2026, e jogo conhecido recebe etiqueta nova antes dos outros. Em novembro de 2025 o HTMAG dava a primeira onda por encerrada, salvo produção alta ou marca famosa. Vital Shell ainda deu certo: 1 pessoa em meio período, 15 meses, mais de 1.500 avaliações. Para nós: fora do tema. Fica a lição de que uma regra simples segura o jogo.",
+      "confianca": "baixa",
+      "fontes": [
+        { "titulo": "Steam Niche Index: Bullet Heaven", "url": "https://www.steampageanalyzer.com/niches/bullet-heaven", "data": "2026-09-27" },
+        { "titulo": "2026 State of Bullet Heavens: How Vital Shell Succeeded (How To Market A Game)", "url": "https://howtomarketagame.com/2026/05/19/2026-state-of-bullet-heavens-how-vital-shell-succeeded/", "data": "2026-05-19" },
+        { "titulo": "The optimistic view that indie games are in a golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2025/11/04/the-optimistic-case-that-indie-games-are-in-a-golden-age-right-now/", "data": "2025-11-04" }
+      ]
+    },
+    {
+      "nome": "Deckbuilder roguelike",
+      "jogos_ano": "143 em 2024, 224 em 2025, 316 até 27/09/2026",
+      "pct_mil_avaliacoes": 7.8,
+      "base_pct": "Lançados de jan/2024 a jun/2025, contados em 27/09/2026 (Steam Niche Index). No HTMAG, 11 de 212 em 2025 (5,1%).",
+      "receita_tipica": "Mediana de 52 avaliações, ou 1.560 a 3.120 cópias (conta nossa). Roguelites com mais de 100 avaliações: US$ 100 mil a 300 mil brutos (estimativa).",
+      "preco_tipico": "Mediana de US$ 9,99. Chance de 1.000 avaliações: 0% até US$ 5; 1,4% de US$ 5 a 10; 22,7% de US$ 15 a 20.",
+      "leitura": "Abaixo de US$ 10 quase ninguém passa. How Many Dudes? levou 7 pessoas e 1 ano, custa US$ 14,99 e vendeu 242 mil cópias em três semanas. Vence quem muda o jeito de jogar, com regra funda e muito teste. Para nós: fora do tema. A lição é a partida que sai diferente a cada vez, papel que aqui cabe às manias dos gnomos.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Steam Niche Index: Roguelike Deckbuilder", "url": "https://www.steampageanalyzer.com/niches/roguelike-deckbuilder", "data": "2026-09-27" },
+        { "titulo": "Part 3: The Week Of The Golden Age: How Many Dudes? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/21/part-3-the-week-of-the-golden-age-how-many-dudes/", "data": "2026-08-21" },
+        { "titulo": "Steam Revenue by Genre (Steam Page Analyzer, estimativa)", "url": "https://www.steampageanalyzer.com/blog/steam-revenue-by-genre", "data": "2026-03-03" },
+        { "titulo": "What the hell happened in 2025? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/", "data": "2026-01-27" }
+      ]
+    },
+    {
+      "nome": "Cooperativo caótico (friendslop)",
+      "jogos_ano": "Sem contagem em fonte aberta",
+      "pct_mil_avaliacoes": null,
+      "base_pct": "Não achamos taxa de acerto em fonte aberta.",
+      "receita_tipica": "Mediana não achada. No topo de 2025: R.E.P.O. 18,5 milhões de cópias, PEAK 15,4 milhões, Schedule I 9,1 milhões, RV There Yet? 5,7 milhões (estimativa).",
+      "preco_tipico": "US$ 5 a 20, quase sempre comprado em grupo.",
+      "leitura": "Nove dos 33 independentes que venderam 500 mil cópias em 30 dias, entre setembro de 2025 e agosto de 2026, eram desse tipo. RV There Yet? ficou pronto em 8 semanas. O público troca rápido: 3% ainda jogam depois de 30 dias, e o líder cai de 50% para 10% da plateia em 3 a 9 meses. Exige rede, voz e amigos juntos. Para nós: não combina com jogo de um jogador. Serve a lição da cena que vira clipe.",
+      "confianca": "baixa",
+      "fontes": [
+        { "titulo": "Friendslop Happened: Why Clumsy Co-Op Games Took Over Steam in 2025 (AppMagic)", "url": "https://appmagic.rocks/blog/friendslop-steam-games-2025", "data": "2026-03-06" },
+        { "titulo": "Is Friendslop saturated? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/07/30/is-friendslop-saturated/", "data": "2026-07-30" },
+        { "titulo": "Indies and non-sequels have exploded in the last year (PC Gamer, dados Sensor Tower)", "url": "https://www.pcgamer.com/gaming-industry/indies-and-non-sequels-have-exploded-in-the-last-year-and-its-not-all-friendslop/", "data": "2026-10-25" },
+        { "titulo": "The optimistic view that indie games are in a golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2025/11/04/the-optimistic-case-that-indie-games-are-in-a-golden-age-right-now/", "data": "2025-11-04" }
+      ]
+    }
+  ],
+  "mecanicas": [
+    {
+      "nome": "Só trabalham se você cobrar",
+      "o_que_e": "O trabalhador para sozinho e volta quando o jogador age. O recurso escasso é a atenção.",
+      "evidencia": "The King is Watching usa a mesma piada: longe do olhar do rei, o povo volta à preguiça. Vendeu mais de 200 mil cópias em cerca de duas semanas (ago/2025) e passou de 600 mil até 14/07/2026. Dilly-draggy Taffy Town, jogo de fã em que uma mão enorme arrasta e arremessa bonecos, tem 1.913 avaliações a US$ 1,99.",
+      "exemplos": [
+        { "jogo": "The King is Watching", "appid": 2753900, "avaliacoes": 11214, "pct_positivas": 89, "fonte": "https://raijin.gg/app/2753900", "lido_em": "2026-12-24" },
+        { "jogo": "Dilly-draggy Taffy Town (拖拖拉拉小菲镇)", "appid": 3186040, "avaliacoes": 1913, "pct_positivas": 98, "fonte": "https://store.steampowered.com/app/3186040/", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Uma regra só, que se explica em uma frase e já obriga a escolher quem acordar primeiro. Não pede conteúdo novo.",
+      "custo": "baixo",
+      "encaixe": 10,
+      "motivo_encaixe": "É o jogo. O cuidado: nos testes iniciais do The King is Watching a sessão saía curta, e a equipe refez o jogo em partidas, como roguelite. Cutucar precisa do dia que fecha.",
+      "confianca": "alta",
+      "fontes": [
+        { "titulo": "How The King Is Watching sold >200k in a coupla weeks! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-the-king-is-watching-sold-200k", "data": "2025-08-19" },
+        { "titulo": "The King is Watching Coming to Consoles July 29 (Games Press, anúncio da editora)", "url": "https://www.gamespress.com/Oversee-a-Bustling-Kingdom-in-The-King-is-Watching-Coming-to-Consoles-", "data": "2026-07-14" },
+        { "titulo": "How Steam changes and a China strategy helped The King is Watching (resumo de texto do GamesIndustry.biz)", "url": "https://daily.dev/posts/how-steam-changes-and-a-china-strategy-helped-tinybuild-s-the-king-is-watching-hit-500k-sales-ilnqcqfrm", "data": "2026-03-06" },
+        { "titulo": "Steam: Dilly-draggy Taffy Town", "url": "https://store.steampowered.com/app/3186040/", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "nome": "Mão que pega, arrasta e solta",
+      "o_que_e": "O jogador faz a tarefa com a mão, com peso, balanço e queda, em vez de apertar um botão de menu.",
+      "evidencia": "Em 2025, simulação (fazer a tarefa) teve 43 jogos com 1.000 avaliações; gestão (mandar fazer) teve 19. Scritchy Scratchy, que é raspar bilhete com o cursor, passou de 650 mil cópias e US$ 3 milhões até 28/04/2026. A Game About Digging A Hole, que é cavar um buraco, tem 20.660 avaliações.",
+      "exemplos": [
+        { "jogo": "Untitled Goose Game", "appid": 837470, "avaliacoes": 25898, "pct_positivas": 95, "fonte": "https://raijin.gg/app/837470", "lido_em": "2026-12-24" },
+        { "jogo": "Scritchy Scratchy", "appid": 3948120, "avaliacoes": 23133, "pct_positivas": 94, "fonte": "https://raijin.gg/app/3948120", "lido_em": "2026-12-24" },
+        { "jogo": "A Game About Digging A Hole", "appid": 3244220, "avaliacoes": 20660, "pct_positivas": 89, "fonte": "https://raijin.gg/app/3244220", "lido_em": "2026-12-24" },
+        { "jogo": "Creature Kitchen", "appid": 3097300, "avaliacoes": 12359, "pct_positivas": 99, "fonte": "https://raijin.gg/app/3097300", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Um gesto bem feito sustenta o jogo e funciona em vídeo sem legenda.",
+      "custo": "medio",
+      "encaixe": 10,
+      "motivo_encaixe": "A mão já é o personagem do jogador. O esforço vai para o gesto: gnomo esperneando no ar, gorro que cai, baque na madeira. Poucos corpos por vez, para rodar em PC fraco.",
+      "confianca": "alta",
+      "fontes": [
+        { "titulo": "What the hell happened in 2025? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/", "data": "2026-01-27" },
+        { "titulo": "2026 Q1 Games (How To Market A Game)", "url": "https://howtomarketagame.com/2026/05/14/2026-q1-games/", "data": "2026-05-14" },
+        { "titulo": "Idle Games in 2026: Home, Steam Home (AppMagic)", "url": "https://appmagic.rocks/research/idle-steam-games-2026", "data": "2026-04-28" },
+        { "titulo": "Steam Niche Index: Cozy (Creature Kitchen, 99% positivas)", "url": "https://www.steampageanalyzer.com/niches/cozy", "data": "2026-09-27" }
+      ]
+    },
+    {
+      "nome": "Morador com defeito",
+      "o_que_e": "Cada morador tem um traço que atrapalha e às vezes ajuda. As histórias saem do choque entre eles.",
+      "evidencia": "RimWorld, de 2018, tem 252.739 avaliações, 98% positivas. Dwarf Fortress vendeu perto de 680 mil cópias na Steam (estimativa). Norland, com famílias nobres que se desentendem, tem 10.831 avaliações.",
+      "exemplos": [
+        { "jogo": "RimWorld", "appid": 294100, "avaliacoes": 252739, "pct_positivas": 98, "fonte": "https://raijin.gg/app/294100", "lido_em": "2026-12-24" },
+        { "jogo": "Dwarf Fortress", "appid": 975370, "avaliacoes": 32058, "pct_positivas": 95, "fonte": "https://raijin.gg/app/975370", "lido_em": "2026-12-24" },
+        { "jogo": "Norland", "appid": 1857090, "avaliacoes": 10831, "pct_positivas": 82, "fonte": "https://raijin.gg/app/1857090", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Quatro manias cruzadas rendem muita cena com pouca arte. É regra reaproveitada, sem fase nova.",
+      "custo": "baixo",
+      "encaixe": 10,
+      "motivo_encaixe": "Dorminhoco, teimoso, fingido e fujão já são quatro jeitos diferentes de jogar. A mania deve aparecer no corpo e no barulho do gnomo, sem ficha de atributos.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Raijin: RimWorld", "url": "https://raijin.gg/app/294100", "data": "2026-12-24" },
+        { "titulo": "Raijin: Dwarf Fortress", "url": "https://raijin.gg/app/975370", "data": "2026-12-24" },
+        { "titulo": "Raijin: Norland", "url": "https://raijin.gg/app/1857090", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "nome": "Dia calmo, noite com prazo",
+      "o_que_e": "De dia o jogador prepara. Quando escurece, chega um perigo com hora e lado avisados.",
+      "evidencia": "Thronefall tem 24.376 avaliações e 96%; Kingdom Two Crowns, 42.886 e 90%; Dome Keeper, 23.499 e 92%. Contraexemplo: Masters of Albion usa a mesma divisão e parou em 691 avaliações, 66%.",
+      "exemplos": [
+        { "jogo": "Kingdom Two Crowns", "appid": 701160, "avaliacoes": 42886, "pct_positivas": 90, "fonte": "https://raijin.gg/app/701160", "lido_em": "2026-12-24" },
+        { "jogo": "Thronefall", "appid": 2239150, "avaliacoes": 24376, "pct_positivas": 96, "fonte": "https://raijin.gg/app/2239150", "lido_em": "2026-12-24" },
+        { "jogo": "Dome Keeper", "appid": 1637320, "avaliacoes": 23499, "pct_positivas": 92, "fonte": "https://raijin.gg/app/1637320", "lido_em": "2026-12-24" },
+        { "jogo": "Masters of Albion", "appid": 3165650, "avaliacoes": 691, "pct_positivas": 66, "fonte": "https://store.steampowered.com/app/3165650/", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "O mesmo mapa serve a dois momentos, e a hora marcada dá tensão sem arte nova.",
+      "custo": "medio",
+      "encaixe": 9,
+      "motivo_encaixe": "O cochilo do dia vira a luz da noite, então as duas metades conversam. Masters of Albion mostra que a divisão sozinha não segura: o dia precisa ter graça própria.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Raijin: Thronefall", "url": "https://raijin.gg/app/2239150", "data": "2026-12-24" },
+        { "titulo": "Steam: Masters of Albion (descrição de dia e noite)", "url": "https://store.steampowered.com/app/3165650/", "data": "2026-12-24" },
+        { "titulo": "Crafty Buildy Strategy Simulation Buyers Guide (How To Market A Game)", "url": "https://howtomarketagame.com/2025/07/02/crafty-buildy-strategy-simulation-buyers-guide/", "data": "2025-07-02" }
+      ]
+    },
+    {
+      "nome": "Fofo com mordida",
+      "o_que_e": "Visual meigo com assunto torto: preguiça, golpe, velhice, morte.",
+      "evidencia": "Cult of the Lamb tem 133.928 avaliações, 96% positivas. Creature Kitchen, de fevereiro de 2026, já tem 12.359. A equipe do The King is Watching pôs mais humor e absurdo ao notar que a divulgação prometia diversão e o jogo era sério demais (ago/2025).",
+      "exemplos": [
+        { "jogo": "Cult of the Lamb", "appid": 1313140, "avaliacoes": 133928, "pct_positivas": 96, "fonte": "https://raijin.gg/app/1313140", "lido_em": "2026-12-24" },
+        { "jogo": "DREDGE", "appid": 1562430, "avaliacoes": 58945, "pct_positivas": 96, "fonte": "https://raijin.gg/app/1562430", "lido_em": "2026-12-24" },
+        { "jogo": "Graveyard Keeper", "appid": 599140, "avaliacoes": 57714, "pct_positivas": 85, "fonte": "https://raijin.gg/app/599140", "lido_em": "2026-12-24" },
+        { "jogo": "Creature Kitchen", "appid": 3097300, "avaliacoes": 12359, "pct_positivas": 99, "fonte": "https://raijin.gg/app/3097300", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Sai de texto, pose e som, sem sistema novo, e separa o jogo dos 1.041 cozy lançados até setembro de 2026.",
+      "custo": "baixo",
+      "encaixe": 9,
+      "motivo_encaixe": "Acordar quem só quer dormir já é a piada. A velhice com herdeiro dá o peso. Sem sangue e sem castigo cruel, para não perder o público cozy.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Raijin: Cult of the Lamb", "url": "https://raijin.gg/app/1313140", "data": "2026-12-24" },
+        { "titulo": "How The King Is Watching sold >200k in a coupla weeks! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-the-king-is-watching-sold-200k", "data": "2025-08-19" },
+        { "titulo": "Steam Niche Index: Cozy", "url": "https://www.steampageanalyzer.com/niches/cozy", "data": "2026-09-27" }
+      ]
+    },
+    {
+      "nome": "Vila de mesa para fotografar",
+      "o_que_e": "Um mundo pequeno, bonito de qualquer lado, com modo foto.",
+      "evidencia": "Tiny Glade, de 2 pessoas, vendeu 616 mil cópias em menos de um mês, com 1.375.441 na lista de desejos no lançamento (out/2024). Small Spaces foi de 10 mil cópias na primeira semana a 141 mil em um ano; um vídeo curto sobre ele, de um canal que joga The Sims, teve 11 milhões de visualizações (fev/2026).",
+      "exemplos": [
+        { "jogo": "Tiny Glade", "appid": 2198150, "avaliacoes": 25451, "pct_positivas": 97, "fonte": "https://raijin.gg/app/2198150", "lido_em": "2026-12-24" },
+        { "jogo": "Townscaper", "appid": 1291340, "avaliacoes": 21730, "pct_positivas": 95, "fonte": "https://raijin.gg/app/1291340", "lido_em": "2026-12-24" },
+        { "jogo": "Town to City", "appid": 3115220, "avaliacoes": 7992, "pct_positivas": 98, "fonte": "https://raijin.gg/app/3115220", "lido_em": "2026-12-24" },
+        { "jogo": "Dystopika", "appid": 2379910, "avaliacoes": 3628, "pct_positivas": 96, "fonte": "https://raijin.gg/app/2379910", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Foto e vídeo de jogador divulgam o jogo, e a câmera já existe.",
+      "custo": "baixo",
+      "encaixe": 9,
+      "motivo_encaixe": "A lente de miniatura e o sol baixo já são a cara do jogo. O Tiny Glade também fez questão de luz bonita em PC fraco. O modo foto pede pausa, câmera solta e uma moldura.",
+      "confianca": "alta",
+      "fontes": [
+        { "titulo": "How Tiny Glade 'built' its way to >600k sold in a month! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-tiny-glade-built-its-way-to-600k", "data": "2024-10-29" },
+        { "titulo": "How Small Spaces sold ~15x its Week 1 sales after a year (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-small-spaces-sold-15x-its-week", "data": "2026-06-26" }
+      ]
+    },
+    {
+      "nome": "Achar quem se escondeu",
+      "o_que_e": "Procurar com os olhos e cutucar o que se mexe: barril que treme, moita com gorro.",
+      "evidencia": "Entre os cozy lançados de jan/2024 a jun/2025, 175 eram de objeto escondido: 42,3% passaram de 100 avaliações e 10,3% de 1.000. A Building Full of Cats, a R$ 9,90, tem 4.587 avaliações, 99% positivas.",
+      "exemplos": [
+        { "jogo": "Hidden Folks", "appid": 435400, "avaliacoes": 9588, "pct_positivas": 97, "fonte": "https://raijin.gg/app/435400", "lido_em": "2026-12-24" },
+        { "jogo": "A Building Full of Cats", "appid": 1969080, "avaliacoes": 4587, "pct_positivas": 99, "fonte": "https://raijin.gg/app/1969080", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Usa o cenário que já existe e dá tarefa para quem está só olhando.",
+      "custo": "baixo",
+      "encaixe": 8,
+      "motivo_encaixe": "O fujão e o fingido já se escondem, e cada objeto perdido da vila vira esconderijo. Não pode travar o dia: quem não acha perde um pouco de produção e segue.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Steam Niche Index: Cozy com Hidden Object", "url": "https://www.steampageanalyzer.com/niches/cozy", "data": "2026-09-27" },
+        { "titulo": "Steam: A Building Full of Cats", "url": "https://store.steampowered.com/app/1969080/", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "nome": "Máquinas que soltam a mão",
+      "o_que_e": "Cada máquina assume uma tarefa que pedia a mão, e uma alimenta a outra.",
+      "evidencia": "Timberborn tem 44.168 avaliações e 96%. The Farmer Was Replaced passou de US$ 6,8 milhões, e mais de 10% ainda jogavam depois de 30 dias, alto para o gênero (abr/2026). Do outro lado, Microtopia ficou em 1.002 avaliações.",
+      "exemplos": [
+        { "jogo": "Timberborn", "appid": 1062090, "avaliacoes": 44168, "pct_positivas": 96, "fonte": "https://raijin.gg/app/1062090", "lido_em": "2026-12-24" },
+        { "jogo": "shapez 2", "appid": 2162800, "avaliacoes": 16815, "pct_positivas": 97, "fonte": "https://raijin.gg/app/2162800", "lido_em": "2026-12-24" },
+        { "jogo": "The Farmer Was Replaced", "appid": 2060160, "avaliacoes": 10622, "pct_positivas": 96, "fonte": "https://raijin.gg/app/2060160", "lido_em": "2026-12-24" },
+        { "jogo": "Microtopia", "appid": 2750000, "avaliacoes": 1002, "pct_positivas": 87, "fonte": "https://raijin.gg/app/2750000", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Dá horas de jogo com regra, sem fase nova.",
+      "custo": "medio",
+      "encaixe": 8,
+      "motivo_encaixe": "Fecha a história: no começo você cutuca, no fim a vila anda. Se a máquina resolver tudo, o gnomo some. Cada uma deve pedir um gnomo por perto, mesmo cochilando.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Idle Games in 2026: Home, Steam Home (AppMagic)", "url": "https://appmagic.rocks/research/idle-steam-games-2026", "data": "2026-04-28" },
+        { "titulo": "Steam Niche Index: Automation", "url": "https://www.steampageanalyzer.com/niches/automation", "data": "2026-09-27" },
+        { "titulo": "Raijin: Timberborn", "url": "https://raijin.gg/app/1062090", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "nome": "Gerações e herdeiros",
+      "o_que_e": "O morador envelhece, morre e deixa um filho com parte das manias.",
+      "evidencia": "Mewgenics, que cruza gerações de gatos, vendeu 1 milhão de cópias na primeira semana (fev/2026). Medieval Dynasty tem 53.479 avaliações e Wildermyth, 18.388. Contraexemplo: Generation Exile conta histórias que atravessam gerações numa nave e tem 56 avaliações, 66% positivas.",
+      "exemplos": [
+        { "jogo": "Mewgenics", "appid": 686060, "avaliacoes": 73370, "pct_positivas": 92, "fonte": "https://raijin.gg/app/686060", "lido_em": "2026-12-24" },
+        { "jogo": "Medieval Dynasty", "appid": 1129580, "avaliacoes": 53479, "pct_positivas": 90, "fonte": "https://raijin.gg/app/1129580", "lido_em": "2026-12-24" },
+        { "jogo": "Wildermyth", "appid": 763890, "avaliacoes": 18388, "pct_positivas": 95, "fonte": "https://raijin.gg/app/763890", "lido_em": "2026-12-24" },
+        { "jogo": "Clanfolk", "appid": 1700870, "avaliacoes": 4175, "pct_positivas": 91, "fonte": "https://raijin.gg/app/1700870", "lido_em": "2026-12-24" },
+        { "jogo": "Echoes of the Plum Grove", "appid": 1536090, "avaliacoes": 3172, "pct_positivas": 88, "fonte": "https://raijin.gg/app/1536090", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Reaproveita o mesmo boneco com outra barba e outra mania, e dá motivo para voltar amanhã.",
+      "custo": "medio",
+      "encaixe": 8,
+      "motivo_encaixe": "Renova as manias sem arte nova e dá peso ao fofo. Deve aparecer depois da primeira hora. Na capa quem vende é o cutucão.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Mewgenics Hits 1 Million Copies Sold (Game Informer)", "url": "https://gameinformer.com/2026/02/17/mewgenics-hits-1-million-copies-sold", "data": "2026-02-17" },
+        { "titulo": "Mewgenics pounces to 1M sold (Alinea)", "url": "https://alineaanalytics.substack.com/p/mewgenics-pounces-to-1m-sold", "data": "2026-02-17" },
+        { "titulo": "Raijin: Generation Exile", "url": "https://raijin.gg/app/2963240", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "nome": "Laço curto de melhoria",
+      "o_que_e": "Rodada de poucos minutos, ganho, uma compra, rodada melhor.",
+      "evidencia": "A etiqueta Idler subiu 46 posições entre os jogos com mais de 50 mil cópias, de 2021 a 2025. Bills Must Be Paid vendeu 330 mil cópias em 20 dias e Sir, We Have an Orc Problem, 200 mil (ago/2026).",
+      "exemplos": [
+        { "jogo": "Shelldiver", "appid": 3862670, "avaliacoes": 20046, "pct_positivas": 99, "fonte": "https://raijin.gg/app/3862670", "lido_em": "2026-12-24" },
+        { "jogo": "Bills Must Be Paid", "appid": 4421010, "avaliacoes": 16523, "pct_positivas": 97, "fonte": "https://raijin.gg/app/4421010", "lido_em": "2026-12-24" },
+        { "jogo": "Nodebuster", "appid": 3107330, "avaliacoes": 14249, "pct_positivas": 97, "fonte": "https://raijin.gg/app/3107330", "lido_em": "2026-12-24" },
+        { "jogo": "Sir, We Have an Orc Problem", "appid": 4594150, "avaliacoes": 5446, "pct_positivas": 86, "fonte": "https://raijin.gg/app/4594150", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Duas equipes de 2 pessoas fizeram os seus em 4 a 7 meses.",
+      "custo": "baixo",
+      "encaixe": 7,
+      "motivo_encaixe": "O dia de poucos minutos já é a rodada; basta uma escolha por noite. Se virar só número subindo, o gnomo perde a graça.",
+      "confianca": "alta",
+      "fontes": [
+        { "titulo": "How have the genres of hit PC games changed since 2021? (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-have-the-genres-of-hit-pc-games", "data": "2026-08-25" },
+        { "titulo": "The week of the golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/18/the-week-of-the-golden-age/", "data": "2026-08-18" },
+        { "titulo": "Part 2: The Week of the Golden Age (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/20/part-2-the-week-of-the-golden-age/", "data": "2026-08-20" }
+      ]
+    },
+    {
+      "nome": "Faixa no canto da tela",
+      "o_que_e": "O jogo encolhe para uma faixa e anda enquanto a pessoa trabalha.",
+      "evidencia": "Rusty's Retirement passou de 880 mil cópias e US$ 4,5 milhões (abr/2026). Só que os lançamentos com essa etiqueta foram de 82 em 2025 para 526 em 2026 (ela é de maio de 2026, o que infla parte do salto), e só 7 dos 232 que saíram até setembro chegaram a 1.000 avaliações (10 contando todas as línguas).",
+      "exemplos": [
+        { "jogo": "Bongo Cat (grátis)", "appid": 3419430, "avaliacoes": 119787, "pct_positivas": 97, "fonte": "https://raijin.gg/app/3419430", "lido_em": "2026-12-24" },
+        { "jogo": "Rusty's Retirement", "appid": 2666510, "avaliacoes": 15015, "pct_positivas": 97, "fonte": "https://raijin.gg/app/2666510", "lido_em": "2026-12-24" },
+        { "jogo": "Tiny Pasture", "appid": 3167550, "avaliacoes": 8775, "pct_positivas": 92, "fonte": "https://raijin.gg/app/3167550", "lido_em": "2026-12-24" },
+        { "jogo": "Ropuka's Idle Island", "appid": 3416070, "avaliacoes": 4444, "pct_positivas": 95, "fonte": "https://raijin.gg/app/3416070", "lido_em": "2026-12-24" }
+      ],
+      "por_que_paga": "Pouca arte e sessão que dura o expediente inteiro.",
+      "custo": "medio",
+      "encaixe": 5,
+      "motivo_encaixe": "O tema cabe: gnomo enrolando enquanto você trabalha. Mas a prateleira lotou, e cena 3D ligada o dia todo pesa em vídeo integrado. Melhor como modo extra depois do lançamento.",
+      "confianca": "media",
+      "fontes": [
+        { "titulo": "Idle Games in 2026: Home, Steam Home (AppMagic)", "url": "https://appmagic.rocks/research/idle-steam-games-2026", "data": "2026-04-28" },
+        { "titulo": "Busca da Steam: etiqueta Desktop Companion, por data", "url": "https://store.steampowered.com/search/?tags=1320952&category1=998&sort_by=Released_DESC", "data": "2026-12-24" },
+        { "titulo": "Steam Niche Index: Idler (nota: etiqueta Desktop Companion criada em maio de 2026)", "url": "https://www.steampageanalyzer.com/niches/idler", "data": "2026-09-27" }
+      ]
+    }
+  ],
+  "lancamento": [
+    {
+      "tema": "Gancho",
+      "dado": "Os cozy pequenos que estouraram no último ano vendem uma ação que cabe em uma linha: consertar consoles, carimbar cartas, cortar vestidos, varrer folhas (set/2026).",
+      "licao": "A capa mostra uma mão gigante cutucando um gnomo dormindo. Vila ao longe não explica nada.",
+      "fontes": [
+        { "titulo": "Cozy Games on Steam in 2026 (Steam Page Analyzer)", "url": "https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report", "data": "2026-09-27" }
+      ]
+    },
+    {
+      "tema": "Cápsula no calendário pessoal da Steam",
+      "dado": "Focus Grove teve 33,83% de cliques no calendário pessoal e 0,81% na lista de mais aguardados; Starforged Legacy, 31,26% e 1,56% (jun/2026).",
+      "licao": "O calendário mostra o jogo a quem já gosta do tipo. A cápsula precisa dizer o gênero em um olhar: colônia em miniatura, com gnomo dormindo.",
+      "fontes": [
+        { "titulo": "How the Steam Personal Calendar affects your launch (How To Market A Game)", "url": "https://howtomarketagame.com/2026/06/25/how-the-steam-personal-calendar-affects-your-launch/", "data": "2026-06-25" }
+      ]
+    },
+    {
+      "tema": "Demo",
+      "dado": "Bills Must Be Paid juntou 528 na lista de desejos em dois meses de página e chegou a mais de 61 mil no lançamento, depois da demo (abr a jul/2026). Na mediana, 19,3% de quem joga uma demo põe o jogo na lista. Tempo mediano de demo: 7 minutos é bronze, 18 prata, 38 ouro, 65 diamante.",
+      "licao": "Demo com 2 ou 3 dias de vila, meses antes do Next Fest. Meta: 38 minutos de mediana.",
+      "fontes": [
+        { "titulo": "Part 2: The Week of the Golden Age (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/20/part-2-the-week-of-the-golden-age/", "data": "2026-08-20" },
+        { "titulo": "Most people will play your demo and not wishlist it and that is ok (How To Market A Game)", "url": "https://howtomarketagame.com/2026/06/30/nobody-plays-demos-and-that-is-ok/", "data": "2026-06-30" },
+        { "titulo": "Benchmarks (How To Market A Game, página sem data, lida em 24/12/2026)", "url": "https://howtomarketagame.com/benchmarks/", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "tema": "Next Fest",
+      "dado": "Outubro de 2026 teve 7.319 demos, 67% a mais que em junho. Ganho mediano de 60 na lista de desejos; nos 10% do topo, 2.756; nos 10 primeiros, 80 mil. Demos de cidade e de vida chegaram a 10 jogadores ao mesmo tempo em 11,4% dos casos, contra 7,6% no geral. Em junho, o embalo das duas semanas anteriores explicou o resultado um pouco melhor que o total acumulado (64% contra 58%). Em outubro deu quase empate, com leve vantagem do total de seguidores (0,55 contra 0,52).",
+      "licao": "Só há uma chance de Next Fest. Entrar com a demo já testada e guardar vídeo e imprensa para as duas semanas antes.",
+      "fontes": [
+        { "titulo": "GameDiscoverCo: October 2026 Steam Next Fest Results (GameDev Reports)", "url": "https://gamedevreports.substack.com/p/gamediscoverco-results-of-the-october", "data": "2026-11-06" },
+        { "titulo": "How sloppy is the October 2026 Steam Next Fest (How To Market A Game)", "url": "https://howtomarketagame.com/2026/10/21/how-sloppy-is-the-october-2026-steam-next-fest/", "data": "2026-10-21" },
+        { "titulo": "Games that used momentum for Steam Next Fest Success (How To Market A Game)", "url": "https://howtomarketagame.com/2026/07/14/games-that-used-momentum-for-steam-next-fest-success/", "data": "2026-07-14" }
+      ]
+    },
+    {
+      "tema": "Lista de desejos",
+      "dado": "Régua de junho de 2026 para o dia do lançamento: 5 mil é bronze, 8 mil prata, 50 mil ouro, 90 mil diamante. O calendário pessoal pede de 8 mil a 30 mil e rende de 300 a 3.000 por dia. Em 160 jogos, cada item da lista vendeu cerca de metade em 2023 a 2025 do que vendia em 2020 a 2022.",
+      "licao": "Meta mínima de 8 mil antes de marcar a data. Marcar a data cedo, porque o calendário mostra o jogo até 2 meses antes e 1 mês depois.",
+      "fontes": [
+        { "titulo": "Benchmarks (How To Market A Game, página sem data, lida em 24/12/2026)", "url": "https://howtomarketagame.com/benchmarks/", "data": "2026-12-24" },
+        { "titulo": "How the Steam Personal Calendar affects your launch (How To Market A Game)", "url": "https://howtomarketagame.com/2026/06/25/how-the-steam-personal-calendar-affects-your-launch/", "data": "2026-06-25" },
+        { "titulo": "Wishlist inflation is real, but you still need them (How To Market A Game)", "url": "https://howtomarketagame.com/2026/10/13/wishlist-inflation-is-real-but-they-are-still-important/", "data": "2026-10-13" }
+      ]
+    },
+    {
+      "tema": "Vídeo curto",
+      "dado": "Dois vídeos curtos deram 769 itens de lista ao How Many Dudes?. A demo dele, 24 dias na vitrine de grátis durante o Natal de 2025, deu 36.946.",
+      "licao": "Vídeo acende o fogo, a loja mantém. Gravar uma cena curta por mania de gnomo e soltar a demo pouco antes do Natal, quando quase ninguém lança.",
+      "fontes": [
+        { "titulo": "Part 3: The Week Of The Golden Age: How Many Dudes? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/21/part-3-the-week-of-the-golden-age-how-many-dudes/", "data": "2026-08-21" }
+      ]
+    },
+    {
+      "tema": "Preço",
+      "dado": "Cozy de US$ 10 a 15 chega a 1.000 avaliações em 17,3% dos casos; abaixo de US$ 5, em 2,7% (set/2026). The King is Watching custa US$ 14,99. Entre jogos de 2025 com mais de 50 mil cópias, a mediana é US$ 16,99. Os sucessos que ninguém esperava ficaram mais entre US$ 4,99 e 7,99 (jan/2026).",
+      "licao": "Mirar US$ 9,99 a 14,99 e decidir pelo tamanho do jogo pronto. A fonte avisa que preço alto anda junto com jogo maior e não é a causa do acerto.",
+      "fontes": [
+        { "titulo": "Cozy Games on Steam in 2026 (Steam Page Analyzer)", "url": "https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report", "data": "2026-09-27" },
+        { "titulo": "How have the genres of hit PC games changed since 2021? (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-have-the-genres-of-hit-pc-games", "data": "2026-08-25" },
+        { "titulo": "What were Steam's most unexpected successes of the last 2 years? (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/what-were-steams-most-unexpected", "data": "2026-01-23" }
+      ]
+    },
+    {
+      "tema": "Preço no Brasil",
+      "dado": "Desde março de 2026 a Valve sugere três tabelas. Na que mistura câmbio, poder de compra e preços parecidos, US$ 10 vira R$ 38 e US$ 20 vira R$ 68; só por poder de compra, R$ 25 e R$ 51. Na loja, em 24/12/2026, a preço cheio: The Farmer Was Replaced (US$ 9,99) R$ 30,99; Burglin' Gnomes (US$ 9,99) R$ 32,99; The King is Watching (US$ 14,99) R$ 39,99; Tiny Glade (US$ 14,99) R$ 46,99; Masters of Albion (US$ 24,99) R$ 83,99.",
+      "licao": "US$ 9,99 pede de R$ 31 a R$ 38. US$ 14,99 pede de R$ 40 a R$ 47. Não aceitar a conversão pelo câmbio, que daria R$ 55 por US$ 10.",
+      "fontes": [
+        { "titulo": "Steam atualiza sistema de preços e pode impactar valor dos jogos no Brasil (GameVicio)", "url": "https://www.gamevicio.com/noticias/2026/03/steam-mudanca-precificacao/", "data": "2026-03-27" },
+        { "titulo": "Steam: The King is Watching", "url": "https://store.steampowered.com/app/2753900/", "data": "2026-12-24" },
+        { "titulo": "Steam: Burglin' Gnomes", "url": "https://store.steampowered.com/app/3844970/", "data": "2026-12-24" },
+        { "titulo": "Steam: The Farmer Was Replaced", "url": "https://store.steampowered.com/app/2060160/", "data": "2026-12-24" },
+        { "titulo": "Steam: Tiny Glade", "url": "https://store.steampowered.com/app/2198150/", "data": "2026-12-24" },
+        { "titulo": "Steam: Masters of Albion", "url": "https://store.steampowered.com/app/3165650/", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "tema": "Público brasileiro",
+      "dado": "O Brasil tinha 3,05% dos jogadores na mediana dos jogos com mais de 100 mil, em 7º lugar (ago/2024), e fez 3% das vendas de Small Spaces (jun/2026). O PC é a plataforma principal de 21,2% dos jogadores do país, e 22,4% esperam promoção quando o preço passa do esperado (PGB, abr/2026).",
+      "licao": "O Brasil ajuda na conversa e nas primeiras avaliações. A conta fecha com venda de fora.",
+      "fontes": [
+        { "titulo": "Top 5 Steam countries for games with over 100k players (Game World Observer)", "url": "https://gameworldobserver.com/2024/08/07/steam-top-countries-us-china-russia-hit-games", "data": "2024-08-07" },
+        { "titulo": "How Small Spaces sold ~15x its Week 1 sales after a year (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-small-spaces-sold-15x-its-week", "data": "2026-06-26" },
+        { "titulo": "Pesquisa Game Brasil 2026: PC gamer (Canaltech)", "url": "https://canaltech.com.br/hardware/pesquisa-game-brasil-2026-pc-gamer-vive-nova-era-de-ouro-no-pais/", "data": "2026-04-10" },
+        { "titulo": "PGB 2026: preços altos mudam a forma como compramos jogos? (Canaltech)", "url": "https://canaltech.com.br/games/pgb-2026-precos-altos-mudam-a-forma-como-compramos-jogos-entenda/", "data": "2026-04-14" }
+      ]
+    },
+    {
+      "tema": "Idiomas",
+      "dado": "66% dos jogadores da Steam usam outra língua que não o inglês (Valve, 2026). Dos 43 jogos que abrimos na loja em 24/12/2026, 38 têm 10 idiomas ou mais e 41 têm português do Brasil. A China fez 39% das cópias do The King is Watching no primeiro mês e 26% das do Rusty's Retirement, que saiu em 11 idiomas.",
+      "licao": "Pouco texto na tela e 10 idiomas no primeiro dia, com chinês simplificado entre eles.",
+      "fontes": [
+        { "titulo": "Valve: 5,863 Games on Steam Earned More Than $100,000 in 2025 (GameDev Reports)", "url": "https://gamedevreports.substack.com/p/valve-5863-games-on-steam-earned", "data": "2026-04-10" },
+        { "titulo": "How The King Is Watching sold >200k in a coupla weeks! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-the-king-is-watching-sold-200k", "data": "2025-08-19" },
+        { "titulo": "How Rusty's Retirement idle-farmed its way to 300k+ Steam sales! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-rustys-retirement-idle-farmed", "data": "2024-08-28" }
+      ]
+    },
+    {
+      "tema": "Pacote de apoio",
+      "dado": "Rusty's Retirement vendeu 36 mil pacotes de US$ 4, a 11% dos compradores: US$ 111 mil. Na pesquisa do HTMAG a mediana foi menor: 3,4% nos jogos de US$ 150 mil a 999 mil e 2,3% acima de US$ 1 milhão. Leva uma ou duas semanas de trabalho (mar/2026).",
+      "licao": "Ter pronto no primeiro dia um pacote barato: gorro dourado e trilha.",
+      "fontes": [
+        { "titulo": "How Rusty's Retirement idle-farmed its way to 300k+ Steam sales! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-rustys-retirement-idle-farmed", "data": "2024-08-28" },
+        { "titulo": "Benchmark: How much money can you make from DLC? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/03/03/benchmark-how-much-money-can-you-make-from-dlc/", "data": "2026-03-03" }
+      ]
+    },
+    {
+      "tema": "Pacotes com outros jogos e oferta do dia",
+      "dado": "20% das compras do The King is Watching no primeiro mês vieram de pacotes com jogos vizinhos. O melhor pacote do Gnomes rendeu mais de US$ 27 mil, e a oferta do dia, perto de US$ 35 mil; o comum é US$ 10 mil a 15 mil. Em 2025 a Valve abriu 1.500 vagas de oferta do dia, 69% para jogo que nunca tinha aparecido.",
+      "licao": "Combinar dois ou três pacotes antes do lançamento e pedir a oferta do dia três meses depois, junto com uma atualização.",
+      "fontes": [
+        { "titulo": "How The King Is Watching sold >200k in a coupla weeks! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-the-king-is-watching-sold-200k", "data": "2025-08-19" },
+        { "titulo": "Gnomes: Tower Defense with 10-month dev time hits $367,484 (How To Market A Game)", "url": "https://howtomarketagame.com/2025/08/13/gnomes-tower-defense-with-10-month-dev-time-hits-367484/", "data": "2025-08-13" },
+        { "titulo": "Valve: 5,863 Games on Steam Earned More Than $100,000 in 2025 (GameDev Reports)", "url": "https://gamedevreports.substack.com/p/valve-5863-games-on-steam-earned", "data": "2026-04-10" }
+      ]
+    },
+    {
+      "tema": "Depois da primeira semana",
+      "dado": "Na mediana, um jogo termina o primeiro ano com 2,59 vezes as cópias da primeira semana: 2,32 abaixo de US$ 10 e 2,7 a partir de US$ 10 (jul/2026).",
+      "licao": "A primeira semana já mostra o tamanho do jogo. Planejar duas atualizações no ano, cada uma com promoção.",
+      "fontes": [
+        { "titulo": "What 'long tail' should you expect for your PC game in 2026? (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/what-long-tail-should-you-expect", "data": "2026-07-21" }
+      ]
+    },
+    {
+      "tema": "Declaração de IA",
+      "dado": "Em outubro de 2026, 34,6% das demos do Next Fest declaravam uso de IA; entre as 25 mais jogadas, 8%. Jogos com a marca chegam a 100 avaliações em cerca de 55% da taxa dos outros (jul/2026).",
+      "licao": "Textura e som saem de código próprio. Vale mostrar esse processo na página e conferir a regra da Valve antes de marcar qualquer coisa.",
+      "fontes": [
+        { "titulo": "How sloppy is the October 2026 Steam Next Fest (How To Market A Game)", "url": "https://howtomarketagame.com/2026/10/21/how-sloppy-is-the-october-2026-steam-next-fest/", "data": "2026-10-21" },
+        { "titulo": "What 'long tail' should you expect for your PC game in 2026? (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/what-long-tail-should-you-expect", "data": "2026-07-21" }
+      ]
+    },
+    {
+      "tema": "Fila de aprovação",
+      "dado": "Em novembro de 2026 a Steam levava 47 dias para verificar conta nova e 15 dias para aprovar uma versão.",
+      "licao": "Abrir a conta de desenvolvedor já. Mandar a demo com pelo menos um mês de folga.",
+      "fontes": [
+        { "titulo": "3 New Tools: The Steam Queue, A Steam Page Checker (How To Market A Game)", "url": "https://howtomarketagame.com/2026/11/19/3-new-steam-tools/", "data": "2026-11-19" }
+      ]
+    }
+  ],
+  "avisos": [
+    {
+      "risco": "Comparar porcentagens de réguas diferentes",
+      "dado": "O Steam Niche Index conta todo jogo com a etiqueta, lançado de jan/2024 a jun/2025, com as avaliações que a busca mostra a um visitante dos EUA, talvez só em inglês. Jogo popular ganha mais etiquetas, o que infla nicho estreito. O HTMAG põe cada acerto em um gênero só, conta o total por etiqueta, tira marca famosa e jogo sem inglês, e mede em 4 de janeiro do ano seguinte. Por isso colônia aparece com 13,7% em um e 1,0% no outro. Vale comparar gêneros dentro da mesma régua.",
+      "fontes": [
+        { "titulo": "Steam Niche Index: 23 Genres Measured (2026)", "url": "https://www.steampageanalyzer.com/niches", "data": "2026-09-27" },
+        { "titulo": "What the hell happened in 2025? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/", "data": "2026-01-27" }
+      ]
+    },
+    {
+      "risco": "Quatro vizinhos já usam pedaços da ideia",
+      "dado": "The King is Watching tem o povo preguiçoso que só trabalha sob o olhar (11.214 avaliações). Get to Work, Gnomes! Christmas Factory, de 14/12/2026, tem gnomos que dormem e fogem, e você acorda e traz de volta (11). Masters of Albion tem a mão de deus, o dia e a noite (691). Dilly-draggy Taffy Town tem a mão que arrasta bonecos (1.913). De nosso sobram a soneca que vira luz, os herdeiros e a miniatura de objetos perdidos. Isso precisa aparecer logo no começo do vídeo da loja.",
+      "fontes": [
+        { "titulo": "The King is Watching Coming to Consoles July 29 (Games Press)", "url": "https://www.gamespress.com/Oversee-a-Bustling-Kingdom-in-The-King-is-Watching-Coming-to-Consoles-", "data": "2026-07-14" },
+        { "titulo": "Steam: Get to Work, Gnomes! Christmas Factory", "url": "https://store.steampowered.com/app/4447620/", "data": "2026-12-24" },
+        { "titulo": "Steam: Masters of Albion", "url": "https://store.steampowered.com/app/3165650/", "data": "2026-12-24" },
+        { "titulo": "Steam: Dilly-draggy Taffy Town", "url": "https://store.steampowered.com/app/3186040/", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "risco": "Vender como god game",
+      "dado": "Fata Deum abriu com 250 mil na lista de desejos (set/2025) e hoje tem 474 avaliações, 60% positivas. Dos 252 jogos lançados em 2026 com a etiqueta, 4 chegaram a 1.000 avaliações.",
+      "fontes": [
+        { "titulo": "Fata Deum Has Been Summoned on PC Stores Today (Games Press, anúncio da editora)", "url": "https://www.gamespress.com/Fata-Deum---The-God-Sim-Has-Been-Summoned-on-PC-Stores-Today", "data": "2025-09-15" },
+        { "titulo": "Raijin: Fata Deum", "url": "https://raijin.gg/app/1330360", "data": "2026-12-24" },
+        { "titulo": "Busca da Steam: etiqueta God Game, por data", "url": "https://store.steampowered.com/search/?tags=5300&category1=998&sort_by=Released_DESC", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "risco": "Juntar gêneros demais",
+      "dado": "O HTMAG desaconselha misturar gêneros, ainda mais no primeiro jogo: são dois jogos para fazer e dois públicos para desagradar. Sugere pegar uma coisa e multiplicar por 10.000 (ago/2026). A nossa ideia soma colônia, deus, idle, gerações e defesa. Uma delas precisa mandar: a preguiça.",
+      "fontes": [
+        { "titulo": "The week of the golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/18/the-week-of-the-golden-age/", "data": "2026-08-18" }
+      ]
+    },
+    {
+      "risco": "Jogo grande demais para 1 pessoa",
+      "dado": "Os acertos rápidos levaram de 4 a 10 meses, com 2 pessoas: Sir, We Have an Orc Problem, Bills Must Be Paid e Gnomes. Super Fantasy Kingdom levou 4 anos de 1 pessoa. O HTMAG chama jogo de construir e administrar de caro, complexo e demorado (nov/2025).",
+      "fontes": [
+        { "titulo": "The week of the golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2026/08/18/the-week-of-the-golden-age/", "data": "2026-08-18" },
+        { "titulo": "Super Fantasy Kingdom has been a big success (PC Gamer)", "url": "https://www.pcgamer.com/games/strategy/roguelite-city-builder-super-fantasy-kingdom-has-been-a-big-success-and-now-its-developer-can-afford-a-luxury-hes-always-dreamed-of-a-real-winter-jacket/", "data": "2025-12-22" },
+        { "titulo": "The optimistic view that indie games are in a golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2025/11/04/the-optimistic-case-that-indie-games-are-in-a-golden-age-right-now/", "data": "2025-11-04" }
+      ]
+    },
+    {
+      "risco": "Cutucar cansa",
+      "dado": "No The King is Watching, os primeiros testes deram sessões curtas, e a equipe refez o jogo como roguelite. Lançado, ele passou de 11 horas de tempo mediano em menos de um mês (ago/2025).",
+      "fontes": [
+        { "titulo": "How Steam changes and a China strategy helped The King is Watching (resumo de texto do GamesIndustry.biz)", "url": "https://daily.dev/posts/how-steam-changes-and-a-china-strategy-helped-tinybuild-s-the-king-is-watching-hit-500k-sales-ilnqcqfrm", "data": "2026-03-06" },
+        { "titulo": "How The King Is Watching sold >200k in a coupla weeks! (GameDiscoverCo)", "url": "https://newsletter.gamediscover.co/p/how-the-king-is-watching-sold-200k", "data": "2025-08-19" }
+      ]
+    },
+    {
+      "risco": "Nome com gnome",
+      "dado": "A busca por gnomes na Steam já devolve Gnomes (2025, 1.892 avaliações), Burglin' Gnomes (jun/2026, 7.791), TROLLHEIM: GNOMES (07/12/2026, 874), Get to Work, Gnomes! (14/12/2026, 11), Grr Grr Gnomes e Shit-Stealing Gnomes. O tema agrada, mas o título precisa de outra palavra forte.",
+      "fontes": [
+        { "titulo": "Busca da Steam: gnomes", "url": "https://store.steampowered.com/search/?term=gnomes", "data": "2026-12-24" },
+        { "titulo": "Steam: Gnomes", "url": "https://store.steampowered.com/app/3133060/Gnomes/", "data": "2026-12-24" },
+        { "titulo": "Steam: Burglin' Gnomes", "url": "https://store.steampowered.com/app/3844970/", "data": "2026-12-24" },
+        { "titulo": "Steam: TROLLHEIM: GNOMES", "url": "https://store.steampowered.com/app/4139890/", "data": "2026-12-24" },
+        { "titulo": "Steam: Get to Work, Gnomes! Christmas Factory", "url": "https://store.steampowered.com/app/4447620/", "data": "2026-12-24" }
+      ]
+    },
+    {
+      "risco": "Loja cheia",
+      "dado": "Em 2025 saíram 20.282 jogos e 608 chegaram a 1.000 avaliações (3%). Em novembro de 2026 foram 11.127 títulos, contando demos e DLC, e 83% não chegaram a 10 jogadores ao mesmo tempo. A receita mediana dos jogos de 2026 era US$ 1.728 em 1º de setembro.",
+      "fontes": [
+        { "titulo": "What the hell happened in 2025? (How To Market A Game)", "url": "https://howtomarketagame.com/2026/01/27/what-the-hell-happened-in-2025/", "data": "2026-01-27" },
+        { "titulo": "83% of new Steam games failed to crack 10 concurrent players (PC Gamer, dados Alinea)", "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-gave-steam-a-weaker-november-than-the-previous-year-for-the-first-time-ever-and-83-percent-of-new-steam-games-failed-to-crack-10-concurrent-players-but-its-still-on-track-for-a-record-breaking-2026/", "data": "2026-12-06" },
+        { "titulo": "The median revenue of games on Steam has been declining for 12 consecutive years (Game World Observer)", "url": "https://gameworldobserver.com/2026/09/01/the-median-revenue-of-games-on-steam-has-been-declining-for-12-consecutive-years", "data": "2026-09-01" }
+      ]
+    },
+    {
+      "risco": "Cópia feita com IA",
+      "dado": "O HTMAG lista quatro sinais de jogo fácil de copiar: piada única, arte neutra, gênero convencional e conteúdo todo gerado por regra (nov/2026). Needle In A Haystack Simulator já tinha 8 cópias antes de sair (set/2026). A piada única conta contra nós; a arte de miniatura conta a favor. Deixar a demo pronta antes de mostrar a ideia em vídeo.",
+      "fontes": [
+        { "titulo": "How Clone-Proof Is Your Game? 4 Signs to Check (How To Market A Game)", "url": "https://howtomarketagame.com/2026/11/11/how-clone-proof-is-your-game-4-signs-to-check/", "data": "2026-11-11" },
+        { "titulo": "Steam is on an absolute historic run (GamesRadar)", "url": "https://www.gamesradar.com/games/steam-is-on-an-absolute-historic-run-valve-quietly-made-a-huge-change-thats-helping-game-devs-says-hooded-horse-ceo/", "data": "2026-09-25" }
+      ]
+    },
+    {
+      "risco": "Tomar estimativa por venda",
+      "dado": "O Raijin estima 256,5 mil cópias para The King is Watching; a editora anunciou mais de 600 mil em julho de 2026. Para Rusty's Retirement são 320,4 mil contra 880 mil do AppMagic. As estimativas servem para comparar jogos entre si, sem valor de caixa.",
+      "fontes": [
+        { "titulo": "Raijin: The King is Watching", "url": "https://raijin.gg/app/2753900", "data": "2026-12-24" },
+        { "titulo": "Raijin: Rusty's Retirement", "url": "https://raijin.gg/app/2666510", "data": "2026-12-24" },
+        { "titulo": "The King is Watching Coming to Consoles July 29 (Games Press)", "url": "https://www.gamespress.com/Oversee-a-Bustling-Kingdom-in-The-King-is-Watching-Coming-to-Consoles-", "data": "2026-07-14" },
+        { "titulo": "Idle Games in 2026: Home, Steam Home (AppMagic)", "url": "https://appmagic.rocks/research/idle-steam-games-2026", "data": "2026-04-28" }
+      ]
+    },
+    {
+      "risco": "Olhar só para quem venceu",
+      "dado": "Os estudos de caso daqui são de vencedores. O próprio HTMAG avisa que o mais provável é o jogo feito na onda falhar (nov/2025). Na Steam inteira, a mediana dos lançados de jan/2024 a jun/2025 é de 11 avaliações.",
+      "fontes": [
+        { "titulo": "The optimistic view that indie games are in a golden age (How To Market A Game)", "url": "https://howtomarketagame.com/2025/11/04/the-optimistic-case-that-indie-games-are-in-a-golden-age-right-now/", "data": "2025-11-04" },
+        { "titulo": "Steam Niche Index: 23 Genres Measured (2026)", "url": "https://www.steampageanalyzer.com/niches", "data": "2026-09-27" }
+      ]
+    }
+  ],
+  "veredito": "Vale fazer, com a regra certa na frente: eles só trabalham se você cutucar. The King is Watching vendeu mais de 600 mil cópias com regra parecida: lá o povo só trabalha sob o olhar do rei. Venda como colônia aconchegante em miniatura. A etiqueta god game não ajuda, e o canto da tela lotou: 144 jogos só em novembro de 2026. Preço entre US$ 9,99 e 14,99, uns R$ 31 a R$ 47 aqui. Nome sem gnome solto, dez idiomas, demo meses antes do Next Fest. O maior risco é o tamanho: corte até caber em um ano."
+}

@@ -1,0 +1,8 @@
+/target/
+# O jogo pronto e as partidas de quem joga daqui. Os instaladores estão na página de versões.
+/pronto/
+/saida/
+/provas/
+# Só valem na máquina de cada um.
+/.cargo/
+/.claude/

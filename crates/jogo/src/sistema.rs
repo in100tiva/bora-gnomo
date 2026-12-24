@@ -1,0 +1,66 @@
+//! O que muda entre Windows e Linux: a caixa de aviso, a pasta do jogador e como a janela se apresenta.
+use std::path::PathBuf;
+use winit::window::WindowAttributes;
+
+pub const NOME: &str = "Bora, Gnomo!";
+
+#[cfg(windows)]
+mod aqui {
+    use super::*;
+    use winit::dpi::PhysicalSize;
+    use winit::platform::windows::{IconExtWindows, WindowAttributesExtWindows};
+    use winit::window::Icon;
+
+    #[link(name = "user32")]
+    unsafe extern "system" {
+        fn MessageBoxW(dono: *mut std::ffi::c_void, texto: *const u16, titulo: *const u16, tipo: u32) -> i32;
+    }
+
+    pub fn avisar(texto: &str) {
+        // Triângulo de atenção, na frente das outras janelas.
+        const JEITO: u32 = 0x30 | 0x1_0000;
+        let [texto, titulo] = [texto, NOME].map(|t| t.encode_utf16().chain([0]).collect::<Vec<u16>>());
+        // SAFETY: os dois textos terminam em zero e vivem até a caixa fechar.
+        unsafe { MessageBoxW(std::ptr::null_mut(), texto.as_ptr(), titulo.as_ptr(), JEITO) };
+    }
+
+    pub fn pasta_do_jogador() -> Option<PathBuf> {
+        Some(PathBuf::from(std::env::var_os("APPDATA")?).join(NOME))
+    }
+
+    pub fn vestir(at: WindowAttributes) -> WindowAttributes {
+        let icone = |lado| Icon::from_resource(1, Some(PhysicalSize::new(lado, lado))).ok();
+        at.with_window_icon(icone(32)).with_taskbar_icon(icone(256))
+    }
+}
+
+#[cfg(not(windows))]
+mod aqui {
+    use super::*;
+    use winit::platform::x11::WindowAttributesExtX11;
+
+    /// O nome do programa, do ícone e do atalho no menu. A barra de tarefas junta os três por ele.
+    const PROGRAMA: &str = "bora-gnomo";
+
+    pub fn avisar(texto: &str) {
+        eprintln!("{texto}");
+        // O zenity já vem no Mint e no Ubuntu. Sem ele, fica só a frase no terminal.
+        let _ = std::process::Command::new("zenity").args(["--warning", "--no-markup", "--width=420", &format!("--title={NOME}"), &format!("--text={texto}")]).status();
+    }
+
+    pub fn pasta_do_jogador() -> Option<PathBuf> {
+        let dados = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|p| p.is_absolute());
+        Some(dados.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share")))?.join(PROGRAMA))
+    }
+
+    pub fn vestir(at: WindowAttributes) -> WindowAttributes {
+        at.with_name(PROGRAMA, PROGRAMA)
+    }
+}
+
+/// Caixa de aviso: sem console, um erro fecharia o jogo sem explicação nenhuma.
+pub use aqui::avisar;
+/// Onde fica a partida quando não dá para gravar ao lado do programa.
+pub use aqui::pasta_do_jogador;
+/// Ícone na janela e na barra de tarefas.
+pub use aqui::vestir;

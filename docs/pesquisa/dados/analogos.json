@@ -1,0 +1,744 @@
+{
+  "consultado_em": "2026-12-24",
+  "notas": {
+    "lancamento": "Data mostrada na loja, que é a da versão 1.0. Pelo menos onze destes jogos já estavam à venda antes, em acesso antecipado (Timberborn, desde 15/09/2021). No Fata Deum, a data é a do acesso antecipado.",
+    "preco": "Preço cheio em real na loja brasileira da Steam em 24/12/2026. O campo preco_promocao traz o valor com desconto do mesmo dia.",
+    "avaliacoes": "Total e percentual do resumo da loja (summary_filtered, todas as línguas) em 24/12/2026.",
+    "imagens": "Duas primeiras capturas da página da loja, conferidas pelo código HTTP (200, image/jpeg). O conteúdo da imagem não foi visto.",
+    "criticas": "Até cinco avaliações negativas em inglês por jogo, entre as mais úteis do último ano na comunidade Steam; no Rogue Legacy 2, as dez da página. Texto resumido, sem citação literal.",
+    "confianca": "alta: página oficial ou wiki lida direto. média: número lido em trecho de busca ou relato de jogador. baixa: não deu para confirmar na versão atual do jogo."
+  },
+  "fontes_dados": {
+    "ficha": "https://store.steampowered.com/api/appdetails?appids={APPID}&cc=br&l=brazilian",
+    "avaliacoes": "https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=%7B%22ids%22%3A%5B%7B%22appid%22%3A{APPID}%7D%5D%2C%22context%22%3A%7B%22language%22%3A%22brazilian%22%2C%22country_code%22%3A%22BR%22%7D%2C%22data_request%22%3A%7B%22include_reviews%22%3Atrue%7D%7D",
+    "criticas": "https://steamcommunity.com/app/{APPID}/negativereviews/?browsefilter=trendyear&filterLanguage=english&l=english",
+    "data": "2026-12-24"
+  },
+  "jogos": [
+    {
+      "grupo": "mão de deus",
+      "appid": 1996630,
+      "nome": "Dungeon Keeper Gold",
+      "lancamento": "2024-03-07",
+      "preco": "R$ 29,00",
+      "avaliacoes": 611,
+      "pct_positivas": 92,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1996630/header.jpg?t=1777495003",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1996630/ss_b43fdd32797a907a32b40db508aceb931236fa82.1920x1080.jpg?t=1777495003",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1996630/ss_b3dfde07de061dd7aac9cf2916aeb695aa3ee191.1920x1080.jpg?t=1777495003"
+      ],
+      "mecanica": "Tapa que acelera e irrita",
+      "como_funciona": "O tapa dobra a velocidade da criatura e reforça treino, pesquisa e fabricação. Em troca tira vida e soma irritação, em dose diferente por espécie.",
+      "o_que_levamos": "Cutucão acorda e acelera por alguns segundos, mas irrita. Teimoso se irrita logo; dorminhoco aguenta mais. Passou do limite, o gnomo se esconde.",
+      "o_que_evitar": "Controle e janela sem ajuste: críticas citam falta de WASD, janela minúscula e mouse preso no canto.",
+      "loja_url": "https://store.steampowered.com/app/1996630/",
+      "preco_num": 29.0,
+      "preco_promocao": "R$ 5,80",
+      "desconto_pct": 80,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://dungeonkeeper.fandom.com/wiki/Hand_of_Evil", "data": "2026-12-14" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1996630/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-01-17 a 2026-07-27" }
+      ]
+    },
+    {
+      "grupo": "mão de deus",
+      "appid": 25990,
+      "nome": "Majesty Gold HD",
+      "lancamento": "2009-09-04",
+      "preco": "R$ 35,99",
+      "avaliacoes": 516,
+      "pct_positivas": 92,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/25990/header.jpg?t=1713279683",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/25990/ss_396f57e8aa48223d872d6237cf5ca455c157638c.1920x1080.jpg?t=1713279683",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/25990/ss_85fd8bec6d7159e017afdb0270bd2363b0ed8514.1920x1080.jpg?t=1713279683"
+      ],
+      "mecanica": "Bandeira com recompensa",
+      "como_funciona": "Ninguém recebe ordem direta. O jogador põe ouro numa bandeira de ataque ou de exploração, e cada herói decide se vai.",
+      "o_que_levamos": "Deixar um doce num posto de trabalho. Fujão vai na hora, teimoso espera o segundo doce, dorminhoco só cheira e volta a deitar.",
+      "o_que_evitar": "Travar no cenário: um fã antigo relata queda perto do dia 14 e não termina a primeira missão.",
+      "loja_url": "https://store.steampowered.com/app/25990/",
+      "preco_num": 35.99,
+      "preco_promocao": "R$ 8,99",
+      "desconto_pct": 75,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://store.steampowered.com/app/25990/", "data": "2026-12-24" },
+        { "para": "mecânica", "url": "https://majesty.fandom.com/wiki/Reward_Flags", "data": "2025-05-30" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/25990/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-03-20" }
+      ]
+    },
+    {
+      "grupo": "mão de deus",
+      "appid": 352720,
+      "nome": "The Universim",
+      "lancamento": "2024-01-22",
+      "preco": "R$ 55,99",
+      "avaliacoes": 8566,
+      "pct_positivas": 79,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/352720/20387acc49871cac817dc1bd288eb9a8049b20be/header.jpg?t=1794507005",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/352720/ss_6667ec279b20ce035c2bb0b911f2ed3aa2cc313a.1920x1080.jpg?t=1794507005",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/352720/ss_86c1cf9f803af3e48844b8031a17349a68204949.1920x1080.jpg?t=1794507005"
+      ],
+      "mecanica": "Poder divino com custo",
+      "como_funciona": "Os Nuggets vivem sozinhos. O jogador tem mais de 15 poderes, de tornado a terremoto, e cada um gasta pontos que se acumulam com o tempo.",
+      "o_que_levamos": "A mão tem fôlego: pegar e soltar custa pouco, arremessar custa muito. Vaga-lumes recolhidos de manhã devolvem o fôlego.",
+      "o_que_evitar": "Prometer demais: as cinco críticas lidas falam em jogo abandonado ou conteúdo inacabado.",
+      "loja_url": "https://store.steampowered.com/app/352720/",
+      "preco_num": 55.99,
+      "preco_promocao": "R$ 27,99",
+      "desconto_pct": 50,
+      "confianca": "baixa",
+      "nota_confianca": "Os 15 poderes estão na página da loja. O custo em pontos vem de texto do estúdio feito durante o desenvolvimento, lido só em trecho de busca.",
+      "fontes": [
+        { "para": "poderes", "url": "https://store.steampowered.com/app/352720/", "data": "2026-12-24" },
+        { "para": "custo em pontos", "url": "https://www.moddb.com/news/creator-powers-god-powers/", "data": "fase de desenvolvimento, data não confirmada" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/352720/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-03-19 a 2026-08-24; uma delas registra em 2026-11-17 que as atualizações voltaram" }
+      ]
+    },
+    {
+      "grupo": "mão de deus",
+      "appid": 1330360,
+      "nome": "Fata Deum - The God Sim",
+      "lancamento": "2025-09-15",
+      "preco": "R$ 57,99",
+      "avaliacoes": 420,
+      "pct_positivas": 60,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330360/2043e1bf613884585bdff2554da6cfdc87091432/header.jpg?t=1759080655",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330360/f90ca51e414568aa5f78f28901421654a7657fe1/ss_f90ca51e414568aa5f78f28901421654a7657fe1.1920x1080.jpg?t=1759080655",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330360/30151f1043681543962c37a7e081a3481c03fa49/ss_30151f1043681543962c37a7e081a3481c03fa49.1920x1080.jpg?t=1759080655"
+      ],
+      "mecanica": "Um papel de dia, outro à noite",
+      "como_funciona": "De dia o deus só influencia gente com livre-arbítrio: abençoa, assusta, arremessa. De noite ele mexe na vila e ensina o que construir.",
+      "o_que_levamos": "De dia a mão cutuca e carrega. De noite, a mesma mão segura a lanterna e espanta ladrão. Dois papéis, sem menu.",
+      "o_que_evitar": "Tutorial confuso e, um ano após o lançamento antecipado, falhas na virada da noite e personagens que somem.",
+      "loja_url": "https://store.steampowered.com/app/1330360/",
+      "situacao": "acesso antecipado",
+      "preco_num": 57.99,
+      "preco_promocao": "R$ 37,69",
+      "desconto_pct": 35,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "dia e noite", "url": "https://store.steampowered.com/app/1330360/", "data": "2026-12-24" },
+        { "para": "arremessar moradores", "url": "https://gameluster.com/fata-deum-early-access-review-race-to-godhood/", "data": "2025-09-16" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1330360/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-01-19 e 2026-10-17" }
+      ]
+    },
+    {
+      "grupo": "gente com vontade própria",
+      "appid": 294100,
+      "nome": "RimWorld",
+      "lancamento": "2018-10-17",
+      "preco": "R$ 101,99",
+      "avaliacoes": 213887,
+      "pct_positivas": 97,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/76e0613b8197327299d5dbabb0a7fd7828a689a2/header.jpg?t=1782756789",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/80e383ef19353058791efe17a6485849246c9c17/ss_80e383ef19353058791efe17a6485849246c9c17.1920x1080.jpg?t=1782756789",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/a6158c5cef23ac8157b37dd3eb17f3c2d2649e93/ss_a6158c5cef23ac8157b37dd3eb17f3c2d2649e93.1920x1080.jpg?t=1782756789"
+      ],
+      "mecanica": "Traço que muda o ritmo de trabalho",
+      "como_funciona": "Cada colono vem com traços. O traço Lazy tira 20% da velocidade de trabalho; Slothful, 35%. O jogador encaixa a pessoa na tarefa, não o contrário.",
+      "o_que_levamos": "Cada mania tem um efeito medido e visível na ficha. O dorminhoco trabalha menos tempo, mas cada cochilo rende mais vaga-lumes.",
+      "o_que_evitar": "Vender à parte o que parece do jogo base: quatro das cinco críticas lidas reclamam do preço das DLCs.",
+      "loja_url": "https://store.steampowered.com/app/294100/",
+      "preco_num": 101.99,
+      "preco_promocao": "R$ 81,59",
+      "desconto_pct": 20,
+      "confianca": "média",
+      "nota_confianca": "Os percentuais foram lidos direto no Gamer Empire e batem com o trecho de busca da wiki, que recusa leitura automática.",
+      "fontes": [
+        { "para": "percentuais", "url": "https://gamerempire.net/rimworld-what-are-the-best-traits/", "data": "página lida em 2026-12-24" },
+        { "para": "percentuais", "url": "https://rimworldwiki.com/wiki/Global_Work_Speed", "data": "trecho de busca lido em 2026-12-24" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/294100/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-08-06 a 2026-11-30" }
+      ]
+    },
+    {
+      "grupo": "gente com vontade própria",
+      "appid": 975370,
+      "nome": "Dwarf Fortress",
+      "lancamento": "2022-12-06",
+      "preco": "R$ 99,99",
+      "avaliacoes": 29813,
+      "pct_positivas": 94,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/975370/34e18f5695fffd64458b78110930abc5258ccd14/header.jpg?t=1794843644",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/975370/72780d67585fda02ff95373c9cfc0a7b35193341/ss_72780d67585fda02ff95373c9cfc0a7b35193341.1920x1080.jpg?t=1794843644",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/975370/539fd25e713be0c3f995b71256971d774934c41c/ss_539fd25e713be0c3f995b71256971d774934c41c.1920x1080.jpg?t=1794843644"
+      ],
+      "mecanica": "Surto criativo",
+      "como_funciona": "De tempos em tempos um anão larga tudo, toma uma oficina e exige materiais para uma obra única. Sem conseguir, enlouquece.",
+      "o_que_levamos": "Um gnomo acorda com ideia fixa e pede certos objetos perdidos. Com eles faz uma peça única; sem eles, fica emburrado.",
+      "o_que_evitar": "Regra escondida: uma crítica conta que precisou de guia externo para entender os estoques.",
+      "loja_url": "https://store.steampowered.com/app/975370/",
+      "preco_num": 99.99,
+      "preco_promocao": "R$ 79,99",
+      "desconto_pct": 20,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://dwarffortresswiki.org/index.php/Strange_mood", "data": "2026-12-22" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/975370/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-11-06" }
+      ]
+    },
+    {
+      "grupo": "gente com vontade própria",
+      "appid": 457140,
+      "nome": "Oxygen Not Included",
+      "lancamento": "2019-07-30",
+      "preco": "R$ 45,99",
+      "avaliacoes": 138462,
+      "pct_positivas": 96,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/457140/header.jpg?t=1795119151",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/457140/ss_78d1c92edeecc7b17cafa9248867fe7d4390a0a0.1920x1080.jpg?t=1795119151",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/457140/ss_67ab224dd8c781d5a27ee52657173298873d439a.1920x1080.jpg?t=1795119151"
+      ],
+      "mecanica": "Sono fora de hora",
+      "como_funciona": "O duplicante narcoléptico dorme do nada a cada 300 a 600 segundos, por 15 a 30. Uma ordem de movimento acorda. Em troca, ganha 5 pontos de atributo.",
+      "o_que_levamos": "O dorminhoco apaga em qualquer lugar, em intervalo sorteado dentro de uma faixa. O cutucão acorda; deixar dormir rende vaga-lume.",
+      "o_que_evitar": "Emergência atrás de emergência: quem jogou 97 horas sentiu falta de pausa para olhar a colônia funcionando.",
+      "loja_url": "https://store.steampowered.com/app/457140/",
+      "preco_num": 45.99,
+      "preco_promocao": "R$ 13,79",
+      "desconto_pct": 70,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://oxygennotincluded.wiki.gg/wiki/Duplicant", "data": "2026-10-24" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/457140/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-04-19" }
+      ]
+    },
+    {
+      "grupo": "gente com vontade própria",
+      "appid": 3314070,
+      "nome": "The Sims 2 Coleção Legacy",
+      "lancamento": "2025-01-31",
+      "preco": "R$ 129,00",
+      "avaliacoes": 5058,
+      "pct_positivas": 73,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3314070/58422bb185c682cb68f2d46d0b049b3f50b3f49e/header.jpg?t=1777389714",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3314070/dd6f28cbfdd876ef1c375762d509b00d2a0e6d70/ss_dd6f28cbfdd876ef1c375762d509b00d2a0e6d70.1920x1080.jpg?t=1777389714",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3314070/215af7efbfcdf5418a9ea7fa327d5c2984c36b70/ss_215af7efbfcdf5418a9ea7fa327d5c2984c36b70.1920x1080.jpg?t=1777389714"
+      ],
+      "mecanica": "Objetos que chamam",
+      "como_funciona": "Cada objeto emite um sinal do quanto atende uma necessidade. O Sim responde conforme carência, distância e personalidade; a geladeira chama mais quem tem fome.",
+      "o_que_levamos": "Barril, moita e cama emitem chamado. O enrolão ouve o barril mais alto; mudar o barril de lugar muda o problema de lugar.",
+      "o_que_evitar": "Travar ou perder o jogo salvo: quatro das cinco críticas lidas relatam um dos dois.",
+      "loja_url": "https://store.steampowered.com/app/3314070/",
+      "preco_num": 129.0,
+      "preco_promocao": "R$ 64,50",
+      "desconto_pct": 50,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://sims.fandom.com/wiki/Autonomous_reaction", "data": "2024-11-17" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/3314070/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-01-25 a 2026-03-30" }
+      ]
+    },
+    {
+      "grupo": "gente com vontade própria",
+      "appid": 1336490,
+      "nome": "Against the Storm",
+      "lancamento": "2023-12-08",
+      "preco": "R$ 59,99",
+      "avaliacoes": 34241,
+      "pct_positivas": 94,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/4df5edc84dea5dae1269f3f95c2bd2cf22333af6/header.jpg?t=1797516394",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/ss_c7a8ad6065ddaa4789935d28d99e24c940c2181c.1920x1080.jpg?t=1797516394",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/ss_c5e7f55444d87f26921736f2d228c092f4dda5f2.1920x1080.jpg?t=1797516394"
+      ],
+      "mecanica": "Ânimo com prazo para ir embora",
+      "como_funciona": "Cada espécie tem um ânimo. Acima do limite dela, gera reputação; abaixo de 1, moradores começam a ir embora, em 60 segundos antes dos modificadores.",
+      "o_que_levamos": "O fujão dá aviso: arruma a trouxa e leva um minuto até a saída. Dá para pegar, agradar ou deixar ir.",
+      "o_que_evitar": "Letra miúda sem ajuste: duas das cinco críticas lidas reclamam do tamanho do texto.",
+      "loja_url": "https://store.steampowered.com/app/1336490/",
+      "preco_num": 59.99,
+      "preco_promocao": "R$ 5,99",
+      "desconto_pct": 90,
+      "confianca": "média",
+      "nota_confianca": "A wiki oficial recusa leitura automática. O estúdio confirma que morador sai com ânimo em 0 ou menos; os 60 segundos foram lidos só em trecho de busca da wiki e podem ser de versão anterior.",
+      "fontes": [
+        { "para": "mecânica", "url": "https://wiki.hoodedhorse.com/Against_the_Storm/Resolve", "data": "trecho de busca lido em 2026-12-24" },
+        { "para": "saída com ânimo em 0 ou menos", "url": "https://eremitegames.com/resolve-revamp-update/", "data": "2022-02-03" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1336490/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-07-09 e 2026-12-20" }
+      ]
+    },
+    {
+      "grupo": "automação aconchegante",
+      "appid": 1817800,
+      "nome": "Oddsparks: An Automation Adventure",
+      "lancamento": "2025-05-27",
+      "preco": "R$ 99,99",
+      "avaliacoes": 1895,
+      "pct_positivas": 82,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817800/c505cd263cf0cb85f1e69fac24de81b196141212/header.jpg?t=1791461895",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817800/ss_9eae55376bc8e76e0634362df7e84bd0327c6c8f.1920x1080.jpg?t=1791461895",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817800/ss_7887b94ba6f6e2f3ca39a99dba8be07474c8e71d.1920x1080.jpg?t=1791461895"
+      ],
+      "mecanica": "Criatura no lugar da esteira",
+      "como_funciona": "Não há esteira: quem carrega os itens são os Sparks, criaturas que seguem caminhos. O desafio é o trânsito entre eles, com distância e desnível.",
+      "o_que_levamos": "Trilha de régua e barbante marca por onde o gnomo leva a carga. Se um cochila no meio, a fila para até a mão chegar.",
+      "o_que_evitar": "Trecho final que joga fora a automação: uma crítica de 97 horas conta que nada construído antes serve lá.",
+      "loja_url": "https://store.steampowered.com/app/1817800/",
+      "preco_num": 99.99,
+      "preco_promocao": "R$ 49,99",
+      "desconto_pct": 50,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://store.steampowered.com/app/1817800/", "data": "2026-12-24" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1817800/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-06-26" }
+      ]
+    },
+    {
+      "grupo": "automação aconchegante",
+      "appid": 2666510,
+      "nome": "Rusty's Retirement",
+      "lancamento": "2024-04-26",
+      "preco": "R$ 23,50",
+      "avaliacoes": 14026,
+      "pct_positivas": 96,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666510/48f3782d6d4dcd996abb980f6c3b2b8ddc53cd5d/header_alt_assets_4.jpg?t=1797437473",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666510/ss_f15441bfd5758bae1c69fa51a068c9869d26a200.1920x1080.jpg?t=1797437473",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666510/ss_3496a84df0dbe09dd5949e2e9d6b47892a80311f.1920x1080.jpg?t=1797437473"
+      ],
+      "mecanica": "Jogo no canto da tela",
+      "como_funciona": "A fazenda fica num canto da tela e anda sozinha, com robôs que plantam, regam e colhem. O Modo Foco diminui o ritmo da produção.",
+      "o_que_levamos": "Com as máquinas prontas, a vila pode rodar num canto da tela em ritmo lento e tocar um sino quando a noite chegar.",
+      "o_que_evitar": "Ajudante automático que atrapalha e não pode ser desligado; e automação total só no último morador.",
+      "loja_url": "https://store.steampowered.com/app/2666510/",
+      "preco_num": 23.5,
+      "preco_promocao": "R$ 11,75",
+      "desconto_pct": 50,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://store.steampowered.com/app/2666510/", "data": "2026-12-24" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/2666510/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-01-26 e 2026-12-02" }
+      ]
+    },
+    {
+      "grupo": "automação aconchegante",
+      "appid": 979120,
+      "nome": "Autonauts",
+      "lancamento": "2019-10-17",
+      "preco": "R$ 59,99",
+      "avaliacoes": 3624,
+      "pct_positivas": 89,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/979120/header.jpg?t=1791470037",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/979120/ss_37fd72bc903110a8db03d2dc1a878c5ff81fc4d3.1920x1080.jpg?t=1791470037",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/979120/ss_7af3f8a884df2c7fcced9a4482450bda05771acb.1920x1080.jpg?t=1791470037"
+      ],
+      "mecanica": "Ensinar e recarregar",
+      "como_funciona": "O jogador ensina o robô com blocos de instrução. Ele repete até a energia acabar e precisa de recarga; outro robô pode aprender a recarregar.",
+      "o_que_levamos": "Máquina tardia é brinquedo de corda: trabalha sozinha até a corda acabar. A mão dá corda, ou um gnomo assume só essa função.",
+      "o_que_evitar": "Obrigar a demolir a cada nível: a crítica diz que pouca coisa aproveita o que já foi construído.",
+      "loja_url": "https://store.steampowered.com/app/979120/",
+      "preco_num": 59.99,
+      "preco_promocao": "R$ 11,99",
+      "desconto_pct": 80,
+      "confianca": "média",
+      "nota_confianca": "O ensino por blocos está na página da loja. A recarga, à mão ou por outro robô, vem de relato de jogadores sobre a versão inicial do itch.io.",
+      "fontes": [
+        { "para": "ensino por blocos", "url": "https://store.steampowered.com/app/979120/", "data": "2026-12-24" },
+        { "para": "recarga", "url": "https://itch.io/t/119921/how-to-charge", "data": "tópico aberto em 2017-07-10, lido em 2026-12-24" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/979120/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-11-07" }
+      ]
+    },
+    {
+      "grupo": "automação aconchegante",
+      "appid": 1062090,
+      "nome": "Timberborn",
+      "lancamento": "2026-03-12",
+      "preco": "R$ 101,99",
+      "avaliacoes": 40623,
+      "pct_positivas": 96,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/eeb2babf15cbf4ebc175316a5d3e42a060f3d97c/header.jpg?t=1788438437",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/154bdaa6fc267e89d57592015268f8c0b59924e1/ss_154bdaa6fc267e89d57592015268f8c0b59924e1.1920x1080.jpg?t=1788438437",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/562340b1f7bac6ba47527cad5a864c11a44811f7/ss_562340b1f7bac6ba47527cad5a864c11a44811f7.1920x1080.jpg?t=1788438437"
+      ],
+      "mecanica": "Criatura na roda move a máquina",
+      "como_funciona": "Um castor correndo na roda gera 50 hp. A força acompanha a velocidade dele: até 85 hp com bem-estar alto, 38 com sede.",
+      "o_que_levamos": "Primeiras máquinas com gnomo na roda: descansado, gira mais; cansado, dorme lá dentro e a máquina para.",
+      "o_que_evitar": "Perder o desafio cedo: duas das cinco críticas lidas dizem que, garantida a sobrevivência, falta objetivo.",
+      "loja_url": "https://store.steampowered.com/app/1062090/",
+      "preco_num": 101.99,
+      "preco_promocao": "R$ 71,39",
+      "desconto_pct": 30,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://timberborn.wiki.gg/wiki/Power_Wheel", "data": "2026-06-21" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1062090/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-03-15" }
+      ]
+    },
+    {
+      "grupo": "miniatura e diorama",
+      "appid": 2198150,
+      "nome": "Tiny Glade",
+      "lancamento": "2024-09-23",
+      "preco": "R$ 46,99",
+      "avaliacoes": 23400,
+      "pct_positivas": 97,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/header.jpg?t=1797256555",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_1a98b0d5e8111f100b3ececda8f682333337e3cb.1920x1080.jpg?t=1797256555",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_6a8c7a510715796a659bd9fd828cc02cf73e11de.1920x1080.jpg?t=1797256555"
+      ],
+      "mecanica": "Peça que se ajeita sozinha",
+      "como_funciona": "O jogador desenha e o jogo monta tijolo, pedra e tábua. Caminho que atravessa a parede abre um arco; parede rebaixada vira cerca. Não há erro.",
+      "o_que_levamos": "Peça solta perto de outra se ajeita: bota ao lado da lata ganha degrau, lápis sobre o riacho vira ponte. Sem menu.",
+      "o_que_evitar": "Pouca peça e pouco espaço: as críticas pedem mais variedade, terreno maior e controle da hera automática.",
+      "loja_url": "https://store.steampowered.com/app/2198150/",
+      "preco_num": 46.99,
+      "preco_promocao": "R$ 32,89",
+      "desconto_pct": 30,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://store.steampowered.com/app/2198150/", "data": "2026-12-24" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/2198150/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2025-12-26 a 2026-08-13" }
+      ]
+    },
+    {
+      "grupo": "miniatura e diorama",
+      "appid": 1291340,
+      "nome": "Townscaper",
+      "lancamento": "2021-08-26",
+      "preco": "R$ 20,49",
+      "avaliacoes": 20153,
+      "pct_positivas": 95,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1291340/header.jpg?t=1797531434",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1291340/ss_989ff1808d9416c7b22da3e16ee54874697b1cea.1920x1080.jpg?t=1797531434",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1291340/ss_fcd697b91c82dfd151954070ce20bda18fcb6475.1920x1080.jpg?t=1797531434"
+      ],
+      "mecanica": "Um clique e regra de vizinhança",
+      "como_funciona": "Um clique põe um bloco colorido na grade irregular. O algoritmo olha o arranjo e o transforma em casa, arco, escada, ponte ou jardim.",
+      "o_que_levamos": "Poucas peças e regra de vizinho: carretel sobre carretel vira torre, lápis ao lado de lápis vira cerca, terreno cercado vira horta.",
+      "o_que_evitar": "Esgotar rápido: quem criticou diz que, vistas as combinações, não sobra o que fazer.",
+      "loja_url": "https://store.steampowered.com/app/1291340/",
+      "preco_num": 20.49,
+      "preco_promocao": "R$ 7,17",
+      "desconto_pct": 65,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://store.steampowered.com/app/1291340/", "data": "2026-12-24" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1291340/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-06-05 e 2026-06-09" }
+      ]
+    },
+    {
+      "grupo": "miniatura e diorama",
+      "appid": 1121640,
+      "nome": "The Wandering Village",
+      "lancamento": "2025-07-17",
+      "preco": "R$ 88,99",
+      "avaliacoes": 7919,
+      "pct_positivas": 91,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1121640/1fb7e9ed41e98c6b289f9abdd9686cc7f38b1b3e/header.jpg?t=1797851857",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1121640/577c727eea7a4128927bc30a049baf0825bc7cfa/ss_577c727eea7a4128927bc30a049baf0825bc7cfa.1920x1080.jpg?t=1797851857",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1121640/11d4c2eb356731eab66bcc43d299374a33f23d5e/ss_11d4c2eb356731eab66bcc43d299374a33f23d5e.1920x1080.jpg?t=1797851857"
+      ],
+      "mecanica": "Obediência conforme a confiança",
+      "como_funciona": "A vila mora nas costas do Onbu, que obedece mais quando confia no jogador. A confiança se lê na cabeça e na cauda; em baixa, ele derruba construções.",
+      "o_que_levamos": "O teimoso obedece se gostar da mão. Carinho e cochilo respeitado sobem a confiança; sacudida baixa. Gorro e postura mostram o humor.",
+      "o_que_evitar": "Missão que obriga a maltratar a criatura mesmo para quem escolheu cuidar dela; a escolha perde sentido.",
+      "loja_url": "https://store.steampowered.com/app/1121640/",
+      "preco_num": 88.99,
+      "preco_promocao": "R$ 44,49",
+      "desconto_pct": 50,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://the-wandering-village.fandom.com/wiki/Onbu", "data": "2026-06-14" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1121640/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-05-13 e 2026-09-02" }
+      ]
+    },
+    {
+      "grupo": "noite perigosa",
+      "appid": 701160,
+      "nome": "Kingdom Two Crowns",
+      "lancamento": "2018-12-11",
+      "preco": "R$ 59,99",
+      "avaliacoes": 33912,
+      "pct_positivas": 89,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/d72cfd4ce3ae1d24e54bf05d6255d56b6e20d5b5/header.jpg?t=1796200664",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/ss_ca9df45386d8ead4a0cf62a16c2524095a610f6c.1920x1080.jpg?t=1796200664",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/ss_fb33eeb33590f492c39c714fd673e059599895a5.1920x1080.jpg?t=1796200664"
+      ],
+      "mecanica": "Ladrão que pega e foge",
+      "como_funciona": "À noite os greedlings atacam para roubar. Quem agarra um item foge na hora; os outros fogem ao amanhecer. Moeda jogada no chão serve de isca.",
+      "o_que_levamos": "Ladrão leva uma coisa e foge com ela nas costas. Dá para derrubar o saco no caminho ou deixar isca barata na entrada.",
+      "o_que_evitar": "Repetir o mesmo ciclo a cada ilha, e abrir o jogo com anúncio de DLC e pedido de conta.",
+      "loja_url": "https://store.steampowered.com/app/701160/",
+      "preco_num": 59.99,
+      "preco_promocao": "R$ 11,99",
+      "desconto_pct": 80,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://kingdomthegame.fandom.com/wiki/Greedling", "data": "2026-01-04" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/701160/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-07-13 a 2026-11-30" }
+      ]
+    },
+    {
+      "grupo": "noite perigosa",
+      "appid": 322330,
+      "nome": "Don't Starve Together",
+      "lancamento": "2016-04-21",
+      "preco": "R$ 27,99",
+      "avaliacoes": 383973,
+      "pct_positivas": 94,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/8f41bb4a25f7f77460894b82356e61e66541cf5b/header_alt_assets_48.jpg?t=1797535746",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/ss_d053a7220a03ab689da9312c6d15fe8211401f55.1920x1080.jpg?t=1797535746",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/ss_37e30c4cf8c945f1958890c8fa7346af6bea547d.1920x1080.jpg?t=1797535746"
+      ],
+      "mecanica": "Luz como proteção na noite",
+      "como_funciona": "No escuro total a Charlie ataca, então toda noite pede luz. Vaga-lumes são pegos com rede, soltos para iluminar ou usados como combustível de lanterna.",
+      "o_que_levamos": "Vaga-lume do cochilo vai para um pote. Pote aceso protege um trecho da vila; trecho apagado é por onde o ladrão entra.",
+      "o_que_evitar": "Punir sem ensinar: duas das cinco críticas lidas falam em confusão e dependência de guia externo.",
+      "loja_url": "https://store.steampowered.com/app/322330/",
+      "preco_num": 27.99,
+      "preco_promocao": "R$ 9,23",
+      "desconto_pct": 67,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "vaga-lumes", "url": "https://dontstarve.wiki.gg/wiki/Fireflies", "data": "2026-12-16" },
+        { "para": "escuro e Charlie", "url": "https://dontstarve.wiki.gg/wiki/Day-Night_Cycle", "data": "2026-12-16" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/322330/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-09-30 e 2026-10-28" }
+      ]
+    },
+    {
+      "grupo": "noite perigosa",
+      "appid": 323190,
+      "nome": "Frostpunk",
+      "lancamento": "2018-04-24",
+      "preco": "R$ 88,99",
+      "avaliacoes": 116214,
+      "pct_positivas": 92,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/abcd2bf3c275092d637d7dd98e0061dbdd2fd2da/header.jpg?t=1796730944",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/ss_98f6b65baef49d0557a04aa701c1b72b66b33c55.1920x1080.jpg?t=1796730944",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/ss_2fc6ed1e46755d6ad6091d8c1f75d94b912d1144.1920x1080.jpg?t=1796730944"
+      ],
+      "mecanica": "Turno forçado com conta a pagar",
+      "como_funciona": "O turno de emergência faz a equipe trabalhar 24 horas seguidas. O descontentamento sobe 17,5% por 72 horas e alguém pode morrer em acidente.",
+      "o_que_levamos": "Dá para cutucar gnomo à noite, mas ele dorme o dia seguinte e não rende vaga-lume. A conta aparece antes do toque.",
+      "o_que_evitar": "Um erro e fim de jogo: três das cinco críticas lidas descrevem um roteiro de ordem única.",
+      "loja_url": "https://store.steampowered.com/app/323190/",
+      "preco_num": 88.99,
+      "preco_promocao": "R$ 8,89",
+      "desconto_pct": 90,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://frostpunk.fandom.com/wiki/Abilities", "data": "2023-02-02" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/323190/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-04-06 a 2026-11-01" }
+      ]
+    },
+    {
+      "grupo": "noite perigosa",
+      "appid": 2239150,
+      "nome": "Thronefall",
+      "lancamento": "2024-10-11",
+      "preco": "R$ 41,99",
+      "avaliacoes": 23602,
+      "pct_positivas": 95,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239150/0b5a0dd5c4d70c6032542afc3972c22cb94ddec3/header.jpg?t=1794930251",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239150/ss_7755da74d905e510998b08d36eb9758869e2f768.1920x1080.jpg?t=1794930251",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239150/ss_77d787378686ca07d9d87a8879a804175738c339.1920x1080.jpg?t=1794930251"
+      ],
+      "mecanica": "Ataque anunciado no mapa",
+      "como_funciona": "De dia se constrói, de noite se defende. Antes de cada rodada o mapa resume quantos inimigos de cada tipo vêm e de que direção.",
+      "o_que_levamos": "No fim da tarde, pegadas e um ícone na borda mostram lado e número de ladrões. A mão leva gnomos e potes para lá.",
+      "o_que_evitar": "Lugar fixo para construir: três das cinco críticas lidas dizem que isso prende o jogador.",
+      "loja_url": "https://store.steampowered.com/app/2239150/",
+      "preco_num": 41.99,
+      "preco_promocao": "R$ 20,99",
+      "desconto_pct": 50,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "dia e noite", "url": "https://store.steampowered.com/app/2239150/", "data": "2026-12-24" },
+        { "para": "aviso de direção", "url": "https://gameluster.com/thronefall-early-access-review-king-for-a-wave/", "data": "2023-08-03" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/2239150/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-03-14 a 2026-11-16" }
+      ]
+    },
+    {
+      "grupo": "gerações",
+      "appid": 1313140,
+      "nome": "Cult of the Lamb",
+      "lancamento": "2022-08-11",
+      "preco": "R$ 64,95",
+      "avaliacoes": 115426,
+      "pct_positivas": 95,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1313140/19f32bb477a6e9d058e05193b4e282149bd70644/header.jpg?t=1786554901",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1313140/ss_3bda2c2e740660fcde8c42eafab4cb7574ab54e6.1920x1080.jpg?t=1786554901",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1313140/ss_805babf3c8dec217798c836daea48a63b47c192b.1920x1080.jpg?t=1786554901"
+      ],
+      "mecanica": "Velhice que muda o papel",
+      "como_funciona": "O seguidor vira idoso entre 40 e 55 dias de idade, para de trabalhar, morre 3,5 dias depois e deixa um corpo.",
+      "o_que_levamos": "Gnomo velho não carrega: cochila na praça, rende vaga-lume e passa sua mania ao neto. Quando morre, fica um objeto dele na vila.",
+      "o_que_evitar": "Seguidor que pede algo a toda hora: uma crítica compara cuidar da base a lavar roupa no fim de semana.",
+      "loja_url": "https://store.steampowered.com/app/1313140/",
+      "preco_num": 64.95,
+      "preco_promocao": "R$ 25,98",
+      "desconto_pct": 60,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://cult-of-the-lamb.fandom.com/wiki/Followers", "data": "2026-12-21" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1313140/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-01-27" }
+      ]
+    },
+    {
+      "grupo": "gerações",
+      "appid": 246110,
+      "nome": "Massive Chalice",
+      "lancamento": "2015-06-01",
+      "preco": "R$ 36,99",
+      "avaliacoes": 1244,
+      "pct_positivas": 73,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/246110/header.jpg?t=1797448165",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/246110/ss_51df4cbbcbe26ebb2643a4941eb8d5b9196b39cc.1920x1080.jpg?t=1797448165",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/246110/ss_e249ceea5c278aeaeac5a3f41d73a25fa36a59a1.1920x1080.jpg?t=1797448165"
+      ],
+      "mecanica": "Herança de traços",
+      "como_funciona": "O jogador casa heróis e os filhos herdam por sorteio os melhores ou os piores traços dos pais. Todos envelhecem numa guerra de 300 anos.",
+      "o_que_levamos": "O herdeiro puxa a mania de um dos pais e às vezes traz uma nova. Retratos na parede mostram de quem veio.",
+      "o_que_evitar": "Ritmo lento sem botão de acelerar; um jogador também reclama do casamento entre parentes.",
+      "loja_url": "https://store.steampowered.com/app/246110/",
+      "preco_num": 36.99,
+      "preco_promocao": "R$ 9,24",
+      "desconto_pct": 75,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://store.steampowered.com/app/246110/", "data": "2026-12-24" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/246110/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-02-05" }
+      ]
+    },
+    {
+      "grupo": "gerações",
+      "appid": 763890,
+      "nome": "Wildermyth",
+      "lancamento": "2021-06-15",
+      "preco": "R$ 47,49",
+      "avaliacoes": 16423,
+      "pct_positivas": 94,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/763890/header.jpg?t=1740520937",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/763890/ss_3a550445bd69fcd8df3b57227ddac57502407fad.1920x1080.jpg?t=1740520937",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/763890/ss_f5a6c358f0ce9366cd5372c2049fda4370085ede.1920x1080.jpg?t=1740520937"
+      ],
+      "mecanica": "Aposentado que volta",
+      "como_funciona": "O herói envelhece, se aposenta e entra no legado. Em outra campanha pode ser recrutado de novo, mais jovem, por 1 a 5 pontos extras.",
+      "o_que_levamos": "Gnomo que marcou a vila vira retrato no menu e pode chegar como visitante em outra partida, com o mesmo gorro e mania.",
+      "o_que_evitar": "Prometer gerações sem consequência: uma crítica conta que o filho não herdou nada dos pais.",
+      "loja_url": "https://store.steampowered.com/app/763890/",
+      "preco_num": 47.49,
+      "preco_promocao": "R$ 30,86",
+      "desconto_pct": 35,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://wildermyth.com/wiki/Legacy", "data": "2025-05-28" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/763890/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2026-10-20" }
+      ]
+    },
+    {
+      "grupo": "gerações",
+      "appid": 1253920,
+      "nome": "Rogue Legacy 2",
+      "lancamento": "2022-04-28",
+      "preco": "R$ 73,99",
+      "avaliacoes": 14320,
+      "pct_positivas": 90,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1253920/header.jpg?t=1710829748",
+      "imagens": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1253920/ss_38e3dcba9ad2a6c8d6defb69ae1b3137f9eb2907.1920x1080.jpg?t=1710829748",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1253920/ss_21e41442a39177a8785cb4bce39ff65f0f74672c.1920x1080.jpg?t=1710829748"
+      ],
+      "mecanica": "Defeito que paga mais",
+      "como_funciona": "Quando o herói morre, o jogador escolhe um herdeiro com traços sorteados. Com a melhoria certa no solar, traço que atrapalha dá ouro extra, de 25% a 200%, conforme a gravidade.",
+      "o_que_levamos": "Herdeiro difícil rende mais: o fujão volta com achados de fora da vila, o enrolão faz os vizinhos rirem e descansarem.",
+      "o_que_evitar": "Melhoria miúda em excesso: sete das dez críticas da página reclamam de progresso arrastado.",
+      "loja_url": "https://store.steampowered.com/app/1253920/",
+      "preco_num": 73.99,
+      "preco_promocao": "R$ 29,59",
+      "desconto_pct": 60,
+      "confianca": "alta",
+      "fontes": [
+        { "para": "mecânica", "url": "https://rogue-legacy-2.fandom.com/wiki/Traits", "data": "2026-11-06" },
+        { "para": "críticas", "url": "https://steamcommunity.com/app/1253920/negativereviews/?browsefilter=trendyear&filterLanguage=english", "data": "2025-12-24 a 2026-12-07" }
+      ]
+    }
+  ],
+  "padroes": [
+    {
+      "padrao": "Empurrar agora, pagar depois",
+      "jogos": ["Dungeon Keeper Gold", "Frostpunk"],
+      "leitura": "O tapa acelera e irrita; o turno de 24 horas rende e cobra por 72. A mão deve mostrar a conta antes do toque."
+    },
+    {
+      "padrao": "Defeito com troco",
+      "jogos": ["Rogue Legacy 2", "Oxygen Not Included"],
+      "leitura": "Traço ruim devolve algo: ouro extra de 25% a 200% num, 5 pontos de atributo no outro. Toda mania de gnomo precisa de um lado bom."
+    },
+    {
+      "padrao": "Convite em vez de ordem",
+      "jogos": ["Majesty Gold HD", "The Sims 2 Coleção Legacy", "The Wandering Village"],
+      "leitura": "O jogador mexe em recompensa, objeto ou confiança, e a criatura decide. No nosso caso: doce, barril e carinho."
+    },
+    {
+      "padrao": "Solto rende menos que cuidado",
+      "jogos": ["The Sims 2 Coleção Legacy"],
+      "leitura": "Will Wright contou que, nas primeiras versões de The Sims, quase tudo que o jogador fazia saía pior que o piloto automático. Gnomo solto deve render menos que gnomo cuidado.",
+      "fonte": "https://www.pcgamer.com/games/the-sims/will-wright-says-the-original-sims-ai-was-actually-too-good-almost-anything-the-player-did-was-worse-than-the-sims-running-on-autopilot",
+      "data": "2025-02-05"
+    },
+    {
+      "padrao": "Noite com aviso e perda pequena",
+      "jogos": ["Thronefall", "Kingdom Two Crowns", "Don't Starve Together"],
+      "leitura": "Um mostra direção e número, outro faz o ladrão fugir com um item, outro transforma luz em proteção. As três ideias cabem na mesma noite."
+    },
+    {
+      "padrao": "Bicho visível dentro da máquina",
+      "jogos": ["Timberborn", "Oddsparks: An Automation Adventure", "Autonauts", "Rusty's Retirement"],
+      "leitura": "A automação mantém criatura ou robô à vista. As críticas batem em ajudante que atrapalha, em ter de demolir tudo e em trecho final que ignora a automação."
+    },
+    {
+      "padrao": "Construir sem errar cansa se a peça não tem função",
+      "jogos": ["Tiny Glade", "Townscaper"],
+      "leitura": "Os dois têm 95% ou mais de avaliações positivas e a mesma queixa: pouca variedade. Na nossa vila, cada objeto perdido precisa servir para algo."
+    },
+    {
+      "padrao": "Geração só pesa quando muda algo",
+      "jogos": ["Cult of the Lamb", "Massive Chalice", "Wildermyth", "Rogue Legacy 2"],
+      "leitura": "Velho para de trabalhar, filho herda traço, lenda volta. A queixa lida no Wildermyth é a de um filho que não puxou aos pais."
+    },
+    {
+      "padrao": "Jogo de deus recente ainda decepciona",
+      "jogos": ["The Universim", "Fata Deum - The God Sim"],
+      "leitura": "Têm 79% e 60% de positivas, contra 92% dos dois clássicos do grupo. No Fata Deum as críticas usam Black & White como régua: a mão precisa divertir no primeiro minuto."
+    },
+    {
+      "padrao": "Falta de pausa e ciclo repetido",
+      "jogos": ["Oxygen Not Included", "Cult of the Lamb", "Kingdom Two Crowns", "Rogue Legacy 2"],
+      "leitura": "Queixas lidas: emergência sem descanso, seguidor que sempre pede algo, ciclo igual, melhoria miúda. Um jogo sobre preguiça precisa ter hora vazia."
+    },
+    {
+      "padrao": "Regra escondida e letra miúda",
+      "jogos": ["Dwarf Fortress", "Don't Starve Together", "Against the Storm", "Fata Deum - The God Sim"],
+      "leitura": "As críticas falam em guia externo, tutorial confuso e texto sem ajuste de tamanho. Desejo curto na tela e letra ajustável resolvem cedo."
+    },
+    {
+      "padrao": "Preço cheio e promoção",
+      "jogos": ["Dungeon Keeper Gold", "Majesty Gold HD", "The Universim", "Fata Deum - The God Sim", "RimWorld", "Dwarf Fortress", "Oxygen Not Included", "The Sims 2 Coleção Legacy", "Against the Storm", "Oddsparks: An Automation Adventure", "Rusty's Retirement", "Autonauts", "Timberborn", "Tiny Glade", "Townscaper", "The Wandering Village", "Kingdom Two Crowns", "Don't Starve Together", "Frostpunk", "Thronefall", "Cult of the Lamb", "Massive Chalice", "Wildermyth", "Rogue Legacy 2"],
+      "leitura": "Nos 24 jogos o preço cheio vai de R$ 20,49 a R$ 129,00, com mediana de R$ 58,99. Em 24/12/2026 todos estavam em promoção, de 20% a 90%."
+    }
+  ]
+}
