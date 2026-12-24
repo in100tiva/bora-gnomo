@@ -18,7 +18,7 @@ Os instaladores estão na [página de versões](../../releases/latest).
 2. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim
    mesmo**. O aviso sai porque o instalador não tem assinatura paga.
 
-### Linux Mint 21, 22, 23 e LMDE 7
+### Linux Mint 21 e 22, e LMDE 7
 
 1. Baixe o arquivo que termina em `.deb`.
 2. Dê dois cliques nele e mande instalar. Pelo terminal, na pasta em que ele está:
@@ -27,7 +27,7 @@ Os instaladores estão na [página de versões](../../releases/latest).
 sudo apt install ./bora-gnomo_*_amd64.deb
 ```
 
-O jogo aparece no menu, em Jogos. Serve também para Ubuntu 22.04 em diante.
+O jogo aparece no menu, em Jogos. Serve também para Ubuntu 22.04 em diante e para o Mint 23, que ainda está em testes.
 
 Nos dois, o jogo pede placa de vídeo com Vulkan (no Windows, DirectX 12 também serve). Na primeira vez ele
 esculpe os modelos, em uns 20 segundos.

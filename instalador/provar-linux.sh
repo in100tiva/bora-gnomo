@@ -26,9 +26,15 @@ jogar() {
   # A placa simulada desenha poucos quadros por segundo: cada passo precisa de folga.
   "$jogo" &
   pid=$!
-  sleep 60
+  # Janela preta é o jogo ainda montando a cena.
+  for _ in $(seq 40); do
+    sleep 5
+    tela 1_titulo
+    if [ "$(identify -format '%[fx:mean>0.05]' "$provas/1_titulo.png")" = 1 ]; then break; fi
+  done
   janela=$(xdotool search --name 'Bora, Gnomo!' | head -n 1)
   xdotool windowactivate "$janela"
+  sleep 10
   tela 1_titulo
   xdotool mousemove --window "$janela" 121 415
   sleep 5
@@ -66,7 +72,8 @@ mkdir -p "$2"
 provas=$(realpath "$2")
 export DEBIAN_FRONTEND=noninteractive
 grep PRETTY_NAME /etc/os-release
-apt-get update -q
+# Imagem de Mint recém-lançado pode apontar para uma lista que ainda não está no ar. Se fizer falta, o passo seguinte acusa.
+apt-get update -q || echo 'uma das listas de pacotes não respondeu'
 apt-get install -yq --no-install-recommends "$pacote"
 # Só com o que o pacote pediu, tudo que o jogo abre já tem que estar aqui.
 if ldd "$jogo" | grep 'not found'; then exit 1; fi

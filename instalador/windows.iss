@@ -37,7 +37,7 @@ Name: "{autoprograms}\{#Nome}"; Filename: "{app}\bora-gnomo.exe"
 Name: "{autodesktop}\{#Nome}"; Filename: "{app}\bora-gnomo.exe"; Tasks: atalho
 
 [Run]
-Filename: "{app}\bora-gnomo.exe"; Description: "{cm:LaunchProgram,Bora%2c Gnomo!}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\bora-gnomo.exe"; Description: "{cm:LaunchProgram,{#StringChange(Nome, ',', '%2c')}}"; Flags: nowait postinstall skipifsilent
 
 ; Sai o que o jogo refaz sozinho. A vila do jogador fica, para o dia em que ele instalar de novo.
 [UninstallDelete]

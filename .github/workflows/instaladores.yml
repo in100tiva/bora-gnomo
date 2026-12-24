@@ -18,6 +18,14 @@ jobs:
       RUSTFLAGS: -C target-feature=+crt-static
     steps:
       - uses: actions/checkout@v7
+      # O que já foi compilado volta na próxima rodada: minutos em vez de um quarto de hora.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target
+          key: windows-${{ hashFiles('Cargo.lock') }}
       - name: Licenças em dia
         run: |
           node instalador/licencas.mjs
@@ -48,6 +56,9 @@ jobs:
     timeout-minutes: 60
     # O Mint mais antigo com suporte: o programa compilado nele abre também nos mais novos.
     container: linuxmintd/mint21.3-amd64
+    strategy:
+      matrix:
+        parte: [testes, pacote]
     defaults:
       run:
         shell: bash
@@ -59,10 +70,21 @@ jobs:
           curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v7
-      - run: cargo test --workspace --locked
-      - run: cargo build --release --locked -p jogo
-      - run: sh instalador/linux.sh target/release/bora-gnomo saida
-      - uses: actions/upload-artifact@v7
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target
+          key: mint-${{ matrix.parte }}-${{ hashFiles('Cargo.lock') }}
+      - if: matrix.parte == 'testes'
+        run: cargo test --workspace --locked
+      - if: matrix.parte == 'pacote'
+        run: |
+          cargo build --release --locked -p jogo
+          sh instalador/linux.sh target/release/bora-gnomo saida
+      - if: matrix.parte == 'pacote'
+        uses: actions/upload-artifact@v7
         with:
           name: pacote-linux
           path: saida
