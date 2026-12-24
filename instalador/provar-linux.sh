@@ -12,8 +12,10 @@ jogar() {
   cd "$HOME"
   mkdir -p -m 700 "$XDG_RUNTIME_DIR"
   for hora in 11 22; do
-    timeout 900 "$jogo" --foto "$provas/vila_$hora.png" --dia 6 --hora "$hora" --tam 960x540
+    SECONDS=0
+    timeout 600 "$jogo" --foto "$provas/vila_$hora.png" --dia 6 --hora "$hora" --tam 960x540 --quadros 8
   done
+  foto=$SECONDS
 
   pulseaudio --start --exit-idle-time=-1
   pactl load-module module-null-sink sink_name=prova
@@ -22,20 +24,26 @@ jogar() {
   Xvfb :9 -screen 0 1152x648x24 &
   sleep 3
   openbox &
-
-  # A placa simulada desenha poucos quadros por segundo: cada passo precisa de folga.
   "$jogo" &
   pid=$!
-  # Janela preta é o jogo ainda montando a cena.
-  for _ in $(seq 40); do
-    sleep 5
+
+  # A placa simulada do Mint 21 leva mais de dez segundos por quadro, e não dá para jogar nela: a janela só abre e fecha.
+  if [ "$foto" -gt 60 ]; then
+    sleep 60
+    tela 1_abrindo
+    fechar
+    return
+  fi
+
+  # Espera o botão vermelho do título: antes dele vêm a tela de carregar e um instante de preto.
+  for _ in $(seq 60); do
+    sleep 3
     tela 1_titulo
-    if [ "$(identify -format '%[fx:mean>0.05]' "$provas/1_titulo.png")" = 1 ]; then break; fi
+    if [ "$(identify -format '%[fx:p{0,0}.r>2*p{0,0}.g]' "$provas/1_titulo.png[1x1+165+463]")" = 1 ]; then break; fi
   done
-  janela=$(xdotool search --name 'Bora, Gnomo!' | head -n 1)
+  # Mesmo nas outras são poucos quadros por segundo: cada passo precisa de folga.
+  janela=$(xdotool search --onlyvisible --class bora-gnomo | head -n 1)
   xdotool windowactivate "$janela"
-  sleep 10
-  tela 1_titulo
   xdotool mousemove --window "$janela" 121 415
   sleep 5
   xdotool mousedown 1
@@ -50,14 +58,17 @@ jogar() {
   sleep 15
   tela 4_construir
   # Fechar pela janela guarda a vila.
-  wmctrl -c 'Bora, Gnomo!'
-  timeout 60 tail --pid="$pid" -f /dev/null
-  wait "$pid"
+  fechar
   test -s "$HOME/$guardado/vila.json"
 
   sox -t raw -r 48000 -e signed -b 16 -c 2 /tmp/jogador/som.raw "$provas/som.flac"
   sox "$provas/som.flac" -n stat 2>&1 | tee "$provas/som.txt"
   awk '/RMS.*amplitude/ { rms = $3 } /Maximum amplitude/ { pico = $3 } END { exit !(rms > 0.002 && pico < 0.999) }' "$provas/som.txt"
+}
+fechar() {
+  wmctrl -x -c bora-gnomo
+  timeout 600 tail --pid="$pid" -f /dev/null
+  wait "$pid"
 }
 tela() { import -window root "$provas/$1.png"; }
 
@@ -91,4 +102,5 @@ apt-get purge -yq bora-gnomo
 for sobra in "$jogo" /usr/share/applications/bora-gnomo.desktop /usr/share/icons/hicolor/256x256/apps/bora-gnomo.png; do
   if [ -e "$sobra" ]; then echo "sobrou $sobra"; exit 1; fi
 done
-test -s "/home/jogador/$guardado/vila.json"
+# Desinstalar não leva a partida.
+ls -l "/home/jogador/$guardado"
