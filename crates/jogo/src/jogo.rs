@@ -2,7 +2,7 @@
 use crate::acervo::{Acervo, Progresso};
 use crate::atores;
 use crate::camera::{INICIO, Olhar, Orbita, lado_livre};
-use crate::figuras::{self, Carinhas};
+use crate::figuras::{self, Carinhas, Fixa};
 use crate::guarda;
 use crate::mao::{self, Entrada, Feito, Mao};
 use crate::sons::Sons;
@@ -19,6 +19,7 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering::Relaxed;
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use std::thread::JoinHandle;
+use std::time::{Duration, Instant};
 use tela::{Rato, Tela};
 use winit::keyboard::KeyCode;
 
@@ -32,6 +33,9 @@ const DIA_DO_FIM: u32 = 11;
 pub enum Fase {
     /// Os modelos estão sendo costurados em outro fio.
     Esperando(Arc<Progresso>, Receiver<(Acervo, Reserva)>),
+    /// As figuras da interface que ainda faltam. Vão aos poucos: numa placa fraca, todas num quadro só
+    /// deixariam a janela sem responder.
+    Retratando(std::vec::IntoIter<Fixa>),
     Titulo,
     Abertura(f32),
     Vila,
@@ -217,7 +221,7 @@ impl Jogo {
     }
     /// Os modelos ou os moradores ainda não ficaram prontos.
     pub fn esperando(&self) -> bool {
-        matches!(self.fase, Fase::Esperando(..)) || self.vila.as_ref().is_some_and(|v| v.costurando)
+        matches!(self.fase, Fase::Esperando(..) | Fase::Retratando(_)) || self.vila.as_ref().is_some_and(|v| v.costurando)
     }
     fn gravada(&self) -> Option<Mundo> {
         guarda::abrir_vila(&self.acervo.as_ref()?.moldes()).filter(|_| self.grava)?.ok()
@@ -386,16 +390,27 @@ impl Jogo {
                 match rx.try_recv() {
                     Ok((a, reserva)) => {
                         self.mt.malhas(reserva);
-                        figuras::fixas(&mut self.mt, &mut self.tela, &a);
-                        self.luvas = figuras::luvas(&mut self.mt, &mut self.tela, &a);
+                        self.fase = Fase::Retratando(figuras::fixas(&a).into_iter());
                         self.acervo = Some(a);
-                        self.barra = MODELOS;
-                        self.ir_ao_titulo();
                         self.carregando(MODELOS);
                     }
                     Err(TryRecvError::Empty) => self.carregando(f * MODELOS),
                     Err(TryRecvError::Disconnected) => self.sair = true,
                 }
+                None
+            }
+            Fase::Retratando(faltam) => {
+                let (a, t) = (self.acervo.as_ref()?, Instant::now());
+                while t.elapsed() < Duration::from_millis(40)
+                    && let Some(f) = faltam.next()
+                {
+                    self.luvas.extend(figuras::tirar(&mut self.mt, &mut self.tela, a, f));
+                }
+                if faltam.len() == 0 {
+                    self.barra = MODELOS;
+                    self.ir_ao_titulo();
+                }
+                self.carregando(MODELOS);
                 None
             }
             Fase::Titulo => {

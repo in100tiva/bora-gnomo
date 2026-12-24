@@ -23,11 +23,13 @@ jogar() {
   parec -d prova.monitor --rate=48000 --channels=2 --format=s16le > /tmp/jogador/som.raw &
   Xvfb :9 -screen 0 1152x648x24 &
   sleep 3
-  openbox &
+  # O gerenciador de janelas chega antes, como numa área de trabalho de verdade: aberto junto com o jogo, às vezes perde a janela.
+  openbox --startup 'touch /tmp/jogador/pronto' &
+  timeout 60 bash -c 'until [ -e /tmp/jogador/pronto ]; do sleep 0.2; done'
   "$jogo" &
   pid=$!
 
-  # A placa simulada do Mint 21 leva mais de dez segundos por quadro, e não dá para jogar nela: a janela só abre e fecha.
+  # Se a placa simulada deste Mint leva segundos por quadro, não dá para jogar nela: a janela só abre e fecha.
   if [ "$foto" -gt 60 ]; then
     sleep 60
     tela 1_abrindo

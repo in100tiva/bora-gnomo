@@ -21,26 +21,37 @@ fn corpos(p: &Peca) -> Vec<Corpo> {
         .collect()
 }
 
-/// Tudo que não muda durante a partida.
-pub fn fixas(mt: &mut Motor, tela: &mut Tela, a: &Acervo) {
-    let mut por = |mt: &mut Motor, nome: String, modelo: &str, olhar: Olhar| {
-        if let Some(p) = a.acha(modelo) {
-            let px = figura(mt, &corpos(p), &[], p.limites, olhar);
-            tela.guardar_figura(&mt.gpu, &nome, CELULA, CELULA, &px);
+/// Figura que não muda durante a partida.
+pub enum Fixa {
+    /// Nome dela na interface, modelo e de onde se olha.
+    Modelo(String, String, Olhar),
+    Ladrao(Meia),
+    Luva(Dedos),
+}
+
+pub fn fixas(a: &Acervo) -> Vec<Fixa> {
+    let icones = a.pecas().filter(|p| p.nome.starts_with("ico_")).map(|p| Fixa::Modelo(p.nome.clone(), p.nome.clone(), DE_FRENTE));
+    let obras = OBRAS.iter().map(|f| Fixa::Modelo(format!("obra_{:?}", f.tipo), f.tipo.modelo().into(), OBRA));
+    let luvas = [Dedos::Aponta, Dedos::Cutuca, Dedos::Aberta, Dedos::Pinca, Dedos::Punho].map(Fixa::Luva);
+    icones.chain(obras).chain(Meia::TODAS.map(Fixa::Ladrao)).chain(luvas).collect()
+}
+
+/// Fotografa uma e entrega à interface. Da luva devolve onde ela toca o mundo, de 0 a 1 dentro da figura.
+pub fn tirar(mt: &mut Motor, tela: &mut Tela, a: &Acervo, f: Fixa) -> Option<(Dedos, Vec2)> {
+    let (nome, px) = match f {
+        Fixa::Modelo(nome, modelo, olhar) => {
+            let p = a.acha(&modelo)?;
+            (nome, figura(mt, &corpos(p), &[], p.limites, olhar))
         }
+        Fixa::Ladrao(meia) => {
+            let (malha, ossos, lim) = ladrao_para_retrato(a, meia)?;
+            let corpo = Corpo { ossos: Some((0, forja::esqueleto::N as u32)), ..Corpo::novo(malha, Affine3A::IDENTITY) };
+            (format!("meia_{meia:?}"), figura(mt, &[corpo], &ossos, lim, RETRATO))
+        }
+        Fixa::Luva(d) => return luva(mt, tela, a, d),
     };
-    for p in a.pecas().filter(|p| p.nome.starts_with("ico_")) {
-        por(mt, p.nome.clone(), &p.nome, DE_FRENTE);
-    }
-    for f in &OBRAS {
-        por(mt, format!("obra_{:?}", f.tipo), f.tipo.modelo(), OBRA);
-    }
-    for meia in Meia::TODAS {
-        let Some((malha, ossos, lim)) = ladrao_para_retrato(a, meia) else { continue };
-        let corpo = Corpo { ossos: Some((0, forja::esqueleto::N as u32)), ..Corpo::novo(malha, Affine3A::IDENTITY) };
-        let px = figura(mt, &[corpo], &ossos, lim, RETRATO);
-        tela.guardar_figura(&mt.gpu, &format!("meia_{meia:?}"), CELULA, CELULA, &px);
-    }
+    tela.guardar_figura(&mt.gpu, &nome, CELULA, CELULA, &px);
+    None
 }
 
 /// Nome da figura de cada gesto da luva.
@@ -54,9 +65,9 @@ pub fn nome_da_mao(d: Dedos) -> &'static str {
     }
 }
 
-/// A luva desce do céu, do alto à direita. As cinco fotos usam a mesma câmera, para a mão não mudar de
-/// tamanho entre um gesto e outro. Devolve onde cada uma toca o mundo, de 0 a 1 dentro da figura.
-pub fn luvas(mt: &mut Motor, tela: &mut Tela, a: &Acervo) -> Vec<(Dedos, Vec2)> {
+/// A luva desce do céu, do alto à direita. Todos os gestos usam a mesma câmera, para a mão não mudar de
+/// tamanho entre um e outro.
+fn luva(mt: &mut Motor, tela: &mut Tela, a: &Acervo, d: Dedos) -> Option<(Dedos, Vec2)> {
     const FOTO: usize = 1024;
     const GRANDE: f32 = 3.0;
     let meio = vec3(-0.12, 1.50, 0.0);
@@ -67,20 +78,15 @@ pub fn luvas(mt: &mut Motor, tela: &mut Tela, a: &Acervo) -> Vec<(Dedos, Vec2)> 
     // De perto ela passa de 260 pontos: ocupa 2 x 2 células do mapa de figuras.
     let lado = CELULA as usize * 2;
     let passo = FOTO / lado;
-    [Dedos::Aponta, Dedos::Cutuca, Dedos::Aberta, Dedos::Pinca, Dedos::Punho]
-        .into_iter()
-        .filter_map(|d| {
-            let p = a.acha(nome_da_mao(d))?;
-            let mut cena = Cena::nova(camera, clima);
-            cena.corpos.push(Corpo::novo(p.id, m));
-            let foto = mt.retrato(&cena, FOTO as u32);
-            // Média de blocos: a foto já vem com o fundo zerado, então a cor sai multiplicada pela opacidade.
-            let soma = |x: usize, y: usize, c: usize| (0..passo * passo).map(|k| foto[((y * passo + k / passo) * FOTO + x * passo + k % passo) * 4 + c] as usize).sum::<usize>();
-            let px: Vec<u8> = (0..lado * lado * 4).map(|k| (soma(k / 4 % lado, k / 4 / lado, k % 4) / (passo * passo)) as u8).collect();
-            tela.guardar_figura(&mt.gpu, nome_da_mao(d), lado as u32, lado as u32, &px);
-            Some((d, camera.na_tela(m.transform_point3(p.ponto("toque")?), 1.0)?.0))
-        })
-        .collect()
+    let p = a.acha(nome_da_mao(d))?;
+    let mut cena = Cena::nova(camera, clima);
+    cena.corpos.push(Corpo::novo(p.id, m));
+    let foto = mt.retrato(&cena, FOTO as u32);
+    // Média de blocos: a foto já vem com o fundo zerado, então a cor sai multiplicada pela opacidade.
+    let soma = |x: usize, y: usize, c: usize| (0..passo * passo).map(|k| foto[((y * passo + k / passo) * FOTO + x * passo + k % passo) * 4 + c] as usize).sum::<usize>();
+    let px: Vec<u8> = (0..lado * lado * 4).map(|k| (soma(k / 4 % lado, k / 4 / lado, k % 4) / (passo * passo)) as u8).collect();
+    tela.guardar_figura(&mt.gpu, nome_da_mao(d), lado as u32, lado as u32, &px);
+    Some((d, camera.na_tela(m.transform_point3(p.ponto("toque")?), 1.0)?.0))
 }
 
 /// Rosto e gorro de um morador, em `CELULA` por `CELULA`. `None` enquanto o corpo dele não fica pronto.

@@ -159,6 +159,8 @@ impl Gpu {
     }
 
     pub fn amostrador(&self, repete: bool, linear: bool, aniso: u16) -> wgpu::Sampler {
+        // A placa simulada antiga (Mesa 23) leva segundos por foto com este filtro.
+        let aniso = if self.placa.get_info().device_type == wgpu::DeviceType::Cpu { 1 } else { aniso };
         let f = if linear { wgpu::FilterMode::Linear } else { wgpu::FilterMode::Nearest };
         let e = if repete { wgpu::AddressMode::Repeat } else { wgpu::AddressMode::ClampToEdge };
         self.dev.create_sampler(&wgpu::SamplerDescriptor {
