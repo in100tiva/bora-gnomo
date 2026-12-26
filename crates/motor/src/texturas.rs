@@ -116,6 +116,7 @@ pub fn ruido() -> (u32, Vec<u8>) {
 #[cfg(test)]
 mod testes {
     use super::*;
+    use forja::material::Mat;
 
     #[test]
     fn niveis_chegam_a_um_ponto_e_guardam_a_media() {
@@ -139,6 +140,18 @@ mod testes {
         assert!(volta.iter().zip(&boa).all(|(a, b)| a.cor == b.cor && a.rel == b.rel), "aceitou textura zerada");
         assert_eq!(std::fs::read(&arq).unwrap(), certo);
         std::fs::remove_dir_all(pasta).unwrap();
+    }
+
+    /// Os shaders citam o chão e a folha pelo número: mudar a ordem de `Mat` trocaria as cores do gramado sem aviso.
+    #[test]
+    fn shaders_sabem_o_numero_dos_materiais() {
+        for (fonte, certo) in [
+            (include_str!("shaders/chao.wgsl"), format!("const PRIMEIRO: i32 = {};", Mat::Terra as u32)),
+            (include_str!("shaders/planta.wgsl"), format!("const FOLHA: u32 = {}u;", Mat::Folha as u32)),
+        ] {
+            assert!(fonte.contains(&certo), "falta `{certo}`");
+        }
+        assert_eq!([Mat::Folhico, Mat::Relva, Mat::Lodo].map(|m| m as u32 - Mat::Terra as u32), [1, 2, 3]);
     }
 
     #[test]

@@ -35,7 +35,7 @@ fn cor_tipica(m: Mat) -> Vec3 {
         // Os quatro chãos com os tons de base do shader do terreno.
         Mat::Terra => vec3(0.205, 0.128, 0.072),
         Mat::Folhico => vec3(0.190, 0.088, 0.036),
-        Mat::Relva => vec3(0.092, 0.106, 0.027),
+        Mat::Relva => vec3(0.056, 0.106, 0.023),
         Mat::Lodo => vec3(0.120, 0.092, 0.060),
         Mat::Folha => cor::FOLHA,
         Mat::Metal => cor::LATAO,

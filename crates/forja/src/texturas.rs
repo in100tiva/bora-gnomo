@@ -823,7 +823,7 @@ fn folhico(uv: Vec2) -> Amostra {
 fn trevo(m: &mut Monte, v: Vec2, d: &mut Dado) {
     let r = d.entre(6.5, 10.0);
     let e = rumo(d);
-    let base = tom(d.f(), vec3(0.74, 0.98, 1.0), vec3(1.0, 1.10, 0.88));
+    let base = tom(d.f(), vec3(0.52, 0.69, 0.70), vec3(0.70, 0.77, 0.62));
     for g in [vec2(1.0, 0.0), vec2(-0.5, 0.866), vec2(-0.5, -0.866)] {
         let q = eixos(e.rotate(g), v) / r;
         let y = q.y.abs();
@@ -836,43 +836,76 @@ fn trevo(m: &mut Monte, v: Vec2, d: &mut Dado) {
     }
 }
 
+/// Mecha de relva vista de cima: lâminas finas que nascem juntas, abrem em leque e deitam para o lado em que o
+/// vento penteia. `raiz` = lugar dela na textura; `nivel` = altura e luz da camada, de 0 a 1.
+fn mecha(m: &mut Monte, raiz: Vec2, v: Vec2, d: &mut Dado, raio: f32, nivel: f32) {
+    /// Lâminas de cada lado da do meio, e o ângulo entre elas.
+    const N: i32 = 6;
+    const PASSO: f32 = 0.21;
+    const TETO: f32 = 1.6;
+    // Cada mecha tem o seu verde. Uma ou outra já secou.
+    let tom = *d.escolhe(&[vec3(1.0, 1.0, 1.0), vec3(1.20, 1.08, 0.86), vec3(0.80, 0.92, 0.96), vec3(0.74, 0.96, 1.30), vec3(1.10, 0.98, 0.90), vec3(1.0, 1.06, 0.94), vec3(0.90, 1.02, 0.90), vec3(1.42, 1.16, 1.20)]) * d.entre(0.76, 1.18);
+    let pente = vec2(seno(raiz.x * 2.0 + 0.2) + seno(raiz.y * 3.0), seno(raiz.y * 2.0 - raiz.x) + seno(raiz.x * 3.0 + 0.6));
+    let e = (rumo(d) * 0.75 + pente).normalize_or(Vec2::X);
+    let id = d.u();
+    // O pé fica atrás do meio da peça: o leque inteiro cabe no raio.
+    let q = eixos(e, v) + vec2(raio * 0.48, 0.0);
+    let r = q.length();
+    let a = q.y.atan2(q.x);
+    if a.abs() > PASSO * (N + 2) as f32 {
+        return;
+    }
+    // As da beira também acabam puxando para o rumo da mecha.
+    let x = a / (PASSO * (1.0 - 0.30 * r / raio));
+    let k0 = piso(x + 0.5);
+    let mut l: [(f32, f32, f32, f32); 5] = std::array::from_fn(|k| {
+        let k = k0 + k as i32 - 2;
+        let mut e = Dado::novo(sorteio2(k, 0, id) as u64);
+        // Os pés não se juntam num ponto só: a mecha tem grossura. As da beira são mais curtas, para caber no raio.
+        let pe = e.entre(6.0, 24.0);
+        let t = if k.abs() > N { 9.0 } else { (r - pe) / (raio * e.entre(0.80, 1.42 - 0.006 * (k * k) as f32) - pe) };
+        let y = (x - k as f32 - e.mm(0.45) - e.mm(1.1) * t * t) * PASSO * r;
+        (e.f(), t, y, e.f())
+    });
+    l.sort_unstable_by(|a, b| b.0.total_cmp(&a.0));
+    for (alto, t, y, sorte) in l {
+        if (0.0..1.0).contains(&t) {
+            let meia = (1.5 + 1.9 * sorte * sorte) * (0.35 + 2.4 * t).min(1.0) * (1.0 - t * t).sqrt();
+            // Raiz no escuro, ponta clara e quente, e a dobra do meio deixa um lado mais claro que o outro.
+            let claro = (0.26 + 0.90 * t.powf(0.75)) * (0.86 + 0.28 * alto) * if y > 0.0 { 1.07 } else { 0.93 };
+            let cor = tom.lerp(tom * vec3(1.20, 1.10, 0.86), t * t) * claro * (0.36 + 0.64 * nivel);
+            // A ponta mais clara encosta no teto da textura aos poucos: cortada de uma vez, ela viraria uma chapa.
+            let q = cor * cor;
+            let cor = cor / (Vec3::ONE + q * q * TETO).map(|v| v.sqrt().sqrt());
+            let alt = 0.05 + 0.40 * nivel + 0.18 * seno(t * 0.42) + 0.06 * alto - 0.05 * (y / meia).powi(2).min(1.0);
+            m.por(y.abs() - meia, 5.0, 0.26, Amostra::nova(cor, alt, 0.84));
+        }
+    }
+}
+
 fn relva(uv: Vec2) -> Amostra {
     let mut m = Monte::novo();
-    let moita = nuvem(uv, 5, 5, 2, 201);
-    if moita > 0.05 {
+    let bando = nuvem(uv, 4, 4, 2, 201);
+    if bando > 0.10 {
         empilhadas(uv, [15, 15], [1, 1], 20.0, 202, |v, d| {
-            if d.f() < (moita - 0.05) * 2.2 {
+            if d.f() < (bando - 0.10) * 2.0 {
                 trevo(&mut m, v, d);
             }
             m.cheio()
         });
     }
-    for k in 0..8 {
+    for (n, raio, nivel) in [(8, 58.0, 1.0), (9, 55.0, 0.80), (9, 55.0, 0.60), (10, 50.0, 0.40), (10, 50.0, 0.22)] {
         if m.cheio() {
             return m.a;
         }
-        let (n, nivel) = (26 + k % 3, 1.0 - k as f32 * 0.11);
-        empilhadas(uv, [n, n], [1, 1], 18.0, 203 + k as u32, |v, d| {
-            // Lâmina curva: nasce escura e larga, termina clara e fina. Os tufos penteiam mais ou menos juntos.
-            let raiz = uv - v / LADO;
-            let pente = vec2(seno(raiz.x * 2.0 + 0.2) + seno(raiz.y * 3.0), seno(raiz.y * 2.0 - raiz.x) + seno(raiz.x * 3.0 + 0.6));
-            let e = (rumo(d) + pente * 0.45).normalize_or(Vec2::X);
-            let c = d.entre(10.0, 17.0);
-            let q = eixos(e, v);
-            let t = q.x / c * 0.5 + 0.5;
-            if (0.0..1.0).contains(&t) {
-                let y = q.y + d.mm(11.0) * (t * t - 0.3);
-                let l = d.entre(1.7, 3.6) * (1.0 - t).sqrt() * (0.6 + t).min(1.0);
-                let base = *d.escolhe(&[vec3(1.0, 1.0, 0.94), vec3(1.14, 1.04, 0.84), vec3(0.80, 0.93, 1.10), vec3(1.0, 1.04, 1.0), vec3(0.88, 0.97, 0.94), vec3(1.28, 1.12, 1.12)]);
-                let cor = base * (0.66 + 0.40 * t + if y > 0.0 { 0.06 } else { -0.05 }) * (0.30 + 0.70 * nivel);
-                m.por(y.abs() - l, 4.0, 0.30, Amostra::nova(cor, 0.12 + nivel * 0.40 + t * 0.12 - 0.05 * (y / l).abs().min(1.0), 0.86));
-            }
+        empilhadas(uv, [n, n], [1, 1], raio, 203 + (nivel * 50.0) as u32, |v, d| {
+            mecha(&mut m, uv - v / LADO, v, d, raio, nivel);
             m.cheio()
         });
     }
-    // No fundo, a palha fechada do gramado, quase no escuro.
+    // No fundo, musgo e palha fechada, quase no escuro.
     let palha = emaranhado(uv, 240);
-    m.fundo(Amostra::nova(vec3(0.38, 0.38, 0.33) * (0.35 + palha), 0.04 + palha * 0.16, 0.95))
+    m.fundo(Amostra::nova(vec3(0.24, 0.26, 0.24) * (0.35 + palha), 0.04 + palha * 0.12, 0.95))
 }
 
 fn lodo(uv: Vec2) -> Amostra {

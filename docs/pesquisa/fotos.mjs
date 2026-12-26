@@ -41,10 +41,10 @@ const RECEITAS = {
   hora_noite: canto(22),
   // parede da preguiça
   sono_rede: '912 600 --dia 3 --hora 10 --acha soneca_rede --dist 3 --sobe -0.25 --giro 50 --tomba 14 --segundos 4',
-  sono_barril: '780 600 --dia 3 --hora 10 --acha deitado --dist 3.4 --tomba -4 --giro -62 --segundos 3',
+  sono_barril: '780 600 --semente 4 --dia 3 --hora 10 --acha deitado --dist 3.4 --tomba -4 --giro -62 --segundos 3',
   sono_chao: '920 600 --dia 3 --hora 12.4 --gnomo 104 --posa Cochilar --vira 60 --dist 3 --sobe -0.1 --giro 20 --segundos 6',
   sono_enxada: pose(720, 792, 7, 104, 'Cochilar', '--vira 30 --dist 3.2 --sobe -0.1 --giro 20 --segundos 6'),
-  sono_fingir: pose(936, 594, 12, 156, 'Fingir', '--vira 330 --dist 3.2 --sobe -0.1 --giro 10 --tomba -6 --segundos 2.2'),
+  sono_fingir: pose(936, 594, 12, 102, 'Fingir', '--vira 330 --dist 3.2 --sobe -0.1 --giro 10 --tomba -6 --segundos 2.2'),
   sono_birra: pose(760, 760, 9, 126, 'Empacar', '--vira 340 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
   // a vila de perto
   bota: '940 660 --dia 1 --hora 11 --x -6.4 --z -6.8 --dist 17 --sobe 2.5 --giro 22 --segundos 1',
@@ -78,9 +78,9 @@ const RECEITAS = {
   mania_fingido: pose(760, 760, 9, 102, 'Fingir', '--vira 60 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
   mania_fujao: '760 760 --dia 2 --hora 12.4 --gnomo 104 --posa Parado --vira 160 --dist 3.3 --sobe -0.1 --giro 10 --tomba -6 --segundos 3',
   mania_tagarela: pose(760, 760, 12, 145, 'Conversar', '--vira 30 --dist 3.4 --sobe -0.1 --giro 10 --tomba -6 --segundos 3'),
-  mania_caprichoso: pose(760, 760, 9, 117, 'Admirar', '--vira 30 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
+  mania_caprichoso: pose(760, 760, 9, 116, 'Admirar', '--vira 30 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
   mania_docontra: pose(760, 760, 9, 126, 'Parado', '--vira 40 --dist 3.3 --sobe -0.1 --giro 10 --tomba -6 --segundos 3'),
-  mania_medroso: '760 760 --dia 3 --hora 10 --acha barril --dist 3.8 --sobe 0.5 --tomba -4 --giro -60 --segundos 3',
+  mania_medroso: '760 760 --semente 15 --dia 3 --hora 10 --acha barril --dist 3.8 --sobe 0.5 --tomba -4 --giro -60 --segundos 3',
   // mesma câmera nos dois, para a diferença de tamanho aparecer
   vo_cumbuca: pose(648, 720, 2, 100, 'Conversar', '--vira 25 --dist 3 --giro 8 --tomba -16 --sobe -0.1 --segundos 1.2'),
   herdeiro: pose(648, 720, 9, 138, 'Conversar', '--vira 30 --dist 3 --giro 8 --tomba -16 --sobe -0.1 --segundos 1.2'),

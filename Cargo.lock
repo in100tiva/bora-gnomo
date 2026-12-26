@@ -184,7 +184,7 @@ dependencies = [
 
 [[package]]
 name = "casas"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",
@@ -426,7 +426,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "engenhocas"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",
@@ -526,7 +526,7 @@ checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
 
 [[package]]
 name = "forja"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "glam",
  "png",
@@ -559,7 +559,7 @@ dependencies = [
 
 [[package]]
 name = "gente"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",
@@ -568,7 +568,7 @@ dependencies = [
 
 [[package]]
 name = "gestos"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",
@@ -754,7 +754,7 @@ dependencies = [
 
 [[package]]
 name = "jogo"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "casas",
  "engenhocas",
@@ -792,7 +792,7 @@ dependencies = [
 
 [[package]]
 name = "letreiro"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "ttf-parser",
@@ -890,7 +890,7 @@ checksum = "fc04a4c58212d57930a24bf47d3fa87485264a3a054e9c10e042eb373573ad3c"
 
 [[package]]
 name = "mata"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",
@@ -925,7 +925,7 @@ dependencies = [
 
 [[package]]
 name = "motor"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "bytemuck",
  "forja",
@@ -1528,7 +1528,7 @@ dependencies = [
 
 [[package]]
 name = "postos"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",
@@ -1537,7 +1537,7 @@ dependencies = [
 
 [[package]]
 name = "praca"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",
@@ -1806,7 +1806,7 @@ checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
 
 [[package]]
 name = "simula"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",
@@ -1837,7 +1837,7 @@ dependencies = [
 
 [[package]]
 name = "som"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "cpal",
  "rayon",
@@ -1882,7 +1882,7 @@ dependencies = [
 
 [[package]]
 name = "tela"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "bytemuck",
  "fontdue",
@@ -2044,7 +2044,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vitrine"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "forja",
  "glam",

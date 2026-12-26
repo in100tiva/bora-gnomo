@@ -56,8 +56,8 @@ fn camada(ac: ptr<function, Soma>, i: i32, w: f32, tom: vec3f, p: vec2f, mip: f3
 @fragment fn fs(v: Sai) -> Ponto {
   let uv = v.p.xz / q.mapa.x + 0.5;
   let m = textureSampleLevel(tex_masc, smp_lim, uv, 0.0);
-  let grande = textureSampleLevel(tex_ruido, smp_rep, v.p.xz * 0.021, 0.0);
-  let media = textureSampleLevel(tex_ruido, smp_rep, v.p.zx * 0.11 + 0.31, 0.0).r;
+  let nuvem = nuvens(v.p.xz);
+  let media = nuvem.y;
   // Beira da água: o lodo aparece no barranco e dentro do leito.
   let molhado = saturate((0.02 - v.p.y) * 3.0 + (media - 0.5) * 0.8);
   var w = vec4f(m.r, m.b, m.g, 0.0);
@@ -68,7 +68,7 @@ fn camada(ac: ptr<function, Soma>, i: i32, w: f32, tom: vec3f, p: vec2f, mip: f3
   let pq = v.p.xz - nv.xz / max(ladeira, 1e-3) * v.p.y * smoothstep(0.2, 0.6, ladeira);
   let mip = log2(f32(textureDimensions(tex_cor).x)) + 0.5 * log2(max(length(dpdx(pq)) * length(dpdy(pq)), 1e-9)) - 0.25;
   // Dois recortes da mesma textura, trocados por uma nuvem, escondem a repetição.
-  let idx = grande.r * 6.0 + media;
+  let idx = nuvem.x * 6.0 + media;
   let ia = floor(idx);
   let mist = smoothstep(0.38, 0.62, fract(idx));
   let oa = sin(vec2f(3.1, 7.3) * ia) * 0.5;
@@ -78,11 +78,11 @@ fn camada(ac: ptr<function, Soma>, i: i32, w: f32, tom: vec3f, p: vec2f, mip: f3
   let o2 = select(ob, oa, mist > 0.5);
   let manda = max(mist, 1.0 - mist);
   // Cores de base de cada chão, com variação larga para não ficar chapado.
-  let quente = grande.r - 0.5;
+  let quente = nuvem.x - 0.5;
   var ac: Soma;
   camada(&ac, PRIMEIRO, w.x, vec3f(0.205, 0.128, 0.072) * (1.0 + quente * 0.5), pq, mip, o1, o2, manda);
   camada(&ac, PRIMEIRO + 1, w.y, vec3f(0.190, 0.088, 0.036) * (1.0 + quente * 0.6), pq, mip, o1, o2, manda);
-  camada(&ac, PRIMEIRO + 2, w.z, mix(vec3f(0.066, 0.092, 0.024), vec3f(0.118, 0.120, 0.030), saturate(0.5 + quente * 1.6 + (media - 0.5) * 0.6)), pq, mip, o1, o2, manda);
+  camada(&ac, PRIMEIRO + 2, w.z, tom_relva(nuvem), pq, mip, o1, o2, manda);
   camada(&ac, PRIMEIRO + 3, w.w, vec3f(0.120, 0.092, 0.060), pq, mip, o1, o2, manda);
   let c = ac.cor / ac.k;
   let r = ac.rel / ac.k;

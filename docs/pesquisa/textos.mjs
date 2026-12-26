@@ -40,7 +40,7 @@ export const APOSTA = {
     { id: 'trio-casa', foto: 'bota', alt: 'A Bota Velha na nossa vila, com telhado, porta e chaminé', titulo: 'Casa de coisa perdida', prova: "Burglin' Gnomes, em que objeto comum vira tesouro: 7.791 avaliações.", de: ['mercado.avisos.6', 'concorrentes.lacuna'], fonte: 3844970,
       licao: 'Bota vira casa, régua vira ponte, estojo vira cama.', provaLonga: 'É o jogo de gnomo com mais avaliações entre os 32 lidos.',
       levamos: 'Cada objeto só entra na função que o tamanho permite.', evitamos: 'A bagunça em grupo pela internet: aqui a vila é para jogar sozinho e com calma.' },
-    { id: 'trio-herdeiro', foto: 'herdeiro_perto', alt: 'Gnomo criança com um gorro grande demais', titulo: 'Herdeiro com mania', prova: 'Mewgenics, que cruza gerações de gatos: 1 milhão de cópias na primeira semana.', de: ['mercado.mecanicas.8', 'mecanicas.geracoes'],
+    { id: 'trio-herdeiro', foto: 'herdeiro_perto', alt: 'Gnoma criança com um gorro grande demais', titulo: 'Herdeiro com mania', prova: 'Mewgenics, que cruza gerações de gatos: 1 milhão de cópias na primeira semana.', de: ['mercado.mecanicas.8', 'mecanicas.geracoes'],
       licao: 'O velho dorme pela última vez, e o herdeiro chega com o gorro dele.', provaLonga: 'Medieval Dynasty, que também tem gerações, soma 53.479 avaliações. Contraexemplo: Generation Exile, com 56.',
       levamos: 'Metade das vezes o herdeiro puxa a mania do velho.', evitamos: 'Filho que não puxa nada dos pais, queixa feita ao Wildermyth.' },
   ],
@@ -292,11 +292,11 @@ export const ARTE = {
 
 // A parede da preguiça: poses do nosso jogo. O cartão de cada uma é o da mania ou do lugar que ela mostra.
 export const PREGUICA = [
-  { foto: 'sono_rede', alt: 'Gnoma de gorro azul dormindo numa rede feita de calça jeans', titulo: 'Rede de calça', t: 'Quem deita aqui só sai no colo.', vai: 'lugar-7' },
+  { foto: 'sono_rede', alt: 'Gnoma de gorro amarelo dormindo numa rede feita de calça jeans', titulo: 'Rede de calça', t: 'Quem deita aqui só sai no colo.', vai: 'lugar-7' },
   { foto: 'sono_barril', alt: 'Gnoma de gorro rosa deitada dentro de um barril, com as mãos atrás da cabeça', titulo: 'Achou um barril', t: 'Largou o posto e sumiu.', vai: 'lugar-8' },
   { foto: 'sono_chao', alt: 'Gnoma de gorro laranja dormindo sentada na grama', titulo: 'Cinco minutinhos', t: '“Dos compridos.”', vai: 'mania-0' },
   { foto: 'sono_enxada', alt: 'Gnoma dormindo em pé, apoiada na enxada', titulo: 'Dorme em pé', t: 'De longe, parece trabalho.', vai: 'mania-0' },
-  { foto: 'sono_fingir', alt: 'Gnomo de gorro vermelho com o martelo parado no ar e a outra mão na cintura', titulo: 'Martelo de enfeite', t: 'Não sai poeira nenhuma.', vai: 'mania-2' },
+  { foto: 'sono_fingir', alt: 'Gnoma de gorro vermelho com o martelo parado no ar e a outra mão na cintura', titulo: 'Martelo de enfeite', t: 'Não sai poeira nenhuma.', vai: 'mania-2' },
   { foto: 'sono_birra', alt: 'Gnoma de gorro rosa, de cara virada e braços cruzados', titulo: 'Fez birra', t: 'Três cutucões, 15 s parado.', vai: 'mania-1' },
 ];
 
@@ -308,7 +308,7 @@ export const JOGO = {
   // segundo de cada um dos seis passos, em mecanicas.primeiros_5_minutos; null é passo que ninguém cronometrou, e fica fora da mesa
   passos: [0, 8, 25, 105, null, 180],
   // o que a foto de cada mania mostra (fotos.mjs, na ordem do documento), para quem ouve a página
-  poses: ['dormindo sentado, de gorro caído no olho', 'de cara fechada, largo e quadrado', 'alto e fino, de costas, com o machado parado no ar', 'de costas, com a trouxa amarela', 'de braços para cima e boca aberta', 'de bigode comprido e gravata-borboleta', 'com uma bota azul e outra vermelha', 'encolhido dentro do barril, debaixo do gorro azul'],
+  poses: ['dormindo deitado na grama, de boca aberta', 'de cara fechada, largo e quadrado', 'alto e fino, de lado, com o martelo parado no ar', 'de costas, com a trouxa amarela', 'de braços para cima e boca aberta', 'de bigode comprido e gravata-borboleta', 'com uma bota azul e outra vermelha', 'encolhido dentro do barril, debaixo do gorro azul'],
   // lugares que já estão na vila ou que ninguém constrói, com o nome que têm no jogo
   naVila: [['Bota Velha', 'bota', 'A casa da família: dormem seis.'], ['Ponte de régua', 'ponte_regua', 'Trinta centímetros por cima do riacho.'], ['Rede de calça', 'sono_rede', 'Lugar bom de cochilo, e cochilo rende vaga-lume.'], ['Barril deitado', 'sono_barril', 'Esconderijo de quem largou o posto.'],
     ['Pedra das runas', 'pedra_runa', 'Dá fé, e fé compra runa.'], ['Moita', 'moita', 'Tem um túnel por dentro. Às vezes, tem gnomo.'], ['Cogumelo de luz', 'cogumelo_luz', 'Nasce onde um velho deu o último cochilo e acende sozinho.']],

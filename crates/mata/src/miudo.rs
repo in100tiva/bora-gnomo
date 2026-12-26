@@ -3,9 +3,12 @@
 use crate::folhas::*;
 use forja::prelude::*;
 
-/// Tons da relva da clareira: pé na sombra e ponta queimada de sol.
-const PE: Vec3 = cor::hex(0x29331A);
-const PONTA: Vec3 = cor::hex(0x6F7636);
+/// Tons da relva da clareira. O pé tem a cor do gramado na sombra: o tufo sai do chão em vez de pousar nele. A ponta
+/// pega sol. O motor ainda puxa tudo o que é verde para o tom de cada lugar.
+const PE: Vec3 = cor::hex(0x364822);
+const PONTA: Vec3 = cor::hex(0x6E8C3A);
+/// Lâmina que já secou: aparece uma aqui, outra ali.
+const PALHA: Vec3 = cor::hex(0x868C46);
 
 /// Normal puxada para cima: o tufo pega a mesma luz do chão e se mistura com ele.
 fn deitar_luz(m: Malha, quanto: f32) -> Malha {
@@ -41,10 +44,16 @@ fn lamina(alt: f32, vai: f32, larg: f32, pe: Vec3, ponta: Vec3) -> Malha {
     deitar_luz(Malha { v: v.to_vec(), i: vec![1, 0, 2, 1, 2, 3, 3, 2, 4] }.normais(180.0), 0.5)
 }
 
-/// Lâmina reta, um triângulo só: enche o meio do tufo.
-fn espeto(alt: f32, vai: f32, larg: f32, pe: Vec3, ponta: Vec3) -> Malha {
-    let v = [(Vec3::ZERO, 0.45, 0.0), (Vec3::ZERO, -0.45, 0.0), (vec3(vai, alt, 0.0), 0.0, 1.0)].map(|(p, l, t)| fio(p, l * larg, t, pe, ponta));
-    deitar_luz(Malha { v: v.to_vec(), i: vec![1, 0, 2] }.normais(180.0), 0.5)
+/// Lâmina em lança, 2 triângulos: nasce fina, engorda antes do meio e afina devagar até a ponta, em arco. A dobra do
+/// meio deixa um lado mais claro que o outro.
+fn lanca(alt: f32, vai: f32, larg: f32, pe: Vec3, ponta: Vec3) -> Malha {
+    let (meio, fim) = arco(alt, vai);
+    let v = [(Vec3::ZERO, 0.0, 0.0), (meio * 0.62, 0.5, 0.42), (meio * 0.62, -0.5, 0.42), (fim, 0.0, 1.0)].map(|(p, l, t)| fio(p, l * larg, t, pe, ponta));
+    deitar_luz(Malha { v: v.to_vec(), i: vec![2, 0, 1, 2, 1, 3] }.normais(180.0), 0.6).cada(|v| {
+        let lado = v.p.z / larg;
+        v.n = (v.n + Vec3::Z * lado * 0.7).normalize();
+        v.cor *= 1.0 + lado * 0.24;
+    })
 }
 
 /// Jeito de um tufo de capim.
@@ -53,6 +62,8 @@ struct Tufo {
     alt: (f32, f32),
     vai: (f32, f32),
     larg: f32,
+    /// Raio do pedaço de chão de onde as lâminas saem.
+    abre: f32,
     ponta: Vec3,
     /// O tufo inteiro pende para +X.
     pende: f32,
@@ -60,19 +71,19 @@ struct Tufo {
 }
 
 impl Tufo {
-    /// `retas` lâminas em pé no meio e `arcos` em volta, até a beira.
-    fn nascer(&self, retas: usize, arcos: usize) -> Malha {
+    /// `n` lâminas: em pé no meio, em arco na beira.
+    fn nascer(&self, n: usize) -> Malha {
         let mut d = Dado::novo(self.semente);
-        let n = retas + arcos;
         let m = juntar((0..n).map(|k| {
             let t = (k as f32 + 0.5) / n as f32;
-            let (alt, vai) = (mistura(self.alt.0, self.alt.1, t) * d.entre(0.80, 1.10), mistura(self.vai.0, self.vai.1, t) * d.entre(0.75, 1.2));
-            let ponta = cor::variar(self.ponta, &mut d, 0.12) * d.entre(0.75, 1.15);
-            let folha = if k < retas { espeto } else { lamina };
+            let (alt, vai) = (mistura(self.alt.0, self.alt.1, t) * d.entre(0.72, 1.12), mistura(self.vai.0, self.vai.1, t) * d.entre(0.7, 1.25));
+            let ponta = cor::variar(if d.chance(0.06) { PALHA } else { self.ponta }, &mut d, 0.12) * d.entre(0.78, 1.15);
             let torta = d.mm(0.9);
-            folha(alt, vai, self.larg * d.entre(0.8, 1.15), PE * d.entre(0.85, 1.15), ponta)
+            // Cada uma sai do seu canto e nem sempre para fora: assim os tufos se emendam, sem cara de pé plantado.
+            lanca(alt, vai, self.larg * d.entre(0.75, 1.2), PE * d.entre(0.85, 1.15), ponta)
                 .cada(|v| v.p.z += torta * v.p.x * v.p.x)
-                .mover(0.02 + 0.06 * t, 0.0, 0.0)
+                .girar_y(d.mm(55.0))
+                .mover(self.abre * t.sqrt(), 0.0, 0.0)
                 .girar_y(137.508 * k as f32 + d.mm(22.0))
         }));
         viva(m.cada(|v| v.p.x += self.pende * v.p.y * v.p.y), self.alt.0)
@@ -81,17 +92,17 @@ impl Tufo {
 
 /// Tufo cheio, de lâminas em arco.
 pub fn grama_a() -> Malha {
-    Tufo { alt: (0.55, 0.32), vai: (0.06, 0.44), larg: 0.050, ponta: PONTA, pende: 0.10, semente: 401 }.nascer(6, 8)
+    Tufo { alt: (0.52, 0.30), vai: (0.07, 0.38), larg: 0.050, abre: 0.15, ponta: PONTA, pende: 0.10, semente: 401 }.nascer(15)
 }
 
-/// Tufo baixo e aberto, mais verde.
+/// Tapete baixo e aberto, mais verde: fecha o vão entre os tufos.
 pub fn grama_b() -> Malha {
-    Tufo { alt: (0.34, 0.22), vai: (0.08, 0.34), larg: 0.052, ponta: cor::hex(0x5D6E33), pende: -0.10, semente: 402 }.nascer(3, 9)
+    Tufo { alt: (0.28, 0.17), vai: (0.08, 0.24), larg: 0.048, abre: 0.32, ponta: cor::hex(0x5F8236), pende: -0.10, semente: 402 }.nascer(15)
 }
 
 /// Tufo alto e ralo, pendendo para um lado, já amarelando.
 pub fn grama_c() -> Malha {
-    Tufo { alt: (0.56, 0.38), vai: (0.10, 0.44), larg: 0.042, ponta: cor::hex(0x7C7A3A), pende: 0.32, semente: 403 }.nascer(12, 6)
+    Tufo { alt: (0.60, 0.40), vai: (0.10, 0.40), larg: 0.040, abre: 0.12, ponta: cor::hex(0x82943F), pende: 0.32, semente: 403 }.nascer(14)
 }
 
 /// Capim alto de semente: hastes finas com espiga.
@@ -125,7 +136,7 @@ pub fn trevo() -> Malha {
         let t = (k as f32 + 0.3) / 10.0;
         let (a, r) = (k as f32 * 2.399_963 + d.mm(0.25), 0.21 * t.sqrt());
         let o = vec3(a.cos() * r, 0.17 * (1.0 - t * 0.55) + d.mm(0.015), a.sin() * r);
-        let c = cor::variar(cor::hex(0x4F6531), &mut d, 0.14) * mistura(1.12, 0.78, t);
+        let c = cor::variar(cor::hex(0x466B2E), &mut d, 0.14) * mistura(1.12, 0.78, t);
         let giro = d.f() * 120.0;
         let trio = juntar((0..3).map(|j| {
             let q = |x: f32, y: f32, z: f32, luz: f32| Vert { p: vec3(x, y, z), uv: vec2(0.2 + x * 4.0, 0.5 + z * 1.6), cor: c * luz, mat: Mat::Folha, ..Default::default() };

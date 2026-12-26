@@ -763,11 +763,12 @@ impl Jogador {
         let fica = avisou && !r.j.sair && !r.j.foto;
         r.confere(fica, "disco que volta e falha de novo avisa de novo, mesmo no modo foto");
         // A despedida esconde a tela. Quem manda sair no meio dela lê o aviso do mesmo jeito: a mão parada onde ele fica passa a ter algo embaixo.
+        // O primeiro da coluna começa entre 206 e 244, conforme o pedido da vila, e tem 45 ou mais de altura: em 248 sempre há um.
         volta(r)?;
         let inteira = r.mundo().clone();
         r.mundo().partida = Some(inteira.gnomos[0].id);
         (r.mundo().parte, r.mundo().hora) = (Parte::Tarde, 1e4);
-        r.j.e.px = vec2(r.j.tela.w - 200.0, 260.0) * r.j.tela.k;
+        r.j.e.px = vec2(r.j.tela.w - 200.0, 248.0) * r.j.tela.k;
         r.anda(1.0);
         let some = !r.j.tela.ocupada;
         std::fs::create_dir(&muro)?;

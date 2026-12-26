@@ -65,7 +65,7 @@ Linux, em `~/.local/share/bora-gnomo`. Desinstalar não apaga a partida.
 
 ## O que tem aqui
 
-- [docs/filme.mp4](docs/filme.mp4): 73 segundos do jogo, gravados pelo robô, com as músicas do jogo.
+- [docs/filme.mp4](docs/filme.mp4): 73 segundos da versão 1.0.0, gravados pelo robô, com as músicas do jogo.
 - [docs/pesquisa](docs/pesquisa): o quadro de pesquisa e conceito. Abra o `index.html` no navegador.
 - [docs/01-analise-do-video.md](docs/01-analise-do-video.md): como o jogo do vídeo foi feito.
 - [docs/02-guia-da-forja.md](docs/02-guia-da-forja.md): como se esculpe uma peça por código.

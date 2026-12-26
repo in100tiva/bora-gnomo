@@ -244,6 +244,18 @@ fn altura(xz: vec2f) -> f32 {
   return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
+// As duas nuvens que mudam o chão de um lugar para outro: uma larga e uma média.
+fn nuvens(xz: vec2f) -> vec2f {
+  return vec2f(textureSampleLevel(tex_ruido, smp_rep, xz * 0.021, 0.0).r, textureSampleLevel(tex_ruido, smp_rep, xz.yx * 0.11 + 0.31, 0.0).r);
+}
+// Verde da relva em cada lugar: fundo onde é úmido, vivo no meio, dourado onde o sol bate o dia todo. O chão e o mato
+// fazem a mesma conta, e por isso a touceira tem a cor do gramado de onde ela sai.
+const RELVA = vec3f(0.056, 0.106, 0.023);
+fn tom_relva(nuvem: vec2f) -> vec3f {
+  let t = saturate(0.5 + (nuvem.x - 0.5) * 1.7 + (nuvem.y - 0.5) * 0.6);
+  return mix(mix(vec3f(0.031, 0.070, 0.021), RELVA, smoothstep(0.0, 0.5, t)), vec3f(0.092, 0.133, 0.028), smoothstep(0.5, 1.0, t));
+}
+
 // Onde o pixel cai na tela, em UV, descontado o tremor deste quadro.
 fn uv_firme(px: vec2f) -> vec2f { return (px - q.tremor.xy) * q.tela.zw; }
 // Normal dobrada num quadrado: dois números em vez de três.

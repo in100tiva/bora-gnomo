@@ -159,6 +159,11 @@ fn carimbar(m: &mut [[u8; 4]], peca: &Peca, p: Vec2, giro: f32, escala: f32, for
         m[k][3] = (m[k][3] as f32 * a).max(PENUMBRA) as u8;
     });
 }
+/// O pé da touceira escurece o chão em volta: sem isso o tufo parece pousado na relva, e não nascido nela.
+fn assentar(m: &mut [[u8; 4]], p: &Planta) {
+    let (o, r) = (vec2(p.p.x, p.p.z), 0.36 * p.escala);
+    cada_ponto(o, r, |k, q| m[k][3] = (m[k][3] as f32 * (1.0 - 0.32 * degrau(r, 0.0, q.distance(o)))).max(PENUMBRA) as u8);
+}
 /// Passa por todos os pontos da máscara a até `r` de `c`: índice e lugar no mundo.
 fn cada_ponto(c: Vec2, r: f32, mut f: impl FnMut(usize, Vec2)) {
     let i = |v: f32| (((v / LADO + 0.5) * M as f32) as i32).clamp(0, M as i32 - 1);
@@ -230,13 +235,13 @@ impl Cenario {
             }
             c.velas.extend(peca.luzes.iter().map(|l| (*l, mat)));
         }
-        c.semear(m, a, &cheio);
+        c.semear(m, a, &cheio, &mut base);
         c.mascara = base.clone();
         c.base = base;
         c
     }
 
-    fn semear(&mut self, m: &Mapa, a: &Acervo, cheio: &Circulos) {
+    fn semear(&mut self, m: &Mapa, a: &Acervo, cheio: &Circulos, base: &mut [[u8; 4]]) {
         let mut tipos = vec![];
         let area = TAU * 0.5 * MATO * MATO;
         for (tipo, &(nome, _, dens)) in mata::MIUDO.iter().enumerate() {
@@ -262,11 +267,13 @@ impl Cenario {
                     }
                     // Perto da trilha o mato é pisado e fica baixo.
                     let pisado = if quente { 0.55 + 0.45 * degrau(0.45, 1.0, solo[1].max(solo[2])) } else { 1.0 };
-                    let seco = fbm2(p / LADO + 0.5, 9, 2, 0x77) * 0.5 + 0.35;
-                    let tom = if quente { Vec3::ONE.lerp(vec3(1.32, 1.10, 0.55), seco.clamp(0.0, 0.7)) } else { Vec3::ONE };
-                    Some(Planta { tipo: tipos.len() as u16 - 1, p: vec3(p.x, m.altura(p) - 0.01, p.y), escala: d.entre(0.75, 1.22) * pisado, cor: cor::variar(tom, &mut d, 0.14), giro: d.f() * TAU })
+                    // Aqui só o que muda de um pé para o outro: o tom do lugar vem do desenho, junto com o do chão.
+                    Some(Planta { tipo: tipos.len() as u16 - 1, p: vec3(p.x, m.altura(p) - 0.01, p.y), escala: d.entre(0.75, 1.22) * pisado, cor: cor::variar(Vec3::ONE, &mut d, 0.14), giro: d.f() * TAU })
                 })
                 .collect();
+            if quente {
+                novas.iter().for_each(|p| assentar(base, p));
+            }
             self.semeadas.extend(novas);
         }
         self.tipos = tipos;
@@ -574,6 +581,25 @@ mod testes {
                 assert!(!na_tela || f.vista(&c, aspecto).1, "a {:.1} do meio, numa tela {aspecto:.2}", p.distance(c.alvo));
             }
         }
+    }
+
+    #[test]
+    fn pe_do_tufo_escurece_o_chao_sem_virar_buraco() {
+        let mut m = vec![[9, 200, 30, 255]; (M * M) as usize];
+        let p = Planta { tipo: 0, p: vec3(3.0, 0.4, -5.0), escala: 1.0, cor: Vec3::ONE, giro: 0.0 };
+        assentar(&mut m, &p);
+        let mut perto = 255;
+        cada_ponto(vec2(3.0, -5.0), 2.0, |k, q| {
+            assert_eq!(m[k][..3], [9, 200, 30], "só a sombra muda");
+            match q.distance(vec2(3.0, -5.0)) {
+                d if d < 0.1 => perto = perto.min(m[k][3]),
+                d if d > 0.4 => assert_eq!(m[k][3], 255, "escureceu a {d:.2} do pé"),
+                _ => {}
+            }
+        });
+        assert!((170..200).contains(&perto), "no pé: {perto}");
+        (0..40).for_each(|_| assentar(&mut m, &p));
+        assert!(m.iter().all(|c| c[3] as f32 >= PENUMBRA), "tufo sobre tufo abriu um buraco preto");
     }
 
     #[test]
