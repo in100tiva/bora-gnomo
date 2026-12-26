@@ -176,7 +176,7 @@ fn foto(a: &Args) -> Result<(), String> {
         }
         let id = mundo.construir(Tipo::Lampiao, p, a.num("--vira", 0.0))?;
         mundo.lugares.iter_mut().filter(|l| l.id == id).for_each(|l| {
-            (l.tipo, l.obra, l.aceso, l.nivel, l.dano) = (t, 1.0, true, n(1, 1).max(1) - 1, a.num("--dano", 0.0));
+            (l.tipo, l.obra, l.aceso, l.nivel, l.dano, l.remendo) = (t, 1.0, true, n(1, 1).max(1) - 1, a.num("--dano", 0.0), a.tem("--remendo"));
             l.cara.cores = [n(2, 0), n(3, n(2, 0)), n(4, n(2, 0))];
             l.cara.adornos = if a.tem("--enfeita") { u8::MAX } else { 0 };
         });
@@ -278,6 +278,8 @@ fn foto(a: &Args) -> Result<(), String> {
         let (t, p) = (obra(nome)?, vec2(a.num("--x", 0.0), a.num("--z", 9.6)));
         mao.previa = Some(Previa { o: Objeto::Obra(t), p, giro: a.num("--vira", 0.0), cabe: vila.mundo.cabe(t, p) });
     }
+    // O próximo nível do que se pôs por último, como a ficha mostra: `--sonho`.
+    vila.cenario.sonho = vila.mundo.lugares.last().filter(|_| a.tem("--sonho")).map(|l| l.id);
     // Uns segundos de verdade para mola, fumaça e poeira assentarem.
     let n = (a.num("--segundos", 2.5) / DT) as u32;
     let t = Instant::now();
@@ -1044,6 +1046,16 @@ impl Jogador {
             // Na despedida a câmera anda sozinha, e devagar.
             r.anda(if nome == "dia8_despedida" { 6.0 } else { 2.0 });
             r.foto(nome);
+        }
+        // A folha das figuras da 1.2 só guardava seis rostos.
+        if ate >= 12 {
+            let fotos: Vec<bool> = r.vila().mundo.gnomos.iter().map(|g| r.j.tela.tem_figura(&format!("gnomo_{}", g.id))).collect();
+            r.confere(fotos.len() > 6 && !fotos.contains(&false), "todo morador tem foto, até quem chegou por último");
+            r.j.painel.livro(Folha::Moradores);
+            r.anda(0.9);
+            r.foto("dia12_moradores");
+            r.j.painel.voltar();
+            r.anda(0.5);
         }
         Ok(())
     }

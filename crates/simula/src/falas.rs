@@ -208,7 +208,7 @@ fn da_vez(v: Vez) -> (Lista, Humor) {
         Vez::Gasolina => (&["Comum ou aditivada?", "Completa o tanque dele!", "Banho de gasolina, por conta da casa!", "Ninguém risca fósforo, hein?"], Humor::Feliz),
         Vez::Solto => (&["Volta sempre, freguês!", "Vai secar lá no varal!", "Conta pro bando como foi!", "Tá limpinho. Pode ir."], Humor::Feliz),
         Vez::Chuva => (&["Choveu. Que pena. Vou deitar.", "Meu gorro encolhe na chuva!", "Trabalho molhado não conta."], Humor::Feliz),
-        Vez::Neve => (&["Quem derrubou o céu?", "Varro hoje, amanhã tem de novo.", "Se eu parar, viro boneco."], Humor::Bravo),
+        Vez::Neve => (&["Quem derrubou o céu? Derruba mais!", "Guardei uma bola no gorro. É surpresa.", "Varro hoje, amanhã tem de novo."], Humor::Feliz),
         Vez::Inseto => (&["Bicho! Bicho de seis patas!", "Dedo, tem visita sem convite!", "Eles trouxeram a família!"], Humor::Assustado),
         Vez::Mata => (&["Se eu não voltar, a rede é minha.", "Vou. Mas vou cheirando tudo.", "Fico com o que cair no bolso."], Humor::Neutro),
         Vez::Cesta => (&["Olha o que eu achei! Provei um.", "Tá fresco. Mordi só pra conferir.", "Trouxe dois. Eram três."], Humor::Feliz),

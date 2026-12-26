@@ -745,6 +745,7 @@ impl Motor {
         let matos_s = lista(mato_s, &|k| (k, 2), &mut cont.triangulos_sombra);
 
         // ---------- marcas e partículas ----------
+        let vem = c.camera.olho - c.camera.alvo;
         let marcas: Vec<[Vec4; 3]> = c
             .marcas
             .iter()
@@ -754,8 +755,10 @@ impl Motor {
                     Marca::Alcance { p, raio, cor } => (p, raio, cor, 1.0, 0.0),
                     Marca::Sombra { p, raio, cor } => (p, raio, cor, 2.0, 0.0),
                     Marca::Onda { p, raio, f, cor } => (p, raio, cor, 3.0, f),
+                    Marca::Ponto { p, raio, mais, cor } => (p, raio, cor, 4.0, f32::from(u8::from(mais))),
                 };
-                [Vec4::new(p.x, p.y, raio, 0.0), cor, Vec4::new(tipo, par, c.t, 0.0)]
+                let giro = if matches!(m, Marca::Ponto { .. }) { vem.x.atan2(vem.z) } else { 0.0 };
+                [Vec4::new(p.x, p.y, raio, giro), cor, Vec4::new(tipo, par, c.t, 0.0)]
             })
             .collect();
         let mut parts: Vec<&Particula> = c.particulas.iter().filter(|p| campo.ve(p.p, p.tam * 1.5)).collect();

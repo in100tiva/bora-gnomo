@@ -179,7 +179,10 @@ impl Tipo {
             (Tipo::CasaCogumelo, 2) => (5, [14, 24, 11, 0, 0], 36.0),
             (Tipo::Bota, 1) => (3, [14, 14, 10, 0, 0], 36.0),
             (Tipo::Bota, 2) => (5, [24, 26, 20, 0, 0], 50.0),
-            (Tipo::Predio, 1..=3) => (4, [8, 10, 6, 0, 0], 24.0),
+            // Cada andar tem de subir mais alto que o de baixo.
+            (Tipo::Predio, 1) => (4, [8, 12, 7, 0, 0], 24.0),
+            (Tipo::Predio, 2) => (4, [9, 15, 9, 0, 0], 26.0),
+            (Tipo::Predio, 3) => (4, [10, 19, 11, 0, 0], 28.0),
             _ => return None,
         };
         Some(Nivel { dia, custo, obra })
@@ -267,8 +270,12 @@ pub const ENFEITES: [Ficha; 11] = [
     ficha(Tipo::Bandeirinhas, 3, [2, 0, 2, 0, 0], 0.0, 8, "Todo dia vira festa. Ninguém sabe de quem."),
     ficha(Tipo::Catavento, 3, [2, 0, 2, 0, 0], 0.0, 6, "Gira e mostra para onde o vento vai."),
     ficha(Tipo::Espantalho, 4, [6, 0, 4, 0, 0], 0.0, 4, "Inseto não chega a seis passos dele."),
-    ficha(Tipo::Boneco, 0, [1, 0, 1, 0, 0], 0.0, 3, "Só na neve. Some quando o sol volta."),
+    ficha(Tipo::Boneco, 0, [0; 5], 0.0, 3, "Derrete quando o sol volta, e deixa o nariz: pimenta."),
 ];
+
+/// O que um lugar mordido deixa de render, e quanto leva para remendar.
+pub const MORDIDO: f32 = 0.15;
+const REMENDA: f32 = 8.0;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
 pub struct Posto {
@@ -309,6 +316,9 @@ pub struct Lugar {
     /// O conserto é sem material: vai no barbante e demora o dobro.
     #[serde(default)]
     pub improviso: bool,
+    /// Um pano tapa a mordida de hoje. Fica à vista até o sol nascer.
+    #[serde(default)]
+    pub remendo: bool,
     /// Neve juntada em cima, 0 a 1: atrapalha quem trabalha aqui.
     #[serde(default)]
     pub neve: f32,
@@ -325,7 +335,7 @@ pub struct Lugar {
 
 impl Lugar {
     pub fn novo(id: u32, tipo: Tipo, p: Vec2, giro: f32) -> Self {
-        Lugar { id, tipo, p, giro, obra: 1.0, aceso: false, conta: 0.0, monte: 0.0, de: String::new(), feitio: 0, nivel: 0, reforma: None, dano: 0.0, conserto: None, improviso: false, neve: 0.0, cara: Cara::default(), bonus: 0.0, coberto: false }
+        Lugar { id, tipo, p, giro, obra: 1.0, aceso: false, conta: 0.0, monte: 0.0, de: String::new(), feitio: 0, nivel: 0, reforma: None, dano: 0.0, conserto: None, improviso: false, remendo: false, neve: 0.0, cara: Cara::default(), bonus: 0.0, coberto: false }
     }
     /// De pé e funcionando.
     pub fn pronto(&self) -> bool {
@@ -333,6 +343,18 @@ impl Lugar {
     }
     pub fn quebrado(&self) -> bool {
         self.dano >= 1.0
+    }
+    /// Mordido, mas de pé: rende menos até alguém passar com a agulha.
+    pub fn mordido(&self) -> bool {
+        self.dano > 0.0 && !self.quebrado()
+    }
+    /// Quanto uma mordida deixa render.
+    pub fn firmeza(&self) -> f32 {
+        if self.mordido() { 1.0 - MORDIDO } else { 1.0 }
+    }
+    /// Predinho com mais que o térreo, contando o andar que ainda está subindo.
+    pub fn tem_andar_em_cima(&self) -> bool {
+        self.tipo == Tipo::Predio && (self.nivel > 0 || self.reforma.is_some())
     }
     /// Tem serviço de martelo aqui, e quanto dele já foi: obra nova, conserto ou melhoria.
     pub fn em_obra(&self) -> Option<f32> {
@@ -343,6 +365,8 @@ impl Lugar {
         let base = self.tipo.ficha().map_or(30.0, |f| f.obra.max(6.0));
         if self.obra < 1.0 {
             base
+        } else if self.conserto.is_some() && self.mordido() {
+            REMENDA
         } else if self.conserto.is_some() {
             base * if self.improviso { 0.9 } else { 0.45 }
         } else {
@@ -452,7 +476,7 @@ mod testes {
                 l.nivel = n;
                 let agora = (l.camas(), l.rende().map_or(9e9, |r| r.tempo), q.custo.iter().sum::<u32>());
                 assert!(agora.0 > antes.0 || agora.1 < antes.1, "{t:?} nível {n} não muda nada");
-                assert!(agora.2 > antes.2 || t == Tipo::Predio && agora.2 >= antes.2, "{t:?} nível {n} ficou de graça");
+                assert!(agora.2 > antes.2, "{t:?} nível {n} ficou de graça");
                 antes = agora;
             }
             assert_eq!(t.ficha().is_some_and(|f| f.obra == 0.0), t.enfeite(), "{t:?}: só enfeite fica pronto na hora");
@@ -467,6 +491,9 @@ mod testes {
         (casa.nivel, predio.nivel) = (2, 3);
         let por_chao = |l: &Lugar| l.camas() as f32 / l.tipo.raio().powi(2);
         assert!(por_chao(&predio) > por_chao(&casa) * 3.0);
+        // E a cama nele sai mais barata, mesmo com cada andar subindo de preço.
+        let por_cama = |l: &Lugar| (0..=l.nivel).map(|n| if n == 0 { l.tipo.ficha().map_or(0, |f| f.custo.iter().sum::<u32>()) } else { l.tipo.nivel(n).map_or(0, |q| q.custo.iter().sum()) }).sum::<u32>() as f32 / l.camas() as f32;
+        assert!(por_cama(&predio) < por_cama(&casa) * 0.7, "{} no predinho, {} na casa", por_cama(&predio), por_cama(&casa));
     }
 
     #[test]

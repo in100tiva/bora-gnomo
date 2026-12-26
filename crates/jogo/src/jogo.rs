@@ -4,7 +4,7 @@ use crate::atores;
 use crate::camera::{INICIO, Olhar, Orbita, lado_livre};
 use crate::figuras::{self, Carinhas, Fixa};
 use crate::guarda;
-use crate::mao::{self, Entrada, Feito, Mao};
+use crate::mao::{self, Entrada, Feito, Mao, Objeto, Previa};
 use crate::sons::Sons;
 use crate::titulo;
 use crate::vila::Vila;
@@ -68,6 +68,8 @@ pub struct Jogo {
     pub resumo: Option<Resumo>,
     seguindo: bool,
     pulando: bool,
+    /// O jogador parou o tempo para arrumar a vila. Vale enquanto houver o que arrumar na mão.
+    pub quieto: bool,
     pub foto: bool,
     confirma: bool,
     anda_menu: Vec2,
@@ -140,6 +142,7 @@ impl Jogo {
             resumo: if grava { guarda::resumo() } else { None },
             seguindo: false,
             pulando: false,
+            quieto: false,
             foto: false,
             confirma: false,
             anda_menu: Vec2::ZERO,
@@ -198,9 +201,18 @@ impl Jogo {
                 self.painel.rolo();
             }
             KeyL => self.painel.livro(Folha::Moradores),
+            // Com obra, ferramenta ou tinta na mão o espaço para só o tempo: arruma-se sem pressa e sem menu na frente.
+            Space if self.arrumando() && !self.painel.parado() => {
+                self.quieto = !self.quieto;
+                self.sons.solto(if self.quieto { Efeito::AbrirPainel } else { Efeito::FecharPainel }, 0.5);
+            }
             Space => self.painel.pausa(),
             KeyN => self.pular_noite(),
             _ if self.painel.parado() => {}
+            KeyZ | KeyY => {
+                let shift = self.teclas.contains(&ShiftLeft) || self.teclas.contains(&ShiftRight);
+                self.pedir(if k == KeyY || shift { Pedido::Refazer } else { Pedido::Desfazer });
+            }
             KeyT => self.arrumar(if self.mao.arruma.is_none() { Some(Ferramenta::Mover) } else { None }),
             KeyP => self.abrir_panela(),
             Digit1 | Digit2 | Digit3 | Digit4 | Digit5 | Digit6 if self.mao.arruma.is_some() => {
@@ -209,6 +221,11 @@ impl Jogo {
             }
             _ => {}
         }
+    }
+
+    /// Há obra, ferramenta ou tinta na mão?
+    fn arrumando(&self) -> bool {
+        self.mao.previa.is_some() || self.mao.arruma.is_some() || self.painel.enfeitando()
     }
 
     /// Começa a arrumar a vila com a ferramenta `f`, troca de ferramenta ou termina.
@@ -360,8 +377,11 @@ impl Jogo {
                 }
             }
             Pedido::Desmontar(id) => {
-                if self.vila.as_mut().is_some_and(|v| v.mundo.desmontar(id)) {
-                    self.mao.escolhido = None;
+                if let Some(v) = self.vila.as_mut()
+                    && v.mundo.desmontar(id)
+                {
+                    // Do predinho saiu só um andar: a ficha fica para quem quiser tirar o próximo.
+                    self.mao.escolhido = self.mao.escolhido.filter(|_| v.mundo.lugar(id).is_some());
                     self.sons.solto(Efeito::Largar, 0.7);
                 }
             }
@@ -373,7 +393,10 @@ impl Jogo {
                 }
             }
             Pedido::Tirar => self.e.tira = true,
-            Pedido::Melhorar(_) | Pedido::Consertar(_) | Pedido::Pintar(..) | Pedido::Adornar(..) | Pedido::Buscar(_) | Pedido::PorNaPanela(_) | Pedido::TirarDaPanela(_) | Pedido::Mexer => {
+            // O que está na mão ainda não saiu do lugar: desfazer é só largar. Refazer também, porque muda a lista do que
+            // a mata pôs na vila, e na mão ficaria outra coisa.
+            Pedido::Desfazer | Pedido::Refazer if matches!(self.mao.previa, Some(Previa { o: Objeto::Muda(_), .. })) => self.mao.previa = None,
+            Pedido::Melhorar(_) | Pedido::Consertar(_) | Pedido::Pintar(..) | Pedido::Adornar(..) | Pedido::Vestir(..) | Pedido::Desfazer | Pedido::Refazer | Pedido::Adiar | Pedido::Buscar(_) | Pedido::PorNaPanela(_) | Pedido::TirarDaPanela(_) | Pedido::Receita(_) | Pedido::Mexer => {
                 let Some(v) = &mut self.vila else { return };
                 let m = &mut v.mundo;
                 // Quando falta material a simulação mesma avisa; o que não dá agora ela só diz aqui.
@@ -382,6 +405,11 @@ impl Jogo {
                     Pedido::Adornar(id, q) => m.adornar(id, q).err(),
                     Pedido::Buscar(k) => m.mandar_buscar(k).err(),
                     Pedido::Mexer => m.mexer().err(),
+                    Pedido::Receita(k) => m.por_a_receita(k).err(),
+                    Pedido::Vestir(id, cara) => m.vestir(id, cara).err(),
+                    Pedido::Desfazer => m.desfazer().err(),
+                    Pedido::Refazer => m.refazer().err(),
+                    Pedido::Adiar => { m.adiar_desejo(); None }
                     Pedido::Consertar(id) => { m.consertar(id); None }
                     Pedido::Pintar(id, q, tinta) => { m.pintar(id, q, tinta); None }
                     Pedido::PorNaPanela(q) => { m.por_na_panela(q); None }
@@ -389,11 +417,20 @@ impl Jogo {
                     _ => None,
                 });
                 if let Some(e) = nao.filter(|_| m.eventos.len() == antes) {
-                    m.eventos.push(Evento::Recusou(format!("{e}.")));
+                    m.eventos.push(Evento::Recusou(format!("{}.", e.trim_end_matches('.'))));
                 }
                 if !m.eventos[antes..].iter().any(|e| matches!(e, Evento::Recusou(_))) {
+                    let fogo = m.lugares.iter().find(|l| l.tipo == Tipo::Fogueira).map(|l| Alvo::Lugar(l.id));
                     let som = match p {
-                        Pedido::Pintar(..) => Efeito::Pincelada,
+                        Pedido::Pintar(..) | Pedido::Vestir(..) => Efeito::Pincelada,
+                        Pedido::Desfazer | Pedido::Refazer => Efeito::Passar,
+                        Pedido::Adiar => Efeito::VirarPagina,
+                        // Da receita para a panela, que já aparece cheia.
+                        Pedido::Receita(_) => {
+                            self.mao.arrumar(None);
+                            (self.seguindo, self.mao.escolhido) = (false, fogo);
+                            Efeito::Soltar
+                        }
                         Pedido::Adornar(..) => Efeito::Tilintar,
                         Pedido::Buscar(_) => Efeito::Assobio,
                         Pedido::PorNaPanela(_) | Pedido::TirarDaPanela(_) => Efeito::Soltar,
@@ -450,6 +487,7 @@ impl Jogo {
         e.anda = vec2(tem(KeyD) + tem(ArrowRight) - tem(KeyA) - tem(ArrowLeft), tem(KeyW) + tem(ArrowUp) - tem(KeyS) - tem(ArrowDown)).clamp_length_max(1.0);
         e.gira = tem(KeyE) - tem(KeyQ);
         e.varias = self.teclas.contains(&ShiftLeft) || self.teclas.contains(&ShiftRight);
+        e.troca = self.teclas.contains(&ControlLeft) || self.teclas.contains(&ControlRight);
         e.tela = vec2(w as f32, h as f32);
         // Fora da janela a mão não está em cima de nada. Com o botão apertado ela continua: é a régua sendo arrastada.
         let p = if self.dentro || e.esq.segura || e.esq.soltou { e.px } else { Vec2::splat(-1e4) };
@@ -495,7 +533,7 @@ impl Jogo {
                 match rx.try_recv() {
                     Ok((a, reserva)) => {
                         self.mt.malhas(reserva);
-                        self.fase = Fase::Retratando(figuras::fixas(&a).into_iter());
+                        self.fase = Fase::Retratando(figuras::fixas(a.pecas().map(|p| p.nome.as_str())).into_iter());
                         self.acervo = Some(a);
                         self.carregando(MODELOS);
                     }
@@ -580,7 +618,9 @@ impl Jogo {
     }
 
     fn jogar(&mut self, dt: f32, livre: bool, pedidos: &mut Vec<Pedido>) -> Option<Cena> {
+        self.quieto &= self.arrumando();
         let (a, v) = (self.acervo.as_ref()?, self.vila.as_mut()?);
+        v.mundo.bichos = self.op.dos_bichos();
         let teatro = v.teatro();
         if teatro.is_some() {
             // Na despedida a mão fica vazia.
@@ -589,7 +629,7 @@ impl Jogo {
         }
         // No modo foto, o painel que ficou aberto por baixo não prende a câmera.
         let painel = self.painel.parado() && !self.foto;
-        let parado = painel || self.foto;
+        let parado = painel || self.foto || self.quieto;
         let livre = livre && !painel && teatro.is_none();
 
         // Mão e câmera.
@@ -625,6 +665,7 @@ impl Jogo {
                     Feito::NaoCoube => self.sons.solto(Efeito::Erro, 0.6),
                     Feito::Vagalume => self.sons.em(Efeito::Tilintar, 0.8, self.mao.chao),
                     Feito::TocouPedra => self.painel.livro(Folha::Runas),
+                    Feito::Vestiu(id, cara) => pedidos.push(Pedido::Vestir(id, cara)),
                 }
             }
         }
@@ -687,7 +728,7 @@ impl Jogo {
         self.orb.passar(dt, &v.mundo.mapa, preso.or(aponta).map(|(p, quanto)| ((p - cam.olho).dot(frente), quanto)));
 
         let cam = self.orb.camera(if self.foto { 1.0 } else { self.op.desfoque }, v.t);
-        (v.cenario.inteiro, v.cenario.chega) = (self.foto, Some(self.orb.destino()));
+        (v.cenario.inteiro, v.cenario.chega, v.cenario.sonho) = (self.foto, Some(self.orb.destino()), self.painel.sonho());
         let c = v.cena(&mut self.mt, a, cam, self.orb.agora.giro, dt, self.op.passo_a_passo, &self.mao);
         self.carinhas.conferir(&mut self.mt, &mut self.tela, &v.mundo, &v.atores);
 
@@ -707,8 +748,9 @@ impl Jogo {
             escolhido: self.mao.escolhido,
             seguindo: self.seguindo,
             previa: self.mao.previa,
-            arruma: self.mao.arruma,
+            arruma: self.mao.ferramenta(e.troca),
             aponta: self.mao.aponta,
+            quieto: self.quieto,
             // A despedida esconde a tela, e com ela o aviso de que a vila não foi salva: quem mandou sair precisa ler antes de insistir.
             teatro: teatro.is_some() && !self.insistiu,
             foto: self.foto,

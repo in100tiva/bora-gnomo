@@ -7,7 +7,7 @@ use glam::{Quat, Vec2, Vec3, Vec3Swizzles, vec3};
 use motor::Camera;
 use painel::{Alvo, Ferramenta};
 pub use painel::{Objeto, Previa};
-use simula::{Coisa, Mundo, Pincel, Tipo, mao::PENDURA, mundo::MAO_GRANDE};
+use simula::{Cara, Coisa, Mundo, Pincel, Tipo, mao::PENDURA, mundo::MAO_GRANDE};
 
 #[derive(Clone, Copy, Default, Debug)]
 pub struct Botao {
@@ -31,6 +31,8 @@ pub struct Entrada {
     pub gira_ja: f32,
     /// Shift: põe várias obras iguais em seguida.
     pub varias: bool,
+    /// Ctrl: o pincel faz o contrário.
+    pub troca: bool,
     /// X: tira da vila o enfeite que está na mão.
     pub tira: bool,
     /// Modo foto: a mão só mexe na câmera.
@@ -77,8 +79,12 @@ pub struct Mao {
     recuo: f32,
     /// Do dedo ao meio do que se está mudando, e onde o botão desceu para pegar.
     pega: (Vec2, Vec2),
-    /// Por onde o pincel passou no quadro anterior.
+    /// Por onde o pincel passou por último. Solto, ele só esquece quando o mouse anda.
     risco: Option<Vec2>,
+    /// Como o jogador virou cada tipo de obra da última vez. A próxima nasce assim.
+    giros: Vec<(Tipo, f32)>,
+    /// Quantas flores já nasceram na mão: cada uma sai virada para um lado.
+    flores: u32,
 }
 
 /// O que a mão fez e o resto do jogo precisa saber.
@@ -95,6 +101,8 @@ pub enum Feito {
     Tirou,
     /// O pincel mexeu no chão neste quadro.
     Pincelou(Pincel),
+    /// Clicou nesta casa com a cara de outra na mão.
+    Vestiu(u32, Cara),
 }
 
 /// Distância entre um raio e um segmento, e a que distância da câmera isso acontece.
@@ -133,16 +141,16 @@ fn ate_encostar(o: Vec3, d: Vec3, corpo: f32, m: &Mundo, cenario: &Cenario) -> f
     m.lugares.iter().filter_map(encosta).fold(f32::MAX, f32::min)
 }
 
-/// A coisa que a ferramenta de mudar pegaria: a que o raio acerta mais em cheio.
-fn achar_coisa(o: Vec3, d: Vec3, m: &Mundo, cenario: &Cenario) -> Option<Coisa> {
+/// A coisa que a ferramenta de mudar pegaria: a que o raio acerta mais em cheio. `so_casa` = só as que se vestem.
+fn achar_coisa(o: Vec3, d: Vec3, m: &Mundo, cenario: &Cenario, so_casa: bool) -> Option<Coisa> {
     let nota = |c: Coisa, alto: f32| {
         let (p, _, raio) = m.onde_esta(c)?;
         let (base, r) = (vec3(p.x, m.mapa.altura(p), p.y), (raio * 0.8).clamp(0.4, 2.2));
         let (dist, t) = raio_ate(o, d, base + Vec3::Y * 0.1, base + Vec3::Y * (alto - r * 0.5).max(0.3));
         (dist < r && m.se_muda(c)).then_some((dist / r + t * 0.02, c))
     };
-    let lugares = m.lugares.iter().filter_map(|l| nota(Coisa::Lugar(l.id), cenario.tamanho(l.id)?.1.y));
-    let enfeites = (0..m.mapa.enfeites.len()).filter_map(|k| nota(Coisa::Enfeite(k), 0.8));
+    let lugares = m.lugares.iter().filter(|l| !so_casa || l.tipo.casa() && l.obra >= 1.0).filter_map(|l| nota(Coisa::Lugar(l.id), cenario.tamanho(l.id)?.1.y));
+    let enfeites = (0..m.mapa.enfeites.len()).filter(|_| !so_casa).filter_map(|k| nota(Coisa::Enfeite(k), 0.8));
     lugares.chain(enfeites).min_by(|a, b| a.0.total_cmp(&b.0)).map(|x| x.1)
 }
 
@@ -164,15 +172,35 @@ impl Mao {
             recuo: 0.0,
             pega: (Vec2::ZERO, Vec2::ZERO),
             risco: None,
+            giros: vec![],
+            flores: 0,
+        }
+    }
+    /// Para onde a próxima obra deste tipo nasce virada: como se virou a última. Planta não tem frente, e fileira de
+    /// flor toda igual parece carimbo.
+    fn nasce(&mut self, t: Tipo) -> f32 {
+        if matches!(t, Tipo::Flores | Tipo::Dedal) {
+            self.flores += 1;
+            return (self.flores as f32 * 137.5).rem_euclid(360.0);
+        }
+        self.giros.iter().find(|x| x.0 == t).map_or(0.0, |x| x.1)
+    }
+    /// A ferramenta em uso, contando com o Ctrl.
+    pub fn ferramenta(&self, troca: bool) -> Option<Ferramenta> {
+        match self.arruma {
+            Some(Ferramenta::Pincel(q)) if troca => Some(Ferramenta::Pincel(q.contrario())),
+            f => f,
         }
     }
     pub fn por_na_mao(&mut self, t: Option<Tipo>) {
         (self.arruma, self.aponta, self.pega) = (None, None, (Vec2::ZERO, self.px));
-        self.previa = t.map(|t| Previa { o: Objeto::Obra(t), p: self.chao.xz(), giro: 0.0, cabe: Ok(()) });
+        self.previa = t.map(|t| Previa { o: Objeto::Obra(t), p: self.chao.xz(), giro: self.nasce(t), cabe: Ok(()) });
     }
     /// Pega uma ferramenta de arrumar a vila, ou larga a que está na mão.
     pub fn arrumar(&mut self, f: Option<Ferramenta>) {
-        (self.arruma, self.previa, self.escolhido, self.aponta, self.risco) = (f, None, None, None, None);
+        // De um pincel para outro a mão não sai do lugar.
+        self.risco = self.risco.filter(|_| matches!(f, Some(Ferramenta::Pincel(_))));
+        (self.arruma, self.previa, self.escolhido, self.aponta) = (f, None, None, None);
     }
     /// Leva na mão uma coisa que já está na vila. `do_chao` = pega por onde a mão está, e não pelo meio dela.
     pub fn mudar(&mut self, c: Coisa, m: &Mundo, do_chao: bool) -> bool {
@@ -186,6 +214,11 @@ impl Mao {
     fn por(&mut self, e: &Entrada, livre: bool, chao: Vec2, m: &mut Mundo) -> Option<Feito> {
         let mut p = self.previa?;
         let muda = if let Objeto::Muda(k) = p.o { Some(k) } else { None };
+        if muda.is_some_and(|k| m.onde_esta(k).is_none()) {
+            // O boneco de neve derreteu na mão.
+            self.previa = None;
+            return None;
+        }
         let cerca = match p.o {
             Objeto::Obra(t) => t == Tipo::Cerca,
             Objeto::Muda(Coisa::Lugar(id)) => m.lugar(id).is_some_and(|l| l.tipo == Tipo::Cerca),
@@ -210,8 +243,8 @@ impl Mao {
             Objeto::Obra(t) => (m.construir(t, p.p, p.giro).is_ok(), (e.varias || cerca) && m.restam(t) > 0),
             Objeto::Muda(k) => (m.mudar_de_lugar(k, p.p, p.giro).is_ok(), false),
         };
-        if pos && !fica {
-            self.previa = None;
+        if pos {
+            self.previa = if let (true, Objeto::Obra(t)) = (fica, p.o) { Some(Previa { giro: self.nasce(t), ..p }) } else { None };
         }
         if pos { Some(Feito::Construiu) } else { p.cabe.is_err().then_some(Feito::NaoCoube) }
     }
@@ -254,14 +287,21 @@ impl Mao {
         for _ in 0..3 {
             c = no_plano(o, d, m.mapa.altura(c.xz()));
         }
-        (self.chao, self.na_vila) = (c, livre);
         let anda = e.px - self.px;
+        // Pincel parado fica onde está, até entre uma pincelada e outra. O morro que cresce debaixo dele, e a câmera que
+        // sobe junto, mudam o que o mouse vê, e não o que a mão quer. Com a câmera passeando ele vai junto com a mão.
+        let risco = self.risco.take();
+        let fica = risco.filter(|_| anda == Vec2::ZERO && e.roda == 0.0 && orb.parada());
+        if let Some(q) = fica {
+            c = vec3(q.x, m.mapa.altura(q), q.y);
+        }
+        (self.chao, self.na_vila) = (c, livre);
         self.px = e.px;
         self.cutucou += dt;
         let de_maos_livres = self.previa.is_none() && self.arruma.is_none();
         self.sobre = if livre && de_maos_livres { self.achar(o, d, m, atores, cenario) } else { None };
-        let procura = livre && self.previa.is_none() && self.arruma == Some(Ferramenta::Mover) && !matches!(self.aperto, Aperto::Arrasta(_));
-        self.aponta = if procura { achar_coisa(o, d, m, cenario) } else { None };
+        let procura = livre && self.previa.is_none() && matches!(self.arruma, Some(Ferramenta::Mover | Ferramenta::Vestir(_))) && !matches!(self.aperto, Aperto::Arrasta(_));
+        self.aponta = if procura { achar_coisa(o, d, m, cenario, self.arruma != Some(Ferramenta::Mover)) } else { None };
 
         if livre && e.roda != 0.0 {
             orb.zoom(e.roda, c.xz());
@@ -271,6 +311,10 @@ impl Mao {
         }
         if let Some(p) = &mut self.previa {
             p.giro += e.gira_ja * 15.0;
+            if let (Objeto::Obra(t), true) = (p.o, e.gira_ja != 0.0) {
+                self.giros.retain(|x| x.0 != t);
+                self.giros.push((t, p.giro));
+            }
         } else if e.gira != 0.0 {
             orb.girar(e.gira * 95.0 * dt, 0.0);
         }
@@ -294,6 +338,11 @@ impl Mao {
             }
         }
 
+        if let (true, Some(Ferramenta::Vestir(cara)), Some(Coisa::Lugar(id))) = (e.esq.apertou && livre, self.arruma, self.aponta) {
+            (self.aperto, self.cutucou) = (Aperto::Nada, 0.0);
+            feito.push(Feito::Vestiu(id, cara));
+            return feito;
+        }
         // Com uma coisa na mão, ou uma ferramenta, o clique é dela: ninguém é cutucado sem querer.
         if e.esq.apertou && livre && self.aponta.is_some_and(|k| self.mudar(k, m, true)) {
             (self.aperto, self.gesto) = (Aperto::Nada, Dedos::Pinca);
@@ -305,12 +354,17 @@ impl Mao {
             (self.aperto, self.gesto) = (Aperto::Nada, Dedos::Pinca);
             return feito;
         }
-        if let Some(Ferramenta::Pincel(q)) = self.arruma {
-            let (p, risca) = (c.xz(), livre && !e.so_olha && (e.esq.segura || e.esq.apertou));
-            if risca && m.riscar(q, self.risco.unwrap_or(p), p, dt) {
+        let (p, risca) = (c.xz(), livre && !e.so_olha && (e.esq.segura || e.esq.apertou));
+        let pincel = if let Some(Ferramenta::Pincel(q)) = self.ferramenta(e.troca) { Some(q) } else { None };
+        if !risca || pincel.is_none() {
+            // Do apertar ao soltar é uma pincelada só, e desfazer volta ela inteira.
+            m.levantar_pincel();
+        }
+        if let Some(q) = pincel {
+            if risca && m.riscar(q, risco.unwrap_or(p), p, dt) {
                 feito.push(Feito::Pincelou(q));
             }
-            self.risco = risca.then_some(p);
+            self.risco = (risca || fica.is_some()).then_some(p);
             (self.aperto, self.gesto) = (Aperto::Nada, if risca { Dedos::Punho } else { Dedos::Aponta });
             return feito;
         }
@@ -430,5 +484,34 @@ mod testes {
         assert_eq!((caixa(0.0), caixa(2.0)), (Some(9.0), None));
         let p = no_plano(vec3(0.0, 10.0, 0.0), vec3(0.0, -1.0, 1.0).normalize(), 2.0);
         assert!(p.distance(vec3(0.0, 2.0, 8.0)) < 1e-3);
+    }
+
+    #[test]
+    fn obra_nasce_virada_como_a_ultima_e_flor_cada_uma_de_um_jeito() {
+        let mut mao = Mao::nova();
+        let nasce = |mao: &mut Mao, t: Tipo| {
+            mao.por_na_mao(Some(t));
+            mao.previa.map_or(-1.0, |p| p.giro)
+        };
+        let flores: Vec<f32> = [Tipo::Flores, Tipo::Dedal, Tipo::Flores, Tipo::Flores, Tipo::Dedal, Tipo::Flores].map(|t| nasce(&mut mao, t)).into();
+        for (k, a) in flores.iter().enumerate() {
+            assert!(flores[..k].iter().all(|b| ((a - b + 180.0).rem_euclid(360.0) - 180.0).abs() > 20.0), "{flores:?}");
+        }
+        assert_eq!(nasce(&mut mao, Tipo::CasaCogumelo), 0.0);
+        mao.giros.push((Tipo::CasaCogumelo, 90.0));
+        assert_eq!((nasce(&mut mao, Tipo::CasaCogumelo), nasce(&mut mao, Tipo::Lenheiro)), (90.0, 0.0));
+    }
+
+    #[test]
+    fn o_que_sumiu_da_vila_some_da_mao() {
+        let mut m = Mundo::novo(3, simula::Moldes::de_teste());
+        let mut mao = Mao::nova();
+        let id = m.lugares.last().map_or(0, |l| l.id);
+        assert!(mao.mudar(Coisa::Lugar(id), &m, false));
+        mao.por(&Entrada::default(), true, Vec2::ZERO, &mut m);
+        assert!(mao.previa.is_some());
+        m.lugares.pop();
+        mao.por(&Entrada::default(), true, Vec2::ZERO, &mut m);
+        assert!(mao.previa.is_none());
     }
 }

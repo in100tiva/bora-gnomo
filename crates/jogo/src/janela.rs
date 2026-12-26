@@ -14,7 +14,7 @@ use winit::application::ApplicationHandler;
 use winit::dpi::{PhysicalPosition, PhysicalSize};
 use winit::event::{ElementState, MouseButton, MouseScrollDelta, TouchPhase, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
-use winit::keyboard::PhysicalKey;
+use winit::keyboard::{Key, KeyCode, PhysicalKey};
 use winit::window::{Fullscreen, Window, WindowId};
 
 /// A janela já na tela e o motor ainda se montando em outro fio. Na primeira vez são uns segundos, e janela que não
@@ -191,6 +191,14 @@ fn apertar(b: &mut Botao, s: ElementState) {
     let desce = s == ElementState::Pressed;
     (b.apertou, b.soltou, b.segura) = (b.apertou || desce, b.soltou || !desce, desce);
 }
+/// As teclas valem pelo lugar, menos o Z e o Y: no teclado alemão um está no lugar do outro, e quem desfaz procura a letra.
+fn escrita(k: KeyCode, letra: &Key) -> KeyCode {
+    match letra.to_text() {
+        Some("z" | "Z") if k == KeyCode::KeyY => KeyCode::KeyZ,
+        Some("y" | "Y") if k == KeyCode::KeyZ => KeyCode::KeyY,
+        _ => k,
+    }
+}
 /// De quem é o toque depois deste aviso. Dono é quem encosta: caneta que só paira também avisa, e vai embora sem se despedir.
 fn dono(antes: Option<u64>, fase: TouchPhase, id: u64) -> Option<u64> {
     match fase {
@@ -334,7 +342,7 @@ impl ApplicationHandler for App {
                     } else {
                         j.teclas.insert(k);
                         if !event.repeat {
-                            j.tecla(k);
+                            j.tecla(escrita(k, &event.logical_key));
                         }
                     }
                 }
@@ -444,6 +452,14 @@ mod testes {
             assert!(d.is_none_or(|x| x == id), "{fase:?} de {id} seria ignorado: o dono ainda é {d:?}");
             d = dono(d, fase, id);
             assert_eq!(d, fica);
+        }
+    }
+
+    #[test]
+    fn desfazer_vale_pela_letra_e_andar_pelo_lugar() {
+        use KeyCode::*;
+        for (lugar, letra, vale) in [(KeyY, "z", KeyZ), (KeyZ, "Y", KeyY), (KeyZ, "Z", KeyZ), (KeyY, "y", KeyY), (KeyW, "z", KeyW), (KeyZ, "w", KeyZ)] {
+            assert_eq!(escrita(lugar, &Key::Character(letra.into())), vale, "{lugar:?} com {letra} escrito");
         }
     }
 

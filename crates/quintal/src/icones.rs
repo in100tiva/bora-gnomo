@@ -100,10 +100,13 @@ pub fn ico_amora() -> Modelo {
     icone("ico_amora", m, [10.0, -8.0, 4.0])
 }
 
+/// Corpo de uma pimenta ao longo de `l`, do cabo para a ponta.
+pub(crate) fn pimenta(l: &[Vec3], r: f32, c: Vec3) -> Malha {
+    tubo(&curva(l, 14), |t| r * (1.0 - t).max(0.0).powf(0.62) * (0.80 + 0.6 * (t * 2.6).min(1.0)) + 0.008, 12, Ponta::Redonda).pintar(Mat::Louca, c)
+}
 pub fn ico_pimenta() -> Modelo {
-    let corpo = |l: &[Vec3], r: f32, c: Vec3| tubo(&curva(l, 14), |t| r * (1.0 - t).max(0.0).powf(0.62) * (0.80 + 0.6 * (t * 2.6).min(1.0)) + 0.008, 12, Ponta::Redonda).pintar(Mat::Louca, c);
-    let vermelha = corpo(&[vec3(-0.18, 0.25, 0.05), vec3(-0.17, -0.02, 0.07), vec3(-0.04, -0.27, 0.05), vec3(0.22, -0.40, 0.02)], 0.135, cor::hex(0xC92A1E));
-    let laranja = corpo(&[vec3(0.12, 0.28, -0.08), vec3(0.18, 0.06, -0.06), vec3(0.30, -0.12, -0.07), vec3(0.50, -0.19, -0.08)], 0.110, cor::hex(0xE07A22));
+    let vermelha = pimenta(&[vec3(-0.18, 0.25, 0.05), vec3(-0.17, -0.02, 0.07), vec3(-0.04, -0.27, 0.05), vec3(0.22, -0.40, 0.02)], 0.135, cor::hex(0xC92A1E));
+    let laranja = pimenta(&[vec3(0.12, 0.28, -0.08), vec3(0.18, 0.06, -0.06), vec3(0.30, -0.12, -0.07), vec3(0.50, -0.19, -0.08)], 0.110, cor::hex(0xE07A22));
     let chapeu = |x: f32, y: f32, z: f32, r: f32| juntar([elipsoide(r, r * 0.62, r, 4).manter(|p| p.y > -r * 0.2).dois_lados().mover(x, y, z), tubo(&curva(&[vec3(x, y + 0.04, z), vec3(x + 0.02, y + 0.15, z), vec3(x + 0.10, y + 0.24, z)], 6), |t| 0.034 - 0.006 * t, 6, Ponta::Plana)]).pintar(Mat::Folha, cor::hex(0x5E8A34));
     icone("ico_pimenta", juntar([vermelha, laranja, chapeu(-0.18, 0.25, 0.05, 0.130), chapeu(0.12, 0.28, -0.08, 0.108)]), [6.0, -10.0, 0.0])
 }

@@ -2,7 +2,7 @@
 //!
 //! Os dois olham para +Z e pisam em y = 0. As patas são partes soltas com o eixo no quadril, para a tela andar com
 //! elas em trípode: 1, 2 e 3 do lado -X, da frente para trás, e 4, 5 e 6 do outro.
-use engenhocas::oficina::{pinta, retalho};
+use engenhocas::oficina::{carretel, fio, fosforo, palito, pinta, retalho};
 use forja::prelude::*;
 
 const PRETO: Vec3 = cor::hex(0x1C1614);
@@ -149,6 +149,34 @@ pub fn besouro() -> Modelo {
         b = b.parte(nome, asa.dois_lados().pintar(Mat::Cera, cor::hex(0xDCE7D8)).cada(|v| if (v.uv.y * 4.0).rem_euclid(1.0) < 0.16 { v.cor = cor::hex(0x8FA596) }), q, Vec3::Y);
     }
     b.acabar(0.35, 0.4)
+}
+
+/// O que fica de um conserto até o dia seguinte: duas tábuas novas com um retalho xadrez costurado de cada lado, e o
+/// carretel com a agulha ao pé delas. A parede fica para o lado de -Z. Onde não há parede, o fósforo de trás escora.
+pub fn remendo() -> Modelo {
+    let deita = 14.0;
+    let tabua = |x: f32, alto: f32, tom: u32, k: u64| palito(alto, 0.34, 0.055, cor::hex(tom), k).girar_x(90.0).girar_z(90.0).mover(x, alto * 0.5 - 0.02, 0.0);
+    let mut parede = tabua(-0.17, 1.12, 0xE3BE86, 3).com(tabua(0.18, 0.96, 0xD2A66C, 5));
+    let (vinho, creme) = (cor::hex(0xB23A2C), cor::hex(0xF0E2C0));
+    // A face que encosta na tábua não se vê, e refinada custava mil triângulos em cada pano.
+    let pano = retalho(0.60, 0.50, Mat::Linho, vinho, cor::hex(0xF2C14E), 9).manter(|p| p.z > -0.024).refinar(0.06).cada(|v| {
+        if v.mat == Mat::Linho {
+            let faixa = |a: f32| (a * 6.5 + 0.25).rem_euclid(1.0) < 0.5;
+            v.cor = match (faixa(v.p.x), faixa(v.p.y)) {
+                (true, true) => vinho,
+                (false, false) => creme,
+                _ => vinho.lerp(creme, 0.45),
+            };
+        }
+    });
+    parede.somar(pano.clone().girar_y(180.0).girar_z(6.0).mover(0.0, 0.58, -0.045));
+    parede.somar(pano.girar_z(-7.0).mover(0.0, 0.60, 0.045));
+    let mut m = parede.girar_x(-deita);
+    m.somar(fosforo(vec3(0.0, 0.0, -0.50), vec3(0.0, 0.86, -0.31), 0.035, 7));
+    m.somar(carretel(0.135, 0.25, cor::hex(0xC9A06A), cor::hex(0xF2C14E), 0.85).mover(0.40, 0.0, 0.22));
+    m.somar(tubo(&[vec3(0.30, 0.02, 0.36), vec3(0.62, 0.30, 0.10)], |t| 0.017 * (1.0 - 0.75 * t), 6, Ponta::Redonda).pintar(Mat::Metal, cor::hex(0xEDF0EE)));
+    m.somar(fio(&[vec3(0.42, 0.14, 0.34), vec3(0.20, 0.03, 0.40), vec3(0.04, 0.05, 0.30), vec3(0.12, 0.40, 0.02)], 0.011, 12, 4, Mat::Corda, cor::hex(0xF2C14E)));
+    Modelo::novo("remendo", m).acabar(0.4, 0.3)
 }
 
 /// O chão em volta do que quebrou: lascas, serragem, um prego torto e tábuas caídas. Feito para raio 1.

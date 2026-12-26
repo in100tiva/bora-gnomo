@@ -12,20 +12,30 @@ const NA_MAO: [Gesto; 5] = [
     (&["Roda"], "Aproxima do que está debaixo da mão."),
     (&["Botão direito"], "Arrastado, gira a vista. De noite, um clique solta um vaga-lume."),
 ];
-const NO_TECLADO: [Gesto; 12] = [
+/// Uma linha cada: a de baixo vem colada.
+const NO_TECLADO: [Gesto; 15] = [
     (&["W", "A", "S", "D"], "Andar pela vila"),
     (&["Q", "E"], "Girar a vista ou o que está na mão"),
     (&["R"], "Virar de lado o que está na mão"),
     (&["Shift"], "Segure e erga várias obras iguais"),
+    (&["Z"], "Desfazer. Com Shift, refazer"),
+    (&["Ctrl"], "Segure e o pincel faz o contrário"),
     (&["B"], "Construir"),
-    (&["T"], "Arrumar a vila. De 1 a 6, a ferramenta"),
+    (&["T"], "Arrumar a vila"),
     (&["P"], "Panela de sopa"),
     (&["L"], "Livro da vila"),
     (&["N"], "Dormir até de manhã"),
-    (&["Espaço", "Esc"], "Pausa"),
+    (&["Espaço"], "Pausa. Na obra, para só o tempo"),
+    (&["Esc"], "Pausa, ou larga o que está na mão"),
     (&["F"], "Modo foto"),
     (&["F11"], "Tela cheia"),
 ];
+
+/// Largura do painel dos controles e do que se lê em cada uma das duas colunas dele.
+fn dos_controles(w: f32) -> (f32, f32) {
+    let r = (w - 80.0).min(1180.0);
+    (r, (r - 88.0 - 56.0) * 0.5)
+}
 
 impl Painel {
     pub(crate) fn pintar_pausa(&mut self, t: &mut Tela, ped: &mut Vec<Pedido>) {
@@ -48,12 +58,12 @@ impl Painel {
     }
 
     pub(crate) fn pintar_controles(&mut self, t: &mut Tela) {
-        let r = Ret::em_volta(vec2(t.w, t.h) * 0.5, (t.w - 80.0).min(1120.0), 680.0);
+        let (larg, meia) = dos_controles(t.w);
+        let r = Ret::em_volta(vec2(t.w, t.h) * 0.5, larg, 748.0);
         t.pano(r, &Pano { sombra: 44.0, bisel: 6.0, ..etiqueta() });
         t.texto(vec2(r.x + 44.0, r.y + 72.0), &titulo(44.0, TINTA), "Controles");
         let fecha = fechar(t, id("fecha os controles"), vec2(r.dir() - 12.0, r.y + 12.0));
-        let meia = (r.w - 88.0 - 56.0) * 0.5;
-        for (coluna, (nome, gestos, alto)) in [("Com a mão", &NA_MAO[..], 62.0), ("No teclado", &NO_TECLADO[..], 36.0)].into_iter().enumerate() {
+        for (coluna, (nome, gestos, alto)) in [("Com a mão", &NA_MAO[..], 62.0), ("No teclado", &NO_TECLADO[..], 34.0)].into_iter().enumerate() {
             let x = r.x + 44.0 + coluna as f32 * (meia + 56.0);
             let mut y = r.y + 124.0;
             t.texto(vec2(x, y), &titulo(27.0, TINTA), nome);
@@ -73,7 +83,7 @@ impl Painel {
     }
 
     pub(crate) fn pintar_opcoes(&mut self, t: &mut Tela, o: &Opcoes, da_pausa: bool, ped: &mut Vec<Pedido>) {
-        let r = Ret::em_volta(vec2(t.w, t.h) * 0.5, (t.w - 80.0).min(1120.0), 560.0);
+        let r = Ret::em_volta(vec2(t.w, t.h) * 0.5, (t.w - 80.0).min(1120.0), 628.0);
         t.pano(r, &Pano { sombra: 44.0, bisel: 6.0, ..etiqueta() });
         t.texto(vec2(r.x + 44.0, r.y + 72.0), &titulo(44.0, TINTA), "Opções");
         let volta = if da_pausa { Aberto::Pausa } else { Aberto::Nada };
@@ -89,10 +99,14 @@ impl Painel {
         }
         tamanho(t, linha(0, 4), &mut n.tamanho);
         regua(t, linha(1, 0), "Desfoque de miniatura", &mut n.desfoque);
-        qualidade(t, linha(1, 1), &mut n.qualidade);
+        escolha(t, linha(1, 1), "Qualidade da imagem", ["Leve", "Boa", "Linda"], &mut n.qualidade);
         chave(t, linha(1, 2), "Movimento de massinha", &mut n.passo_a_passo);
         chave(t, linha(1, 3), "Tela cheia", &mut n.tela_cheia);
         chave(t, linha(1, 4), "Câmera anda pela borda", &mut n.borda);
+        escolha(t, linha(1, 5), "Bichos do mato", ["Soltos", "Mansos", "Longe"], &mut n.bichos);
+        // O que cada escolha quer dizer, logo embaixo dela.
+        let diz = ["Besouro pode quebrar uma obra.", "Beliscam, mas não quebram nada.", "Nem formiga, nem besouro."][n.bichos.min(2) as usize];
+        t.texto_em(ret(linha(1, 5).x, linha(1, 5).baixo(), 0.0, 32.0), &corpo(19.0, TINTA2), diz);
         if n != *o {
             ped.push(Pedido::Opcoes(n));
         }
@@ -147,13 +161,14 @@ fn chave(t: &mut Tela, r: Ret, nome: &str, v: &mut bool) {
     t.texto_em(ret(casa.x - 14.0, r.y, 0.0, r.h), &forte(20.0, TINTA).dir(), if *v { "Sim" } else { "Não" });
 }
 
-fn qualidade(t: &mut Tela, r: Ret, v: &mut u8) {
-    let x = rotulo(t, r, "Qualidade da imagem");
+/// Três botões lado a lado, um aceso.
+fn escolha(t: &mut Tela, r: Ret, nome: &str, opcoes: [&str; 3], v: &mut u8) {
+    let x = rotulo(t, r, nome);
     let w = (r.dir() - x - 16.0) / 3.0;
-    for (k, s) in ["Leve", "Boa", "Linda"].into_iter().enumerate() {
+    for (k, s) in opcoes.into_iter().enumerate() {
         // A escolhida fica em feltro escuro; as outras, em linho.
         let corte = if *v == k as u8 { Corte::Feltro } else { Corte::Linho };
-        if botao(t, ident("qualidade", k as u32), ret(x + k as f32 * (w + 8.0), r.meio().y - 23.0, w, 46.0), &Botao { tam: 21.0, ..Botao::novo(s, corte) }) {
+        if botao(t, ident(nome, k as u32), ret(x + k as f32 * (w + 8.0), r.meio().y - 23.0, w, 46.0), &Botao { tam: 21.0, ..Botao::novo(s, corte) }) {
             *v = k as u8;
         }
     }
@@ -177,4 +192,19 @@ fn tamanho(t: &mut Tela, r: Ret, v: &mut f32) {
         }
     }
     t.texto_em(ret((x + r.dir()) * 0.5, r.y, 0.0, r.h), &titulo(24.0, TINTA).meio(), &format!("{:.0}%", n * 5.0));
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    /// Frase de duas linhas cairia em cima da tecla de baixo. A janela mais estreita é a de 1024 por 768 com a interface a 140%.
+    #[test]
+    fn frase_de_tecla_cabe_numa_linha() {
+        let (mut letras, l, cabe) = (Letras::default(), corpo(20.0, TINTA), dos_controles(1071.0).1 - 156.0);
+        for (teclas, frase) in NO_TECLADO {
+            let w = letras.largura(l.fonte, l.tam, frase);
+            assert!(w <= cabe, "{teclas:?}: {w:.0} de {cabe:.0} pontos");
+        }
+    }
 }

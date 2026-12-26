@@ -1,9 +1,10 @@
 //! Sol, chuva e neve: o que cai do céu e o que isso muda no trabalho, no passo e no sono.
+use crate::desejo::CAMINHO;
 use crate::falas::{Vez, conta};
 use crate::gente::{Fazer, Motivo};
 use crate::mundo::{Mundo, Parte};
 use crate::obra::{Lugar, Tipo};
-use crate::sopa::Efeito;
+use crate::sopa::{Efeito, Ingrediente};
 use crate::{Evento, Tom, rumo};
 use forja::ruido::Dado;
 use glam::Vec2;
@@ -169,12 +170,22 @@ impl Mundo {
             (_, Tempo::Chuva) => "Amanhã chove. O cogumelo agradece, a lenha não.".to_string(),
             (Tempo::Neve, Tempo::Sol) => "Amanhã o sol volta e a neve derrete.".to_string(),
             (_, Tempo::Neve) => {
-                let (lenha, cogumelos) = self.estoque_da_neve();
-                format!("Amanhã neva. Guarde {lenha} de lenha e {}.", conta(cogumelos, "cogumelo", "cogumelos"))
+                self.chamar_desejo(CAMINHO);
+                return self.avisar_da_neve();
             }
             _ => return,
         };
-        self.avisar(texto, if self.amanha == Tempo::Neve { Tom::Perigo } else { Tom::Calmo });
+        self.avisar(texto, Tom::Calmo);
+    }
+    /// Véspera de neve: o que ela tem de bom, e o que ainda falta guardar. Só assusta quem está devendo.
+    fn avisar_da_neve(&mut self) {
+        let (lenha, cogumelos) = self.estoque_da_neve();
+        // Nevando hoje também, a fogueira desta noite ainda vai comer a parte dela.
+        let lenha = lenha + self.lenha_da_noite(self.tempo);
+        let chega = self.estoque[0] >= lenha && self.estoque[1] >= cogumelos;
+        let guarde = if chega { "Lenha e cogumelo já chegam.".to_string() } else { format!("Guarde {lenha} de lenha e {}.", conta(cogumelos, "cogumelo", "cogumelos")) };
+        let abre = if self.tempo == Tempo::Neve { "Amanhã neva de novo" } else { "Amanhã neva: dia de boneco, e inseto não sai" };
+        self.avisar(format!("{abre}. {guarde}"), if chega { Tom::Calmo } else { Tom::Perigo });
     }
 
     /// Anoiteceu nevando: a fogueira come lenha. Sem ela, a vila passa frio.
@@ -188,11 +199,15 @@ impl Mundo {
         }
     }
 
-    /// O sol voltou: boneco de neve não dura.
+    /// O sol voltou: boneco de neve não dura, mas deixa o nariz. Um por nevasca, que os outros alguém comeu.
     pub(crate) fn derreter(&mut self) {
-        if self.tempo != Tempo::Neve && self.lugares.iter().any(|l| l.tipo == Tipo::Boneco) {
-            self.lugares.retain(|l| l.tipo != Tipo::Boneco);
+        let bonecos: Vec<u32> = self.lugares.iter().filter(|l| l.tipo == Tipo::Boneco && self.tempo != Tempo::Neve).map(|l| l.id).collect();
+        if !bonecos.is_empty() {
+            self.lugares.retain(|l| !bonecos.contains(&l.id));
+            bonecos.into_iter().for_each(|id| self.esquecer(id));
             self.refazer_grade();
+            self.despensa[Ingrediente::Pimenta as usize] += 1;
+            self.avisar("O boneco derreteu e deixou o nariz: uma pimenta para a panela.", Tom::Bom);
         }
     }
 }
@@ -287,6 +302,44 @@ mod testes {
         let ((sobra, bem), (nada, mal)) = (animo(20), animo(2));
         assert_eq!((sobra, nada), (20 - 5, 2), "a fogueira leva quatro mais um para cada três gnomos, ou nada");
         assert!(bem > 5.0 && mal < 4.0, "com lenha {bem}, sem lenha {mal}");
+    }
+
+    /// O recado da véspera começa pelo lado bom, diz a conta certa e só assusta quem está devendo.
+    #[test]
+    fn a_vespera_de_neve_comeca_pelo_lado_bom() {
+        let mut m = Mundo::novo(5, Moldes::de_teste());
+        let n = m.gnomos.len() as u32;
+        let (noite, comida) = (4 + n / 3, 2 * n + n.div_ceil(2));
+        // No dia 8 neva e no 9 também: a lenha é para as duas noites.
+        for (dia, lenha, tom, abre, diz) in [
+            (7, noite - 1, Tom::Perigo, "Amanhã neva: dia de boneco", format!("Guarde {noite} de lenha e {comida} cogumelos")),
+            (7, noite, Tom::Calmo, "Amanhã neva: dia de boneco", "já chegam".into()),
+            (8, noite, Tom::Perigo, "Amanhã neva de novo", format!("Guarde {} de lenha", 2 * noite)),
+        ] {
+            (m.dia, m.parte, m.estoque) = (dia, Parte::Tarde, [lenha, comida, 0, 0, 0]);
+            m.olhar_o_ceu();
+            m.eventos.clear();
+            m.prever();
+            let ok = m.eventos.iter().any(|e| matches!(e, Evento::Aviso { texto, tom: t } if *t == tom && texto.starts_with(abre) && texto.contains(&diz)));
+            assert!(ok, "dia {dia} com {lenha} de lenha: {:?}", m.eventos);
+        }
+    }
+
+    /// Dia de neve tem o que fazer: boneco é de graça e deixa uma pimenta, uma só por nevasca.
+    #[test]
+    fn boneco_e_de_graca_e_deixa_o_nariz() {
+        let mut m = dia_de(Tempo::Neve);
+        m.estoque = [0; 5];
+        for k in 0..2 {
+            let p = (0..600).map(|j| rumo((j + 77 * k) as f32 * 137.5) * (6.0 + 0.02 * j as f32)).find(|p| m.cabe(Tipo::Boneco, *p).is_ok()).expect("cabe");
+            m.construir(Tipo::Boneco, p, 0.0).expect("é de graça");
+        }
+        m.derreter();
+        assert_eq!((m.prontos(Tipo::Boneco), m.despensa.iter().sum::<u32>()), (2, 0), "derreteu nevando");
+        m.tempo = Tempo::Sol;
+        m.derreter();
+        m.derreter();
+        assert_eq!((m.prontos(Tipo::Boneco), m.despensa[Ingrediente::Pimenta as usize]), (0, 1));
     }
 
     /// Chovendo ninguém fica deitado no chão nem na rede.

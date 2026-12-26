@@ -1,0 +1,832 @@
+{
+  "frente": "crescer",
+  "data": "2026-12-26",
+  "mecanicas": [
+    {
+      "id": "niveis",
+      "resposta": "Três ou quatro níveis é o normal, e o lugar segue trabalhando durante a obra. Cada classe a mais é vista por menos gente: em SteamWorld Build, 80,1% dos donos chegam à segunda classe de casa e 38,3% à quarta. O que leva alguém a pagar é a melhoria trazer o que uma cópia não traz: chão poupado ou coisa nova. No nosso, a oficina passa nesse teste. A casa não, porque o nível dela só dá cama, e cama já sobra: 17,5 para 9,9 moradores no dia 8, em 20 partidas do robô.",
+      "jogos": [
+        {
+          "nome": "Manor Lords",
+          "appid": 1363080,
+          "loja": "https://store.steampowered.com/app/1363080/",
+          "ano": 2024,
+          "avaliacoes": 79490,
+          "pct_positivas": 84,
+          "como_funciona": "A casa do lote tinha três níveis e passou a ter quatro em 2026. Em janeiro de 2025, antes do nível novo, o segundo custava 2 troncos e 8 tábuas; o último, 3 troncos e 12 tábuas, fora telha e riqueza da região. Hoje o nível 3 abriga 2 famílias e o 4 abriga 3. Nas oficinas, cada melhoria rende de 15% a 25% a mais.",
+          "como_se_ve": "Quem trabalha num prédio em melhoria ajuda a erguer, e a obra da igreja mostra andaime e escada. Cada nível da casa tem outro desenho: quando entrou um nível no meio, o desenho do antigo 3 passou para o 4.",
+          "o_que_deu_certo": "Pôr um nível no meio suavizou o salto entre a casa do começo e a do fim: o estúdio testou em janeiro de 2026 e já tratava como quatro níveis na nota de 2026-03-18.",
+          "o_que_irritou": "Um aviso verde dizia que dava para melhorar, e jogadores acharam chato. Na versão de teste de 2025-12-01 ele saiu, e entrou uma faixa que só aparece quando a casa já cumpre o que se pede.",
+          "numeros": [
+            { "o_que": "preço dos níveis 2 e 3 da casa em janeiro de 2025, antes do nível novo", "valor": "2 troncos + 8 tábuas; 3 troncos + 12 tábuas", "fonte": "https://store.steampowered.com/news/app/1363080/view/1788311419046724" },
+            { "o_que": "o que o nível 3 pedia a mais no lançamento", "valor": "4 telhas + 25 de riqueza da região", "fonte": "https://www.pcgamer.com/games/city-builder/manor-lords-how-to-upgrade-burgage-plots/" },
+            { "o_que": "ganho por melhoria de oficina", "valor": "+25% no forno de carvão, +20% no açougue, +20% no monte de esterco, +15% na eira", "fonte": "https://store.steampowered.com/news/app/1363080/view/1847920302241640" },
+            { "o_que": "renda por nível da casa na versão de teste", "valor": "0, 2, 4 e 6 (antes 0, 1, 2 e 3)", "fonte": "https://store.steampowered.com/news/app/1363080/view/1852363463754783" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1363080/header.jpg?t=1797516932",
+          "imagem": "https://clan.akamai.steamstatic.com/images/38221882/3f31199794743886db63f7fa7f4b2680db216690.png",
+          "imagem_mostra": "Pelo texto da nota de 2026-01-08, a casa do nível novo, entre a do meio e a do fim. Não há legenda e a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota de versão, com os preços da casa", "url": "https://store.steampowered.com/news/app/1363080/view/1788311419046724", "data": "2025-01-10", "prova": "Preço dos níveis 2 e 3 da casa, em troncos e tábuas." },
+            { "titulo": "Nota do estúdio sobre lotes e comércio", "url": "https://store.steampowered.com/news/app/1363080/view/1821288646577884", "data": "2026-01-08", "prova": "Apresenta o nível entre o 2 e o 3 e diz que o 3 dá 2 moradias e o 4 dá 3." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/1363080/view/1827626365750540", "data": "2026-03-18", "prova": "Trata a casa como quatro níveis e passa o desenho antigo do 3 para o 4." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/1363080/view/1847920302241640", "data": "2026-10-31", "prova": "Lista o ganho de cada melhoria de oficina e diz que lote em obra continua recebendo família." },
+            { "titulo": "Nota da versão de teste", "url": "https://store.steampowered.com/news/app/1363080/view/1817483467045079", "data": "2025-12-01", "prova": "Tira o aviso verde por reclamação e põe uma faixa para quando a casa cumpre as condições." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/1363080/view/1837955055356121", "data": "2026-07-10", "prova": "A melhoria da igreja passa a mostrar andaime e escada." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/1363080/view/1819386365095372", "data": "2025-12-19", "prova": "Quem trabalha no lugar ajuda na obra da melhoria." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Anno 1800",
+          "appid": 916440,
+          "loja": "https://store.steampowered.com/app/916440/",
+          "ano": 2019,
+          "avaliacoes": 30569,
+          "pct_positivas": 81,
+          "como_funciona": "A casa tem cinco classes no mesmo chão de 3 por 3: 10, 20, 30, 40 e 50 moradores, pela wiki do jogo. Só a primeira se ergue do zero, por 2 tábuas; as outras vêm de melhorar. Para subir, a casa precisa estar cheia e com os desejos atendidos. Passar para a segunda custa 4 tábuas.",
+          "como_se_ve": "A casa troca de feitio em cada classe, e as de classe alta se juntam em quarteirão quando ficam lado a lado.",
+          "o_que_deu_certo": "A primeira melhoria custa o dobro de fazer outra casa e traz os mesmos 10 moradores a mais, só que sem gastar chão. É leitura minha da tabela, não medida de uso.",
+          "o_que_irritou": "Nada sobre casas: as avaliações negativas mais votadas que li reclamam da conta obrigatória da empresa.",
+          "numeros": [
+            { "o_que": "moradores por classe, no mesmo chão", "valor": "10, 20, 30, 40 e 50", "fonte": "https://anno1800.fandom.com/wiki/Residences" },
+            { "o_que": "erguer casa nova", "valor": "2 tábuas", "fonte": "https://www.gamepressure.com/anno-1800/list-of-buildings/z1b4fe" },
+            { "o_que": "passar para a segunda classe", "valor": "4 tábuas", "fonte": "https://anno1800.fandom.com/wiki/Farmer_Residence" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/916440/5700506bb522c60ca89754d3d887833d52debd65/header.jpg?t=1791465786",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/916440/ecebd0ae477a204c46e3998be53fdd854cf3b089/ss_ecebd0ae477a204c46e3998be53fdd854cf3b089.jpg?t=1791465786",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Casas, na wiki do jogo", "url": "https://anno1800.fandom.com/wiki/Residences", "data": "lida em 2026-12-26", "prova": "Mostra os moradores de cada classe no mesmo chão. Recusa pedido direto (403): só a ferramenta de leitura abriu." },
+            { "titulo": "Casa de fazendeiro, na wiki do jogo", "url": "https://anno1800.fandom.com/wiki/Farmer_Residence", "data": "lida em 2026-12-26", "prova": "Passar para a segunda classe custa 4 tábuas. Recusa pedido direto (403), como a de cima." },
+            { "titulo": "Guia de construções na Gamepressure", "url": "https://www.gamepressure.com/anno-1800/list-of-buildings/z1b4fe", "data": "lido em 2026-12-26", "prova": "Casa nova custa 2 tábuas, sobe de classe com os desejos atendidos, e a última classe é a dos investidores." },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/916440/negativereviews/?browsefilter=toprated", "data": "lida em 2026-12-26", "prova": "Falam da conta e do programa da empresa, não das casas." }
+          ],
+          "confianca": "baixa"
+        },
+        {
+          "nome": "Kingdoms and Castles",
+          "appid": 569480,
+          "loja": "https://store.steampowered.com/app/569480/",
+          "ano": 2017,
+          "avaliacoes": 30650,
+          "pct_positivas": 93,
+          "como_funciona": "Aqui casa não melhora: para adensar, derruba-se a cabana e ergue-se outra maior. Na conta que um jogador fez em 2018, cada morador custa 0,8 de material na cabana, 2,7 no chalé e 4,2 no casarão, que abrigam 5, 12 e 25 pessoas. Segundo ele, a cabana é a casa do começo, e a maior só compensa quando falta chão ou se quer mais imposto.",
+          "como_se_ve": "As casas ficam como nasceram. Cada tamanho é outra construção, e trocar pede derrubar a antiga.",
+          "o_que_deu_certo": "O jogo anda sem melhoria de casa: 61,9% dos donos chegam a ter uma cidade.",
+          "o_que_irritou": "Ter de derrubar: a busca do fórum por melhorar casa devolve 64 mensagens, e um dos motivos é não deixar gente na rua durante a troca.",
+          "numeros": [
+            { "o_que": "material por pessoa, na conta de um jogador", "valor": "cabana 0,8; chalé 2,7; casarão 4,2", "fonte": "https://steamcommunity.com/app/569480/discussions/0/1727575977567943433/" },
+            { "o_que": "mensagens no fórum com 'upgrade house'", "valor": "64", "fonte": "https://steamcommunity.com/app/569480/discussions/search/?q=upgrade%20house" },
+            { "o_que": "donos com o primeiro lugarejo e com cidade", "valor": "96,8% e 61,9%", "fonte": "https://steamcommunity.com/stats/569480/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/569480/8d81f621d1d7a7ec4ca34e21d658f89bad8b2929/header.jpg?t=1797601472",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/569480/ss_c720d04f507059f75d1f5dc040e5123dcf36826b.jpg?t=1797601472",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Fórum: cabana, chalé e casarão comparados", "url": "https://steamcommunity.com/app/569480/discussions/0/1727575977567943433/", "data": "2018-07-02", "prova": "Conta de material por morador em cada casa e quantos cada uma abriga." },
+            { "titulo": "Pedido no fórum: melhorar sem derrubar", "url": "https://steamcommunity.com/app/569480/discussions/0/1709564547925977682/", "data": "2018-07-23", "prova": "Pede casa que cresça no lugar." },
+            { "titulo": "Pedido no fórum: não deixar gente na rua", "url": "https://steamcommunity.com/app/569480/discussions/0/2860219962082043219/", "data": "2018-02-15", "prova": "Diz que derrubar para trocar deixa morador sem casa." }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "The Wandering Village",
+          "appid": 1121640,
+          "loja": "https://store.steampowered.com/app/1121640/",
+          "ano": 2025,
+          "avaliacoes": 7919,
+          "pct_positivas": 91,
+          "como_funciona": "Melhorar é escolher entre dois caminhos, e a escolha não volta atrás. A fazenda, por exemplo, ou aceita até 8 lavradores ou rende mais e passa a pedir adubo. As melhorias chegaram em 2023 para 6 construções. Em dezembro de 2024 passaram a vir abertas desde o começo, pagas com material. Em março de 2025 voltaram para uma pesquisa só.",
+          "como_se_ve": "O estúdio avisa para escolher com calma, porque não dá para trocar depois. As notas que li não contam o que muda no desenho.",
+          "o_que_deu_certo": "Escolher um caminho faz a melhoria ser diferente de uma cópia, e as melhorias seguem no jogo desde 2023.",
+          "o_que_irritou": "O estúdio mudou duas vezes o jeito de abrir as melhorias, em 2024-12-05 e em 2025-03-17. Queixa sobre elas não achei: 7,9% dos donos têm dez construções melhoradas, mas 24 das 32 conquistas do jogo ficam em 9% ou menos, então isso não prova que pouca gente usa.",
+          "numeros": [
+            { "o_que": "donos com dez construções melhoradas", "valor": "7,9%", "fonte": "https://steamcommunity.com/stats/1121640/achievements" },
+            { "o_que": "construções que melhoravam na estreia", "valor": "6", "fonte": "https://store.steampowered.com/news/app/1121640/view/6539831519492183305" },
+            { "o_que": "um dos dois caminhos da fazenda", "valor": "até 8 lavradores", "fonte": "https://store.steampowered.com/news/app/1121640/view/5124584051970274909" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1121640/1fb7e9ed41e98c6b289f9abdd9686cc7f38b1b3e/header.jpg?t=1797851857",
+          "imagem": "https://clan.akamai.steamstatic.com/images/38917339/60a3f12f31d9f2af3b9c6692009c8d54231f7773.jpg",
+          "imagem_mostra": "Imagem da nota de 2023-02-23, logo depois do parágrafo que apresenta as melhorias. Não há legenda e a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota do estúdio: melhorias a caminho", "url": "https://store.steampowered.com/news/app/1121640/view/5059268543357082210", "data": "2023-02-23", "prova": "Avisa que a melhoria não pode ser desfeita e que cada uma serve melhor a um caso." },
+            { "titulo": "Nota da atualização do oceano", "url": "https://store.steampowered.com/news/app/1121640/view/5124584051970274909", "data": "2023-07-20", "prova": "Descreve os dois caminhos de cada construção." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/1121640/view/1784506359243478", "data": "2024-12-05", "prova": "As melhorias passam a vir abertas e a custar material." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/1121640/view/1794102528204084", "data": "2025-03-17", "prova": "Uma pesquisa só abre todas, e a aula sobre elas volta." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Foundation",
+          "appid": 690830,
+          "loja": "https://store.steampowered.com/app/690830/",
+          "ano": 2025,
+          "avaliacoes": 23743,
+          "pct_positivas": 86,
+          "como_funciona": "A casa melhora sozinha quando o bairro cumpre o que se pede: patrulha na densidade média, rua calçada na alta. Se a patrulha falha, ela desce de nível. Oficina cresce por anexos que o jogador encosta nela, e 36,1% dos donos já fizeram um.",
+          "como_se_ve": "Antes a obra da melhoria voltava para o alicerce e parecia casa nova. Desde 2023-12-14 ela mostra um passo mais adiante, que já diz qual nível vem.",
+          "o_que_deu_certo": "A obra passou a mostrar o nível que vem, para não se confundir com casa nova: é o motivo que o estúdio dá na nota de 2023-12-14.",
+          "o_que_irritou": "Casa que perde a patrulha desce de nível quase na hora, reclama um jogador em 2026-12-23.",
+          "numeros": [
+            { "o_que": "donos que fizeram anexo de oficina", "valor": "36,1%", "fonte": "https://steamcommunity.com/stats/690830/achievements" },
+            { "o_que": "mensagens no fórum com 'house upgrade density'", "valor": "242", "fonte": "https://steamcommunity.com/app/690830/discussions/search/?q=house%20upgrade%20density" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/690830/a4dcfb5b8a252b9763dd2e5d06dd0e59e0a995c6/header.jpg?t=1797348380",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/690830/ss_2a8289eaca31fa5b81f379b42c47010bb8070f15.jpg?t=1797348380",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota da versão 1.9.7", "url": "https://store.steampowered.com/news/app/690830/view/7585814657461554690", "data": "2023-12-14", "prova": "Conta que a melhoria parecia casa nova e que a obra passou a mostrar um passo mais adiante." },
+            { "titulo": "Nota da versão 1.0", "url": "https://store.steampowered.com/news/app/690830/view/1790214123118408", "data": "2025-01-31", "prova": "Densidade média pede patrulha; alta pede rua calçada." },
+            { "titulo": "Fórum: casa que desce de nível", "url": "https://steamcommunity.com/app/690830/discussions/2/341874667204900376/", "data": "2026-12-23", "prova": "A casa perde o nível logo que a patrulha falha." },
+            { "titulo": "Fórum: densidade desligada", "url": "https://steamcommunity.com/app/690830/discussions/0/3373782431189779764/", "data": "2022-09-24", "prova": "Casas novas melhoram mesmo com a opção desligada." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Town to City",
+          "appid": 3115220,
+          "loja": "https://store.steampowered.com/app/3115220/",
+          "ano": 2026,
+          "avaliacoes": 6932,
+          "pct_positivas": 97,
+          "como_funciona": "O segundo andar é uma pesquisa do segundo estágio da cidade, e a casa cresce no lugar em que está. A casa também pode mudar de classe. Quem muda a classe perde todos os enfeites dela, e desde 2026-03-17 o jogo avisa antes. Isso pesa, porque 54,3% dos donos põem 500 enfeites.",
+          "como_se_ve": "A casa fica de dois andares sem sair do lugar. Em 2026-10-27 chegaram casas de qualquer forma e tamanho, montadas em pedaços.",
+          "o_que_deu_certo": "A casa cresce sem ser derrubada, e o estúdio seguiu por aí: em 2026-10-27 deu as casas montáveis de graça, a pedido dos jogadores.",
+          "o_que_irritou": "Floreira de janela boiando no ar depois da melhoria (2025-11-26). Em outros dois tópicos, da mesma pessoa, enfeite que fica branco (2025-12-29 e 2026-11-07).",
+          "numeros": [
+            { "o_que": "donos com 500 e com 1.000 enfeites", "valor": "54,3% e 38,9%", "fonte": "https://steamcommunity.com/stats/3115220/achievements" },
+            { "o_que": "donos com 500 pontos de enfeite numa casa só", "valor": "12,3%", "fonte": "https://steamcommunity.com/stats/3115220/achievements" },
+            { "o_que": "donos que derrubaram uma casa cheia do tamanho máximo", "valor": "13,6%", "fonte": "https://steamcommunity.com/stats/3115220/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3115220/header.jpg?t=1797346956",
+          "imagem": "https://clan.akamai.steamstatic.com/images/45467811/f0fe2b250432a2780aad2bfb3dd1625a1fe488bd.png",
+          "imagem_mostra": "Imagem que abre a nota de 2026-10-27, das casas de qualquer forma e tamanho. Não há legenda e a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Guia do segundo estágio da cidade", "url": "https://intoindiegames.com/walkthroughs/town-to-city-walkthrough-upgrade-hamlet-to-village/", "data": "lido em 2026-12-26", "prova": "Lista a pesquisa que acrescenta um andar à casa que já existe." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/3115220/view/1826992588603592", "data": "2026-03-17", "prova": "Acrescenta o aviso de que mudar a classe apaga os enfeites." },
+            { "titulo": "Nota da atualização das casas montáveis", "url": "https://store.steampowered.com/news/app/3115220/view/1847286114049049", "data": "2026-10-27", "prova": "Casas de qualquer forma e tamanho, de graça." },
+            { "titulo": "Fórum: flor no ar", "url": "https://steamcommunity.com/app/3115220/discussions/4/688616426657869400/", "data": "2025-11-26", "prova": "Flor de janela fica solta depois da melhoria." },
+            { "titulo": "Fórum: enfeite branco", "url": "https://steamcommunity.com/app/3115220/discussions/4/574931717228618071/", "data": "2026-11-07", "prova": "Enfeite perde a cor." },
+            { "titulo": "Fórum: enfeite branco, um ano antes", "url": "https://steamcommunity.com/app/3115220/discussions/4/685241653181632901/", "data": "2025-12-29", "prova": "A mesma pessoa já tinha relatado enfeite sem cor." }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Melhorar precisa dar o que uma cópia não dá.",
+          "numero": "Stardew Valley: um celeiro novo custa 6.000 de ouro e abriga 4 bichos. O nível 2 custa 12.000 e abriga só mais 4, mas abre a cabra e a cria. Against the Storm, em 2023-08-03, deu dois níveis à casa de cada povo: o primeiro traz mais lugar ou passo mais ligeiro; o segundo, ânimo ou um efeito só daquele povo.",
+          "porque": "A melhoria sai pelo dobro da cópia e vale, porque abre bicho novo e usa o mesmo chão. Com mais quatro lugares e nada além disso, a cópia ganharia sempre.",
+          "fontes": ["https://stardewvalleywiki.com/Barn", "https://store.steampowered.com/news/app/1336490/view/5124585319849566712"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Cada nível a mais é visto por menos gente.",
+          "numero": "SteamWorld Build: 80,1% dos donos chegam à segunda classe de casa, 54,2% à terceira e 38,3% à quarta.",
+          "porque": "O último nível é prêmio: vale fazer bonito, não vale fazer um quarto. No nosso, o robô atento faz 3,4 melhorias até o dia 8, 4,9 até o dia 12 e 13 até o dia 20.",
+          "fontes": ["https://steamcommunity.com/stats/2134770/achievements"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "A idade da construção se lê pelo material, sem texto.",
+          "numero": "Havendock, 2025-03-13: tenda, depois tijolo, depois peça futurista. Against the Storm também muda um pouco a cara da casa a cada melhoria.",
+          "porque": "O autor de Havendock diz que gostou dessa escada à vista. De longe se veem o contorno e a cor grande, então a peça nova tem de mexer num dos dois: isso é leitura minha.",
+          "fontes": ["https://store.steampowered.com/news/app/2020710/view/1794102528078888", "https://store.steampowered.com/news/app/1336490/view/5124585319849566712"],
+          "confianca": "media"
+        },
+        {
+          "licao": "O que o jogador enfeitou não pode sumir na melhoria.",
+          "numero": "Town to City: 54,3% dos donos puseram 500 enfeites, e três tópicos em um ano, dois deles da mesma pessoa, reclamam de enfeite solto no ar ou que fica branco.",
+          "porque": "O estúdio teve de pôr um aviso, em 2026-03-17, de que trocar a classe da casa apaga tudo.",
+          "fontes": ["https://steamcommunity.com/stats/3115220/achievements", "https://store.steampowered.com/news/app/3115220/view/1826992588603592", "https://steamcommunity.com/app/3115220/discussions/4/688616426657869400/", "https://steamcommunity.com/app/3115220/discussions/4/685241653181632901/", "https://steamcommunity.com/app/3115220/discussions/4/574931717228618071/"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Na hora de pagar, mostre o antes e o depois.",
+          "numero": "Civilization VII pôs os dois lado a lado na atualização 1.2.5, de 2025-09-30. Against the Storm pôs a prévia das melhorias na enciclopédia do jogo em 2025-11-20.",
+          "porque": "O estúdio viu que o total sozinho confundia e fazia todo mundo ir atrás do maior número.",
+          "fontes": ["https://civilization.2k.com/en-GB/civ-vii/game-guide/gameplay/developing-settlements/", "https://civilization.2k.com/en-GB/civ-vii/game-update-notes/2025-sep-30-patch-1-2-5/", "https://store.steampowered.com/news/app/1336490/view/1816849002010836"],
+          "confianca": "alta"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "Três níveis é o que Stardew Valley usa no celeiro e Manor Lords usou até 2025. E o lote de Manor Lords em obra continua recebendo gente, como o nosso continua trabalhando.",
+          "+25% por nível fica na faixa das oficinas de Manor Lords (15% a 25%), e cada viagem ainda traz uma peça a mais: 3, 4 e 5.",
+          "A melhoria do lenheiro se paga em lenha: uns dois dias e meio no nível 2 e quatro no nível 3, com dois gnomos acordados o serviço inteiro (conta minha: 150 s de serviço e 10 s de caminhada por viagem). Na medição do robô os moradores passam cerca de um terço do serviço trabalhando, então na prática demora bem mais.",
+          "Na lata, a cópia pede mais dois gnomos e a melhoria não. As duas continuam valendo.",
+          "A peça nova já cresce por cima da velha enquanto a turma martela (crates/jogo/src/montagem.rs). Foundation só chegou a isso em 2023-12-14, porque a obra parecia casa nova.",
+          "Pintura e enfeite ficam guardados fora do nível da casa, e existe teste para peça solta no ar. O teste não foi rodado aqui."
+        ],
+        "contraria": [
+          "Casa: 28 de material por uma cama no nível 2 e 49 no nível 3, contra 8 por cama num andar de prédio. E cama sobra: 17,5 para 9,9 moradores no dia 8 e 26 para 20,9 no dia 20, em 20 partidas do robô.",
+          "Lenheiro: o remédio para a falta de lenha custa 14 de lenha, e em 33% do serviço o estoque fica abaixo de 8. Não chega a prender: o robô, que paga a primeira melhoria assim que pode, paga no dia 3,1, e ela só abre no dia 3.",
+          "As melhorias do robô medem a regra dele, não a vontade de ninguém. Depois da primeira, ele só paga se o estoque tem 2,5 vezes o preço (1,4 quando não há mais nada para erguer), e nunca com outra obra aberta (crates/simula/src/robo.rs, função obras)."
+        ],
+        "falta": [
+          "Ver a peça nova antes de pagar. A ficha diz '25% mais ligeiro, 4 por viagem', sem dizer quanto é hoje.",
+          "Um motivo para melhorar a casa que não seja cama. Humor não serve: duas refeições e uma noite comum já devolvem 2,5 por dia, numa escala que para em 10 (crates/simula/src/vida.rs e mundo.rs).",
+          "Uma medida com gente de verdade."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "Casa e Bota melhoradas dão conforto, não só cama.",
+          "de": "Cada nível dá +1 cama na casa (28 e 49 de material) e +2 na Bota (38 e 70).",
+          "para": "Cada nível dá também +0,25 de humor por noite a quem dorme ali, o mesmo que um enfeite no chão. O da casa cai para 4+12+4 (20) e 8+20+8 (36), quase tudo em cogumelo.",
+          "porque": "Cama já sobra. Conforto é coisa que a cópia não dá, como o bicho novo do celeiro em Stardew Valley e a casa própria de cada povo em Against the Storm, que desde 2023-08-03 pode ganhar ânimo ou um efeito só daquele povo.",
+          "fontes": ["https://stardewvalleywiki.com/Barn", "https://store.steampowered.com/news/app/1336490/view/5124585319849566712"],
+          "peso": 9,
+          "custo": "baixo",
+          "risco": "Humor demais tira a soneca, que é a graça do jogo. Conferir no robô quantas sonecas sobram por dia.",
+          "caiu": "O humor já vive perto do teto: duas refeições e uma noite comum devolvem 2,5 por dia numa escala que para em 10, então +0,25 por noite não muda nada para quem joga, e baratear a cama da casa também não, porque cama já sobra."
+        },
+        {
+          "ajuste": "Lenheiro melhora com cogumelo, que sobra.",
+          "de": "14 lenha + 8 tralha no nível 2; 26 lenha + 18 tralha no nível 3.",
+          "para": "8 lenha + 8 cogumelo + 6 tralha; depois 14 + 16 + 14. A soma é a mesma, 22 e 44.",
+          "porque": "Quem está sem lenha não consegue pagar em lenha o remédio para a falta dela. A comparação era com o primeiro passo das casas de Manor Lords e de Anno 1800, que é barato.",
+          "fontes": ["https://store.steampowered.com/news/app/1363080/view/1788311419046724", "https://www.gamepressure.com/anno-1800/list-of-buildings/z1b4fe"],
+          "peso": 8,
+          "custo": "baixo",
+          "risco": "Lenha sobrando cedo demais. Rodar o robô e olhar o estoque nos dias 5 a 9.",
+          "caiu": "Ninguém fica preso hoje: a melhoria abre no dia 3 e o robô, que a paga assim que pode, paga no dia 3,1 em 20 partidas; e os preços de comparação eram de casa, não de oficina."
+        },
+        {
+          "ajuste": "Fantasma do nível novo com o mouse no botão de melhorar.",
+          "de": "Frase e preço na ficha.",
+          "para": "A peça nova aparece transparente no lugar, como já acontece com o andar do prédio quando a caixinha está na mão. A ficha mostra hoje e depois: 3 → 4 por viagem, 11 s → 8,8 s por tora.",
+          "porque": "Civilization VII passou a mostrar antes e depois porque o total sozinho confundia, e Against the Storm pôs a prévia das melhorias na enciclopédia do jogo. Isso sustenta os números; a figura transparente é ideia nossa. O fantasma já está pronto no código para o andar: falta chamar para os outros níveis.",
+          "fontes": ["https://civilization.2k.com/en-GB/civ-vii/game-guide/gameplay/developing-settlements/", "https://civilization.2k.com/en-GB/civ-vii/game-update-notes/2025-sep-30-patch-1-2-5/", "https://store.steampowered.com/news/app/1336490/view/1816849002010836"],
+          "peso": 6,
+          "custo": "baixo",
+          "risco": "A ficha tapar o fantasma. Se tapar, a câmera anda um pouco para o lado.",
+          "conferido": "Abri o artigo do estúdio e as notas da 1.2.5 de Civilization VII (antes e depois lado a lado, porque o total confundia) e a nota de Against the Storm de 2025-11-20 (prévia das melhorias na enciclopédia). No código, a ficha só diz o ganho, sem o valor de hoje. Peso de 8 para 6: nenhuma fonte mostra a figura do nível novo no lugar."
+        },
+        {
+          "ajuste": "Medir melhoria com um robô que quer melhorar.",
+          "de": "O robô só melhora com 2,5 vezes o preço guardado.",
+          "para": "Ele junta material para uma melhoria a cada dois dias, como já junta para o desejo do dia. Comparar quantas cabem na história.",
+          "porque": "Sem isso não dá para saber se quatro é o que o jogo permite ou só o que o robô tenta. The Wandering Village acompanha a conta por conquista: 7,9% dos donos em dez.",
+          "fontes": ["https://steamcommunity.com/stats/1121640/achievements"],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "Nenhum para quem joga: muda só a medida.",
+          "caiu": "Não muda nada para quem joga, e a medida já foi feita: em 20 partidas o robô atento faz 3,4 melhorias até o dia 8, 4,9 até o 12 e 13 até o 20."
+        },
+        {
+          "ajuste": "Não mexer: três níveis, +25% e obra que não para o lugar.",
+          "de": "como está",
+          "para": "como está",
+          "porque": "É o que os outros fazem, e um quarto nível seria visto por menos gente: 38,3% dos donos de SteamWorld Build chegam à quarta classe, contra 80,1% na segunda. Também não pôr aviso fixo de 'dá para melhorar': Manor Lords pôs, jogadores acharam chato e ele trocou por um que só aparece quando a casa já pode subir.",
+          "fontes": ["https://steamcommunity.com/stats/2134770/achievements", "https://store.steampowered.com/news/app/1363080/view/1847920302241640", "https://store.steampowered.com/news/app/1363080/view/1817483467045079"],
+          "peso": 3,
+          "custo": "nenhum",
+          "risco": "Nenhum.",
+          "conferido": "Abri as conquistas de SteamWorld Build (80,1%, 54,2% e 38,3%) e duas notas de Manor Lords: a de 2026-10-31 (oficinas de +15% a +25%, lote em obra recebe gente) e a de 2025-12-01 (o aviso verde saiu por reclamação)."
+        }
+      ]
+    },
+    {
+      "id": "predio",
+      "resposta": "Empilhar é querido: em Timberborn começou como detalhe e virou peça central do jogo. O que segura a subida muda de jogo para jogo: ciência em Timberborn, preço por morador em Kingdoms and Castles, serviço em Foundation, material melhor em Havendock. No nosso quase nada segura: a cama de andar é a mais barata (8,8 contra 17,4 da casinha), ocupa menos chão e aproveita os mesmos enfeites, e dois prédios cheios mais a Bota já passam do teto de 28 moradores. A casinha fica sem função.",
+      "jogos": [
+        {
+          "nome": "Timberborn",
+          "appid": 1062090,
+          "loja": "https://store.steampowered.com/app/1062090/",
+          "ano": 2026,
+          "avaliacoes": 40623,
+          "pct_positivas": 96,
+          "como_funciona": "Casa de castor vai em cima de outra construção, camada sobre camada. A cabana de 3 camas custa 12 toras; a dupla tem 6 camas e custa 20; a tripla tem 9 e custa 35. Por cama dá de 3,3 a 4 toras em qualquer altura. O que segura a subida é a ciência: 70 pontos para abrir a escada, 150 e 250 para abrir as casas altas.",
+          "como_se_ve": "Uma ferramenta esconde os andares de cima para mexer nos de baixo. A escada em caracol, muito pedida, chegou na versão 1.0.",
+          "o_que_deu_certo": "O estúdio conta que a altura era um acréscimo pequeno, que os primeiros jogadores adoraram e que virou peça central; 96% de 40.623 avaliações são positivas.",
+          "o_que_irritou": "Para trocar uma peça de baixo é preciso desmontar tudo o que está em cima, reclama um jogador em 2026-02-02.",
+          "numeros": [
+            { "o_que": "camas e preço da cabana simples", "valor": "3 camas, 12 toras", "fonte": "https://timberborn.wiki.gg/wiki/Lodge" },
+            { "o_que": "camas, preço e ciência da cabana dupla", "valor": "6 camas, 20 toras, 150 pontos", "fonte": "https://timberborn.wiki.gg/wiki/Double_Lodge" },
+            { "o_que": "camas, preço e ciência da cabana tripla", "valor": "9 camas, 35 toras, 250 pontos", "fonte": "https://timberborn.wiki.gg/wiki/Triple_Lodge" },
+            { "o_que": "ciência para abrir a escada", "valor": "70 pontos", "fonte": "https://timberborn.wiki.gg/wiki/Stairs" },
+            { "o_que": "donos que chegam ao limite de altura", "valor": "5,4%", "fonte": "https://steamcommunity.com/stats/1062090/achievements" },
+            { "o_que": "torre feita por um jogador", "valor": "400 moradores; meia hora do jogo para descer tudo", "fonte": "https://steamcommunity.com/app/1062090/discussions/0/3157579842163459042/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/eeb2babf15cbf4ebc175316a5d3e42a060f3d97c/header.jpg?t=1788438437",
+          "imagem": "https://clan.akamai.steamstatic.com/images/36026812/63c476333dd6066d3a1b1670edc1a4e8c8850817.png",
+          "imagem_mostra": "Pelo texto da nota de 2026-03-10, uma construção de muitas camadas sobre plataformas. Não há legenda e a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota do estúdio: o jeito castor de construir", "url": "https://store.steampowered.com/news/app/1062090/view/1826362059933486", "data": "2026-03-10", "prova": "Conta como a altura foi de acréscimo a peça central e cita a ferramenta de esconder andares." },
+            { "titulo": "Nota da versão 1.0", "url": "https://store.steampowered.com/news/app/1062090/view/1826992588592887", "data": "2026-03-12", "prova": "Traz a escada em caracol e aulas sobre subir e esconder andares." },
+            { "titulo": "Artigo do estúdio na Game Developer", "url": "https://www.gamedeveloper.com/marketing/deep-dive-how-we-got-one-million-players-to-give-a-dam-about-timberborn", "data": "lido em 2026-12-26", "prova": "Diz que ouvir jogador fez a altura pesar bem mais que no plano." },
+            { "titulo": "Fórum: pedido de ajuste na construção em altura", "url": "https://steamcommunity.com/app/1062090/discussions/0/735910198043207999/", "data": "2026-02-02", "prova": "Mudar uma peça de baixo obriga a desmontar o resto." },
+            { "titulo": "Fórum: torre compacta", "url": "https://steamcommunity.com/app/1062090/discussions/0/3157579842163459042/", "data": "2021-10-27", "prova": "Torre com 400 moradores que seguem produtivos." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Fallout Shelter",
+          "appid": 588430,
+          "loja": "https://store.steampowered.com/app/588430/",
+          "ano": 2017,
+          "avaliacoes": 84293,
+          "pct_positivas": 87,
+          "como_funciona": "Três dormitórios iguais lado a lado viram um só: 8 camas sozinho, 18 em dupla, 28 em trio. Cada sala tem três níveis; no dormitório sozinho são 8, 10 e 12 camas. Subir o dormitório sozinho custa 250 e depois 750 da moeda do jogo.",
+          "como_se_ve": "Salas iguais vizinhas viram um cômodo só e comprido.",
+          "o_que_deu_certo": "Juntar vizinho igual pega: 50,5% dos donos juntaram três salas de energia.",
+          "o_que_irritou": "Vinte salas no último nível é coisa de 14,8% dos donos, e as avaliações negativas mais votadas falam de esperar horas ou pagar.",
+          "numeros": [
+            { "o_que": "camas do dormitório de uma, duas e três salas", "valor": "8, 18 e 28 no nível 1; 12, 26 e 40 no nível 3", "fonte": "https://sharlikran.github.io/fsdoc/LivingQuarters.html" },
+            { "o_que": "preço para subir o dormitório sozinho", "valor": "250 e 750 da moeda do jogo", "fonte": "https://sharlikran.github.io/fsdoc/LivingQuarters.html" },
+            { "o_que": "donos que juntaram três salas de energia", "valor": "50,5%", "fonte": "https://steamcommunity.com/stats/588430/achievements" },
+            { "o_que": "donos com 50 salas", "valor": "22,5%", "fonte": "https://steamcommunity.com/stats/588430/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588430/c672068e9934f33c743d4b2fd33814f08adb52e6/header.jpg?t=1795553532",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588430/e67084efb2993a408b0d5abfe258a7b0f6941c6c/ss_e67084efb2993a408b0d5abfe258a7b0f6941c6c.jpg?t=1795553532",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Dormitório, em documentação feita por jogador", "url": "https://sharlikran.github.io/fsdoc/LivingQuarters.html", "data": "lida em 2026-12-26", "prova": "Tabela de camas e de preço por nível e por largura." },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/588430/negativereviews/?browsefilter=toprated", "data": "lida em 2026-12-26", "prova": "Falam de espera, pagamento e perda do jogo salvo." }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Townscaper",
+          "appid": 1291340,
+          "loja": "https://store.steampowered.com/app/1291340/",
+          "ano": 2021,
+          "avaliacoes": 20153,
+          "pct_positivas": 95,
+          "como_funciona": "Só se faz três coisas: pôr bloco, tirar bloco e escolher a cor. Não há dinheiro, morador nem meta. Cada clique põe um andar, e o jogo decide sozinho onde nasce escada ou jardim.",
+          "como_se_ve": "O bloco entra com um som próprio, citado em 3 das 20 avaliações positivas mais votadas, e escada e jardim aparecem sozinhos em volta.",
+          "o_que_deu_certo": "O encaixe é o prêmio: 95% de 20.153 avaliações são positivas num jogo sem pontuação.",
+          "o_que_irritou": "A cidade é vazia: 8 das 20 avaliações positivas mais votadas pedem gente morando nela.",
+          "numeros": [
+            { "o_que": "ações do jogador", "valor": "3: pôr, tirar e pintar", "fonte": "https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making" },
+            { "o_que": "avaliações", "valor": "20.153, com 95% positivas", "fonte": "https://store.steampowered.com/app/1291340/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1291340/header.jpg?t=1797531434",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1291340/ss_989ff1808d9416c7b22da3e16ee54874697b1cea.jpg?t=1797531434",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Entrevista com o autor na PC Gamer", "url": "https://www.pcgamer.com/townscapers-developer-on-how-its-radically-casual-design-is-inspiring-a-new-wave-of-low-stress-builders-to-adapt-the-blueprint/", "data": "2024-01-18", "prova": "Explica por que não pôs pontuação: a pessoa olharia o contador, não a cidade." },
+            { "titulo": "Como o jogo funciona, na Game Developer", "url": "https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making", "data": "2022-04-06", "prova": "Descreve as três ações e o que o jogo resolve sozinho." },
+            { "titulo": "Avaliações positivas mais votadas", "url": "https://steamcommunity.com/app/1291340/positivereviews/?browsefilter=toprated", "data": "lida em 2026-12-26", "prova": "Das 20 primeiras, 3 falam do som do bloco e 8 pedem moradores." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Anno 1800 (arranha-céus)",
+          "appid": 916440,
+          "loja": "https://store.steampowered.com/app/916440/",
+          "ano": 2019,
+          "avaliacoes": 30569,
+          "pct_positivas": 81,
+          "como_funciona": "Numa expansão de 2021 vieram os arranha-céus, que abrigam mais gente sem pedir mais chão. A vista manda: enquanto ninguém tapa a vista, o prédio aceita mais moradores e custa menos para manter. Quem mora neles pede coisa nova, como galeria de lojas.",
+          "como_se_ve": "A página do estúdio não conta como a tela avisa que a vista está livre.",
+          "o_que_deu_certo": "A regra premia torre longe de torre sem proibir nada. É leitura minha da regra, não número de uso.",
+          "o_que_irritou": "Não achei queixa sobre a vista nas fontes que abri.",
+          "numeros": [
+            { "o_que": "data da expansão dos arranha-céus", "valor": "2021-08-30", "fonte": "https://www.ubisoft.com/en-gb/game/anno/1800/news-updates/5Rc2797gvjPNDN5Apc9QPi/the-high-life-dlc-is-now-available" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/916440/5700506bb522c60ca89754d3d887833d52debd65/header.jpg?t=1791465786",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/916440/fb5d030510fe4418f8ba5578927c025d5eb59839/ss_fb5d030510fe4418f8ba5578927c025d5eb59839.jpg?t=1791465786",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Anúncio da expansão, na página do estúdio", "url": "https://www.ubisoft.com/en-gb/game/anno/1800/news-updates/5Rc2797gvjPNDN5Apc9QPi/the-high-life-dlc-is-now-available", "data": "2021-08-30", "prova": "Vista livre aumenta o teto de moradores do arranha-céu e baixa a manutenção." }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Havendock",
+          "appid": 2020710,
+          "loja": "https://store.steampowered.com/app/2020710/",
+          "ano": 2025,
+          "avaliacoes": 1520,
+          "pct_positivas": 81,
+          "como_funciona": "A casa era alta e custava só madeira. O autor viu os jogadores amontoarem casas nos cantos do cais, onde não tapavam nada, e esquecerem delas. Em 2025-03-13 ele trocou essa casa por uma que melhora com material cada vez mais avançado e abriga mais gente a cada passo.",
+          "como_se_ve": "A idade da casa se lê pelo material: tenda, depois tijolo, depois peça futurista.",
+          "o_que_deu_certo": "A troca não tirou nada de ninguém: as casas antigas ficaram de pé, só não se erguem mais.",
+          "o_que_irritou": "Casa alta e barata virou coisa que se põe e se esquece; o próprio autor achou sem graça.",
+          "numeros": [
+            { "o_que": "lugar de dormir da casa nova, no primeiro nível", "valor": "1", "fonte": "https://store.steampowered.com/news/app/2020710/view/1795283637927284" },
+            { "o_que": "donos com 50 moradores", "valor": "9,4%", "fonte": "https://steamcommunity.com/stats/2020710/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2020710/7236297d57d5bcd8aec47450661b912dcb3de8ce/header.jpg?t=1795776977",
+          "imagem": "https://clan.akamai.steamstatic.com/images/42616656/5e2912e8a0a75e090669f1006ae9345a176407d2.png",
+          "imagem_mostra": "Imagem da nota de 2025-03-13, logo depois do trecho sobre a casa ir de tenda a tijolo e a peça futurista. Não há legenda e a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota da versão 0.76", "url": "https://store.steampowered.com/news/app/2020710/view/1794102528078888", "data": "2025-03-13", "prova": "Conta por que a casa barata saiu e como a nova melhora." },
+            { "titulo": "Nota da versão 0.77", "url": "https://store.steampowered.com/news/app/2020710/view/1795283637927284", "data": "2025-03-30", "prova": "A casa começa com 1 lugar de dormir." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Pile Up!",
+          "appid": 2094910,
+          "loja": "https://store.steampowered.com/app/2094910/",
+          "ano": 2025,
+          "avaliacoes": 971,
+          "pct_positivas": 73,
+          "como_funciona": "É uma cidade que só cresce para cima, num terreno minúsculo. Fábricas entregam casas, serviços e apoios; apoio preso na lateral cria mais chão. A pilha ia desabar como na vida real, mas nos testes ninguém previa a hora da queda, e isso saiu. As casas têm forma simples de propósito, para a cidade parecer uma coisa só.",
+          "como_se_ve": "Todo telhado é chato para receber o próximo bloco, e cada peça estica e achata ao encaixar. A câmera só sobe até a altura que a cidade já tem.",
+          "o_que_deu_certo": "Empilhar sem medo de queda: 44,7% dos donos puseram 100 casas.",
+          "o_que_irritou": "Prédio some no meio da pilha: uma avaliação negativa com 82 votos úteis diz que não dá para saber onde está cada um depois de posto.",
+          "numeros": [
+            { "o_que": "donos com 100 casas postas", "valor": "44,7%", "fonte": "https://steamcommunity.com/stats/2094910/achievements" },
+            { "o_que": "donos que terminam a primeira ilha", "valor": "24,0%", "fonte": "https://steamcommunity.com/stats/2094910/achievements" },
+            { "o_que": "donos que chegam a 600 metros", "valor": "0,7%", "fonte": "https://steamcommunity.com/stats/2094910/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2094910/a520ca294c6fd14dd8f8bb148c2e168ff52bb958/header.jpg?t=1788951969",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2094910/ss_3e0c4242630b4857b8179f98a67e617fd15a45c6.jpg?t=1788951969",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Entrevista com o estúdio na Game Developer", "url": "https://www.gamedeveloper.com/design/the-complexities-and-delights-of-building-up-into-the-sky-in-pile-up-", "data": "2024-03-21", "prova": "Conta a queda que saiu, a câmera como maior problema e o telhado chato." },
+            { "titulo": "Nota da câmera nova", "url": "https://store.steampowered.com/news/app/2094910/view/6300039510135341143", "data": "2024-01-15", "prova": "A câmera passa a subir só até a altura da cidade." },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/2094910/negativereviews/?browsefilter=toprated", "data": "lida em 2026-12-26", "prova": "Uma delas reclama de perder os prédios de vista." }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Casa alta precisa de um freio: preço, ciência, serviço ou material.",
+          "numero": "Kingdoms and Castles: na conta de um jogador, cada morador custa 0,8 de material na cabana, 2,7 no chalé e 4,2 no casarão. Timberborn: o preço por cama quase não muda (de 3,3 a 4 toras), e o freio é a ciência, 150 e 250 pontos.",
+          "porque": "Sem freio, a casa alta vira a única escolha. Havendock viu isso: a casa alta que só custava madeira era posta no canto e esquecida, e em 2025-03-13 deu lugar a uma que pede material cada vez melhor.",
+          "fontes": ["https://steamcommunity.com/app/569480/discussions/0/1727575977567943433/", "https://timberborn.wiki.gg/wiki/Double_Lodge", "https://timberborn.wiki.gg/wiki/Triple_Lodge", "https://store.steampowered.com/news/app/2020710/view/1794102528078888"],
+          "confianca": "media"
+        },
+        {
+          "licao": "Bairro apertado mexe no humor ou pede serviço.",
+          "numero": "Town to City trocou, em 2025-09-16, o humor por distância do trabalho pelo humor por aperto. Foundation pede patrulha na densidade média e rua calçada na alta.",
+          "porque": "É o que mantém a casinha viva: morar junto rende, morar solto conforta.",
+          "fontes": ["https://store.steampowered.com/news/app/3115220/view/1810503566584931", "https://store.steampowered.com/news/app/690830/view/1790214123118408"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Vista livre pode ser o prêmio da altura.",
+          "numero": "Anno 1800, 2021-08-30: arranha-céu com vista livre aceita mais moradores e custa menos para manter.",
+          "porque": "Torre colada em torre perde o prêmio, e isso espalha as torres sem proibir nada. Só achei um jogo que faz isso, e nenhuma medida de que as pessoas gostam.",
+          "fontes": ["https://www.ubisoft.com/en-gb/game/anno/1800/news-updates/5Rc2797gvjPNDN5Apc9QPi/the-high-life-dlc-is-now-available"],
+          "confianca": "baixa"
+        },
+        {
+          "licao": "Casa menor pode valer por um efeito só dela.",
+          "numero": "Against the Storm, 2023-08-03: a casa própria de cada povo ganhou dois níveis de melhoria, e o segundo dá ânimo ou um efeito que só aquele povo tem.",
+          "porque": "É um jeito de a casa pequena continuar valendo sem abrigar mais gente. Que efeito serviria no nosso está em aberto: humor não serve, porque já vive perto do teto.",
+          "fontes": ["https://store.steampowered.com/news/app/1336490/view/5124585319849566712"],
+          "confianca": "media"
+        },
+        {
+          "licao": "Escada comprida não segura ninguém.",
+          "numero": "Timberborn: numa torre de 400 moradores, descer tudo leva meia hora do jogo, e quem fez diz que eles seguem produtivos.",
+          "porque": "Quem só dorme lá em cima não sente a distância. É o relato de um jogador só, de 2021.",
+          "fontes": ["https://steamcommunity.com/app/1062090/discussions/0/3157579842163459042/"],
+          "confianca": "baixa"
+        },
+        {
+          "licao": "Queda e andar enterrado estragam a brincadeira.",
+          "numero": "Pile Up! tirou o desabamento depois dos testes, e a avaliação que reclama de perder os prédios de vista tem 82 votos úteis.",
+          "porque": "Ninguém previa a hora da queda. E prédio que some no meio da pilha deixa de ser escolha.",
+          "fontes": ["https://www.gamedeveloper.com/design/the-complexities-and-delights-of-building-up-into-the-sky-in-pile-up-", "https://steamcommunity.com/app/2094910/negativereviews/?browsefilter=toprated"],
+          "confianca": "alta"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "Soltar a caixinha em cima para ganhar um andar é o gesto de Townscaper, e o fantasma já mostra o andar antes de pagar.",
+          "Quatro andares cabem na tela sem esconder nada. Timberborn, que sobe muito mais, precisou de uma ferramenta para esconder os andares de cima.",
+          "O prédio não desaba. Pile Up! tentou e tirou.",
+          "Barulho perto do prédio tira 0,5 de humor de doze de uma vez. É um freio que já existe, mas fraco: o humor vive perto do teto."
+        ],
+        "contraria": [
+          "Preço (conta minha, com os números do código): as cinco casinhas que a vila aceita custam 25, 30, 34, 40 e 45, ou 17,4 por cama. Dois prédios cheios custam 212, ou 8,8 por cama.",
+          "Chão: o prédio tem 1,7 u de raio e a casinha tem 2,3 u. Doze camas ocupam menos que duas.",
+          "Enfeite: quatro tipos no chão dão +1 de humor por noite. No prédio isso alcança doze de uma vez; na casinha, dois. Pesa pouco enquanto o humor viver perto do teto.",
+          "Dois prédios cheios (24) e a Bota (6) somam 30 camas, acima do teto de 28."
+        ],
+        "falta": [
+          "Um motivo para querer casinha depois do dia 4."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "Casinha tem quintal; prédio tem vista.",
+          "de": "Enfeite no chão dá até +1 de humor por noite a todos que dormem ali, sejam 2 ou 12.",
+          "para": "No prédio, enfeite no chão alegra só os três do térreo. Do segundo andar para cima vale a vista: +0,25 se não houver outro prédio a menos de 8 u. Sem vista, zero.",
+          "porque": "A casinha vira o lugar mais gostoso de dormir e o prédio, o que abriga mais. Anno 1800 usa a vista livre como prêmio do arranha-céu; Against the Storm dá à casa própria de cada povo um efeito que as outras não têm.",
+          "fontes": ["https://www.ubisoft.com/en-gb/game/anno/1800/news-updates/5Rc2797gvjPNDN5Apc9QPi/the-high-life-dlc-is-now-available", "https://store.steampowered.com/news/app/1336490/view/5124585319849566712"],
+          "peso": 9,
+          "custo": "médio",
+          "risco": "Mais uma regra para lembrar. Dizer na ficha do prédio em uma linha só.",
+          "caiu": "O prêmio seria pago em humor, que já vive perto do teto de 10, então a diferença entre casinha e prédio não apareceria; as duas fontes mostram que a regra existe, não que alguém goste dela; e seria mais uma regra para decorar."
+        },
+        {
+          "ajuste": "Cada andar custa mais que o de baixo, em cogumelo e tralha.",
+          "de": "8+10+6 (24) em qualquer andar. O prédio cheio sai por 8,6 a cama.",
+          "para": "8+12+7 (27), 9+15+9 (33) e 10+19+11 (40). O prédio cheio sai por 10,9 a cama.",
+          "porque": "Hoje as cinco casinhas saem pelo dobro do preço por cama de dois prédios cheios (17,4 contra 8,8); com a mudança, sairiam por uma vez e meia (17,4 contra 11,2). Havendock trocou a casa alta e barata porque ela era posta num canto e esquecida, e em Kingdoms and Castles a casa maior custa mais por morador. Timberborn faz o contrário: o preço por cama quase não muda, e o freio é a ciência. A lenha quase não muda, porque é o que falta.",
+          "fontes": ["https://store.steampowered.com/news/app/2020710/view/1794102528078888", "https://steamcommunity.com/app/569480/discussions/0/1727575977567943433/", "https://timberborn.wiki.gg/wiki/Triple_Lodge"],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "Não resolve sozinho: a cama do prédio continua a mais barata. E subir pode ficar caro cedo; o térreo do dia 4 continua em 31.",
+          "conferido": "Abri a nota de Havendock de 2025-03-13 (o autor conta a troca e o motivo), o tópico de Kingdoms and Castles de 2018-07-02 (a conta por morador é de um jogador só) e a wiki aberta de Timberborn. No código, todo andar custa 8+10+6. Peso de 8 para 5: cama já sobra, e Timberborn mostra que preço não é o único freio."
+        },
+        {
+          "ajuste": "Desmontar tira um andar por vez, de cima para baixo.",
+          "de": "Desmontar leva o prédio inteiro e devolve metade do material.",
+          "para": "Sai o último andar, com metade do preço dele de volta. O térreo é o último.",
+          "porque": "Em Timberborn um jogador reclama de desfazer tudo para mudar uma peça; em Kingdoms and Castles outro não quer deixar gente na rua. Townscaper tira um bloco por vez.",
+          "fontes": ["https://steamcommunity.com/app/1062090/discussions/0/735910198043207999/", "https://steamcommunity.com/app/569480/discussions/0/2860219962082043219/", "https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making"],
+          "peso": 4,
+          "custo": "baixo",
+          "risco": "Quem quer tirar tudo aperta quatro vezes.",
+          "conferido": "Abri os dois tópicos (2026-02-02 e 2018-02-15) e o artigo sobre Townscaper. No código, desmontar leva o prédio inteiro e devolve metade. Peso de 5 para 4: são duas pessoas, não uma multidão."
+        },
+        {
+          "ajuste": "A festa da obra pronta acontece no andar novo.",
+          "de": "Confete e poeira saem rente ao chão (até 1,6 u), mesmo no quarto andar, que começa a 3,8 u.",
+          "para": "Saem na altura do andar novo, a peça estica e achata ao encaixar, e a nota sobe um tom a cada andar.",
+          "porque": "É conserto de coisa nossa: no quarto andar a festa acontece longe da obra. Pile Up! faz a peça esticar e achatar ao encaixar, e 3 das 20 avaliações positivas mais votadas de Townscaper falam do som do bloco.",
+          "fontes": ["https://steamcommunity.com/app/1291340/positivereviews/?browsefilter=toprated", "https://www.gamedeveloper.com/design/the-complexities-and-delights-of-building-up-into-the-sky-in-pile-up-"],
+          "peso": 4,
+          "custo": "baixo",
+          "risco": "Nenhum. O som de hoje não foi conferido.",
+          "conferido": "Li as 20 avaliações positivas mais votadas de Townscaper e a entrevista de Pile Up! de 2024-03-21. No código, o confete sai até 1,6 u do chão sem olhar o andar (crates/jogo/src/efeitos.rs). Peso de 5 para 4: só aparece para quem sobe três ou quatro andares."
+        }
+      ]
+    },
+    {
+      "id": "lugar",
+      "resposta": "Os jogos que deram certo mostram a conta antes de soltar, de três jeitos, nem sempre juntos: o número na peça, o chão pintado até onde alcança e um sinal em quem dá ou perde. O nosso tem o primeiro, e bem feito; faltam os outros dois. Dez regras não são demais, porque com uma peça na mão valem no máximo três; em ISLANDERS uma casa sozinha reage a dezesseis coisas.",
+      "jogos": [
+        {
+          "nome": "ISLANDERS",
+          "appid": 1046030,
+          "loja": "https://store.steampowered.com/app/1046030/",
+          "ano": 2019,
+          "avaliacoes": 16146,
+          "pct_positivas": 94,
+          "como_funciona": "Cada peça dá pontos pelo que está dentro da esfera dela. Pelo guia de um jogador, uma casa reage a 16 coisas, de +6 do centro da cidade a −2 de muro. O castigo pode ser grande: centro da cidade perto de outro tira 40. O lenhador ganha 1 por árvore e perde 6 perto de outro lenhador.",
+          "como_se_ve": "O número aparece em cima de cada vizinho enquanto a peça está na mão. A primeira atualização pôs contorno nesses números e o valor de base na ficha.",
+          "o_que_deu_certo": "A conta na tela ensina sozinha: 78,1% dos donos tiram 25 pontos de uma peça só e 44,4% chegam a 75.",
+          "o_que_irritou": "O número se perdia no cenário: ganhou contorno em 2019 e, na demonstração da continuação, as cores foram ajustadas para enxergar melhor em 2025.",
+          "numeros": [
+            { "o_que": "coisas a que uma casa reage", "valor": "16: 14 boas e 2 ruins", "fonte": "https://steamcommunity.com/sharedfiles/filedetails/?id=1847484971" },
+            { "o_que": "centro da cidade perto de outro", "valor": "−40", "fonte": "https://steamcommunity.com/sharedfiles/filedetails/?id=1847484971" },
+            { "o_que": "lenhador", "valor": "+1 por árvore; −6 perto de outro", "fonte": "https://steamcommunity.com/sharedfiles/filedetails/?id=1847484971" },
+            { "o_que": "donos com 25, 50 e 75 pontos numa peça", "valor": "78,1%, 52,8% e 44,4%", "fonte": "https://steamcommunity.com/stats/1046030/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1046030/1bc0f29a0f3e4cdfd7a0d209ca0264228e39ee98/header.jpg?t=1760689653",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1046030/ss_8c62b14de6d60916ff35a50000596bff79fadd71.jpg?t=1760689653",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota da primeira atualização", "url": "https://store.steampowered.com/news/app/1046030/view/2404270358340344524", "data": "2019-05-07", "prova": "Contorno nos números da prévia e valor de base na ficha." },
+            { "titulo": "Entrevista com os autores", "url": "https://gameworldobserver.com/2019/06/14/islanders", "data": "2019-06-14", "prova": "Perguntavam sempre se dava para simplificar e cortaram o ciclo de dia e noite." },
+            { "titulo": "Nota da demonstração da continuação, New Shores", "url": "https://store.steampowered.com/news/app/2368930/view/1800991756347027", "data": "2025-05-30", "prova": "Cores da prévia ajustadas para se enxergar melhor." },
+            { "titulo": "Guia com a tabela de pontos, feito por jogador", "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1847484971", "data": "2019-08-30", "prova": "O que dá e o que tira ponto de cada construção." }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Dorfromantik",
+          "appid": 1455840,
+          "loja": "https://store.steampowered.com/app/1455840/",
+          "ano": 2022,
+          "avaliacoes": 27631,
+          "pct_positivas": 96,
+          "como_funciona": "Há uma regra só: lado igual com lado igual. Cada encaixe dá 10 pontos, e a peça com todos os lados certos ganha mais 60. Quase toda peça cabe em qualquer canto, então errar não trava ninguém.",
+          "como_se_ve": "O estúdio confere cada desenho em tons de cinza: a peça se lê primeiro por claro e escuro, depois vem a cor. Os autores vivem cortando detalhe que faz ruído na tela.",
+          "o_que_deu_certo": "Uma regra basta para muita gente: 87,6% dos donos passam de 2.500 pontos e 96% das avaliações são positivas.",
+          "o_que_irritou": "Avaliações negativas bem votadas dizem que a tela mostra mal onde está o encaixe perfeito e que a pilha acabando aperta em vez de descansar.",
+          "numeros": [
+            { "o_que": "pontos por encaixe e bônus da peça perfeita", "valor": "10 e mais 60", "fonte": "https://steamcommunity.com/app/1455840/discussions/0/3073117690260857552/" },
+            { "o_que": "donos com 2.500, 10.000 e 15.000 pontos", "valor": "87,6%, 40,9% e 17,6%", "fonte": "https://steamcommunity.com/stats/1455840/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/header.jpg?t=1786951108",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/ss_a49e5fcc5301e8a05a1da7ce233a5377cf680e98.jpg?t=1786951108",
+          "imagem_mostra": "Captura da página da loja, sem legenda. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Fórum: quantos pontos vale cada peça", "url": "https://steamcommunity.com/app/1455840/discussions/0/3073117690260857552/", "data": "2021-03-28", "prova": "Um jogador explica: 10 por lado que combina e 60 a mais quando todos combinam." },
+            { "titulo": "Entrevista com o estúdio na Game Developer", "url": "https://www.gamedeveloper.com/disciplines/sparking-joy-through-tile-placement-in-idyllic-village-builder-i-dorfromantik-i-", "data": "lida em 2026-12-26", "prova": "A estratégia nunca castiga demais quem só quer deixar bonito." },
+            { "titulo": "Entrevista com o estúdio na 80 Level", "url": "https://80.lv/articles/how-dorfromantik-expands-its-cozy-world-through-minimalist-design", "data": "lida em 2026-12-26", "prova": "Fala do teste em tons de cinza e de cortar ruído visual." },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/1455840/negativereviews/?browsefilter=toprated", "data": "lida em 2026-12-26", "prova": "Falam de aperto e de não enxergar o encaixe perfeito." }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Sid Meier's Civilization VII",
+          "appid": 1295660,
+          "loja": "https://store.steampowered.com/app/1295660/",
+          "ano": 2025,
+          "avaliacoes": 46327,
+          "pct_positivas": 48,
+          "como_funciona": "Cada distrito rende mais conforme os vizinhos. No lançamento a tela mostrava o total previsto, e a pessoa ia atrás do maior número sem entender de onde vinha. Em 2025-09-30 a tela foi refeita: seta verde no que se ganha, vermelha no que se perde e uma seta saindo de cada vizinho que ajuda. O modo detalhado é opcional e o jeito antigo ficou como escolha.",
+          "como_se_ve": "Setas do vizinho até a peça, perda à vista e um resumo do que muda na cidade ao passar por cada quadrado.",
+          "o_que_deu_certo": "O estúdio passou a mostrar a perda, que ficava escondida, e de onde vem cada ganho.",
+          "o_que_irritou": "Em 2025-02-10 um jogador reclamou que a prévia às vezes errava e não dizia a origem do ganho, e pediu setas de entrada e saída.",
+          "numeros": [
+            { "o_que": "tempo entre o pedido de setas e as setas", "valor": "de 2025-02-10 a 2025-09-30", "fonte": "https://steamcommunity.com/app/1295660/discussions/2/591762729907310034/" },
+            { "o_que": "avaliações positivas do jogo todo", "valor": "48% de 46.327", "fonte": "https://store.steampowered.com/app/1295660/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295660/header.jpg?t=1792718077",
+          "imagem": "https://assets.2k.com/1a6ngf98576c/aoJR5SeOopxCfH6fZix5O/1c92b217557ef0a4d5209072e22f9408/02b_FromTheDevs_DevelopingYourSettlements_BuildingPlacement_After.png",
+          "imagem_mostra": "Pela descrição da página do estúdio, a tela de colocar construção depois da reforma. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Artigo do estúdio sobre a tela nova", "url": "https://civilization.2k.com/en-GB/civ-vii/game-guide/gameplay/developing-settlements/", "data": "sem data na página; anuncia a 1.2.5, de 2025-09-30", "prova": "Explica o que confundia e mostra o antes e o depois." },
+            { "titulo": "Notas da atualização 1.2.5", "url": "https://civilization.2k.com/en-GB/civ-vii/game-update-notes/2025-sep-30-patch-1-2-5/", "data": "2025-09-30", "prova": "Setas de ganho e perda, setas dos vizinhos e modo antigo opcional." },
+            { "titulo": "Fórum: sugestões de tela", "url": "https://steamcommunity.com/app/1295660/discussions/2/591762729907310034/", "data": "2025-02-10", "prova": "Resposta num tópico aberto na véspera: pede a origem de cada ganho e setas de entrada e saída." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "TerraScape",
+          "appid": 2290000,
+          "loja": "https://store.steampowered.com/app/2290000/",
+          "ano": 2024,
+          "avaliacoes": 2095,
+          "pct_positivas": 88,
+          "como_funciona": "Cada construção pontua pelo terreno embaixo e pelo que está em volta; o catador, por exemplo, gosta de capim e de arbusto perto. Pontos abrem novas cartas de construção. Em 2026-07-21 a marca das combinações durante a colocação virou um mapa de calor no chão, e os serviços do mesmo tipo passaram a acender.",
+          "como_se_ve": "Com a carta na mão, o chão fica mais quente onde ela combina melhor.",
+          "o_que_deu_certo": "O estúdio trocou a marca antiga pelo mapa de calor dois anos depois de lançar; 88% de 2.095 avaliações são positivas.",
+          "o_que_irritou": "Uma avaliação negativa com 42 votos úteis diz que jogar vira passear a peça pelo mapa até achar o maior número e repetir. A marca das combinações já existia antes do mapa de calor, então não dá para dizer que pintar o chão cura isso.",
+          "numeros": [
+            { "o_que": "donos que abrem cada baralho", "valor": "vila 71,3%, floresta 52,5%, cultura 15,9%", "fonte": "https://steamcommunity.com/stats/2290000/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2290000/header.jpg?t=1797328942",
+          "imagem": "https://clan.akamai.steamstatic.com/images/43656309/d9c2648776369ae04e69ddf297db8e27bd8c5758.gif",
+          "imagem_mostra": "Animação da nota de 2026-07-21, logo depois do trecho sobre o mapa de calor das combinações. Não há legenda e a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota da atualização RISE", "url": "https://store.steampowered.com/news/app/2290000/view/1838407329269686", "data": "2026-07-21", "prova": "Marca das combinações vira mapa de calor e serviços iguais acendem." },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/2290000/negativereviews/?browsefilter=toprated", "data": "lida em 2026-12-26", "prova": "Uma fala da caça ao maior número; outra, de uma mudança que deixou o jogo difícil e tirou o descanso." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Kingdoms and Castles",
+          "appid": 569480,
+          "loja": "https://store.steampowered.com/app/569480/",
+          "ano": 2017,
+          "avaliacoes": 30650,
+          "pct_positivas": 93,
+          "como_funciona": "Cada fonte de felicidade alcança até uma certa distância, e o efeito cai conforme se afasta. Em 2018-03-03 o estúdio deixou de exigir a vila inteira coberta, e em 2018-06-19 trocou o tudo ou nada pelo degradê. O alcance da estátua pequena cresceu em 2022 e o da fonte grande, em 2023.",
+          "como_se_ve": "Desde 2018-06-19, ao pôr ou clicar numa fonte de felicidade, o chão mostra o alcance em degradê, mais forte perto dela. A visão geral pinta cada quadrado do vermelho ao verde.",
+          "o_que_deu_certo": "O degradê acabou com o tudo ou nada: perto vale mais que longe, e a vila não precisa ficar coberta por inteiro.",
+          "o_que_irritou": "Alcance curto: o próprio estúdio teve de aumentar o da estátua pequena e o da fonte grande.",
+          "numeros": [
+            { "o_que": "data em que o chão passou a mostrar o alcance em degradê", "valor": "2018-06-19", "fonte": "https://store.steampowered.com/news/app/569480/view/2499943313624317644" },
+            { "o_que": "data em que cresceu o alcance da estátua pequena", "valor": "2022-09-22", "fonte": "https://store.steampowered.com/news/app/569480/view/4589754330732547725" },
+            { "o_que": "data em que cresceu o alcance da fonte grande", "valor": "2023-12-01", "fonte": "https://store.steampowered.com/news/app/569480/view/5395937983665026409" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/569480/8d81f621d1d7a7ec4ca34e21d658f89bad8b2929/header.jpg?t=1797601472",
+          "imagem": "https://clan.steamstatic.com/images/28579201/a6d9ba3e817316062d071a4efde29a88a1c925c0.png",
+          "imagem_mostra": "Pelo título logo acima na nota de 2018-06-19, o chão da vila pintado do vermelho ao verde pela felicidade. A imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota das grandes construções", "url": "https://store.steampowered.com/news/app/569480/view/2499943313624317644", "data": "2018-06-19", "prova": "Felicidade vira degradê e aparece ao pôr ou clicar." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/569480/view/2363699280664714205", "data": "2018-03-03", "prova": "Deixa de exigir cobertura total da vila." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/569480/view/4589754330732547725", "data": "2022-09-22", "prova": "Aumenta o alcance da estátua pequena." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/569480/view/5395937983665026409", "data": "2023-12-01", "prova": "Aumenta o alcance da fonte grande." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Farthest Frontier",
+          "appid": 1044720,
+          "loja": "https://store.steampowered.com/app/1044720/",
+          "ano": 2025,
+          "avaliacoes": 24912,
+          "pct_positivas": 86,
+          "como_funciona": "Certas construções deixam o bairro mais atraente até uma certa distância. Em 2024-05-30 essas distâncias cresceram bastante, para a pessoa desenhar a cidade com mais liberdade. Em 2024-12-18 passou a dar para desligar a regra numa partida personalizada.",
+          "como_se_ve": "Uma barra mostra quanto falta para a casa subir de nível, desde 2022-11-16.",
+          "o_que_deu_certo": "Alcance maior e botão de desligar: a conta serve a quem gosta dela e não prende quem só quer construir.",
+          "o_que_irritou": "O alcance curto prendia o desenho da cidade; o estúdio deu isso como motivo da mudança.",
+          "numeros": [
+            { "o_que": "mudança do alcance das construções que deixam o bairro atraente", "valor": "aumento grande, sem valor na nota", "fonte": "https://store.steampowered.com/news/app/1044720/view/5742731639331361215" },
+            { "o_que": "avaliações", "valor": "24.912, com 86% positivas", "fonte": "https://store.steampowered.com/app/1044720/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1044720/67e7cd8fa5e23c5ec2704b2cc194dc6d09e5db0d/header.jpg?t=1796230803",
+          "imagem": "https://clan.akamai.steamstatic.com/images/39536362/5694bafa1bcaa713cfb173eeb8b5b150696b4bc6.jpg",
+          "imagem_mostra": "Imagem que abre a nota de 2024-12-18, da partida personalizada. Não há legenda e a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Nota da versão 0.9.3", "url": "https://store.steampowered.com/news/app/1044720/view/5742731639331361215", "data": "2024-05-30", "prova": "Aumenta o alcance e diz que é para dar liberdade no desenho." },
+            { "titulo": "Nota da versão 0.9.6", "url": "https://store.steampowered.com/news/app/1044720/view/1786409468826542", "data": "2024-12-18", "prova": "A atração do bairro pode ser desligada." },
+            { "titulo": "Nota de versão", "url": "https://store.steampowered.com/news/app/1044720/view/4789043687471478467", "data": "2022-11-16", "prova": "Barra de quanto falta para a casa subir." }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Pinte o chão enquanto a peça está na mão.",
+          "numero": "Kingdoms and Castles pintou o alcance no chão em 2018-06-19, e TerraScape trocou a marca das combinações por um mapa de calor em 2026-07-21. Town to City melhorou o desenho do alcance dos enfeites em 2025-10-01, e Against the Storm passou a mostrar o da fazenda num dos biomas em 2025-11-20.",
+          "porque": "O chão pintado diz para onde ir antes de a pessoa testar canto por canto. Os quatro mexeram nisso depois de lançar.",
+          "fontes": ["https://store.steampowered.com/news/app/569480/view/2499943313624317644", "https://store.steampowered.com/news/app/2290000/view/1838407329269686", "https://store.steampowered.com/news/app/3115220/view/1811772772436563", "https://store.steampowered.com/news/app/1336490/view/1816849002010836"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Diga de onde vem cada ganho e mostre a perda.",
+          "numero": "Civilization VII: pedido no fórum em 2025-02-10, setas de cada vizinho em 2025-09-30.",
+          "porque": "O total sozinho confundia. Saber qual vizinho ajuda é o que ensina a regra sem texto.",
+          "fontes": ["https://civilization.2k.com/en-GB/civ-vii/game-guide/gameplay/developing-settlements/", "https://steamcommunity.com/app/1295660/discussions/2/591762729907310034/"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Alcance maior deixa a vila mais solta.",
+          "numero": "Farthest Frontier aumentou bastante o das construções que deixam o bairro atraente em 2024-05-30; Kingdoms and Castles aumentou o da estátua em 2022 e o da fonte em 2023.",
+          "porque": "O estúdio de Farthest Frontier deu esse motivo: mais liberdade para desenhar a cidade. Alcance curto obriga a colar tudo na parede.",
+          "fontes": ["https://store.steampowered.com/news/app/1044720/view/5742731639331361215", "https://store.steampowered.com/news/app/569480/view/4589754330732547725", "https://store.steampowered.com/news/app/569480/view/5395937983665026409"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Nota geral tira os olhos da vila.",
+          "numero": "Townscaper não tem pontuação e está em 95% de 20.153 avaliações.",
+          "porque": "O autor diz que, com contador, a pessoa olha o contador. Um texto de 2018 na 80 Level, que resume a análise de um grupo de desenhistas de jogos, põe prêmio de fora entre as coisas que podem desfazer o aconchego.",
+          "fontes": ["https://www.pcgamer.com/townscapers-developer-on-how-its-radically-casual-design-is-inspiring-a-new-wave-of-low-stress-builders-to-adapt-the-blueprint/", "https://80.lv/articles/using-coziness-in-game-design"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Cor sozinha não basta.",
+          "numero": "Town to City pôs ícones como opção ao verde e vermelho em 2026-03-17; a demonstração da continuação de ISLANDERS ajustou as cores da prévia em 2025-05-30.",
+          "porque": "Quem não separa verde de vermelho fica sem a informação. Sinal, traço ou textura resolvem.",
+          "fontes": ["https://store.steampowered.com/news/app/3115220/view/1826992588603592", "https://store.steampowered.com/news/app/2368930/view/1800991756347027"],
+          "confianca": "alta"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "A conta sai junto da mão, linha por linha, com sinal + e − e com o que o vizinho ganha ou perde. Civilization VII só chegou nisso sete meses depois de lançar.",
+          "A tira de baixo já diz, em uma frase, onde a peça rende mais.",
+          "Só dois castigos, e pequenos: −15% perto do fogo e −0,5 de humor com barulho. ISLANDERS chega a −40.",
+          "Só conta um enfeite de cada tipo, até quatro: ninguém ganha enchendo a parede de cerca.",
+          "Mudar de lugar é de graça, e a vila não tem nota geral."
+        ],
+        "contraria": [
+          "Enfeite só conta a menos de 3 u da parede, menos que a largura de uma casa (3,4 u). Farthest Frontier e Kingdoms and Castles tiveram de aumentar alcance curto. Aqui pesa menos, porque o prêmio é humor, que já vive perto do teto.",
+          "O bônus do alto (+20%) pede levantar terra antes. É o mais escondido dos dez e deve ser o menos usado: é palpite, falta medir."
+        ],
+        "falta": [
+          "A zona no chão. Hoje só pinta círculo quem tem alcance próprio: sineta, estilingue, cesto, caixinha, espantalho e luz (crates/jogo/src/cenario.rs, função previa).",
+          "Um sinal em cima do vizinho que ganha ou perde. Hoje ele é citado pelo nome, e com duas latas não se sabe qual."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "Pintar no chão a zona que serve à peça da mão.",
+          "de": "Só a conta junto da mão e uma frase na tira.",
+          "para": "Com a lata na mão, a faixa do riacho (6,5 u) e a sombra da mata (além de 15 u) ficam claras, e o círculo do fogo (7,5 u) fica terracota. Com o lenheiro na mão, só a beira da mata. Some ao soltar.",
+          "porque": "Quatro estúdios mexeram nisso depois de lançar: Kingdoms and Castles e TerraScape pintaram o chão, Town to City e Against the Storm melhoraram o desenho do alcance. Hoje a pessoa passa a mão pela vila até o número crescer.",
+          "fontes": ["https://store.steampowered.com/news/app/2290000/view/1838407329269686", "https://store.steampowered.com/news/app/569480/view/2499943313624317644", "https://store.steampowered.com/news/app/3115220/view/1811772772436563", "https://store.steampowered.com/news/app/1336490/view/1816849002010836"],
+          "peso": 8,
+          "custo": "médio",
+          "risco": "Chão pintado demais vira mapa de obra. No máximo três zonas por vez, com borda de costura para não depender só da cor.",
+          "conferido": "Abri as quatro notas (2018-06-19, 2025-10-01, 2025-11-20 e 2026-07-21). No código, só pinta círculo quem tem alcance próprio, e cada peça obedece a no máximo três regras, então cabe no chão. Peso de 9 para 8: dois estúdios pintaram, não cinco, e em TerraScape ainda há quem ache que jogar é caçar o maior número."
+        },
+        {
+          "ajuste": "Fio de costura da peça até cada vizinho que ganha ou perde.",
+          "de": "O ganho do vizinho é uma linha de texto com o nome dele.",
+          "para": "Um fio vai da peça ao vizinho, com +20% ou −0,5 na ponta. Ganho em fio inteiro, perda em fio partido.",
+          "porque": "Civilization VII pôs setas saindo de cada vizinho sete meses depois de um jogador pedir, e Town to City mostra os pontos em cima da casa quando se põe enfeite, desde 2025-10-01. A conta de quem ganha já existe no código.",
+          "fontes": ["https://civilization.2k.com/en-GB/civ-vii/game-guide/gameplay/developing-settlements/", "https://civilization.2k.com/en-GB/civ-vii/game-update-notes/2025-sep-30-patch-1-2-5/", "https://steamcommunity.com/app/1295660/discussions/2/591762729907310034/", "https://store.steampowered.com/news/app/3115220/view/1811772772436563"],
+          "peso": 6,
+          "custo": "baixo",
+          "risco": "Fio demais num canto cheio. Mostrar no máximo quatro, os maiores.",
+          "conferido": "Abri o artigo e as notas da 1.2.5, o pedido no fórum (2025-02-10) e a nota de Town to City. No código, vizinhos iguais saem somados numa linha só (crates/painel/src/frases.rs, em_volta), então com duas latas não se sabe qual ganha. Peso de 7 para 6: o pedido é de uma pessoa, num jogo de estratégia."
+        },
+        {
+          "ajuste": "Enfeite alcança um pouco mais longe.",
+          "de": "3 u da parede da casa.",
+          "para": "4,5 u. Continua valendo um de cada tipo, até quatro.",
+          "porque": "Deixa enfeitar o caminho e a praça, não só a parede. Farthest Frontier fez isso para soltar o desenho da cidade.",
+          "fontes": ["https://store.steampowered.com/news/app/1044720/view/5742731639331361215", "https://store.steampowered.com/news/app/569480/view/4589754330732547725"],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "Um canteiro passa a servir duas casas, e a vila gasta menos enfeite.",
+          "caiu": "Nos outros jogos o alcance curto obrigava a cobrir a cidade inteira; aqui enfeite só dá humor, que já vive perto do teto de 10, e no máximo quatro contam, então 4,5 u não soltaria nada."
+        },
+        {
+          "ajuste": "Não mexer: dez regras, dois castigos pequenos e nenhuma nota geral.",
+          "de": "como está",
+          "para": "como está",
+          "porque": "Com uma peça na mão valem no máximo três regras. Regra nova só entra se sair outra: os autores de ISLANDERS perguntavam sempre se dava para simplificar.",
+          "fontes": ["https://steamcommunity.com/sharedfiles/filedetails/?id=1847484971", "https://gameworldobserver.com/2019/06/14/islanders", "https://www.pcgamer.com/townscapers-developer-on-how-its-radically-casual-design-is-inspiring-a-new-wave-of-low-stress-builders-to-adapt-the-blueprint/"],
+          "peso": 4,
+          "custo": "nenhum",
+          "risco": "Nenhum hoje. Se um dia entrar regra nova, medir se o bônus do alto ainda faz falta.",
+          "conferido": "Abri a entrevista dos autores de ISLANDERS, o guia de pontos (uma casa reage a 16 coisas) e a conversa com o autor de Townscaper sobre não ter nota. No código contei as regras por peça: três para a lata, duas para a casa e no máximo uma para as outras (crates/simula/src/bonus.rs)."
+        }
+      ]
+    }
+  ],
+  "lacunas": [
+    "Fórum da Steam: a fila com as buscas por 'adjacency', 'preview', 'overlay' e 'range' recebeu recusa por excesso de pedidos (429) e foi parada. O que está aqui veio de buscas anteriores e de tópicos abertos um a um.",
+    "Cities: Skylines, Block'hood e Fabledom ficaram sem ficha.",
+    "As wikis da Fandom recusam pedido direto (403), então ninguém consegue conferir. Viraram página de estúdio, guia ou tópico que abre em Kingdoms and Castles, Fallout Shelter, ISLANDERS, Dorfromantik, Against the Storm e nos arranha-céus de Anno 1800. Para as classes de casa de Anno 1800 não achei troca: levam confiança baixa.",
+    "Saíram por falta de fonte que abra: os números de Clash of Clans, Tiny Tower e Civilization VI, o preço da primeira casa de Manor Lords, o tamanho do abrigo de Fallout Shelter e a felicidade da taverna de Kingdoms and Castles.",
+    "Não achei jogo que mostre a figura do nível novo no lugar, antes de pagar. Civilization VII mostra números de antes e depois, e Against the Storm mostra a prévia das melhorias na enciclopédia.",
+    "Não achei limite de altura em Townscaper.",
+    "Nenhuma imagem foi aberta: a descrição vem do texto em volta. As imagens das wikis recusam leitura automática (403) e ficaram de fora.",
+    "Ficaram de fora por recusar leitura automática: manorlords.wiki.gg, thewanderingvillage.wiki.gg, wiki.hoodedhorse.com, gamespot.com, medium.com, store.epicgames.com e gameskinny.com.",
+    "Não há medida com gente de verdade no nosso jogo: quantas melhoram, quantas fazem casinha depois do prédio e que bônus nunca aparece.",
+    "O teto do humor foi lido no código (crates/simula/src/vida.rs e mundo.rs), não medido. Numa partida guardada para teste, no dia 7, sete dos oito gnomos estavam em 10. Vale o robô anotar o humor por dia antes de criar prêmio pago em humor.",
+    "Os preços novos dos andares são ponto de partida: não rodei o jogo nem o robô com eles."
+  ]
+}

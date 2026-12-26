@@ -1,0 +1,2628 @@
+{
+  "frente": "publico",
+  "data": "2026-12-26",
+  "jogos": [
+    {
+      "nome": "Kingdoms and Castles",
+      "appid": 569480,
+      "loja": "https://store.steampowered.com/app/569480/",
+      "ano": 2017,
+      "avaliacoes": 30650,
+      "pct_positivas": 93,
+      "preco": "R$67,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/569480/8d81f621d1d7a7ec4ca34e21d658f89bad8b2929/header.jpg?t=1797601472",
+      "tem": {
+        "niveis": "parte",
+        "predio": "parte",
+        "casa": "parte",
+        "terreno": "parte",
+        "girar": "sim",
+        "insetos": "sim",
+        "lugar": "sim",
+        "tempo": "sim",
+        "sopa": "nao"
+      },
+      "nota": "Reino pequeno com dragão, viking, inverno e fogo. O modo livre, com chave para quase tudo, veio nove meses depois do lançamento.",
+      "fontes": [
+        "https://store.steampowered.com/app/569480/",
+        "https://store.steampowered.com/news/app/569480/view/2758894130313192178"
+      ]
+    },
+    {
+      "nome": "Foundation",
+      "appid": 690830,
+      "loja": "https://store.steampowered.com/app/690830/",
+      "ano": 2025,
+      "avaliacoes": 23743,
+      "pct_positivas": 86,
+      "preco": "R$101,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/690830/a4dcfb5b8a252b9763dd2e5d06dd0e59e0a995c6/header.jpg?t=1797348380",
+      "tem": {
+        "niveis": "sim",
+        "predio": "parte",
+        "casa": "sim",
+        "terreno": "parte",
+        "girar": "sim",
+        "insetos": "nao",
+        "lugar": "sim",
+        "tempo": "nao",
+        "sopa": "parte"
+      },
+      "nota": "Vila medieval sem grade: a casa cresce sozinha se o bairro é bom, e desde 14/09/2023 também volta de nível se ele piora. Não tem estação nem chuva.",
+      "fontes": [
+        "https://store.steampowered.com/app/690830/",
+        "https://store.steampowered.com/news/app/690830/view/5480373588783037600",
+        "https://store.steampowered.com/news/app/690830/view/1817483467034011"
+      ]
+    },
+    {
+      "nome": "Farthest Frontier",
+      "appid": 1044720,
+      "loja": "https://store.steampowered.com/app/1044720/",
+      "ano": 2025,
+      "avaliacoes": 24912,
+      "pct_positivas": 86,
+      "preco": "R$158,08",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1044720/67e7cd8fa5e23c5ec2704b2cc194dc6d09e5db0d/header.jpg?t=1796230803",
+      "tem": {
+        "niveis": "sim",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "sim",
+        "girar": "sim",
+        "insetos": "sim",
+        "lugar": "sim",
+        "tempo": "sim",
+        "sopa": "nao"
+      },
+      "nota": "Vila de fronteira com inverno, rato e saqueador. Desde 18/12/2024 dá para desligar regra por regra, do saqueador à beleza do bairro.",
+      "fontes": [
+        "https://store.steampowered.com/app/1044720/",
+        "https://store.steampowered.com/news/app/1044720/view/1786409468826542",
+        "https://store.steampowered.com/news/app/1044720/view/5302486388017004215"
+      ]
+    },
+    {
+      "nome": "Timberborn",
+      "appid": 1062090,
+      "loja": "https://store.steampowered.com/app/1062090/",
+      "ano": 2026,
+      "avaliacoes": 40623,
+      "pct_positivas": 96,
+      "preco": "R$101,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/eeb2babf15cbf4ebc175316a5d3e42a060f3d97c/header.jpg?t=1788438437",
+      "tem": {
+        "niveis": "nao",
+        "predio": "sim",
+        "casa": "nao",
+        "terreno": "sim",
+        "girar": "sim",
+        "insetos": "nao",
+        "lugar": "parte",
+        "tempo": "sim",
+        "sopa": "nao"
+      },
+      "nota": "Castores que empilham casas e represas e mudam o relevo inteiro. Seca e maré ruim mandam no ritmo, e as duas se desligam numa caixinha.",
+      "fontes": [
+        "https://store.steampowered.com/app/1062090/",
+        "https://store.steampowered.com/news/app/1062090/view/5510784213098176696",
+        "https://store.steampowered.com/news/app/1062090/view/5582843074940501029"
+      ]
+    },
+    {
+      "nome": "Dinkum",
+      "appid": 1062520,
+      "loja": "https://store.steampowered.com/app/1062520/",
+      "ano": 2025,
+      "avaliacoes": 24814,
+      "pct_positivas": 92,
+      "preco": "R$59,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062520/04b22b3889c6d2c903745595c3acd29842473399/header.jpg?t=1767607973",
+      "tem": {
+        "niveis": "parte",
+        "predio": "nao",
+        "casa": "sim",
+        "terreno": "sim",
+        "girar": "sim",
+        "insetos": "parte",
+        "lugar": "nao",
+        "tempo": "sim",
+        "sopa": "sim"
+      },
+      "nota": "Ilha para montar uma cidade: chuva, estação do ano, relevo, casa por dentro e mesa de cozinha. A neve veio em 18/10/2024 e é rara de propósito.",
+      "fontes": [
+        "https://store.steampowered.com/app/1062520/",
+        "https://store.steampowered.com/news/app/1062520/view/6212244583178802997"
+      ]
+    },
+    {
+      "nome": "The Wandering Village",
+      "appid": 1121640,
+      "loja": "https://store.steampowered.com/app/1121640/",
+      "ano": 2025,
+      "avaliacoes": 7919,
+      "pct_positivas": 91,
+      "preco": "R$88,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1121640/1fb7e9ed41e98c6b289f9abdd9686cc7f38b1b3e/header.jpg?t=1797851857",
+      "tem": {
+        "niveis": "sim",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "parte",
+        "girar": "sim",
+        "insetos": "sim",
+        "lugar": "parte",
+        "tempo": "sim",
+        "sopa": "parte"
+      },
+      "nota": "Vila nas costas de um bicho gigante. Os parasitas atrapalham, mas também dão ovo, e o jogador escolhe se quer criá-los.",
+      "fontes": [
+        "https://store.steampowered.com/app/1121640/",
+        "https://store.steampowered.com/news/app/1121640/view/5742731639326377881",
+        "https://store.steampowered.com/news/app/1121640/view/6539831519492183305"
+      ]
+    },
+    {
+      "nome": "Against the Storm",
+      "appid": 1336490,
+      "loja": "https://store.steampowered.com/app/1336490/",
+      "ano": 2023,
+      "avaliacoes": 34300,
+      "pct_positivas": 94,
+      "preco": "R$59,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/4df5edc84dea5dae1269f3f95c2bd2cf22333af6/header.jpg?t=1797516394",
+      "tem": {
+        "niveis": "sim",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "parte",
+        "girar": "sim",
+        "insetos": "parte",
+        "lugar": "parte",
+        "tempo": "sim",
+        "sopa": "parte"
+      },
+      "nota": "Vila na mata debaixo de chuva sem fim: a tempestade volta todo ano, e a graça é se preparar para ela.",
+      "fontes": [
+        "https://store.steampowered.com/app/1336490/",
+        "https://steamcommunity.com/app/1336490/positivereviews/?browsefilter=toprated"
+      ]
+    },
+    {
+      "nome": "Manor Lords",
+      "appid": 1363080,
+      "loja": "https://store.steampowered.com/app/1363080/",
+      "ano": 2024,
+      "avaliacoes": 79490,
+      "pct_positivas": 84,
+      "preco": "R$79,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1363080/header.jpg?t=1797516932",
+      "tem": {
+        "niveis": "sim",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "parte",
+        "girar": "sim",
+        "insetos": "sim",
+        "lugar": "sim",
+        "tempo": "sim",
+        "sopa": "nao"
+      },
+      "nota": "Vila medieval em que a casa sobe de nível, a terra boa manda no lugar da horta e o inverno cobra lenha e comida. Tem bandido.",
+      "fontes": [
+        "https://store.steampowered.com/app/1363080/",
+        "https://steamcommunity.com/stats/1363080/achievements"
+      ]
+    },
+    {
+      "nome": "Fabledom",
+      "appid": 1651560,
+      "loja": "https://store.steampowered.com/app/1651560/",
+      "ano": 2024,
+      "avaliacoes": 6913,
+      "pct_positivas": 85,
+      "preco": "R$62,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1651560/header.jpg?t=1758877732",
+      "tem": {
+        "niveis": "parte",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "parte",
+        "girar": "sim",
+        "insetos": "parte",
+        "lugar": "sim",
+        "tempo": "sim",
+        "sopa": "nao"
+      },
+      "nota": "Reino de conto de fadas com estação do ano, beleza do bairro e dragão. Mudar construção de lugar foi anunciado em 22/09/2023; a casa não sobe de nível, e pedem isso.",
+      "fontes": [
+        "https://store.steampowered.com/app/1651560/",
+        "https://store.steampowered.com/news/app/1651560/view/5219165352627508960",
+        "https://steamcommunity.com/app/1651560/discussions/search/?q=upgrade%20house"
+      ]
+    },
+    {
+      "nome": "Oddsparks: An Automation Adventure",
+      "appid": 1817800,
+      "loja": "https://store.steampowered.com/app/1817800/",
+      "ano": 2025,
+      "avaliacoes": 1895,
+      "pct_positivas": 82,
+      "preco": "R$99,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817800/c505cd263cf0cb85f1e69fac24de81b196141212/header.jpg?t=1791461895",
+      "tem": {
+        "niveis": "parte",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "sim",
+        "girar": "sim",
+        "insetos": "sim",
+        "lugar": "sim",
+        "tempo": "nao",
+        "sopa": "nao"
+      },
+      "nota": "Ajudantes de madeira que só andam pelo caminho que você desenha. No fim o jogo vira defesa de base.",
+      "fontes": [
+        "https://store.steampowered.com/app/1817800/",
+        "https://store.steampowered.com/news/app/1817800/view/1800357164573736",
+        "https://store.steampowered.com/news/app/1817800/view/1795917897357775"
+      ]
+    },
+    {
+      "nome": "Tales of the Shire",
+      "appid": 2016460,
+      "loja": "https://store.steampowered.com/app/2016460/",
+      "ano": 2025,
+      "avaliacoes": 3293,
+      "pct_positivas": 81,
+      "preco": "R$99,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2016460/header.jpg?t=1769187824",
+      "tem": {
+        "niveis": "parte",
+        "predio": "nao",
+        "casa": "sim",
+        "terreno": "nao",
+        "girar": "sim",
+        "insetos": "nao",
+        "lugar": "nao",
+        "tempo": "parte",
+        "sopa": "sim"
+      },
+      "nota": "Casa para enfeitar e cozinha no centro de tudo: o prato é o jeito de fazer amigo.",
+      "fontes": [
+        "https://store.steampowered.com/app/2016460/",
+        "https://steamcommunity.com/stats/2016460/achievements",
+        "https://steamcommunity.com/app/2016460/positivereviews/?browsefilter=toprated"
+      ]
+    },
+    {
+      "nome": "Havendock",
+      "appid": 2020710,
+      "loja": "https://store.steampowered.com/app/2020710/",
+      "ano": 2025,
+      "avaliacoes": 1520,
+      "pct_positivas": 81,
+      "preco": "R$59,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2020710/7236297d57d5bcd8aec47450661b912dcb3de8ce/header.jpg?t=1795776977",
+      "tem": {
+        "niveis": "sim",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "parte",
+        "girar": "sim",
+        "insetos": "parte",
+        "lugar": "parte",
+        "tempo": "parte",
+        "sopa": "parte"
+      },
+      "nota": "Colônia no mar: casa que melhora, cozinha com receita, e ilha, robô e final que foram se somando até o 1.0.",
+      "fontes": [
+        "https://store.steampowered.com/app/2020710/",
+        "https://store.steampowered.com/news/app/2020710/view/1794102528078888",
+        "https://store.steampowered.com/news/app/2020710/view/1797185861798883"
+      ]
+    },
+    {
+      "nome": "Go-Go Town!",
+      "appid": 2195120,
+      "loja": "https://store.steampowered.com/app/2195120/",
+      "ano": 2026,
+      "avaliacoes": 2697,
+      "pct_positivas": 93,
+      "preco": "R$78,49",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2195120/f6246e7ab8ceb5ec049b6d379ad42c4d0b28d11b/header_alt_assets_5.jpg?t=1789448180",
+      "tem": {
+        "niveis": "parte",
+        "predio": "parte",
+        "casa": "sim",
+        "terreno": "sim",
+        "girar": "sim",
+        "insetos": "sim",
+        "lugar": "parte",
+        "tempo": "parte",
+        "sopa": "parte"
+      },
+      "nota": "Cidade em que se pinta e se vira qualquer loja. As aves que atacam o lixo entraram em 16/07/2026, foram cortadas em quatro dias e em setembro ganharam um controle de quantidade.",
+      "fontes": [
+        "https://store.steampowered.com/app/2195120/",
+        "https://store.steampowered.com/news/app/2195120/view/1838407329258118",
+        "https://store.steampowered.com/news/app/2195120/view/1838407329264780",
+        "https://store.steampowered.com/news/app/2195120/view/1843481262700441"
+      ]
+    },
+    {
+      "nome": "Tiny Glade",
+      "appid": 2198150,
+      "loja": "https://store.steampowered.com/app/2198150/",
+      "ano": 2024,
+      "avaliacoes": 23400,
+      "pct_positivas": 97,
+      "preco": "R$46,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/header.jpg?t=1797256555",
+      "tem": {
+        "niveis": "nao",
+        "predio": "parte",
+        "casa": "sim",
+        "terreno": "sim",
+        "girar": "sim",
+        "insetos": "nao",
+        "lugar": "nao",
+        "tempo": "parte",
+        "sopa": "nao"
+      },
+      "nota": "Maquete sem tarefa e sem gente: parede, telhado, caminho e relevo se moldam com a mão. Desde setembro de 2026, um balde copia o estilo de uma construção para outra.",
+      "fontes": [
+        "https://store.steampowered.com/app/2198150/",
+        "https://store.steampowered.com/news/app/2198150/view/1842846814455841",
+        "https://store.steampowered.com/news/app/2198150/view/1844751498218119"
+      ]
+    },
+    {
+      "nome": "Whiskerwood",
+      "appid": 2489330,
+      "loja": "https://store.steampowered.com/app/2489330/",
+      "ano": 2025,
+      "avaliacoes": 3870,
+      "pct_positivas": 92,
+      "preco": "R$59,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2489330/7237c2ee5f5a5c9d05ac9e473d4bcb8573e4bc09/header.jpg?t=1797516213",
+      "tem": {
+        "niveis": "sim",
+        "predio": "sim",
+        "casa": "parte",
+        "terreno": "sim",
+        "girar": "sim",
+        "insetos": "sim",
+        "lugar": "sim",
+        "tempo": "sim",
+        "sopa": "nao"
+      },
+      "nota": "Colônia de ratinhos numa ilha que se cava e se empilha, com inverno, tempestade e piratas. O modo Cozy vem sem pirata nenhum, e a casa melhora no mesmo lugar desde 05/12/2025.",
+      "fontes": [
+        "https://store.steampowered.com/app/2489330/",
+        "https://store.steampowered.com/news/app/2489330/view/1815580768289417",
+        "https://store.steampowered.com/news/app/2489330/view/1818118366175950"
+      ]
+    },
+    {
+      "nome": "Hello Kitty Island Adventure",
+      "appid": 2495100,
+      "loja": "https://store.steampowered.com/app/2495100/",
+      "ano": 2025,
+      "avaliacoes": 10460,
+      "pct_positivas": 93,
+      "preco": "R$147,45",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2495100/33b3efa148506359eb8d6e973f59a38cb95cc794/header.jpg?t=1796410798",
+      "tem": {
+        "niveis": "sim",
+        "predio": "parte",
+        "casa": "sim",
+        "terreno": "nao",
+        "girar": "parte",
+        "insetos": "nao",
+        "lugar": "nao",
+        "tempo": "parte",
+        "sopa": "sim"
+      },
+      "nota": "Ilha com cabanas de visita que sobem de nível e um forno, um barco ou uma máquina para cada tipo de receita.",
+      "fontes": [
+        "https://store.steampowered.com/app/2495100/",
+        "https://steamcommunity.com/stats/2495100/achievements",
+        "https://steamcommunity.com/app/2495100/negativereviews/?browsefilter=toprated"
+      ]
+    },
+    {
+      "nome": "Rusty's Retirement",
+      "appid": 2666510,
+      "loja": "https://store.steampowered.com/app/2666510/",
+      "ano": 2024,
+      "avaliacoes": 14026,
+      "pct_positivas": 96,
+      "preco": "R$23,50",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666510/48f3782d6d4dcd996abb980f6c3b2b8ddc53cd5d/header_alt_assets_4.jpg?t=1797437473",
+      "tem": {
+        "niveis": "sim",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "parte",
+        "girar": "nao",
+        "insetos": "parte",
+        "lugar": "parte",
+        "tempo": "parte",
+        "sopa": "nao"
+      },
+      "nota": "Fazenda de robôs na beira da tela: muito enfeite, robô que melhora de nível e construção que anda um passo por vez desde 14/06/2024.",
+      "fontes": [
+        "https://store.steampowered.com/app/2666510/",
+        "https://store.steampowered.com/news/app/2666510/view/6890025005352641137",
+        "https://steamcommunity.com/stats/2666510/achievements"
+      ]
+    },
+    {
+      "nome": "Town to City",
+      "appid": 3115220,
+      "loja": "https://store.steampowered.com/app/3115220/",
+      "ano": 2026,
+      "avaliacoes": 6932,
+      "pct_positivas": 97,
+      "preco": "R$89,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3115220/header.jpg?t=1797346956",
+      "tem": {
+        "niveis": "sim",
+        "predio": "parte",
+        "casa": "sim",
+        "terreno": "sim",
+        "girar": "sim",
+        "insetos": "nao",
+        "lugar": "sim",
+        "tempo": "parte",
+        "sopa": "nao"
+      },
+      "nota": "Cidade sem grade: quase tudo se arrasta depois de posto, a casa sobe de classe conforme o que tem por perto, e em 17/03/2026 vieram relevo, água e desfazer. A neve é só enfeite.",
+      "fontes": [
+        "https://store.steampowered.com/app/3115220/",
+        "https://store.steampowered.com/news/app/3115220/view/1826992588603592",
+        "https://store.steampowered.com/news/app/3115220/view/1847286114049049"
+      ]
+    },
+    {
+      "nome": "Gnomes",
+      "appid": 3133060,
+      "loja": "https://store.steampowered.com/app/3133060/",
+      "ano": 2025,
+      "avaliacoes": 1813,
+      "pct_positivas": 94,
+      "preco": "R$19,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3133060/8853bf1b9b054e6f6131cbb9356f053bab32c2d3/header.jpg?t=1794924431",
+      "tem": {
+        "niveis": "nao",
+        "predio": "nao",
+        "casa": "nao",
+        "terreno": "parte",
+        "girar": "parte",
+        "insetos": "sim",
+        "lugar": "sim",
+        "tempo": "nao",
+        "sopa": "nao"
+      },
+      "nota": "Gnomos que plantam e se defendem de goblin: quem fica ao lado de quem muda o que cada um rende.",
+      "fontes": [
+        "https://store.steampowered.com/app/3133060/",
+        "https://store.steampowered.com/news/app/3133060/view/1826362059930538",
+        "https://steamcommunity.com/stats/3133060/achievements"
+      ]
+    },
+    {
+      "nome": "Spiritstead",
+      "appid": 3501540,
+      "loja": "https://store.steampowered.com/app/3501540/",
+      "ano": 2026,
+      "avaliacoes": 200,
+      "pct_positivas": 86,
+      "preco": "R$29,99",
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3501540/9fe048e5e64a64afce266bf57c119962ab43ae5f/header.jpg?t=1791972752",
+      "tem": {
+        "niveis": "parte",
+        "predio": "nao",
+        "casa": "parte",
+        "terreno": "sim",
+        "girar": "parte",
+        "insetos": "parte",
+        "lugar": "nao",
+        "tempo": "parte",
+        "sopa": "nao"
+      },
+      "nota": "Vila de espíritos: muita coisa se acha por pista, quase tudo se muda de lugar a qualquer hora e a gente é levada na mão. Acaba em 3 a 5 horas.",
+      "fontes": [
+        "https://store.steampowered.com/app/3501540/",
+        "https://store.steampowered.com/news/app/3501540/view/1840944183779657",
+        "https://steamcommunity.com/app/3501540/positivereviews/?browsefilter=toprated"
+      ]
+    }
+  ],
+  "mecanicas": [
+    {
+      "id": "niveis",
+      "puxa": 3,
+      "segura": 6,
+      "conta": "Nas 450 avaliações lidas, 23 falam dela: 5 bem, 12 mal, 6 pedem mais. Puxa 3 = 1 de elogio (4% das avaliações positivas nos 10 jogos que a têm de verdade) + 1 de atualização que mexeu nas avaliações + 1 de pedido. Segura 6 = 5 + 1 pelas horas (quem elogia jogou 2,9 vezes a mediana do jogo; 5 pessoas) + 1 pelas conquistas − 1 de queixa (9 das 220 negativas). As 239 horas de quem elogia vêm de só 5 pessoas: vale pouco como prova.",
+      "prova": [
+        "Farthest Frontier, por cento de quem tem o jogo: centro da vila 45,4%, centro no nível 2 34,3%, vinte casas no nível 2 24,7%, centro no nível 3 20,8%, vinte casas no nível 3 15,7%, vinte casas no nível 4 9,8% (26/12/2026). https://steamcommunity.com/stats/1044720/achievements",
+        "Falta de nível vira pedido: \"upgrade house\" aparece em 64 mensagens no fórum de Kingdoms and Castles (7 das 10 primeiras pedem) e em 17 no de Fabledom (5 das 10) (26/12/2026). https://steamcommunity.com/app/569480/discussions/search/?q=upgrade%20house",
+        "Nível que não muda nada irrita: a negativa mais votada de Kingdoms and Castles (08/11/2017, 1.156 votos) reclama que melhorar a torre não faz diferença. https://steamcommunity.com/app/569480/negativereviews/?browsefilter=toprated",
+        "Nível caro demais também: em Hello Kitty Island Adventure uma negativa (12/01/2026, 175 votos) soma 2.184 caixas para levar toda cabana ao máximo. https://steamcommunity.com/app/2495100/negativereviews/?browsefilter=toprated",
+        "Perder o nível dói: em Foundation, uma negativa (08/06/2025, 223 votos) conta que a casa cara volta atrás e o material some. https://steamcommunity.com/app/690830/negativereviews/?browsefilter=toprated",
+        "Em Town to City, melhorar a classe da casa apaga os enfeites; em 17/03/2026 o estúdio pôs um aviso disso. https://store.steampowered.com/news/app/3115220/view/1826992588603592"
+      ],
+      "risco": "Quando o nível só troca número, custa caixa demais ou apaga o que o jogador enfeitou. E quando quase ninguém vê: aqui o robô só fez de duas a quatro melhorias até o dia 11.",
+      "na_loja": "No máximo uma tira: a mesma casa nos três níveis, lado a lado. Sozinha não chama ninguém."
+    },
+    {
+      "id": "predio",
+      "puxa": 5,
+      "segura": 3,
+      "conta": "Nas 450 avaliações lidas, 10 falam dela: 7 bem, 4 mal, ninguém pede mais. Puxa 5 = 5 de elogio (25% das avaliações positivas nos 2 jogos que a têm de verdade) + 0 de atualização que mexeu nas avaliações + 0 de pedido. Segura 3 = 5 + 0 pelas horas (quem elogia jogou tanto quanto a mediana do jogo; 7 pessoas) − 2 pelas conquistas − 0 de queixa (4 das 220 negativas). Cinco dos seis elogios em positiva vêm de dois jogos (Whiskerwood e Timberborn), em que empilhar é o jogo inteiro.",
+      "prova": [
+        "Quase ninguém chega ao topo: 5,4% bateram no limite de altura em Timberborn e 13,8% fizeram a torre altíssima em Kingdoms and Castles (26/12/2026). https://steamcommunity.com/stats/1062090/achievements e https://steamcommunity.com/stats/569480/achievements",
+        "Whiskerwood: uma positiva (09/03/2026, 62 votos) põe a cidade em pé entre as forças do jogo. https://steamcommunity.com/app/2489330/positivereviews/?browsefilter=toprated",
+        "Whiskerwood: uma negativa (25/09/2026, 33 votos) se sente obrigada ao arranha-céu, e subir e descer come o dia dos moradores. https://steamcommunity.com/app/2489330/negativereviews/?browsefilter=toprated",
+        "Timberborn: uma negativa (05/03/2026, 69 votos) diz que empilhar não dá vantagem quando sobra chão. https://steamcommunity.com/app/1062090/negativereviews/?browsefilter=toprated",
+        "Ninguém pede: \"apartment\" aparece em 15 mensagens no fórum de Town to City e nenhuma das 10 primeiras quer apartamento (26/12/2026). https://steamcommunity.com/app/3115220/discussions/search/?q=apartment"
+      ],
+      "risco": "Quando vira obrigação, ou quando sobra chão e cama e empilhar não serve para nada. Aqui sobram camas (21 para 13 moradores): o motivo de empilhar tem de ser a graça.",
+      "na_loja": "Sim: a pilha de quatro caixas de fósforo com gente nas sacadas. Explica o jogo sem texto."
+    },
+    {
+      "id": "casa",
+      "puxa": 9,
+      "segura": 7,
+      "conta": "Nas 450 avaliações lidas, 76 falam dela: 47 bem, 10 mal, 22 pedem mais. Puxa 9 = 5 de elogio (27,1% das avaliações positivas nos 7 jogos que a têm de verdade) + 2 de atualização que mexeu nas avaliações + 2 de pedido. Segura 7 = 5 + 1 pelas horas (quem elogia jogou 1,2 vez a mediana do jogo; 47 pessoas) + 2 pelas conquistas − 1 de queixa (9 das 220 negativas). É a mais elogiada das nove: 31 das 230 positivas, em 12 dos 23 jogos (fala-se dela em 16).",
+      "prova": [
+        "Pôr um enfeite é a conquista mais comum das 71 de Rusty's Retirement: 92,8% dos donos; 25 enfeites numa fazenda, 51,7%; cem, 30,3% (26/12/2026). https://steamcommunity.com/stats/2666510/achievements",
+        "Town to City: 54,3% dos donos puseram 500 enfeites e 38,9% puseram mil (26/12/2026). https://steamcommunity.com/stats/3115220/achievements",
+        "Town to City: uma positiva (20/09/2025, 168 votos, 17,5 h) conta que gastou dez minutos numa casa só e foi dormir às quatro da manhã. https://steamcommunity.com/app/3115220/positivereviews/?browsefilter=toprated",
+        "Tales of the Shire: até a negativa mais séria (30/07/2025, 1.066 votos, 103 h) diz que decorar é a melhor parte. https://steamcommunity.com/app/2016460/negativereviews/?browsefilter=toprated",
+        "O limite é a variedade: em Tiny Glade, 13 das 20 avaliações pedem mais peças ou cores. https://steamcommunity.com/app/2198150/positivereviews/?browsefilter=toprated e https://steamcommunity.com/app/2198150/negativereviews/?browsefilter=toprated",
+        "O encanto acaba quando repete: Town to City, negativa de 04/02/2026 (24 votos, 27 h), sempre o mesmo banco e o mesmo poste. https://steamcommunity.com/app/3115220/negativereviews/?browsefilter=toprated",
+        "Copiar a cara de uma casa para outra é pedido em 7 das 10 primeiras mensagens com \"copy\" no fórum de Tiny Glade (551 no total); o estúdio pôs o balde que copia o estilo em setembro de 2026. https://steamcommunity.com/app/2198150/discussions/search/?q=copy e https://store.steampowered.com/news/app/2198150/view/1842846814455841"
+      ],
+      "risco": "Quando as peças são poucas e se repetem, ou quando enfeitar a segunda casa dá o mesmo trabalho da primeira.",
+      "na_loja": "Sim, a primeira da página: a mesma casa pelada e enfeitada, de noite, com as lanternas de vaga-lume acesas."
+    },
+    {
+      "id": "terreno",
+      "puxa": 8,
+      "segura": 7,
+      "conta": "Nas 450 avaliações lidas, 66 falam dela: 23 bem, 33 mal, 15 pedem mais. Puxa 8 = 3 de elogio (15,6% das avaliações positivas nos 9 jogos que a têm de verdade) + 3 de atualização que mexeu nas avaliações + 2 de pedido. Segura 7 = 5 + 2 pelas horas (quem elogia jogou 1,7 vez a mediana do jogo; 23 pessoas) + 2 pelas conquistas − 2 de queixa (20 das 220 negativas). A queixa quase nunca é por ele existir: é por ferramenta ruim ou faltando.",
+      "prova": [
+        "Town to City diz ter atendido os quatro maiores pedidos dos jogadores numa atualização só, a de 17/03/2026; entre as novidades estão relevo, água, ponte, desfazer em todo pincel e trocar a cor da casa depois de pronta. fev/2026: 183 avaliações, 96% positivas; mar/2026: 298 avaliações, 97% positivas. https://store.steampowered.com/news/app/3115220/view/1826992588603592 e https://store.steampowered.com/appreviewhistogram/3115220?l=english&review_score_preference=0",
+        "\"undo\" no fórum de Town to City: 43 mensagens, e 8 das 10 primeiras pedem (26/12/2026). https://steamcommunity.com/app/3115220/discussions/search/?q=undo",
+        "Sandcastle: uma negativa (20/12/2026, 2,6 h) pediu o dinheiro de volta porque não dava para desfazer. https://steamcommunity.com/app/3216520/negativereviews/?browsefilter=toprated",
+        "Farthest Frontier: uma negativa (05/07/2026, 276 votos) reclama que a ferramenta de aplainar não funciona direito. https://steamcommunity.com/app/1044720/negativereviews/?browsefilter=toprated",
+        "Rusty's Retirement: 70,8% dos donos já mudaram uma construção de lugar (26/12/2026). https://steamcommunity.com/stats/2666510/achievements",
+        "Relevo e penhasco trouxeram gente: Timberborn em 08/05/2025 (abr/2025: 443 avaliações, 97% positivas; mai/2025: 873 avaliações, 96% positivas) e Go-Go Town! em 16/07/2025 (jun/2025: 24 avaliações, 100% positivas; jul/2025: 51 avaliações, 94% positivas). https://store.steampowered.com/appreviewhistogram/1062090?l=english&review_score_preference=0 e https://store.steampowered.com/appreviewhistogram/2195120?l=english&review_score_preference=0",
+        "HavenCraft: uma positiva (10/12/2026, 14 votos) constrói sem medo porque desmontar devolve tudo. https://steamcommunity.com/app/2481240/positivereviews/?browsefilter=toprated"
+      ],
+      "risco": "Quando o clique errado não tem volta. Quem mexe no chão erra muito, e cada erro sem desfazer vira trabalho.",
+      "na_loja": "Sim, em imagem que se mexe: a mão riscando um caminho e o gnomo passando a andar por ele."
+    },
+    {
+      "id": "girar",
+      "puxa": 3,
+      "segura": 5,
+      "conta": "Nas 450 avaliações lidas, 12 falam dela: 4 bem, 5 mal, 3 pedem mais. Puxa 3 = 0 de elogio (1,9% das avaliações positivas nos 16 jogos que a têm de verdade) + 1 de atualização que mexeu nas avaliações + 2 de pedido. Segura 5 = 5 + 0 pelas horas (quem elogia jogou tanto quanto a mediana do jogo; 4 pessoas) + 0 pelas conquistas − 0 de queixa (4 das 220 negativas). Só 3 das 230 positivas a elogiam, e não achei conquista que dependa dela. O que irrita é faltar.",
+      "prova": [
+        "Go-Go Town!: girar loja era o pedido número um dos jogadores, diz o estúdio em 26/11/2025, quando entregou. https://store.steampowered.com/news/app/2195120/view/1817483467032250",
+        "Whiskerwood: espelhar a construção era pedido desde a demonstração; veio em 12/12/2025. https://store.steampowered.com/news/app/2489330/view/1818752592127276",
+        "Tiny Glade: \"rotate\" em 206 mensagens; 6 das 10 primeiras pedem girar antes de pôr ou encaixe que se liga e desliga (26/12/2026). https://steamcommunity.com/app/2198150/discussions/search/?q=rotate",
+        "Sandcastle: uma negativa (16/12/2026, 7 votos) reclama que umas peças giram e outras não. https://steamcommunity.com/app/3216520/negativereviews/?browsefilter=toprated",
+        "Foundation: a positiva mais votada (31/01/2025, 1.218 votos) põe a construção sem grade como o destaque; outra (24/12/2021, 363 votos) se irrita com a tecla de girar. https://steamcommunity.com/app/690830/positivereviews/?browsefilter=toprated"
+      ],
+      "risco": "Quando umas peças giram e outras não, ou quando sai torta sem querer.",
+      "na_loja": "Não. É o que se espera de todo jogo de montar."
+    },
+    {
+      "id": "insetos",
+      "puxa": 3,
+      "segura": 2,
+      "conta": "Nas 450 avaliações lidas, 42 falam dela: 10 bem, 33 mal, 2 pedem mais. Puxa 3 = 2 de elogio (8,8% das avaliações positivas nos 8 jogos que a têm de verdade) + 1 de atualização que mexeu nas avaliações + 0 de pedido. Segura 2 = 5 + 1 pelas horas (quem elogia jogou 1,4 vez a mediana do jogo; 10 pessoas) − 1 pelas conquistas − 3 de queixa (26 das 220 negativas). É a mais reclamada das nove: 26 das 220 negativas, em só 6 jogos. Quem elogia está em jogo de desafio.",
+      "prova": [
+        "Kingdoms and Castles: 11 das 20 avaliações falam de ataque, 8 mal. Farthest Frontier: 9 das 20, 7 mal. Whiskerwood: 6 das 20, 5 mal. https://steamcommunity.com/app/569480/negativereviews/?browsefilter=toprated, https://steamcommunity.com/app/1044720/negativereviews/?browsefilter=toprated e https://steamcommunity.com/app/2489330/negativereviews/?browsefilter=toprated",
+        "Go-Go Town! pôs aves que atacam o lixo em 16/07/2026; em 20/07 cortou de 4 para 2 ao mesmo tempo e de 5 para 12 horas o intervalo; em 14/09 pôs um controle de quantidade nas opções. https://store.steampowered.com/news/app/2195120/view/1838407329264780 e https://store.steampowered.com/news/app/2195120/view/1843481262700441",
+        "Farthest Frontier: acampamento de saqueador em 14/11/2023 (nov/2023: 371 avaliações, 86% positivas; dez/2023: 386 avaliações, 82% positivas; jan/2024: 397 avaliações, 81% positivas). Só havia o modo pacífico, que tira tudo; em 18/12/2024 deu para desligar só o saqueador (dez/2024: 280 avaliações, 85% positivas; fev/2025: 212 avaliações, 87% positivas). https://store.steampowered.com/appreviewhistogram/1044720?l=english&review_score_preference=0",
+        "The Wandering Village fez o contrário: em 29/05/2024 o parasita passou a dar ovo e a criação dele ficou opcional (abr/2024: 68 avaliações, 82% positivas; mai/2024: 92 avaliações, 95% positivas; jun/2024: 102 avaliações, 93% positivas). https://store.steampowered.com/news/app/1121640/view/5742731639326377881 e https://store.steampowered.com/appreviewhistogram/1121640?l=english&review_score_preference=0",
+        "Contra a minha conta: Whiskerwood pôs navio e batalha com pirata em 03/09/2026 e o movimento subiu oito vezes (ago/2026: 59 avaliações, 80% positivas; set/2026: 473 avaliações, 90% positivas). É jogo de desafio, veio com mar aberto e comércio, e o modo Cozy não tem pirata. https://store.steampowered.com/news/app/2489330/view/1842846814444038 e https://store.steampowered.com/appreviewhistogram/2489330?l=english&review_score_preference=0",
+        "Havendock pôs em 03/04/2026 uma chave para tirar o tubarão por causa da fobia de uma pessoa, embora ele nem machuque. https://store.steampowered.com/news/app/2020710/view/1828894815559884",
+        "Chave escondida não resolve: em Kingdoms and Castles, 5 das 10 primeiras mensagens com \"disable dragon\" pedem para desligar, todas depois de abril de 2018, quando o modo livre já fazia isso (26/12/2026). https://steamcommunity.com/app/569480/discussions/search/?q=disable%20dragon"
+      ],
+      "risco": "Quando interrompe quem está enfeitando, chega sem aviso e não dá para abrandar.",
+      "na_loja": "No máximo uma, engraçada: a fila de formigas largando os cogumelos no peteleco. E só depois de existir a opção de desligar, dita na legenda."
+    },
+    {
+      "id": "lugar",
+      "puxa": 2,
+      "segura": 5,
+      "conta": "Nas 450 avaliações lidas, 26 falam dela: 8 bem, 18 mal, 1 pede mais. Puxa 2 = 2 de elogio (7,8% das avaliações positivas nos 9 jogos que a têm de verdade) + 0 de atualização que mexeu nas avaliações + 0 de pedido. Segura 5 = 5 + 1 pelas horas (quem elogia jogou 1,4 vez a mediana do jogo; 8 pessoas) + 0 pelas conquistas − 1 de queixa (13 das 220 negativas). A queixa vem de dois lados: regra que obriga a um desenho só e regra que não se enxerga.",
+      "prova": [
+        "Whiskerwood: uma negativa (15/01/2026, 54 votos) quer arrumar pela beleza e o jogo castiga. https://steamcommunity.com/app/2489330/negativereviews/?browsefilter=toprated",
+        "Town to City: uma negativa (30/09/2025, 36 votos) diz que as distâncias levam sempre a um ou dois desenhos ideais. https://steamcommunity.com/app/3115220/negativereviews/?browsefilter=toprated",
+        "Fabledom: uma negativa (02/03/2024, 102 votos) reclama que, ao pôr, não dá para saber até onde vai o efeito ruim. https://steamcommunity.com/app/1651560/negativereviews/?browsefilter=toprated",
+        "Farthest Frontier aumentou muito o raio dos bônus de vizinhança em 30/05/2024, para dar mais liberdade no desenho. https://store.steampowered.com/news/app/1044720/view/5742731639331361215",
+        "E mesmo assim, das 10 primeiras de 1.584 mensagens com \"desirability\", 4 não entendem como fazer o número subir e 1 reclama da cor pintada no chão, que tapa a rua (26/12/2026). https://steamcommunity.com/app/1044720/discussions/search/?q=desirability",
+        "Regra que não pesa também decepciona: Spiritstead, negativa de 07/08/2026 (98 votos), o lugar quase não importa e o jogo fica raso. https://steamcommunity.com/app/3501540/negativereviews/?browsefilter=toprated",
+        "The Wandering Village: 45,3% dos donos puseram um coletor com 16 arbustos ou mais no alcance, a segunda conquista mais comum das 32 (26/12/2026). https://steamcommunity.com/stats/1121640/achievements"
+      ],
+      "risco": "Quando castiga quem arruma pela beleza ou quando leva todo mundo à mesma vila.",
+      "na_loja": "Não. A conta na mão ajuda quem joga, mas parada numa imagem parece planilha."
+    },
+    {
+      "id": "tempo",
+      "puxa": 7,
+      "segura": 6,
+      "conta": "Nas 450 avaliações lidas, 32 falam dela: 17 bem, 12 mal, 6 pedem mais. Puxa 7 = 3 de elogio (13,3% das avaliações positivas nos 9 jogos que a têm de verdade) + 2 de atualização que mexeu nas avaliações + 2 de pedido. Segura 6 = 5 + 0 pelas horas (quem elogia jogou 1,2 vez a mediana do jogo; 17 pessoas) + 2 pelas conquistas − 1 de queixa (10 das 220 negativas). O elogio é pelo preparo, não pelo castigo.",
+      "prova": [
+        "Timberborn: a maré ruim (18/01/2024) trouxe mais gente que qualquer atualização anterior, diz o estúdio, e irritou: dez/2023: 388 avaliações, 95% positivas; jan/2024: 887 avaliações, 89% positivas; fev/2024: 548 avaliações, 94% positivas. Em duas semanas na versão de teste, e em três na de todos, a primeira maré passou a durar um dia e a seca e a maré ganharam caixinha para desligar. https://store.steampowered.com/news/app/1062090/view/5582843074940501029, https://store.steampowered.com/news/app/1062090/view/5589599109265011770 e https://store.steampowered.com/appreviewhistogram/1062090?l=english&review_score_preference=0",
+        "Timberborn: uma positiva (28/02/2026, 650 votos, 230 h) diz que a estação chegando sempre dá mais uma coisa para fazer. https://steamcommunity.com/app/1062090/positivereviews/?browsefilter=toprated",
+        "Quem passa a primeira seca fica: 35,3% sobreviveram a uma, 23,7% a dez ciclos, 16,9% a vinte (26/12/2026). https://steamcommunity.com/stats/1062090/achievements",
+        "Chuva e neve são pedidas: das 10 primeiras de 430 mensagens com \"weather\" no fórum de Timberborn, 7 querem chuva, neve ou tempestade (26/12/2026). https://steamcommunity.com/app/1062090/discussions/search/?q=weather",
+        "Foundation fez o caminho inteiro. O tempo ruim durava meses, e 4 das 10 primeiras mensagens com \"weather\" pedem para encurtar ou desligar (de 2020 a 2023). O estúdio tirou, e agora 3 pedem de volta, como a positiva de 14/11/2025 (249 votos). https://steamcommunity.com/app/690830/discussions/search/?q=weather e https://steamcommunity.com/app/690830/positivereviews/?browsefilter=toprated",
+        "Go-Go Town! trocou o tempo sorteado por um padrão previsível em 13/03/2025 e pôs a previsão do dia no relógio em 16/07/2026. https://store.steampowered.com/news/app/2195120/view/1794102528066282 e https://store.steampowered.com/news/app/2195120/view/1838407329258118",
+        "Neve só de enfeite não traz ninguém: Dinkum em 18/10/2024 (set/2024: 116 avaliações, 89% positivas; out/2024: 114 avaliações, 89% positivas). https://store.steampowered.com/appreviewhistogram/1062520?l=english&review_score_preference=0"
+      ],
+      "risco": "Quando dura demais, só tem uma saída ou obriga a ligar e desligar lugar por lugar.",
+      "na_loja": "Sim: a vila na neve com a pegada do ladrão indo até a fogueira."
+    },
+    {
+      "id": "sopa",
+      "puxa": 5,
+      "segura": 5,
+      "conta": "Nas 450 avaliações lidas, 18 falam dela: 13 bem, 4 mal, 2 pedem mais. Puxa 5 = 5 de elogio (26,7% das avaliações positivas nos 3 jogos que a têm de verdade) + 0 de atualização que mexeu nas avaliações + 0 de pedido. Segura 5 = 5 + 0 pelas horas (quem elogia jogou tanto quanto a mediana do jogo; 13 pessoas) + 0 pelas conquistas − 0 de queixa (4 das 220 negativas). Dos 8 elogios em positiva, 7 são de Tales of the Shire, que é um jogo de cozinha: a nota 5 é otimista.",
+      "prova": [
+        "Tales of the Shire: 15 das 20 avaliações falam da cozinha, 12 bem. https://steamcommunity.com/app/2016460/positivereviews/?browsefilter=toprated e https://steamcommunity.com/app/2016460/negativereviews/?browsefilter=toprated",
+        "E o que falta lá é o que o nosso tem: uma negativa (30/07/2025, 1.066 votos) pede liberdade para misturar e descobrir prato. https://steamcommunity.com/app/2016460/negativereviews/?browsefilter=toprated",
+        "Muita gente faz a primeira, quase ninguém faz todas: em Tales, prato 3 estrelas 59,7%, prato 5 estrelas 11,7%, um de cada 0,9% (26/12/2026). https://steamcommunity.com/stats/2016460/achievements",
+        "Hello Kitty Island Adventure: 28,7% fizeram cem receitas e 13,0% acharam vinte no forno (26/12/2026). https://steamcommunity.com/stats/2495100/achievements",
+        "Ingrediente que falta trava: Havendock, negativa de 08/05/2023 (266 votos), o cozinheiro para por causa de um dos quatro. No fórum de Tales of the Shire, 4 das 10 primeiras mensagens com \"recipe\" tratam de ingrediente que não se acha. https://steamcommunity.com/app/2020710/negativereviews/?browsefilter=toprated e https://steamcommunity.com/app/2016460/discussions/search/?q=recipe",
+        "Go-Go Town! decidiu em 27/09/2024 tirar a sorte da coleta: uma ida passa a render um item certo. https://store.steampowered.com/news/app/2195120/view/6339469370184459997"
+      ],
+      "risco": "Quando a sorte segura o ingrediente. Na nossa prova, uma partida gastou sete idas à mata e treze bolotas antes da primeira sopa.",
+      "na_loja": "Sim, uma: a panela no meio da vila com o livro aberto do lado. Mostra que há o que descobrir."
+    }
+  ],
+  "conquistas": [
+    {
+      "jogo": "Rusty's Retirement",
+      "appid": 2666510,
+      "conquista": "Pôr um enfeite",
+      "pct": 92.8,
+      "mecanica": "casa",
+      "leitura": "A mais comum das 71. Enfeitar é a primeira coisa que se faz.",
+      "fonte": "https://steamcommunity.com/stats/2666510/achievements"
+    },
+    {
+      "jogo": "Rusty's Retirement",
+      "appid": 2666510,
+      "conquista": "Pôr 25 enfeites numa fazenda",
+      "pct": 51.7,
+      "mecanica": "casa",
+      "leitura": "Metade dos donos segue enfeitando.",
+      "fonte": "https://steamcommunity.com/stats/2666510/achievements"
+    },
+    {
+      "jogo": "Rusty's Retirement",
+      "appid": 2666510,
+      "conquista": "Pôr cem enfeites",
+      "pct": 30.3,
+      "mecanica": "casa",
+      "leitura": "Quase um em três chega a cem.",
+      "fonte": "https://steamcommunity.com/stats/2666510/achievements"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "conquista": "Pôr 500 enfeites",
+      "pct": 54.3,
+      "mecanica": "casa",
+      "leitura": "Mais gente enfeita assim do que chega à segunda cidade (49,3%).",
+      "fonte": "https://steamcommunity.com/stats/3115220/achievements"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "conquista": "Pôr mil enfeites",
+      "pct": 38.9,
+      "mecanica": "casa",
+      "leitura": "De quem pôs 500, sete em dez foram até mil.",
+      "fonte": "https://steamcommunity.com/stats/3115220/achievements"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "conquista": "500 pontos de enfeite numa casa só",
+      "pct": 12.3,
+      "mecanica": "casa",
+      "leitura": "Poucos capricham numa casa única: o normal é espalhar.",
+      "fonte": "https://steamcommunity.com/stats/3115220/achievements"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "conquista": "Cumprir o primeiro pedido que chega à casa do prefeito",
+      "pct": 77.1,
+      "mecanica": "casa",
+      "leitura": "Pedido de morador é bem aceito: três em cada quatro.",
+      "fonte": "https://steamcommunity.com/stats/3115220/achievements"
+    },
+    {
+      "jogo": "Whiskerwood",
+      "appid": 2489330,
+      "conquista": "21 elogios de morador aos enfeites num dia",
+      "pct": 58.5,
+      "mecanica": "casa",
+      "leitura": "Até no jogo de desafio, seis em dez enfeitam. É a quinta mais comum das 21.",
+      "fonte": "https://steamcommunity.com/stats/2489330/achievements"
+    },
+    {
+      "jogo": "Go-Go Town!",
+      "appid": 2195120,
+      "conquista": "Pôr cem construções ou enfeites",
+      "pct": 55.2,
+      "mecanica": "casa",
+      "leitura": "Passa de metade.",
+      "fonte": "https://steamcommunity.com/stats/2195120/achievements"
+    },
+    {
+      "jogo": "Hello Kitty Island Adventure",
+      "appid": 2495100,
+      "conquista": "Abrir uma cabana de visita",
+      "pct": 60.2,
+      "mecanica": "casa",
+      "leitura": "Decorar a cabana faz parte de receber visita.",
+      "fonte": "https://steamcommunity.com/stats/2495100/achievements"
+    },
+    {
+      "jogo": "Fabledom",
+      "appid": 1651560,
+      "conquista": "Ganhar o concurso de beleza entre reinos",
+      "pct": 14.4,
+      "mecanica": "casa",
+      "leitura": "Beleza como disputa interessa a poucos.",
+      "fonte": "https://steamcommunity.com/stats/1651560/achievements"
+    },
+    {
+      "jogo": "Tales of the Shire",
+      "appid": 2016460,
+      "conquista": "Abrir três cômodos novos na casa",
+      "pct": 15.5,
+      "mecanica": "casa",
+      "leitura": "Só um em seis aumentou tanto a casa.",
+      "fonte": "https://steamcommunity.com/stats/2016460/achievements"
+    },
+    {
+      "jogo": "Rusty's Retirement",
+      "appid": 2666510,
+      "conquista": "Mudar uma construção de lugar",
+      "pct": 70.8,
+      "mecanica": "terreno",
+      "leitura": "Sete em dez mudam de ideia. Mudar de graça é o básico.",
+      "fonte": "https://steamcommunity.com/stats/2666510/achievements"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "conquista": "Melhorar o primeiro trecho de rua",
+      "pct": 50.6,
+      "mecanica": "terreno",
+      "leitura": "Metade cuida da rua.",
+      "fonte": "https://steamcommunity.com/stats/3115220/achievements"
+    },
+    {
+      "jogo": "Oddsparks",
+      "appid": 1817800,
+      "conquista": "Rede de caminho com cem peças",
+      "pct": 26.5,
+      "mecanica": "terreno",
+      "leitura": "Um em quatro, num jogo que vive de caminho.",
+      "fonte": "https://steamcommunity.com/stats/1817800/achievements"
+    },
+    {
+      "jogo": "Oddsparks",
+      "appid": 1817800,
+      "conquista": "Rede de caminho com 250 peças",
+      "pct": 13.6,
+      "mecanica": "terreno",
+      "leitura": "Cai pela metade.",
+      "fonte": "https://steamcommunity.com/stats/1817800/achievements"
+    },
+    {
+      "jogo": "Timberborn",
+      "appid": 1062090,
+      "conquista": "Fazer uma represa",
+      "pct": 32.5,
+      "mecanica": "terreno",
+      "leitura": "Quase todos os que começam de fato (35,5% fizeram fogueira) mexem na água.",
+      "fonte": "https://steamcommunity.com/stats/1062090/achievements"
+    },
+    {
+      "jogo": "Timberborn",
+      "appid": 1062090,
+      "conquista": "Demolir e refazer",
+      "pct": 20.7,
+      "mecanica": "terreno",
+      "leitura": "Um em cinco donos já desmanchou e refez.",
+      "fonte": "https://steamcommunity.com/stats/1062090/achievements"
+    },
+    {
+      "jogo": "Farthest Frontier",
+      "appid": 1044720,
+      "conquista": "Centro da vila no nível 2",
+      "pct": 34.3,
+      "mecanica": "niveis",
+      "leitura": "Três em quatro dos que fizeram o centro (45,4%) sobem um nível.",
+      "fonte": "https://steamcommunity.com/stats/1044720/achievements"
+    },
+    {
+      "jogo": "Farthest Frontier",
+      "appid": 1044720,
+      "conquista": "Vinte casas no nível 2",
+      "pct": 24.7,
+      "mecanica": "niveis",
+      "leitura": "Um em quatro donos.",
+      "fonte": "https://steamcommunity.com/stats/1044720/achievements"
+    },
+    {
+      "jogo": "Farthest Frontier",
+      "appid": 1044720,
+      "conquista": "Vinte casas no nível 4",
+      "pct": 9.8,
+      "mecanica": "niveis",
+      "leitura": "O último nível é para um em dez.",
+      "fonte": "https://steamcommunity.com/stats/1044720/achievements"
+    },
+    {
+      "jogo": "Rusty's Retirement",
+      "appid": 2666510,
+      "conquista": "Levar o robô de carga ao máximo",
+      "pct": 39.4,
+      "mecanica": "niveis",
+      "leitura": "Quatro em dez levam um robô até o fim.",
+      "fonte": "https://steamcommunity.com/stats/2666510/achievements"
+    },
+    {
+      "jogo": "Foundation",
+      "appid": 690830,
+      "conquista": "Fazer uma extensão de oficina",
+      "pct": 36.1,
+      "mecanica": "niveis",
+      "leitura": "Um em três amplia a oficina: aumentar o que já existe é bem aceito.",
+      "fonte": "https://steamcommunity.com/stats/690830/achievements"
+    },
+    {
+      "jogo": "The Wandering Village",
+      "appid": 1121640,
+      "conquista": "Dez prédios melhorados",
+      "pct": 7.9,
+      "mecanica": "niveis",
+      "leitura": "Melhoria escondida na pesquisa: quase ninguém usa muito.",
+      "fonte": "https://steamcommunity.com/stats/1121640/achievements"
+    },
+    {
+      "jogo": "Kingdoms and Castles",
+      "appid": 569480,
+      "conquista": "Fazer uma torre altíssima",
+      "pct": 13.8,
+      "mecanica": "predio",
+      "leitura": "Um em sete, por graça.",
+      "fonte": "https://steamcommunity.com/stats/569480/achievements"
+    },
+    {
+      "jogo": "Timberborn",
+      "appid": 1062090,
+      "conquista": "Bater no limite de altura",
+      "pct": 5.4,
+      "mecanica": "predio",
+      "leitura": "O topo é para poucos, no jogo que mais empilha.",
+      "fonte": "https://steamcommunity.com/stats/1062090/achievements"
+    },
+    {
+      "jogo": "Kingdoms and Castles",
+      "appid": 569480,
+      "conquista": "Matar um dragão",
+      "pct": 49,
+      "mecanica": "insetos",
+      "leitura": "Metade dos donos; a primeira aldeia, 96,8%.",
+      "fonte": "https://steamcommunity.com/stats/569480/achievements"
+    },
+    {
+      "jogo": "Manor Lords",
+      "appid": 1363080,
+      "conquista": "Vencer um bando de ladrões",
+      "pct": 36.6,
+      "mecanica": "insetos",
+      "leitura": "Um em três.",
+      "fonte": "https://steamcommunity.com/stats/1363080/achievements"
+    },
+    {
+      "jogo": "Farthest Frontier",
+      "appid": 1044720,
+      "conquista": "Vencer cem saqueadores",
+      "pct": 18,
+      "mecanica": "insetos",
+      "leitura": "Menos gente que a que levou vinte casas ao nível 2.",
+      "fonte": "https://steamcommunity.com/stats/1044720/achievements"
+    },
+    {
+      "jogo": "Whiskerwood",
+      "appid": 2489330,
+      "conquista": "Afundar um navio pirata",
+      "pct": 2.2,
+      "mecanica": "insetos",
+      "leitura": "A batalha no mar só existe desde setembro de 2026: o número ainda é novo.",
+      "fonte": "https://steamcommunity.com/stats/2489330/achievements"
+    },
+    {
+      "jogo": "Oddsparks",
+      "appid": 1817800,
+      "conquista": "Defender a base",
+      "pct": 1.8,
+      "mecanica": "insetos",
+      "leitura": "A parte que o 1.0 somou no fim quase ninguém viu.",
+      "fonte": "https://steamcommunity.com/stats/1817800/achievements"
+    },
+    {
+      "jogo": "The Wandering Village",
+      "appid": 1121640,
+      "conquista": "Juntar vinte pulgas e cinco mariposas",
+      "pct": 1.5,
+      "mecanica": "insetos",
+      "leitura": "Criar praga é para curioso.",
+      "fonte": "https://steamcommunity.com/stats/1121640/achievements"
+    },
+    {
+      "jogo": "The Wandering Village",
+      "appid": 1121640,
+      "conquista": "Coletor com 16 arbustos ou mais no alcance",
+      "pct": 45.3,
+      "mecanica": "lugar",
+      "leitura": "Segunda mais comum das 32: regra simples e visível pega.",
+      "fonte": "https://steamcommunity.com/stats/1121640/achievements"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "conquista": "Um morador com 100% de felicidade",
+      "pct": 84,
+      "mecanica": "lugar",
+      "leitura": "A regra de vizinhança se resolve cedo.",
+      "fonte": "https://steamcommunity.com/stats/3115220/achievements"
+    },
+    {
+      "jogo": "Manor Lords",
+      "appid": 1363080,
+      "conquista": "Passar o primeiro inverno",
+      "pct": 79.5,
+      "mecanica": "tempo",
+      "leitura": "O inverno não expulsa: quatro em cinco donos passam.",
+      "fonte": "https://steamcommunity.com/stats/1363080/achievements"
+    },
+    {
+      "jogo": "Farthest Frontier",
+      "appid": 1044720,
+      "conquista": "Primeiro inverno sem perder ninguém",
+      "pct": 35.3,
+      "mecanica": "tempo",
+      "leitura": "Quase todos os que fizeram seis casas (40,0%).",
+      "fonte": "https://steamcommunity.com/stats/1044720/achievements"
+    },
+    {
+      "jogo": "Timberborn",
+      "appid": 1062090,
+      "conquista": "Passar a primeira seca",
+      "pct": 35.3,
+      "mecanica": "tempo",
+      "leitura": "Praticamente todos os que fizeram fogueira (35,5%).",
+      "fonte": "https://steamcommunity.com/stats/1062090/achievements"
+    },
+    {
+      "jogo": "Timberborn",
+      "appid": 1062090,
+      "conquista": "Passar vinte ciclos",
+      "pct": 16.9,
+      "mecanica": "tempo",
+      "leitura": "Metade dos que passaram a primeira seca segue até aqui.",
+      "fonte": "https://steamcommunity.com/stats/1062090/achievements"
+    },
+    {
+      "jogo": "Spiritstead",
+      "appid": 3501540,
+      "conquista": "Abrir a parte de inverno",
+      "pct": 56.8,
+      "mecanica": "tempo",
+      "leitura": "Três em quatro dos que acabam o ensino (76,3%).",
+      "fonte": "https://steamcommunity.com/stats/3501540/achievements"
+    },
+    {
+      "jogo": "Tales of the Shire",
+      "appid": 2016460,
+      "conquista": "Fazer um prato 3 estrelas",
+      "pct": 59.7,
+      "mecanica": "sopa",
+      "leitura": "Seis em dez donos fazem ao menos uma boa.",
+      "fonte": "https://steamcommunity.com/stats/2016460/achievements"
+    },
+    {
+      "jogo": "Tales of the Shire",
+      "appid": 2016460,
+      "conquista": "Fazer um de cada prato",
+      "pct": 0.9,
+      "mecanica": "sopa",
+      "leitura": "Completar o livro é para quase ninguém.",
+      "fonte": "https://steamcommunity.com/stats/2016460/achievements"
+    },
+    {
+      "jogo": "Hello Kitty Island Adventure",
+      "appid": 2495100,
+      "conquista": "Fazer cem receitas",
+      "pct": 28.7,
+      "mecanica": "sopa",
+      "leitura": "Mais de um em quatro.",
+      "fonte": "https://steamcommunity.com/stats/2495100/achievements"
+    },
+    {
+      "jogo": "Hello Kitty Island Adventure",
+      "appid": 2495100,
+      "conquista": "Achar vinte receitas no forno",
+      "pct": 13,
+      "mecanica": "sopa",
+      "leitura": "Um em oito chega a isso.",
+      "fonte": "https://steamcommunity.com/stats/2495100/achievements"
+    },
+    {
+      "jogo": "Spiritstead",
+      "appid": 3501540,
+      "conquista": "Achar o primeiro espírito, por pista",
+      "pct": 75.5,
+      "mecanica": "sopa",
+      "leitura": "Não é receita, mas é a mesma ideia: descobrir por pista pega logo.",
+      "fonte": "https://steamcommunity.com/stats/3501540/achievements"
+    },
+    {
+      "jogo": "Spiritstead",
+      "appid": 3501540,
+      "conquista": "Todos os espíritos em harmonia",
+      "pct": 6.9,
+      "mecanica": "sopa",
+      "leitura": "O fim da coleção é para um em catorze.",
+      "fonte": "https://steamcommunity.com/stats/3501540/achievements"
+    },
+    {
+      "jogo": "Dinkum",
+      "appid": 1062520,
+      "conquista": "Comer um de cada receita num dia",
+      "pct": 0.3,
+      "mecanica": "sopa",
+      "leitura": "Quase ninguém.",
+      "fonte": "https://steamcommunity.com/stats/1062520/achievements"
+    }
+  ],
+  "atualizacoes": [
+    {
+      "jogo": "Go-Go Town!",
+      "appid": 2195120,
+      "data": "2026-07-16",
+      "trouxe": "Aves-praga que vêm atrás do lixo no chão e espantam turista; previsão do tempo no relógio. Saiu junto com o 1.0.",
+      "mecanica": "insetos",
+      "reacao": "jun/2026: 18 avaliações, 89% positivas; jul/2026: 337 avaliações, 85% positivas; ago/2026: 151 avaliações, 93% positivas. Uma negativa de 17/07 (42 votos, 18 h) largou o jogo por elas. O 1.0 saiu no mesmo dia: a queda não é só das aves.",
+      "fonte": "https://store.steampowered.com/news/app/2195120/view/1838407329258118",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2195120?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Go-Go Town!",
+      "appid": 2195120,
+      "data": "2026-07-20",
+      "trouxe": "Corte das aves: de 4 para 2 ao mesmo tempo, de 5 para 12 horas o intervalo, de 6 para 4 no evento.",
+      "mecanica": "insetos",
+      "reacao": "Quatro dias depois de entrarem. No fórum, em 22/07, já se dizia que a quantidade tinha ficado normal. jul/2026: 337 avaliações, 85% positivas; ago/2026: 151 avaliações, 93% positivas.",
+      "fonte": "https://store.steampowered.com/news/app/2195120/view/1838407329264780",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2195120?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Go-Go Town!",
+      "appid": 2195120,
+      "data": "2026-09-14",
+      "trouxe": "Controle nas opções para escolher quanta ave aparece.",
+      "mecanica": "insetos",
+      "reacao": "set/2026: 62 avaliações, 87% positivas; out/2026: 33 avaliações, 91% positivas. Pouca gente para concluir.",
+      "fonte": "https://store.steampowered.com/news/app/2195120/view/1843481262700441",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2195120?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Go-Go Town!",
+      "appid": 2195120,
+      "data": "2025-11-26",
+      "trouxe": "Girar loja e todo o resto (o pedido número um), junto com jogar em dupla pela internet.",
+      "mecanica": "girar",
+      "reacao": "out/2025: 25 avaliações, 88% positivas; dez/2025: 31 avaliações, 97% positivas. Novembro fica de fora porque sobe em quase todo jogo, e a dupla veio junto: não dá para separar.",
+      "fonte": "https://store.steampowered.com/news/app/2195120/view/1817483467032250",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2195120?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Go-Go Town!",
+      "appid": 2195120,
+      "data": "2025-07-16",
+      "trouxe": "Penhasco que se levanta e se corta.",
+      "mecanica": "terreno",
+      "reacao": "jun/2025: 24 avaliações, 100% positivas; jul/2025: 51 avaliações, 94% positivas; ago/2025: 17 avaliações, 94% positivas. Dobrou no mês e voltou.",
+      "fonte": "https://store.steampowered.com/news/app/2195120/view/1805431065287038",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2195120?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Go-Go Town!",
+      "appid": 2195120,
+      "data": "2025-03-13",
+      "trouxe": "O tempo deixa de ser sorteado e segue um padrão; casas e apartamentos passam a girar.",
+      "mecanica": "tempo",
+      "reacao": "fev/2025: 57 avaliações, 93% positivas; mar/2025: 65 avaliações, 92% positivas; abr/2025: 35 avaliações, 94% positivas. Quase nada.",
+      "fonte": "https://store.steampowered.com/news/app/2195120/view/1794102528066282",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2195120?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Timberborn",
+      "appid": 1062090,
+      "data": "2024-01-18",
+      "trouxe": "Maré ruim: uma estação nova que envenena a água.",
+      "mecanica": "tempo",
+      "reacao": "dez/2023: 388 avaliações, 95% positivas; jan/2024: 887 avaliações, 89% positivas; fev/2024: 548 avaliações, 94% positivas. Mais que dobrou o movimento e baixou a nota.",
+      "fonte": "https://store.steampowered.com/news/app/1062090/view/5510784213098176696",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1062090?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Timberborn",
+      "appid": 1062090,
+      "data": "2024-02-08",
+      "trouxe": "Caixinha para desligar seca e maré, primeira maré de um dia só, subida aos poucos.",
+      "mecanica": "tempo",
+      "reacao": "jan/2024: 887 avaliações, 89% positivas; fev/2024: 548 avaliações, 94% positivas; mar/2024: 525 avaliações, 95% positivas. A nota voltou ao que era. O estúdio diz que gostaram.",
+      "fonte": "https://store.steampowered.com/news/app/1062090/view/5589599109265011770",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1062090?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Timberborn",
+      "appid": 1062090,
+      "data": "2025-05-08",
+      "trouxe": "Relevo em três dimensões: chão suspenso e túnel.",
+      "mecanica": "terreno",
+      "reacao": "abr/2025: 443 avaliações, 97% positivas; mai/2025: 873 avaliações, 96% positivas; jun/2025: 482 avaliações, 96% positivas. Dobrou no mês sem perder nota.",
+      "fonte": "https://store.steampowered.com/news/app/1062090/view/1799088287833905",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1062090?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "data": "2026-03-17",
+      "trouxe": "Relevo, água, ponte, desfazer e refazer em todo pincel, trocar a cor da casa depois de pronta.",
+      "mecanica": "terreno",
+      "reacao": "fev/2026: 183 avaliações, 96% positivas; mar/2026: 298 avaliações, 97% positivas; abr/2026: 131 avaliações, 97% positivas. semana de 10/03/2026: 55 avaliações, 96% positivas; semana de 17/03/2026: 76 avaliações, 99% positivas; semana de 24/03/2026: 66 avaliações, 98% positivas.",
+      "fonte": "https://store.steampowered.com/news/app/3115220/view/1826992588603592",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/3115220?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "data": "2025-12-09",
+      "trouxe": "Pincel de neve e enfeite de inverno, sem efeito na vida da cidade.",
+      "mecanica": "tempo",
+      "reacao": "semana de 02/12/2025: 107 avaliações, 97% positivas; semana de 09/12/2025: 89 avaliações, 98% positivas; semana de 16/12/2025: 79 avaliações, 97% positivas. Nada mudou.",
+      "fonte": "https://store.steampowered.com/news/app/3115220/view/1818118366185162",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/3115220?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Town to City",
+      "appid": 3115220,
+      "data": "2026-10-27",
+      "trouxe": "Casa montada peça por peça (base, bloco, telhado, chaminé, tudo com cor) e ruas novas.",
+      "mecanica": "casa",
+      "reacao": "semana de 20/10/2026: 26 avaliações, 96% positivas; semana de 27/10/2026: 28 avaliações, 93% positivas; semana de 03/11/2026: 40 avaliações, 95% positivas. Quase nada. Veio cinco meses depois do 1.0.",
+      "fonte": "https://store.steampowered.com/news/app/3115220/view/1847286114049049",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/3115220?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Whiskerwood",
+      "appid": 2489330,
+      "data": "2025-12-05",
+      "trouxe": "A casa melhora no mesmo lugar, a pedido dos jogadores.",
+      "mecanica": "niveis",
+      "reacao": "semana de 04/12/2025: 63 avaliações, 90% positivas; semana de 11/12/2025: 101 avaliações, 97% positivas. A segunda semana também teve o espelhar.",
+      "fonte": "https://store.steampowered.com/news/app/2489330/view/1818118366175950",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2489330?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Whiskerwood",
+      "appid": 2489330,
+      "data": "2025-12-12",
+      "trouxe": "Espelhar a construção com uma tecla e variação de enfeite.",
+      "mecanica": "girar",
+      "reacao": "semana de 11/12/2025: 101 avaliações, 97% positivas; semana de 18/12/2025: 77 avaliações, 91% positivas. Subiu na semana e voltou.",
+      "fonte": "https://store.steampowered.com/news/app/2489330/view/1818752592127276",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2489330?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Whiskerwood",
+      "appid": 2489330,
+      "data": "2026-09-03",
+      "trouxe": "Mar aberto, navio, comércio e batalha com pirata.",
+      "mecanica": "insetos",
+      "reacao": "ago/2026: 59 avaliações, 80% positivas; set/2026: 473 avaliações, 90% positivas; out/2026: 251 avaliações, 92% positivas. O maior salto do ano. Sinal de que briga traz gente em jogo de desafio; veio junto com mar e comércio, e o modo Cozy segue sem pirata.",
+      "fonte": "https://store.steampowered.com/news/app/2489330/view/1842846814444038",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2489330?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Farthest Frontier",
+      "appid": 1044720,
+      "data": "2023-11-14",
+      "trouxe": "Acampamento de saqueador no mapa.",
+      "mecanica": "insetos",
+      "reacao": "nov/2023: 371 avaliações, 86% positivas; dez/2023: 386 avaliações, 82% positivas; jan/2024: 397 avaliações, 81% positivas. A negativa de 03/12/2023 (624 votos, 179 h) diz que o jogo era bom até isso entrar.",
+      "fonte": "https://store.steampowered.com/news/app/1044720/view/5302486388017004215",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1044720?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Farthest Frontier",
+      "appid": 1044720,
+      "data": "2024-12-18",
+      "trouxe": "Partida sob medida: liga e desliga saqueador, beleza do bairro e outras regras, uma por uma. Antes só havia o modo pacífico, que tira tudo.",
+      "mecanica": "insetos",
+      "reacao": "dez/2024: 280 avaliações, 85% positivas; jan/2025: 242 avaliações, 86% positivas; fev/2025: 212 avaliações, 87% positivas. Melhora pequena.",
+      "fonte": "https://store.steampowered.com/news/app/1044720/view/1786409468826542",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1044720?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "The Wandering Village",
+      "appid": 1121640,
+      "data": "2024-05-29",
+      "trouxe": "Parasita novo que atrapalha e também rende ovo; criar é opcional.",
+      "mecanica": "insetos",
+      "reacao": "abr/2024: 68 avaliações, 82% positivas; mai/2024: 92 avaliações, 95% positivas; jun/2024: 102 avaliações, 93% positivas. O melhor caso de praga em jogo calmo.",
+      "fonte": "https://store.steampowered.com/news/app/1121640/view/5742731639326377881",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1121640?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Kingdoms and Castles",
+      "appid": 569480,
+      "data": "2018-04-19",
+      "trouxe": "Modo livre: liga e desliga quase tudo, de obra de graça a comida, e chama dragão ou viking quando quiser.",
+      "mecanica": "insetos",
+      "reacao": "abr/2018: 183 avaliações, 81% positivas; mai/2018: 160 avaliações, 90% positivas; jun/2018: 219 avaliações, 87% positivas; jul/2018: 240 avaliações, 83% positivas. Subiu nove pontos no mês e foi voltando.",
+      "fonte": "https://store.steampowered.com/news/app/569480/view/2758894130313192178",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/569480?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Kingdoms and Castles",
+      "appid": 569480,
+      "data": "2019-06-11",
+      "trouxe": "Guerra: exército e invasão maior.",
+      "mecanica": "insetos",
+      "reacao": "mai/2019: 63 avaliações, 92% positivas; jun/2019: 851 avaliações, 96% positivas; jul/2019: 635 avaliações, 96% positivas. Outro sinal de que briga traz gente, já com o modo livre pronto; não separei da promoção que possa ter havido.",
+      "fonte": "https://store.steampowered.com/news/app/569480/view/2411028931158404853",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/569480?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Havendock",
+      "appid": 2020710,
+      "data": "2025-04-22",
+      "trouxe": "O 1.0: mais uma ilha, de alta tecnologia, com pesquisa e robô, e dois finais.",
+      "mecanica": "nenhuma",
+      "reacao": "Abril a julho de 2023: 632 avaliações, 91% positivas. Os mesmos meses de 2025, já no 1.0: 125, 53%. O caso mais claro de jogo que somou e piorou.",
+      "fonte": "https://store.steampowered.com/news/app/2020710/view/1797185861798883",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2020710?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Havendock",
+      "appid": 2020710,
+      "data": "2026-04-03",
+      "trouxe": "Chave para tirar o tubarão, por causa de fobia.",
+      "mecanica": "insetos",
+      "reacao": "Sem medida: o jogo recebe poucas avaliações por mês. Vale pelo motivo.",
+      "fonte": "https://store.steampowered.com/news/app/2020710/view/1828894815559884",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2020710?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Oddsparks",
+      "appid": 1817800,
+      "data": "2025-05-27",
+      "trouxe": "O 1.0, com defesa de base no fim e partida antiga perdida.",
+      "mecanica": "insetos",
+      "reacao": "Fevereiro a abril de 2025: 93 avaliações, 83% positivas. Maio a outubro: 546, 74%. Duas negativas com muitas horas (588 e 97) reclamam da briga no fim.",
+      "fonte": "https://store.steampowered.com/news/app/1817800/view/1800357164573736",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1817800?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Foundation",
+      "appid": 690830,
+      "data": "2023-09-14",
+      "trouxe": "A casa também volta de nível quando o bairro piora; beleza do bairro.",
+      "mecanica": "niveis",
+      "reacao": "ago/2023: 95 avaliações, 87% positivas; set/2023: 119 avaliações, 89% positivas; out/2023: 112 avaliações, 87% positivas. A nota não caiu na hora; a queixa aparece depois, nas avaliações de 2025 e 2026.",
+      "fonte": "https://store.steampowered.com/news/app/690830/view/5480373588783037600",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/690830?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Foundation",
+      "appid": 690830,
+      "data": "2025-11-26",
+      "trouxe": "Mover o monumento inteiro, trocar uma peça por outra, desfazer e refazer em tudo.",
+      "mecanica": "terreno",
+      "reacao": "out/2025: 209 avaliações, 83% positivas; dez/2025: 422 avaliações, 86% positivas; fev/2026: 249 avaliações, 88% positivas. Sobe um pouco (novembro fica de fora).",
+      "fonte": "https://store.steampowered.com/news/app/690830/view/1817483467034011",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/690830?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Rusty's Retirement",
+      "appid": 2666510,
+      "data": "2024-06-14",
+      "trouxe": "Andar com a construção um passo, sem levantar do chão; mover moita e enfeite.",
+      "mecanica": "terreno",
+      "reacao": "mai/2024: 3.569 avaliações, 95% positivas; jun/2024: 581 avaliações, 97% positivas; jul/2024: 588 avaliações, 97% positivas. Muita gente pedia, diz quem fez.",
+      "fonte": "https://store.steampowered.com/news/app/2666510/view/6890025005352641137",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2666510?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Rusty's Retirement",
+      "appid": 2666510,
+      "data": "2024-12-10",
+      "trouxe": "Fazenda de inverno em que robô gasta mais, cachorro, gato, galinha que come praga e ficha de melhoria sorteada.",
+      "mecanica": "tempo",
+      "reacao": "nov/2024: 1.490 avaliações, 99% positivas; dez/2024: 1.010 avaliações, 97% positivas; jan/2025: 394 avaliações, 98% positivas. Somou muito e não piorou: tudo novo fica fora do caminho de quem não quer.",
+      "fonte": "https://store.steampowered.com/news/app/2666510/view/1785321795776779",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2666510?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Tiny Glade",
+      "appid": 2198150,
+      "data": "2026-09-23",
+      "trouxe": "Madeira, flor, oficina e o balde que copia o estilo de uma construção.",
+      "mecanica": "casa",
+      "reacao": "ago/2026: 186 avaliações, 97% positivas; set/2026: 380 avaliações, 98% positivas; out/2026: 259 avaliações, 96% positivas. Dobrou no mês.",
+      "fonte": "https://store.steampowered.com/news/app/2198150/view/1844751498218119",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2198150?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Tiny Glade",
+      "appid": 2198150,
+      "data": "2025-03-08",
+      "trouxe": "Morro com o dobro da altura.",
+      "mecanica": "terreno",
+      "reacao": "fev/2025: 520 avaliações, 96% positivas; mar/2025: 645 avaliações, 92% positivas; abr/2025: 332 avaliações, 98% positivas.",
+      "fonte": "https://store.steampowered.com/news/app/2198150/view/1793384379441162",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/2198150?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Fabledom",
+      "appid": 1651560,
+      "data": "2025-10-16",
+      "trouxe": "Trinta enfeites novos.",
+      "mecanica": "casa",
+      "reacao": "set/2025: 100 avaliações, 71% positivas; out/2025: 92 avaliações, 91% positivas; nov/2025: 50 avaliações, 82% positivas. Mais nota, não mais gente.",
+      "fonte": "https://store.steampowered.com/news/app/1651560/view/1813674388940184",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1651560?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Dinkum",
+      "appid": 1062520,
+      "data": "2024-10-18",
+      "trouxe": "Dia de neve no inverno, raro.",
+      "mecanica": "tempo",
+      "reacao": "set/2024: 116 avaliações, 89% positivas; out/2024: 114 avaliações, 89% positivas. Nada mudou.",
+      "fonte": "https://store.steampowered.com/news/app/1062520/view/6212244583178802997",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/1062520?l=english&review_score_preference=0"
+    },
+    {
+      "jogo": "Spiritstead",
+      "appid": 3501540,
+      "data": "2026-12-04",
+      "trouxe": "Enfeite de inverno na vila.",
+      "mecanica": "tempo",
+      "reacao": "nov/2026: 26 avaliações, 92% positivas; dez/2026: 5 avaliações, 100% positivas. Pouca gente para concluir.",
+      "fonte": "https://store.steampowered.com/news/app/3501540/view/1851095567578718",
+      "fonte_reacao": "https://store.steampowered.com/appreviewhistogram/3501540?l=english&review_score_preference=0"
+    }
+  ],
+  "pedidos": [
+    {
+      "pedido": "Desfazer e refazer",
+      "mecanica": "terreno",
+      "onde": "fórum de Town to City, busca \"undo\"",
+      "quantos": "43 mensagens com a palavra; das 10 primeiras, 8 pedem (as outras duas são defeito do desfazer, depois que ele existia)",
+      "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=undo"
+    },
+    {
+      "pedido": "Mudar construção de lugar de graça, até poucos passos",
+      "mecanica": "terreno",
+      "onde": "fórum de Dinkum, busca \"move building\"",
+      "quantos": "602 mensagens com a palavra; das 10 primeiras, 5 pedem",
+      "fonte": "https://steamcommunity.com/app/1062520/discussions/search/?q=move%20building"
+    },
+    {
+      "pedido": "Mudar construção de lugar",
+      "mecanica": "terreno",
+      "onde": "fórum de Against the Storm, busca \"move buildings\"",
+      "quantos": "799 mensagens com a palavra; das 10 primeiras, 3 pedem",
+      "fonte": "https://steamcommunity.com/app/1336490/discussions/search/?q=move%20buildings"
+    },
+    {
+      "pedido": "Desfazer",
+      "mecanica": "terreno",
+      "onde": "fórum de Tiny Glade, busca \"undo\"",
+      "quantos": "72 mensagens com a palavra; das 10 primeiras, 1 pede (lá o desfazer já existe)",
+      "fonte": "https://steamcommunity.com/app/2198150/discussions/search/?q=undo"
+    },
+    {
+      "pedido": "Copiar e colar construção",
+      "mecanica": "casa",
+      "onde": "fórum de Tiny Glade, busca \"copy\"",
+      "quantos": "551 mensagens com a palavra; das 10 primeiras, 7 pedem",
+      "fonte": "https://steamcommunity.com/app/2198150/discussions/search/?q=copy"
+    },
+    {
+      "pedido": "Mais cores e pintar tudo de uma vez",
+      "mecanica": "casa",
+      "onde": "fórum de Tiny Glade, busca \"color\"",
+      "quantos": "399 mensagens com a palavra; das 10 primeiras, 5 pedem",
+      "fonte": "https://steamcommunity.com/app/2198150/discussions/search/?q=color"
+    },
+    {
+      "pedido": "Guardar a casa enfeitada para pôr de novo",
+      "mecanica": "casa",
+      "onde": "fórum de Town to City, busca \"copy\"",
+      "quantos": "32 mensagens com a palavra; das 10 primeiras, 4 pedem (outras três explicam que o conta-gotas já copia a casa com os enfeites)",
+      "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=copy"
+    },
+    {
+      "pedido": "Mais cores e trocar a cor depois",
+      "mecanica": "casa",
+      "onde": "fórum de Town to City, busca \"color\"",
+      "quantos": "51 mensagens com a palavra; das 10 primeiras, 3 pedem",
+      "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=color"
+    },
+    {
+      "pedido": "Mais enfeites: árvore com cor, coisa do dia a dia, porto",
+      "mecanica": "casa",
+      "onde": "fórum de Town to City, busca \"decorations\"",
+      "quantos": "379 mensagens com a palavra; das 10 primeiras, 3 pedem",
+      "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=decorations"
+    },
+    {
+      "pedido": "Casa e construção que melhoram",
+      "mecanica": "niveis",
+      "onde": "fórum de Kingdoms and Castles, busca \"upgrade house\"",
+      "quantos": "64 mensagens com a palavra; das 10 primeiras, 7 pedem",
+      "fonte": "https://steamcommunity.com/app/569480/discussions/search/?q=upgrade%20house"
+    },
+    {
+      "pedido": "Casa que melhora",
+      "mecanica": "niveis",
+      "onde": "fórum de Fabledom, busca \"upgrade house\"",
+      "quantos": "17 mensagens com a palavra; das 10 primeiras, 5 pedem",
+      "fonte": "https://steamcommunity.com/app/1651560/discussions/search/?q=upgrade%20house"
+    },
+    {
+      "pedido": "Girar antes de pôr e encaixe que se liga e desliga",
+      "mecanica": "girar",
+      "onde": "fórum de Tiny Glade, busca \"rotate\"",
+      "quantos": "206 mensagens com a palavra; das 10 primeiras, 6 pedem",
+      "fonte": "https://steamcommunity.com/app/2198150/discussions/search/?q=rotate"
+    },
+    {
+      "pedido": "Giro sorteado e giro mais fácil",
+      "mecanica": "girar",
+      "onde": "fórum de Town to City, busca \"rotate\"",
+      "quantos": "48 mensagens com a palavra; das 10 primeiras, 3 pedem",
+      "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=rotate"
+    },
+    {
+      "pedido": "Desligar dragão e viking",
+      "mecanica": "insetos",
+      "onde": "fórum de Kingdoms and Castles, busca \"disable dragon\"",
+      "quantos": "24 mensagens com a palavra; das 10 primeiras, 5 pedem (todas de depois do modo livre: a chave existia e não se achava)",
+      "fonte": "https://steamcommunity.com/app/569480/discussions/search/?q=disable%20dragon"
+    },
+    {
+      "pedido": "Menos aves",
+      "mecanica": "insetos",
+      "onde": "fórum de Go-Go Town!, busca \"birds\"",
+      "quantos": "13 mensagens com a palavra; das 10 primeiras, 1 pede (de 18/07/2026, antes do corte; outras duas ensinam que limpar a cidade evita as aves)",
+      "fonte": "https://steamcommunity.com/app/2195120/discussions/search/?q=birds"
+    },
+    {
+      "pedido": "Tempo ruim mais curto, ou com opção de desligar",
+      "mecanica": "tempo",
+      "onde": "fórum de Foundation, busca \"weather\"",
+      "quantos": "438 mensagens com a palavra; das 10 primeiras, 4 pedem (outras três pedem o tempo de volta, depois que o estúdio tirou)",
+      "fonte": "https://steamcommunity.com/app/690830/discussions/search/?q=weather"
+    },
+    {
+      "pedido": "Neve e enfeite de inverno",
+      "mecanica": "tempo",
+      "onde": "fórum de Town to City, busca \"winter\"",
+      "quantos": "14 mensagens com a palavra; das 10 primeiras, 4 pedem (veio em 09/12/2025 e o movimento não mudou)",
+      "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=winter"
+    },
+    {
+      "pedido": "Chuva, neve e tempestade",
+      "mecanica": "tempo",
+      "onde": "fórum de Timberborn, busca \"weather\"",
+      "quantos": "430 mensagens com a palavra; das 10 primeiras, 7 pedem (lá só há seca e maré ruim)",
+      "fonte": "https://steamcommunity.com/app/1062090/discussions/search/?q=weather"
+    },
+    {
+      "pedido": "Desligar os piratas",
+      "mecanica": "insetos",
+      "onde": "fórum de Whiskerwood, busca \"disable pirates\"",
+      "quantos": "13 mensagens com a palavra; das 10 primeiras, 1 pede (de antes do lançamento; em duas outras conversa-se de pirata destruidor demais; com eles desligados, uma pessoa não acha como acabar a missão dos navios e outra não abre a parte nova do mar)",
+      "fonte": "https://steamcommunity.com/app/2489330/discussions/search/?q=disable%20pirates"
+    },
+    {
+      "pedido": "Mexer no relevo",
+      "mecanica": "terreno",
+      "onde": "fórum de Town to City, busca \"terraform\"",
+      "quantos": "34 mensagens com a palavra; das 10 primeiras, 2 pedem (de antes de 17/03/2026; outras duas não acharam como abrir ou usar)",
+      "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=terraform"
+    },
+    {
+      "pedido": "Mexer no relevo",
+      "mecanica": "terreno",
+      "onde": "fórum de Fabledom, busca \"terraform\"",
+      "quantos": "2 mensagens com a palavra; delas, 2 pedem",
+      "fonte": "https://steamcommunity.com/app/1651560/discussions/search/?q=terraform"
+    },
+    {
+      "pedido": "Prédio de apartamentos",
+      "mecanica": "predio",
+      "onde": "fórum de Town to City, busca \"apartment\"",
+      "quantos": "15 mensagens com a palavra; das 10 primeiras, nenhuma pede (a palavra aparece em outras conversas)",
+      "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=apartment"
+    },
+    {
+      "pedido": "Beleza do bairro opcional, e cor no chão só quando se quer",
+      "mecanica": "lugar",
+      "onde": "fórum de Farthest Frontier, busca \"desirability\"",
+      "quantos": "1.584 mensagens com a palavra; das 10 primeiras, 2 pedem (outras quatro não entendem como fazer o número subir)",
+      "fonte": "https://steamcommunity.com/app/1044720/discussions/search/?q=desirability"
+    },
+    {
+      "pedido": "Achar o ingrediente que falta",
+      "mecanica": "sopa",
+      "onde": "fórum de Tales of the Shire, busca \"recipe\"",
+      "quantos": "35 mensagens com a palavra; das 10 primeiras, nenhuma pede (ninguém pede mudança; quatro tratam de ingrediente que não se acha ou de como trocar)",
+      "fonte": "https://steamcommunity.com/app/2016460/discussions/search/?q=recipe"
+    },
+    {
+      "pedido": "Mais peças e mais cores",
+      "mecanica": "casa",
+      "onde": "avaliações mais votadas de Tiny Glade",
+      "quantos": "13 de 20",
+      "fonte": "https://steamcommunity.com/app/2198150/negativereviews/?browsefilter=toprated"
+    },
+    {
+      "pedido": "Mais jeito de mexer no chão",
+      "mecanica": "terreno",
+      "onde": "avaliações mais votadas de Tiny Glade",
+      "quantos": "8 de 20",
+      "fonte": "https://steamcommunity.com/app/2198150/negativereviews/?browsefilter=toprated"
+    },
+    {
+      "pedido": "Girar loja",
+      "mecanica": "girar",
+      "onde": "nota do estúdio de Go-Go Town!, 26/11/2025",
+      "quantos": "o pedido número um; antes dele era mexer no terreno (nota de 31/10/2025)",
+      "fonte": "https://store.steampowered.com/news/app/2195120/view/1817483467032250"
+    },
+    {
+      "pedido": "Relevo, água, desfazer e trocar a cor depois de pronto",
+      "mecanica": "terreno",
+      "onde": "nota do estúdio de Town to City, 17/03/2026",
+      "quantos": "o estúdio diz que a atualização atende os quatro maiores pedidos; a lista está numa imagem, e não conferi se são estes",
+      "fonte": "https://store.steampowered.com/news/app/3115220/view/1826992588603592"
+    },
+    {
+      "pedido": "Espelhar a construção",
+      "mecanica": "girar",
+      "onde": "nota do estúdio de Whiskerwood, 12/12/2025",
+      "quantos": "muito pedido desde a demonstração, sem número",
+      "fonte": "https://store.steampowered.com/news/app/2489330/view/1818752592127276"
+    },
+    {
+      "pedido": "Andar com a construção um passo",
+      "mecanica": "terreno",
+      "onde": "nota de Rusty's Retirement, 14/06/2024",
+      "quantos": "muita gente, até amigos de quem fez; sem número",
+      "fonte": "https://store.steampowered.com/news/app/2666510/view/6890025005352641137"
+    }
+  ],
+  "avisos": [
+    {
+      "aviso": "Somar sistema que não conversa com o resto derruba jogo.",
+      "dado": "Havendock: 91% positivas em abril a julho de 2023 (632 avaliações) e 53% nos mesmos meses de 2025 (125), depois de mais ilha, robô e final. Uma negativa (20/02/2026, 53 votos, 23 h) fala em ideias pela metade que não se ligam. Oddsparks: 83% antes do 1.0 e 74% depois. É coincidência de datas, não prova de causa.",
+      "fontes": [
+        "https://store.steampowered.com/appreviewhistogram/2020710?l=english&review_score_preference=0",
+        "https://steamcommunity.com/app/2020710/negativereviews/?browsefilter=toprated",
+        "https://store.steampowered.com/appreviewhistogram/1817800?l=english&review_score_preference=0",
+        "https://steamcommunity.com/app/1817800/negativereviews/?browsefilter=toprated"
+      ]
+    },
+    {
+      "aviso": "Somar não estraga quando o novo fica fora do caminho.",
+      "dado": "Rusty's Retirement ganhou inverno, bicho e ficha sorteada em 10/12/2024: nov/2024: 1.490 avaliações, 99% positivas; dez/2024: 1.010 avaliações, 97% positivas; jan/2025: 394 avaliações, 98% positivas.",
+      "fontes": [
+        "https://store.steampowered.com/appreviewhistogram/2666510?l=english&review_score_preference=0",
+        "https://store.steampowered.com/news/app/2666510/view/1785321795776779"
+      ]
+    },
+    {
+      "aviso": "Quem põe ataque acaba pondo chave. Melhor já nascer com ela.",
+      "dado": "Kingdoms and Castles levou nove meses (19/04/2018), Farthest Frontier treze (18/12/2024, para o acampamento de 14/11/2023; antes, só o modo pacífico, que tira tudo), Go-Go Town! dois (14/09/2026) e Timberborn três semanas (08/02/2024, para a maré). Whiskerwood já nasceu com um modo sem pirata.",
+      "fontes": [
+        "https://store.steampowered.com/news/app/569480/view/2758894130313192178",
+        "https://store.steampowered.com/news/app/1044720/view/1786409468826542",
+        "https://store.steampowered.com/news/app/2195120/view/1843481262700441",
+        "https://store.steampowered.com/news/app/1062090/view/5589599109265011770",
+        "https://store.steampowered.com/news/app/2489330/view/1815580768289417"
+      ]
+    },
+    {
+      "aviso": "Se der para desligar inimigo, nenhuma tarefa pode depender dele.",
+      "dado": "Whiskerwood: em outubro de 2026 há quem pergunte no fórum como acabar uma missão de navio com os piratas desligados, e uma resposta de 03/09/2026 explica que a segunda parte da história liga os piratas de novo. No nosso, o desejo \"Ponha os insetos para correr\" travaria a fila.",
+      "fontes": [
+        "https://steamcommunity.com/app/2489330/discussions/search/?q=disable%20pirates"
+      ]
+    },
+    {
+      "aviso": "Ferramenta boa e escondida conta como se não existisse.",
+      "dado": "Town to City pôs o relevo dentro da pesquisa de um dos mapas: das 10 primeiras de 34 mensagens com \"terraform\", 2 perguntam como abrir ou usar. O nosso abre com uma tecla e um botão na tela, e está certo.",
+      "fontes": [
+        "https://steamcommunity.com/app/3115220/discussions/search/?q=terraform",
+        "https://store.steampowered.com/news/app/3115220/view/1826992588603592"
+      ]
+    },
+    {
+      "aviso": "Novembro engana: não leia subida de novembro como efeito de atualização.",
+      "dado": "Em novembro, mês da indicação ao prêmio da Steam, quase todo jogo sobe junto. semana de 17/11/2026: 87 avaliações, 98% positivas; semana de 24/11/2026: 435 avaliações, 100% positivas; semana de 01/12/2026: 9 avaliações, 100% positivas em Town to City; out/2025: 209 avaliações, 83% positivas; nov/2025: 994 avaliações, 97% positivas; dez/2025: 422 avaliações, 86% positivas em Foundation.",
+      "fontes": [
+        "https://store.steampowered.com/appreviewhistogram/3115220?l=english&review_score_preference=0",
+        "https://store.steampowered.com/appreviewhistogram/690830?l=english&review_score_preference=0"
+      ]
+    },
+    {
+      "aviso": "Jogo curto vira queixa, mesmo barato.",
+      "dado": "Spiritstead (R$ 29,99): 6 das 20 avaliações reclamam que acaba em 3 a 6 horas, e o estúdio confirma de 3 a 5. A nossa história dura uma hora: o que vem depois do dia 11 precisa aparecer na página da loja.",
+      "fontes": [
+        "https://steamcommunity.com/app/3501540/negativereviews/?browsefilter=toprated",
+        "https://store.steampowered.com/news/app/3501540/view/1840944183779657"
+      ]
+    },
+    {
+      "aviso": "Levar gente na mão cansa.",
+      "dado": "Spiritstead: 5 das 20 avaliações reclamam de carregar aldeão um por um. É o miolo do nosso jogo: vale ver se a mão descansa na metade da história.",
+      "fontes": [
+        "https://steamcommunity.com/app/3501540/positivereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/3501540/negativereviews/?browsefilter=toprated"
+      ]
+    },
+    {
+      "aviso": "Enfeite sorteado, com espera, irrita.",
+      "dado": "Cat Isle: uma negativa de 26/11/2026 reclama que o enfeite só sai em máquina de sorteio. Rusty's Retirement: outra reclama da espera de doze minutos por ficha. O nosso, comprado direto, está certo.",
+      "fontes": [
+        "https://steamcommunity.com/app/4018550/negativereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/2666510/negativereviews/?browsefilter=toprated"
+      ]
+    },
+    {
+      "aviso": "Há vizinho de graça na mesma prateleira.",
+      "dado": "Townlet (199 avaliações, 97%, 05/11/2026) e The Lords Next Door (120, 91%, 11/12/2026) saíram de graça no fim do ano.",
+      "fontes": [
+        "https://store.steampowered.com/app/5465230/",
+        "https://store.steampowered.com/app/5433480/"
+      ]
+    },
+    {
+      "aviso": "A fila de jogo aconchegante é longa.",
+      "dado": "Em 27/09/2026 havia 2.730 páginas com a etiqueta Cozy à espera de lançamento, e 55 jogos calmos de construir lançados no ano, contra 34 nas mesmas semanas de 2025.",
+      "fontes": [
+        "https://steampageanalyzer.com/niches/cozy"
+      ]
+    }
+  ],
+  "respostas": [
+    {
+      "pergunta": "Qual das nove é a mais citada como motivo de gostar?",
+      "resposta": "A casa: elogiada em 31 das 230 positivas, em 12 dos 23 jogos. Depois vêm terreno (17) e tempo (12).",
+      "fontes": [
+        "https://steamcommunity.com/app/3115220/positivereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/690830/positivereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/2195120/positivereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/4018550/positivereviews/?browsefilter=toprated"
+      ]
+    },
+    {
+      "pergunta": "E como motivo de largar?",
+      "resposta": "Os ataques (o nosso inseto): 26 das 220 negativas reclamam, e todas vêm de 6 jogos. Depois terreno (20), quase sempre por ferramenta ruim, e lugar (13). Reclamar não é o mesmo que largar: com todas as letras, uma negativa de Go-Go Town! (17/07/2026, 18 h) largou pelas aves, e uma de Sandcastle (20/12/2026, 2,6 h) pediu o dinheiro de volta por não poder desfazer.",
+      "fontes": [
+        "https://steamcommunity.com/app/569480/negativereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/1044720/negativereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/2489330/negativereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/1121640/negativereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/1817800/negativereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/2195120/negativereviews/?browsefilter=toprated",
+        "https://steamcommunity.com/app/3216520/negativereviews/?browsefilter=toprated"
+      ]
+    },
+    {
+      "pergunta": "Existe jogo que ficou pior por somar coisa demais?",
+      "resposta": "Dois, com ressalva. Havendock foi de 91% (abril a julho de 2023, 632 avaliações) a 53% (os mesmos meses de 2025, 125). Oddsparks foi de 83% (93) a 74% (546) com o 1.0. As datas batem e há avaliação dizendo isso, mas não é prova de causa. Rusty's Retirement somou e ficou igual.",
+      "fontes": [
+        "https://store.steampowered.com/appreviewhistogram/2020710?l=english&review_score_preference=0",
+        "https://store.steampowered.com/appreviewhistogram/1817800?l=english&review_score_preference=0",
+        "https://store.steampowered.com/appreviewhistogram/2666510?l=english&review_score_preference=0"
+      ]
+    }
+  ],
+  "veredito": "Gaste agora em terreno e casa. A casa é o maior motivo de gostar (31 de 230 avaliações positivas); quem elogia mexer no terreno joga 1,7 vez a mediana do jogo, mas sem desfazer ele vira queixa. Em seguida, uma opção para abrandar ou desligar inseto: ataque é o maior motivo de reclamar (26 de 220 negativas), e quatro vizinhos já deixam desligar ou abrandar. Não gaste mais em predinho, giro e conta do lugar: já fazem o que se espera, e pouca gente fala deles (10, 12 e 26 de 450). Níveis, tempo e sopa pedem só retoque. E não some uma décima: Havendock caiu de 91% para 53% somando.",
+  "contagem": {
+    "como": "As 10 positivas e as 10 negativas mais votadas de cada jogo, em inglês, lidas uma a uma em 26/12/2026: 450 no total (230 positivas, 220 negativas; HavenCraft só tinha 3 negativas e Cat Isle 7). P3 é a terceira positiva, N5 a quinta negativa. \"+\" fala bem, \"-\" fala mal, \"?\" pede. Uma avaliação pode contar em mais de uma mecânica. São 23 jogos: os 20 desta lista e mais três do segundo semestre de 2026, Sandcastle, HavenCraft e Cat Isle.",
+    "regra_das_notas": "Puxa: elogio (0 a 5, um ponto a cada 5% das positivas nos jogos que têm a mecânica de verdade) + atualização que mexeu nas avaliações (0 a 3) + pedido (0 a 2). Segura: 5 + horas de quem elogia contra a mediana do jogo (0 a 2) + até onde vão as conquistas dela (−2 a 2) − queixa (um ponto a cada 4% das negativas). Elogio, horas e queixa saem da conta; atualização, pedido e conquista são leitura minha.",
+    "total": {
+      "niveis": {
+        "falam": 23,
+        "bem": 5,
+        "mal": 12,
+        "pedem": 6,
+        "jogos": 9,
+        "bem_em_positiva": 4,
+        "mal_em_negativa": 9
+      },
+      "predio": {
+        "falam": 10,
+        "bem": 7,
+        "mal": 4,
+        "pedem": 0,
+        "jogos": 4,
+        "bem_em_positiva": 6,
+        "mal_em_negativa": 4
+      },
+      "casa": {
+        "falam": 76,
+        "bem": 47,
+        "mal": 10,
+        "pedem": 22,
+        "jogos": 16,
+        "bem_em_positiva": 31,
+        "mal_em_negativa": 9
+      },
+      "terreno": {
+        "falam": 66,
+        "bem": 23,
+        "mal": 33,
+        "pedem": 15,
+        "jogos": 18,
+        "bem_em_positiva": 17,
+        "mal_em_negativa": 20
+      },
+      "girar": {
+        "falam": 12,
+        "bem": 4,
+        "mal": 5,
+        "pedem": 3,
+        "jogos": 6,
+        "bem_em_positiva": 3,
+        "mal_em_negativa": 4
+      },
+      "insetos": {
+        "falam": 42,
+        "bem": 10,
+        "mal": 33,
+        "pedem": 2,
+        "jogos": 10,
+        "bem_em_positiva": 9,
+        "mal_em_negativa": 26
+      },
+      "lugar": {
+        "falam": 26,
+        "bem": 8,
+        "mal": 18,
+        "pedem": 1,
+        "jogos": 11,
+        "bem_em_positiva": 8,
+        "mal_em_negativa": 13
+      },
+      "tempo": {
+        "falam": 32,
+        "bem": 17,
+        "mal": 12,
+        "pedem": 6,
+        "jogos": 11,
+        "bem_em_positiva": 12,
+        "mal_em_negativa": 10
+      },
+      "sopa": {
+        "falam": 18,
+        "bem": 13,
+        "mal": 4,
+        "pedem": 2,
+        "jogos": 3,
+        "bem_em_positiva": 8,
+        "mal_em_negativa": 4
+      }
+    },
+    "por_jogo": [
+      {
+        "jogo": "Town to City",
+        "appid": 3115220,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "P6": "-"
+          },
+          "predio": {
+            "N3": "-"
+          },
+          "casa": {
+            "P2": "+",
+            "P3": "+",
+            "P5": "?",
+            "P6": "+",
+            "P7": "+",
+            "P10": "+",
+            "N3": "+",
+            "N7": "+",
+            "N9": "-"
+          },
+          "terreno": {
+            "P2": "?",
+            "P5": "?",
+            "P6": "-",
+            "P10": "+?"
+          },
+          "lugar": {
+            "P6": "-",
+            "N3": "-",
+            "N10": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/3115220/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/3115220/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Whiskerwood",
+        "appid": 2489330,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "P7": "?",
+            "N2": "?"
+          },
+          "predio": {
+            "P1": "+",
+            "P7": "+",
+            "P10": "+",
+            "N7": "-"
+          },
+          "casa": {
+            "P6": "?",
+            "P7": "?",
+            "N7": "-"
+          },
+          "terreno": {
+            "P1": "+",
+            "P6": "-",
+            "P10": "+",
+            "N1": "-",
+            "N3": "?"
+          },
+          "girar": {
+            "N6": "?"
+          },
+          "insetos": {
+            "P5": "-",
+            "P6": "?",
+            "N1": "-",
+            "N2": "-",
+            "N5": "-",
+            "N7": "-"
+          },
+          "lugar": {
+            "N3": "-"
+          },
+          "tempo": {
+            "P1": "+",
+            "N1": "-",
+            "N2": "?",
+            "N5": "+"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/2489330/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/2489330/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Tiny Glade",
+        "appid": 2198150,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "casa": {
+            "P4": "?",
+            "P5": "+",
+            "P6": "?",
+            "P7": "?",
+            "P8": "?",
+            "P9": "?",
+            "N1": "?",
+            "N2": "?",
+            "N3": "?",
+            "N4": "-",
+            "N5": "?",
+            "N6": "?",
+            "N7": "?",
+            "N8": "?",
+            "N10": "?"
+          },
+          "terreno": {
+            "P4": "?",
+            "P6": "?",
+            "P9": "?",
+            "N1": "?",
+            "N2": "-",
+            "N3": "?",
+            "N4": "?",
+            "N5": "?",
+            "N10": "?"
+          },
+          "girar": {
+            "P5": "+",
+            "N2": "?",
+            "N10": "?"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/2198150/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/2198150/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Timberborn",
+        "appid": 1062090,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "predio": {
+            "P3": "+",
+            "P6": "+",
+            "N1": "+-",
+            "N10": "-"
+          },
+          "terreno": {
+            "P2": "+",
+            "P9": "+",
+            "P10": "+",
+            "N6": "-"
+          },
+          "lugar": {
+            "P6": "?",
+            "P9": "-"
+          },
+          "tempo": {
+            "P1": "+",
+            "P2": "+",
+            "P3": "+",
+            "P4": "+",
+            "P6": "-?",
+            "P9": "-",
+            "P10": "+",
+            "N1": "+-",
+            "N6": "-",
+            "N7": "-?",
+            "N8": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/1062090/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/1062090/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Against the Storm",
+        "appid": 1336490,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "P8": "+"
+          },
+          "tempo": {
+            "P5": "+",
+            "P6": "+",
+            "P7": "+",
+            "N7": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/1336490/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/1336490/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Oddsparks",
+        "appid": 1817800,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "terreno": {
+            "P1": "+",
+            "P4": "-",
+            "P7": "-",
+            "N1": "-",
+            "N2": "+",
+            "N4": "-",
+            "N6": "-",
+            "N7": "-",
+            "N9": "-"
+          },
+          "lugar": {
+            "P4": "+",
+            "P9": "+-",
+            "N2": "-",
+            "N7": "-",
+            "N8": "-"
+          },
+          "insetos": {
+            "P2": "+",
+            "N3": "-",
+            "N6": "-",
+            "N7": "-",
+            "N10": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/1817800/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/1817800/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Fabledom",
+        "appid": 1651560,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "N4": "?",
+            "N8": "?"
+          },
+          "casa": {
+            "P4": "+",
+            "P5": "+",
+            "N4": "+-",
+            "N5": "+"
+          },
+          "terreno": {
+            "P4": "+",
+            "P6": "-",
+            "P10": "?",
+            "N4": "-",
+            "N7": "-",
+            "N8": "-"
+          },
+          "insetos": {
+            "P4": "+"
+          },
+          "lugar": {
+            "N4": "-"
+          },
+          "tempo": {
+            "P3": "+",
+            "P4": "+",
+            "N8": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/1651560/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/1651560/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Foundation",
+        "appid": 690830,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "P2": "-",
+            "P5": "-",
+            "P7": "+",
+            "N4": "-",
+            "N5": "?",
+            "N6": "-",
+            "N10": "-"
+          },
+          "casa": {
+            "P1": "+",
+            "P5": "+",
+            "P7": "+",
+            "N1": "+",
+            "N5": "+-",
+            "N6": "+"
+          },
+          "terreno": {
+            "N1": "+",
+            "N3": "+"
+          },
+          "girar": {
+            "P1": "+",
+            "P2": "-",
+            "P9": "+",
+            "N3": "-"
+          },
+          "lugar": {
+            "P2": "-",
+            "P5": "-",
+            "P9": "+",
+            "N4": "-"
+          },
+          "tempo": {
+            "P6": "?",
+            "N8": "?"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/690830/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/690830/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Havendock",
+        "appid": 2020710,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "casa": {
+            "P7": "?"
+          },
+          "sopa": {
+            "N1": "-",
+            "N7": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/2020710/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/2020710/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "The Wandering Village",
+        "appid": 1121640,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "terreno": {
+            "N7": "?"
+          },
+          "insetos": {
+            "N1": "-",
+            "N3": "-",
+            "N7": "-",
+            "N10": "-"
+          },
+          "tempo": {
+            "N5": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/1121640/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/1121640/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Manor Lords",
+        "appid": 1363080,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "casa": {
+            "N10": "+"
+          },
+          "terreno": {
+            "N10": "+"
+          },
+          "girar": {
+            "N7": "+"
+          },
+          "insetos": {
+            "P1": "-?",
+            "P5": "+-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/1363080/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/1363080/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Farthest Frontier",
+        "appid": 1044720,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "P8": "+",
+            "P9": "?",
+            "N6": "-",
+            "N7": "+",
+            "N10": "-"
+          },
+          "casa": {
+            "P3": "?",
+            "N1": "-"
+          },
+          "terreno": {
+            "P2": "+-",
+            "P8": "+-",
+            "N1": "-",
+            "N2": "-"
+          },
+          "girar": {
+            "N4": "-"
+          },
+          "insetos": {
+            "P2": "+",
+            "P3": "+",
+            "P8": "-",
+            "N3": "-",
+            "N4": "-",
+            "N6": "-",
+            "N7": "-",
+            "N8": "+-",
+            "N10": "-"
+          },
+          "lugar": {
+            "P2": "+",
+            "P10": "+",
+            "N1": "-",
+            "N8": "-",
+            "N10": "-"
+          },
+          "tempo": {
+            "P10": "+",
+            "N4": "+"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/1044720/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/1044720/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Kingdoms and Castles",
+        "appid": 569480,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "N1": "-"
+          },
+          "insetos": {
+            "P1": "-",
+            "P2": "+",
+            "P8": "+",
+            "P9": "+",
+            "N1": "-",
+            "N2": "-",
+            "N3": "-",
+            "N4": "-",
+            "N6": "-",
+            "N7": "-",
+            "N9": "-"
+          },
+          "lugar": {
+            "P9": "+"
+          },
+          "tempo": {
+            "N6": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/569480/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/569480/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Dinkum",
+        "appid": 1062520,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "casa": {
+            "P8": "+",
+            "P9": "+"
+          },
+          "terreno": {
+            "P3": "-",
+            "P8": "+",
+            "P9": "+"
+          },
+          "insetos": {
+            "P1": "+"
+          },
+          "sopa": {
+            "P8": "+"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/1062520/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/1062520/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Hello Kitty Island Adventure",
+        "appid": 2495100,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "P10": "+",
+            "N6": "-"
+          },
+          "casa": {
+            "P10": "+",
+            "N8": "+",
+            "N10": "?"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/2495100/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/2495100/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Tales of the Shire",
+        "appid": 2016460,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "casa": {
+            "P3": "+",
+            "P4": "?",
+            "P5": "+",
+            "P8": "?",
+            "P9": "-",
+            "N1": "+",
+            "N2": "+",
+            "N5": "+",
+            "N6": "+",
+            "N7": "+",
+            "N8": "-"
+          },
+          "tempo": {
+            "N6": "+",
+            "N7": "+"
+          },
+          "sopa": {
+            "P1": "+",
+            "P2": "+",
+            "P3": "+",
+            "P4": "?",
+            "P5": "+",
+            "P7": "+",
+            "P8": "+",
+            "P10": "+",
+            "N1": "+",
+            "N2": "+",
+            "N4": "-",
+            "N5": "+?",
+            "N6": "+",
+            "N7": "-",
+            "N8": "+"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/2016460/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/2016460/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Rusty's Retirement",
+        "appid": 2666510,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "niveis": {
+            "N4": "-",
+            "N8": "-"
+          },
+          "terreno": {
+            "N5": "-",
+            "N8": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/2666510/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/2666510/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Gnomes",
+        "appid": 3133060,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "terreno": {
+            "P4": "-",
+            "P5": "+",
+            "N1": "-",
+            "N4": "-",
+            "N8": "+",
+            "N10": "-"
+          },
+          "lugar": {
+            "P5": "+"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/3133060/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/3133060/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Go-Go Town!",
+        "appid": 2195120,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "casa": {
+            "P1": "+",
+            "P4": "+",
+            "P5": "+",
+            "P9": "+",
+            "P10": "+",
+            "N7": "-?"
+          },
+          "terreno": {
+            "P3": "+",
+            "P9": "-",
+            "N2": "-",
+            "N7": "+"
+          },
+          "insetos": {
+            "N6": "-"
+          },
+          "lugar": {
+            "P9": "+",
+            "N8": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/2195120/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/2195120/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Spiritstead",
+        "appid": 3501540,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "casa": {
+            "P4": "+",
+            "P7": "+"
+          },
+          "terreno": {
+            "P3": "+-",
+            "P4": "-",
+            "P7": "+"
+          },
+          "lugar": {
+            "N1": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/3501540/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/3501540/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "HavenCraft",
+        "appid": 2481240,
+        "positivas_lidas": 10,
+        "negativas_lidas": 3,
+        "mecanicas": {
+          "predio": {
+            "P9": "+"
+          },
+          "casa": {
+            "P7": "+",
+            "P9": "+"
+          },
+          "terreno": {
+            "P1": "+"
+          },
+          "insetos": {
+            "P5": "-",
+            "P9": "-"
+          },
+          "tempo": {
+            "P9": "?"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/2481240/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/2481240/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Sandcastle",
+        "appid": 3216520,
+        "positivas_lidas": 10,
+        "negativas_lidas": 10,
+        "mecanicas": {
+          "casa": {
+            "P4": "+",
+            "P10": "+"
+          },
+          "terreno": {
+            "N8": "-?"
+          },
+          "girar": {
+            "N4": "-",
+            "N8": "-"
+          },
+          "tempo": {
+            "N1": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/3216520/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/3216520/negativereviews/?browsefilter=toprated"
+        ]
+      },
+      {
+        "jogo": "Cat Isle",
+        "appid": 4018550,
+        "positivas_lidas": 10,
+        "negativas_lidas": 7,
+        "mecanicas": {
+          "casa": {
+            "P2": "+",
+            "P5": "+",
+            "P7": "+",
+            "P10": "+",
+            "N1": "+",
+            "N2": "+",
+            "N4": "-"
+          },
+          "terreno": {
+            "P3": "-"
+          }
+        },
+        "fontes": [
+          "https://steamcommunity.com/app/4018550/positivereviews/?browsefilter=toprated",
+          "https://steamcommunity.com/app/4018550/negativereviews/?browsefilter=toprated"
+        ]
+      }
+    ]
+  },
+  "lacunas": [
+    "Subida ou queda nas avaliações depois de uma atualização não prova que foi ela: no mesmo mês entram promoção, versão 1.0 e outras novidades. Novembro, em que quase todo jogo sobe, entra nas comparações de Farthest Frontier, Rusty's Retirement, Fabledom e Spiritstead: nelas, olhe o por cento, não o número de avaliações.",
+    "As avaliações lidas são as mais votadas, em inglês. Quem só joga e não escreve não aparece, e as mais votadas costumam ser antigas.",
+    "A contagem é minha, feita à mão, uma vez só. Outra pessoa pode discordar de um ou outro caso; as marcas estão todas em \"contagem\" para conferir.",
+    "O por cento das conquistas é de quem tem o jogo, e muita gente compra e não abre. Compare sempre com outra conquista do mesmo jogo.",
+    "Tiny Glade não tem conquistas. Não achei conquista que dependa de girar.",
+    "A tabela \"tem\" é leitura minha, de nota de versão, conquista e avaliação: \"parte\" quer dizer que há algo parecido, não igual.",
+    "Amostra pequena: Havendock e Oddsparks recebem poucas dezenas de avaliações por mês, e Fabledom, Go-Go Town! e Spiritstead também oscilam por isso.",
+    "Do fórum, li só as dez primeiras mensagens de cada busca. O total inclui conversa que usa a palavra em outro sentido. A Steam recusou parte das buscas; a de desligar saqueador em Farthest Frontier foi uma delas.",
+    "O ano é o do lançamento na loja: Whiskerwood e Manor Lords ainda estão em acesso antecipado.",
+    "Não achei número público de quantos desligam os ataques onde há a opção."
+  ]
+}

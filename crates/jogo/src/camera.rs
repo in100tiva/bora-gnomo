@@ -100,6 +100,10 @@ impl Orbita {
         self.tremor *= (-dt * 7.0).exp();
     }
 
+    /// Já chegou aonde ia e parou de girar?
+    pub fn parada(&self) -> bool {
+        self.agora.alvo.distance(self.quer.alvo) < 0.02 && (self.agora.giro - self.quer.giro).abs() < 0.05
+    }
     /// A câmera no fim do movimento de agora.
     pub fn destino(&self) -> Camera {
         Orbita { agora: self.quer, ..*self }.camera(0.0, 0.0)

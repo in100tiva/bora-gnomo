@@ -45,16 +45,19 @@ esculpe os modelos, em uns 20 segundos.
 | Segure e solte: pega o gnomo e põe em outro posto | `Q` e `E`: gira a câmera, ou o que está na mão; `R`: um quarto de volta |
 | Solte com a mão em movimento: arremessa | `B`: rolo de obras; `L`: livro; `P`: panela |
 | Arraste o chão: anda; roda: aproxima | `T`: arruma a vila; `X`: tira o enfeite da mão |
-| Botão direito à noite: solta um vaga-lume | `Espaço`: pausa; `N`: pula noite calma |
+| Botão direito à noite: solta um vaga-lume | `Z`: desfaz; `Shift` + `Z`: refaz; `Ctrl`: o pincel faz o contrário |
+| | `Espaço`: pausa (arrumando, para só o tempo); `N`: pula noite calma |
 | | `F`: modo foto; `F11`: tela cheia; `Esc`: volta |
 
 Tela de toque também serve: o dedo faz as vezes do botão esquerdo. Só abre uma cópia do jogo por vez.
 
 Lenheiro, lata e casas sobem de nível, e caixinha em cima de caixinha vira predinho. Cada casa ganha a sua cor e os seus
-enfeites. Com `T` quase tudo muda de lugar, e dá para abrir caminho e levantar morro. Onde a coisa fica conta: lata perto do riacho
-cresce mais, casa com enfeite em volta acorda de bom humor.
+enfeites, e passa a cara para outra com um clique. Com `T` quase tudo muda de lugar, e dá para abrir caminho e levantar
+morro. `Z` desfaz. Onde a coisa fica conta: lata perto do riacho cresce mais, casa com enfeite em volta acorda de bom
+humor. Com a obra na mão, o chão mostra onde ela rende mais.
 
-Chuva, neve e inseto vêm da mata. Dela vem também o que vai na panela: são dez sopas para descobrir, e nem todas ajudam.
+Chuva, neve e inseto vêm da mata. Não gosta de inseto? Nas opções dá para deixar todos longe. Da mata vem também o que vai na
+panela: são dez sopas para descobrir, e nem todas ajudam.
 
 ![A mesma vila num dia de neve, com o predinho de caixinhas](docs/pesquisa/fotos/vila_neve.jpg)
 

@@ -187,7 +187,7 @@ impl Sons {
             Evento::Runa(_) => self.solto(FeGanha, 1.0),
             Evento::Achado(_) => self.solto(Achou, 0.8),
             Evento::Recusou(_) => self.solto(Erro, 0.6),
-            Evento::Enfeitou(id) | Evento::Arrumou(id) => self.em(if matches!(e, Evento::Arrumou(_)) { ObraPronta } else { Soltar }, 0.9, lugar(id)),
+            Evento::Enfeitou(id) | Evento::Arrumou(id) | Evento::Remendou(id) => self.em(if matches!(e, Evento::Enfeitou(_)) { Soltar } else { ObraPronta }, 0.9, lugar(id)),
             Evento::Mudou(p) => self.em(Soltar, 0.9, chao(*p)),
             Evento::Varreu(id) => self.em(Moita, 0.7, lugar(id)),
             // Chegam pela beira da mata, quase sempre fora da tela.

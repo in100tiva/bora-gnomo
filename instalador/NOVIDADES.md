@@ -1,27 +1,37 @@
-Agora a vila cresce do seu jeito. **Já joga? Feche o jogo e instale por cima:** a vila, as opções e as fotos continuam.
+Desfazer, inseto que dá para desligar e pedido que sabe esperar: a 1.3 acerta o que a 1.2 trouxe. **Já joga? Feche o jogo e instale por cima:** a vila, as opções e as fotos continuam.
 
-![Nove fotos do jogo: casa que sobe de nível, predinho, casa enfeitada, caminho e morro, bônus do lugar, chuva, neve, insetos e sopa](https://raw.githubusercontent.com/in100tiva/bora-gnomo/v1.2.0/docs/novidades-1.2.0.jpg)
-
-**Veja o jogo rodando:** [filme de 1 minuto e 49 segundos](https://github.com/in100tiva/bora-gnomo/raw/v1.2.0/docs/filme.mp4), com som. O navegador baixa o arquivo.
+![Seis fotos do jogo: o chão marcado onde a obra rende mais, a cara de uma casa indo para outra, um morro sendo levantado, o remendo xadrez, o boneco de neve e a panela com a receita](https://raw.githubusercontent.com/in100tiva/bora-gnomo/v1.3.0/docs/novidades-1.3.0.jpg)
 
 **Construir e arrumar**
 
-- **Níveis:** lenheiro, lata de cogumelos, Bota e casa-cogumelo sobem até o terceiro. Rendem ou abrigam mais, e mudam de cara.
-- **Predinho:** solte uma caixinha em cima da outra. São até quatro andares e doze camas no chão de uma casa.
-- **A sua cara:** clique numa casa e em Enfeitar. Cor de telhado, parede e porta, lanternas de vaga-lume e mais sete enfeites.
-- **Tecla T:** mude cerca, banco e casa de lugar, abra caminho de terra, levante morro. R gira o que está na mão.
-- **Lugar certo rende mais:** lata perto do riacho, casa com enfeite em volta. A conta aparece antes de você soltar.
+- **Z desfaz, Shift Z refaz:** até quarenta mexidas seguidas. Vale para obra, mudança, tinta, caminho e morro.
+- **O chão mostra onde rende:** com a obra na mão, cruz é lugar bom e traço é lugar ruim. Na ficha, o botão Mudar se acende se o canto é ruim.
+- **Levar esta cara:** a tinta e os enfeites de uma casa vão para outra com um clique. Enfeite tirado devolve o material.
+- **Pincel:** Ctrl faz o contrário do que está na mão, e Espaço para só o tempo enquanto você arruma.
+- **Predinho:** os andares de cima pedem mais cogumelo, e desmontar tira um por vez.
 
 **O que vem da mata**
 
-- **Chuva e neve:** a chuva enche a lata de cogumelos. A neve pede lenha e comida guardadas, e a véspera avisa.
-- **Insetos:** formiga leva cogumelo, besouro rói construção. Dê um peteleco, ou conserte depois.
-- **Sopa:** clique na panela da fogueira, mande buscar ingredientes e descubra dez receitas. Nem todas ajudam.
+- **Insetos:** nas opções eles ficam soltos, mansos ou longe. Quem está à toa remenda a mordida de graça, e numa vila nova o primeiro besouro só morde.
+- **Neve:** o boneco é de graça. Quando derrete, deixa o nariz: uma pimenta para a panela.
+- **Sopa:** duas idas à mata já dão a primeira sopa boa, e a panela conta a regra: três ingredientes diferentes nunca dão errado. Clique numa receita já descoberta e tudo vai para a panela.
+- **Conserto:** besouro e formiga vão atrás do que você mudou de lugar. Antes roíam e levavam de longe.
 
-**Ainda está na 1.0.0?** Esta versão também tem tudo o que a [1.1.0](https://github.com/in100tiva/bora-gnomo/releases/tag/v1.1.0) trouxe: o ladrão na estaca e os consertos que protegem a sua vila. Se ela tinha sumido do título, abra esta versão antes. Se não voltar sozinha, siga o passo a passo daquela página, sem baixar nada de lá. Quem vem da 1.1.0 leva também o gramado novo da 1.1.1.
+**Os pedidos da vila**
+
+- **Depois:** troca o pedido por outro. O que passa um dia parado dá a vez sozinho, e ainda vale fé quando for feito.
+- **Conserto:** a Noite das Quatro Meias podia apagar o pedido dos doze vaga-lumes. Agora ele espera.
+
+**Os moradores**
+
+- **Conserto:** do sétimo gnomo em diante, a ficha e o livro mostravam um botão no lugar da foto. Agora todo mundo aparece, até a vila lotada.
+
+**Vem da 1.1 ou de antes?** A 1.2 trouxe casa que sobe de nível, predinho, chuva, neve, insetos e sopa: [veja as fotos e o filme](https://github.com/in100tiva/bora-gnomo/releases/tag/v1.2.0).
+
+**Ainda está na 1.0.0?** Se a sua vila tinha sumido do título, abra esta versão antes. Se ela não voltar sozinha, siga o passo a passo da página da [1.1.0](https://github.com/in100tiva/bora-gnomo/releases/tag/v1.1.0), sem baixar nada de lá.
 
 **Windows 10 ou 11:** baixe o arquivo que termina em `-windows.exe` e abra. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**: o aviso sai porque o instalador não tem assinatura paga.
 
 **Linux Mint 21 e 22, e LMDE 7:** baixe o arquivo que termina em `.deb` e dê dois cliques. O jogo aparece no menu, em Jogos.
 
-Na primeira vez que abrir esta versão, o jogo esculpe os modelos de novo, em uns 20 segundos. Pede placa de vídeo com Vulkan ou, no Windows, DirectX 12.
+Na primeira vez, o jogo esculpe os modelos, em uns 20 segundos; quem já tem a 1.2 espera menos de 10. Pede placa de vídeo com Vulkan ou, no Windows, DirectX 12.

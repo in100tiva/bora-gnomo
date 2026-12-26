@@ -31,7 +31,7 @@ impl Ingrediente {
 
 /// O que cada lado da mata dá: o comum e o raro, na ordem de `LADOS`.
 pub const DA_MATA: [(Ingrediente, Ingrediente); 4] =
-    [(Ingrediente::Bolota, Ingrediente::Pimenta), (Ingrediente::Amora, Ingrediente::Azul), (Ingrediente::Mel, Ingrediente::Pimenta), (Ingrediente::Urtiga, Ingrediente::Azul)];
+    [(Ingrediente::Bolota, Ingrediente::Pimenta), (Ingrediente::Amora, Ingrediente::Pimenta), (Ingrediente::Mel, Ingrediente::Azul), (Ingrediente::Urtiga, Ingrediente::Azul)];
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Efeito {
@@ -100,6 +100,10 @@ pub fn prova(v: &[Ingrediente]) -> u8 {
 pub fn da_sopa(k: u8) -> (&'static str, &'static str, bool) {
     RECEITAS.get(usize::from(k)).map_or(("Gororoba", "Enche a barriga e estraga o humor.", false), |r| (r.nome, r.linha, r.boa))
 }
+/// Um bit por ingrediente que entrou: a ordem não importa, e pôr dois do mesmo dá na mesma.
+fn marca(v: &[Ingrediente]) -> u32 {
+    v.iter().fold(0, |m, q| m | 1 << *q as u32)
+}
 
 impl Mundo {
     /// A vila está sob o efeito desta sopa?
@@ -153,8 +157,14 @@ impl Mundo {
     pub(crate) fn voltar_com_a_cesta(&mut self, i: usize, lado: usize) {
         let mut d = self.dado();
         let (comum, raro) = DA_MATA[lado % DA_MATA.len()];
-        // Depois da chuva o que é raro brota.
-        let sorte = if self.molhado > 0.4 { 0.6 } else { 0.35 };
+        // Depois da chuva o que é raro brota. E até a vila inventar a primeira sopa ele vem sempre: com duas cestas dá certo.
+        let sorte = if !self.receitas.contains(&true) {
+            1.0
+        } else if self.molhado > 0.4 {
+            0.6
+        } else {
+            0.35
+        };
         let segundo = if d.chance(sorte) { raro } else { comum };
         self.gnomos[i].p = self.grade.perto(LADOS[lado].1 * 0.86);
         self.gnomos[i].cesta = vec![comum, segundo];
@@ -198,6 +208,35 @@ impl Mundo {
             self.despensa[q as usize] += 1;
         }
         pode
+    }
+
+    /// Esta mistura já deu gororoba uma vez?
+    pub fn ja_deu_gororoba(&self, v: &[Ingrediente]) -> bool {
+        v.len() == 3 && self.gororobas >> marca(v) & 1 == 1
+    }
+    /// Põe na panela, de uma vez, uma sopa que a vila já sabe: os dois dela e, de tempero, o que mais sobra sem mudar a receita.
+    pub fn por_a_receita(&mut self, k: usize) -> Result<(), String> {
+        if self.panela.fogo.is_some() {
+            return Err("A panela já está no fogo".into());
+        }
+        let Some(r) = RECEITAS.get(k).filter(|_| self.receitas[k]) else { return Err("Essa a vila ainda não inventou".into()) };
+        let (a, b) = r.par;
+        // O que está na panela agora volta para a despensa e entra na conta.
+        let mut resta = self.despensa;
+        self.panela.dentro.iter().for_each(|q| resta[*q as usize] += 1);
+        for q in [a, b] {
+            if resta[q as usize] == 0 {
+                return Err(format!("Falta {} na despensa", q.nome().to_lowercase()));
+            }
+            resta[q as usize] -= 1;
+        }
+        let serve = |q: &Ingrediente| resta[*q as usize] > 0 && usize::from(prova(&[a, b, *q])) == k;
+        let Some(c) = Ingrediente::TODOS.into_iter().filter(serve).max_by_key(|q| resta[*q as usize]) else { return Err("Falta um terceiro, de tempero".into()) };
+        while self.tirar_da_panela(0) {}
+        [a, b, c].into_iter().for_each(|q| {
+            self.por_na_panela(q);
+        });
+        Ok(())
     }
 
     /// Acende debaixo da panela. Alguém vem mexer.
@@ -255,10 +294,19 @@ impl Mundo {
     /// Ficou pronta: todo mundo prova, e a vila descobre o que inventou.
     fn servir(&mut self) {
         let k = prova(&self.panela.dentro);
+        let (nome, mut linha, boa) = da_sopa(k);
+        // Gororoba fica anotada, para ninguém repetir sem querer, e não apaga a sopa boa que ainda vale.
+        let segue = k == GOROROBA && self.sopa.is_some_and(|(k, _)| da_sopa(k).2);
+        if k == GOROROBA {
+            self.gororobas |= 1 << marca(&self.panela.dentro);
+        }
+        if segue {
+            linha = "Estraga o humor, mas a sopa de antes ainda vale.";
+        } else {
+            self.sopa = Some((k, DURA));
+        }
         self.panela = Panela::default();
-        self.sopa = Some((k, DURA));
         self.contas.sopas += 1;
-        let (nome, linha, boa) = da_sopa(k);
         self.eventos.push(Evento::Sopa(k));
         let nova = self.receitas.get_mut(usize::from(k)).is_some_and(|r| !std::mem::replace(r, true));
         if nova {
@@ -328,8 +376,11 @@ mod testes {
             assert!(r.linha.chars().count() <= 52, "comprida demais: {}", r.linha);
         }
         assert_eq!([prova(&[Mel, Mel, Mel]), prova(&[Pimenta, Azul, Azul])], [GOROROBA; 2]);
-        // Três comuns diferentes sempre dão coisa boa: é o que se tenta primeiro.
-        for v in [[Bolota, Urtiga, Mel], [Bolota, Urtiga, Amora], [Bolota, Mel, Amora], [Urtiga, Mel, Amora]] {
+        // Três diferentes sempre dão coisa boa: é o que a panela ensina, e tem de ser verdade nas vinte misturas.
+        let t = Ingrediente::TODOS;
+        let tres = (0..6).flat_map(|a| (a + 1..6).flat_map(move |b| (b + 1..6).map(move |c| [t[a], t[b], t[c]])));
+        assert_eq!(tres.clone().count(), 20);
+        for v in tres {
             assert!(da_sopa(prova(&v)).2, "{v:?} saiu ruim");
         }
         assert!(Ingrediente::TODOS.iter().all(|q| DA_MATA.iter().any(|d| d.0 == *q || d.1 == *q)));
@@ -358,6 +409,65 @@ mod testes {
         assert!(Mundo::abrir(&m.salvar(), Moldes::de_teste()).is_err());
         // Solto na beira da mata ele vai também.
         assert_eq!((m.beira_da_mata(LADOS[2].1 * 0.8), m.beira_da_mata(Vec2::ZERO)), (Some(2), None));
+    }
+
+    /// Duas idas à mata, a qualquer lado, já dão uma sopa boa: a primeira tentativa não pode ser castigo.
+    #[test]
+    fn as_duas_primeiras_cestas_dao_sopa_boa() {
+        let cestas = |m: &mut Mundo, a: usize, b: usize| {
+            m.voltar_com_a_cesta(0, a);
+            m.voltar_com_a_cesta(1, b);
+            [m.gnomos[0].cesta.clone(), m.gnomos[1].cesta.clone()].concat()
+        };
+        for semente in 0..6 {
+            let mut m = Mundo::novo(semente, Moldes::de_teste());
+            for (a, b) in (0..4).flat_map(|a| (0..4).map(move |b| (a, b))) {
+                let v = cestas(&mut m, a, b);
+                for fora in 0..4 {
+                    let tres: Vec<Ingrediente> = (0..4).filter(|k| *k != fora).map(|k| v[k]).collect();
+                    assert!(da_sopa(prova(&tres)).2, "dos lados {a} e {b} saiu {tres:?}");
+                }
+            }
+            // Inventada a primeira, o raro volta a ser raro.
+            m.receitas[0] = true;
+            let raros = (0..60).filter(|_| cestas(&mut m, 0, 0)[1] == Pimenta).count();
+            assert!((6..40).contains(&raros), "{raros} raros em 60");
+        }
+    }
+
+    #[test]
+    fn gororoba_fica_anotada_e_nao_apaga_a_sopa_boa() {
+        let mut m = vila();
+        assert!(!m.ja_deu_gororoba(&[Pimenta, Azul, Azul]));
+        cozinhar(&mut m, [Pimenta, Azul, Azul]);
+        assert_eq!(m.sopa.map(|s| s.0), Some(GOROROBA));
+        let n = Mundo::abrir(&m.salvar(), Moldes::de_teste()).expect("abre");
+        // Vale para a mesma dupla em qualquer ordem, e só para ela.
+        assert!(n.ja_deu_gororoba(&[Azul, Pimenta, Pimenta]) && !n.ja_deu_gororoba(&[Pimenta, Mel, Mel]) && !n.ja_deu_gororoba(&[Pimenta, Azul]));
+        cozinhar(&mut m, [Bolota, Mel, Mel]);
+        m.eventos.clear();
+        cozinhar(&mut m, [Pimenta, Mel, Mel]);
+        assert!(m.sob(Efeito::Vigor), "a gororoba levou a sopa boa embora");
+        assert!(m.eventos.iter().any(|e| matches!(e, Evento::Faixa { sub, .. } if sub.contains("ainda vale"))));
+    }
+
+    #[test]
+    fn sopa_sabida_vai_inteira_para_a_panela() {
+        let mut m = vila();
+        m.despensa = [1, 0, 1, 0, 3, 0];
+        assert!(m.por_a_receita(4).is_err(), "ninguém inventou ainda");
+        m.receitas[4] = true;
+        // Pimenta sobra, mas com bolota ela vira outra sopa: não serve de tempero.
+        assert_eq!(m.por_a_receita(4), Err("Falta um terceiro, de tempero".into()));
+        assert_eq!((m.despensa, m.panela.dentro.len()), ([1, 0, 1, 0, 3, 0], 0));
+        m.despensa[3] = 2;
+        assert!(m.por_na_panela(Amora) && m.por_na_panela(Pimenta));
+        m.por_a_receita(4).expect("tem tudo");
+        assert_eq!((prova(&m.panela.dentro), m.panela.dentro.len(), m.despensa.iter().sum::<u32>()), (4, 3, 4));
+        m.despensa[0] = 0;
+        while m.tirar_da_panela(0) {}
+        m.despensa[0] = 0;
+        assert_eq!(m.por_a_receita(4), Err("Falta bolota na despensa".into()));
     }
 
     #[test]

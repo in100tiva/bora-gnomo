@@ -1,8 +1,10 @@
 //! Arrumar a vila: mudar as coisas de lugar, abrir caminho, plantar relva, levantar e cavar o chão.
 use crate::gente::{Fazer, Motivo};
+use crate::inseto::{Bote, Praga};
 use crate::mapa::{CLAREIRA, MARGEM, celula, corpo, meio_da_celula};
 use crate::mundo::Mundo;
 use crate::obra::{Lugar, Tipo};
+use crate::volta::Era;
 use crate::rumo;
 use glam::Vec2;
 use serde::{Deserialize, Serialize};
@@ -54,6 +56,16 @@ pub enum Pincel {
 }
 
 impl Pincel {
+    /// O pincel que desmancha o que este faz. O de aplainar já desmancha os dois de altura.
+    pub fn contrario(self) -> Pincel {
+        match self {
+            Pincel::Caminho => Pincel::Relva,
+            Pincel::Relva => Pincel::Caminho,
+            Pincel::Subir => Pincel::Cavar,
+            Pincel::Cavar => Pincel::Subir,
+            Pincel::Aplainar => Pincel::Aplainar,
+        }
+    }
     /// Raio do pincel no chão, em u.
     pub fn raio(self) -> f32 {
         if matches!(self, Pincel::Caminho | Pincel::Relva) { 0.75 } else { 2.4 }
@@ -77,7 +89,7 @@ impl Mundo {
     pub fn onde_esta(&self, c: Coisa) -> Option<(Vec2, f32, f32)> {
         match c {
             Coisa::Lugar(id) => self.lugar(id).map(|l| (l.p, l.giro, l.tipo.raio())),
-            Coisa::Enfeite(k) => self.mapa.enfeites.get(k).map(|e| (e.p, e.giro, (corpo(e.nome) * e.escala).max(0.4))),
+            Coisa::Enfeite(k) => self.mapa.enfeites.get(k).map(|e| (e.p, e.giro, e.raio())),
         }
     }
 
@@ -114,8 +126,10 @@ impl Mundo {
     /// Muda a coisa de lugar. É de graça e na hora; quem estava lá sai e volta.
     pub fn mudar_de_lugar(&mut self, c: Coisa, p: Vec2, giro: f32) -> Result<(), &'static str> {
         self.cabe_coisa(c, p)?;
+        self.levantar_pincel();
         match c {
             Coisa::Lugar(id) => {
+                self.lembrar(Era::Lugar(id, self.lugar(id).cloned().map(Box::new)));
                 self.despejar(id);
                 if let Some(l) = self.lugar_mut(id) {
                     (l.p, l.giro) = (p, giro);
@@ -123,6 +137,7 @@ impl Mundo {
             }
             Coisa::Enfeite(k) => {
                 let Some(de) = self.mapa.nasceu(k, &self.arranjo) else { return Err("Isto não sai daqui") };
+                self.lembrar(Era::Chao(self.arranjo.clone()));
                 self.arranjo.movidos.retain(|m| m.de != de);
                 self.arranjo.movidos.push(Movido { de, para: Some((p, giro)) });
             }
@@ -139,10 +154,12 @@ impl Mundo {
         if !self.se_muda(c) {
             return false;
         }
+        self.levantar_pincel();
         match c {
             Coisa::Lugar(id) => self.lugar(id).is_some_and(|l| l.tipo.enfeite()) && self.desmontar(id),
             Coisa::Enfeite(k) => {
                 let Some(de) = self.mapa.nasceu(k, &self.arranjo) else { return false };
+                self.lembrar(Era::Chao(self.arranjo.clone()));
                 self.arranjo.movidos.retain(|m| m.de != de);
                 self.arranjo.movidos.push(Movido { de, para: None });
                 self.refazer_grade();
@@ -152,7 +169,7 @@ impl Mundo {
     }
 
     /// Quem usa o lugar `id` larga o que fazia nele e decide de novo daqui a um instante.
-    fn despejar(&mut self, id: u32) {
+    pub(crate) fn despejar(&mut self, id: u32) {
         for i in 0..self.gnomos.len() {
             let g = &self.gnomos[i];
             let no_posto = g.posto.is_some_and(|p| p.lugar == id);
@@ -193,8 +210,19 @@ impl Mundo {
             }
         }
         for k in 0..self.insetos.len() {
-            if let Some(fim) = self.insetos[k].rota.last().copied() {
-                self.insetos[k].rota = self.grade.rota(self.insetos[k].p, fim);
+            let i = &self.insetos[k];
+            let fim = i.rota.last().copied().unwrap_or(i.p);
+            // O que ele quer, e de que distância alcança.
+            let quer = match i.praga {
+                Praga::Formiga => self.mapa.enfeites.iter().find(|e| e.nome == "estoque_cogumelo").map(|e| (e.p, 2.5)),
+                Praga::Besouro => i.alvo.and_then(|a| self.lugar(a)).map(|l| (l.p, l.tipo.raio() + 1.0)),
+            };
+            if matches!(i.fazer, Bote::Vir | Bote::Comer) && quer.is_some_and(|(p, alcance)| p.distance(fim) > alcance) {
+                // Foi para outro canto: ele vai atrás.
+                self.insetos[k].alvo = None;
+                self.farejar(k, k);
+            } else if !i.rota.is_empty() {
+                self.insetos[k].rota = self.grade.rota(i.p, fim);
             }
         }
     }
@@ -230,6 +258,7 @@ impl Mundo {
         if p.length() > CLAREIRA {
             return false;
         }
+        self.baixar_pincel();
         // O morro cresce onde a mão está; o caminho, por onde ela passou.
         let n = if matches!(qual, Pincel::Caminho | Pincel::Relva) { (de.distance(p) / 0.4).ceil().max(1.0) as usize } else { 1 };
         let mexeu = (1..=n).fold(false, |m, k| self.pincelada(qual, de.lerp(p, k as f32 / n as f32), dt) | m);
@@ -426,6 +455,14 @@ mod testes {
         }
         let n = Mundo::abrir(&m.salvar(), Moldes::de_teste()).expect("abre");
         assert_eq!((n.mapa.mudou(&m.mapa), n.arranjo == m.arranjo), (None, true));
+    }
+
+    /// Com Ctrl o pincel desmancha o que ele mesmo fez, e o contrário do contrário é ele de volta.
+    #[test]
+    fn cada_pincel_tem_o_seu_contrario() {
+        for q in [Pincel::Caminho, Pincel::Relva, Pincel::Subir, Pincel::Cavar, Pincel::Aplainar] {
+            assert!(q.contrario().contrario() == q && (q == Pincel::Aplainar || q.contrario() != q) && q.contrario().raio() == q.raio(), "{q:?}");
+        }
     }
 
     #[test]

@@ -175,6 +175,8 @@ impl Efeitos {
         let gnomo = |id: &u32| m.gnomo(*id).map(|g| chao(g.p) + Vec3::Y * g.alto);
         let ladrao = |id: &u32| m.ladroes.iter().find(|l| l.id == *id).map(|l| chao(l.p) + Vec3::Y * l.alto);
         let lugar = |id: &u32| m.lugar(*id).map(|l| (chao(l.p), l.tipo.raio()));
+        // No predinho a poeira e a festa são lá em cima, no andar que está chegando.
+        let andar = |id: &u32| m.lugar(*id).filter(|l| l.tipo == Tipo::Predio).map_or(0.0, |l| quintal::ANDAR * f32::from(l.nivel + u8::from(l.reforma.is_some())));
         let inseto = |id: &u32| m.insetos.iter().find(|i| i.id == *id).map(|i| chao(i.p) + Vec3::Y * i.alto);
         // Boca da panela, no meio da vila.
         let panela = chao(Vec2::ZERO) + Vec3::Y * 1.1;
@@ -220,13 +222,13 @@ impl Efeitos {
             }
             Evento::ObraNova(id) => {
                 if let Some((p, r)) = lugar(id) {
-                    self.algodao(p + Vec3::Y * 0.1, 10, 1.4 + r, 0.20, vec3(0.50, 0.38, 0.26));
+                    self.algodao(p + Vec3::Y * (0.1 + andar(id)), 10, 1.4 + r, 0.20, vec3(0.50, 0.38, 0.26));
                 }
             }
             Evento::ObraPronta(id) => {
                 if let Some((p, r)) = lugar(id) {
-                    self.algodao(p + Vec3::Y * 0.4, 14, 2.0 + r, 0.24, ALGODAO);
-                    self.ciscos(p + Vec3::Y * 1.6, 34, 3.4, &confete, 0.08);
+                    self.algodao(p + Vec3::Y * (0.4 + andar(id)), 14, 2.0 + r, 0.24, ALGODAO);
+                    self.ciscos(p + Vec3::Y * (1.6 + andar(id)), 34, 3.4, &confete, 0.08);
                     self.onda(vec2(p.x, p.z), r + 1.2, 0.6, vec4(1.0, 0.86, 0.55, 0.8));
                 }
             }
@@ -290,7 +292,7 @@ impl Efeitos {
                 self.algodao(chao(*p) + Vec3::Y * 0.1, 9, 2.2, 0.16, TERRA);
                 self.onda(*p, 1.5, 0.4, vec4(0.9, 0.8, 0.65, 0.5));
             }
-            Evento::Enfeitou(id) | Evento::Arrumou(id) => {
+            Evento::Enfeitou(id) | Evento::Arrumou(id) | Evento::Remendou(id) => {
                 if let Some((p, r)) = lugar(id) {
                     self.ciscos(p + Vec3::Y * 0.8, 16, 2.2, &confete, 0.06);
                     self.onda(vec2(p.x, p.z), r + 0.7, 0.45, vec4(1.0, 0.86, 0.55, 0.7));
@@ -635,5 +637,27 @@ impl Efeitos {
             let s = (t * 7.0).min(1.0) * (1.0 + 0.35 * (t * 16.0).cos() * (-t * 6.0).exp()) * (1.0 - ((t - 1.05) / 0.25).clamp(0.0, 1.0));
             por(nome, topo + Vec3::Y * 0.35, 0.62 * s.max(0.01), 0.12 * (t * 9.0).sin());
         }
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use simula::{Lugar, Moldes};
+
+    /// A festa do andar novo é lá em cima, e não no pé do prédio.
+    #[test]
+    fn festa_do_predinho_sobe_com_os_andares() {
+        let mut m = Mundo::novo(3, Moldes::de_teste());
+        let p = vec2(-3.0, 9.0);
+        for (id, tipo, nivel) in [(900, Tipo::Predio, 3), (901, Tipo::CasaCogumelo, 2)] {
+            m.lugares.push(Lugar { nivel, ..Lugar::novo(id, tipo, p, 0.0) });
+        }
+        let pe = |id: u32| {
+            let mut e = Efeitos::novo();
+            e.evento(&Evento::ObraPronta(id), &m);
+            e.graos.iter().map(|g| g.p.y).fold(f32::MAX, f32::min) - m.mapa.altura(p)
+        };
+        assert!(pe(900) > quintal::ANDAR * 3.0 && pe(901) < 1.0, "{} no quarto andar, {} na casa", pe(900), pe(901));
     }
 }

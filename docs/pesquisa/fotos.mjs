@@ -2,7 +2,7 @@
 //
 //   node fotos.mjs              tira só as que faltam em fotos/
 //   node fotos.mjs heroi bota   tira de novo essas
-//   node fotos.mjs tudo         tira todas de novo, em uns 3 minutos
+//   node fotos.mjs tudo         tira todas de novo, em uns 6 minutos
 //
 // Cada receita é largura, altura e o que pedir ao jogo; as opções estão em crates/jogo/src/prova.rs.
 // Na história chove nos dias 3 e 6 e neva no 8 e no 9; depois do 10 depende da semente. As fotos saem em dia de sol.
@@ -26,6 +26,8 @@ const obra = (w, h, nome, resto) => `${w} ${h} --dia 1 --hora 12.4 --poe ${nome}
 const pose = (w, h, dia, gnomo, gesto, resto) => `${w} ${h} --dia ${dia} --hora 12.4 --gnomo ${gnomo} --posa ${gesto} --x 6.5 --z 13 ${resto}`;
 /** Um ladrão à luz da fogueira. */
 const ladrao = (meia, resto) => `648 720 --dia 2 --hora 22 --ladrao ${meia} --x 1.8 --z 4.4 --vira 20 --giro 14 --tomba -6 --segundos 1.2 ${resto}`;
+/** Uma das nove mecânicas da vila que cresce, sem interface, para os panos da fileira delas. */
+const nove = (hora, resto, segundos = 1) => `880 750 --dia 1 --hora ${hora} --segundos ${segundos} ${resto}`;
 /** O mesmo canto da vila, na hora pedida. */
 const canto = (hora) => `1248 546 --dia 4 --hora ${hora} --x -1.4 --z -1.4 --dist 18 --giro 12`;
 
@@ -93,13 +95,23 @@ const RECEITAS = {
   ladrao_meiao: ladrao('meiao', '--dist 4.2 --sobe -0.1'),
   ladrao_pe_frio: ladrao('pefrio', '--dist 3.6 --sobe 0.05'),
   ladrao_chule: ladrao('chule', '--dist 3.8 --sobe 0.2'),
+  // uma para cada mecânica da vila que cresce; o morro e a sopa saem das telas do robô
+  nove_niveis: nove(12.4, '--poe CasaCogumelo:1,CasaCogumelo:3 --passo 6 --z 9.6 --vira 40 --giro 42 --dist 17.6 --sobe 0.9'),
+  nove_predio: nove(12.4, '--poe Predio:4 --z 9.6 --giro 34 --dist 14.6 --sobe 2.4'),
+  nove_casa: nove(21.6, '--poe CasaCogumelo:2:3:8:5,CasaCogumelo:3:6:9:2 --enfeita --passo 5.6 --z 9.6 --vira 40 --giro 42 --dist 17.4 --sobe 1.1'),
+  nove_girar: nove(12.4, '--previa CasaCogumelo --z 9.6 --vira 70 --giro 34 --dist 13.6 --sobe 0.6'),
+  nove_insetos: nove(12.4, '--praga besouro --x -9.4 --z 4.6 --giro 24 --dist 7 --sobe 0.2', 0.4),
+  nove_lugar: nove(12.4, '--previa Canteiro --x 12.2 --z 7.4 --vira -20 --giro 30 --dist 15.6 --tomba 34'),
+  nove_tempo: nove(11.4, '--tempo neve --poe Boneco,Boneco --passo 4 --z 9.6 --vira 40 --giro 42 --dist 9.6 --sobe 0.1', 3),
 };
-// Telas com a interface: quem joga é o robô de teste. Nome da tela dele e, se for o caso, o recorte.
+// Telas com a interface: quem joga é o robô de teste. A cena dele, o nome da tela e, se for o caso, o recorte.
 const TELAS = {
-  jogo_dia: ['dia11_vila'],
-  jogo_noite: ['dia10_quatro_meias'],
-  jogo_balao: ['resposta', 0, 330, 1240, 700],
-  jogo_mao: ['mao_perto', 800, 0, 534, 700],
+  jogo_dia: ['dias', 'dia11_vila'],
+  jogo_noite: ['dias', 'dia10_quatro_meias'],
+  jogo_balao: ['mao', 'resposta', 0, 330, 1240, 700],
+  jogo_mao: ['mao', 'mao_perto', 800, 0, 534, 700],
+  nove_terreno: ['vila', 'morro', 540, 234, 840, 716],
+  nove_sopa: ['sopa', 'mexendo_boa', 660, 232, 840, 716],
 };
 // Sem receita: a mão recortada (o contorno está em quadro.js) e a bota atrás da névoa, de antes do conserto da luz.
 const FIXAS = ['mao', 'bota_nevoa'];
@@ -128,8 +140,8 @@ if (telas.length) {
   // o robô numera as telas: as de uma rodada anterior saem antes, para o nome achar só a de agora
   const doRobo = () => fs.readdirSync(RASCUNHO).filter((f) => /^\d\d_/.test(f));
   doRobo().forEach((f) => fs.unlinkSync(path.join(RASCUNHO, f)));
-  jogar('--robo', RASCUNHO, '--cenas', 'mao,dias', '--tam', '1920x1080');
-  for (const nome of telas) encolher(path.join(RASCUNHO, doRobo().find((f) => f.slice(3) === `${TELAS[nome][0]}.png`)), nome, TELAS[nome].slice(1));
+  jogar('--robo', RASCUNHO, '--cenas', [...new Set(telas.map((n) => TELAS[n][0]))].join(), '--tam', '1920x1080');
+  for (const nome of telas) encolher(path.join(RASCUNHO, doRobo().find((f) => f.slice(3) === `${TELAS[nome][1]}.png`)), nome, TELAS[nome].slice(2));
 }
 
 // foto que saiu da lista sai da pasta: o que está em fotos/ é só o que o quadro e o README usam

@@ -5,7 +5,7 @@
 use glam::{Affine3A, Vec2, Vec3};
 use motor::{Camera, Corpo, Motor};
 use serde::{Deserialize, Serialize};
-use simula::{Adorno, Coisa, Evento, Ingrediente, Mundo, Pincel, Pintura, Tipo};
+use simula::{Adorno, Bichos, Cara, Coisa, Evento, Ingrediente, Mundo, Pincel, Pintura, Tipo};
 use som::Efeito;
 use std::collections::VecDeque;
 use std::f32::consts::FRAC_PI_2;
@@ -50,17 +50,23 @@ pub struct Opcoes {
     pub tamanho: f32,
     /// A câmera anda quando a mão encosta na borda da janela.
     pub borda: bool,
+    /// Bichos do mato: 0 = vêm e podem quebrar, 1 = só beliscam, 2 = não vêm.
+    pub bichos: u8,
 }
 
 impl Default for Opcoes {
     fn default() -> Self {
-        Opcoes { volumes: [0.8, 0.7, 0.8, 0.8], desfoque: 1.0, passo_a_passo: true, qualidade: 1, tela_cheia: false, tamanho: 1.0, borda: false }
+        Opcoes { volumes: [0.8, 0.7, 0.8, 0.8], desfoque: 1.0, passo_a_passo: true, qualidade: 1, tela_cheia: false, tamanho: 1.0, borda: false, bichos: 0 }
     }
 }
 impl Opcoes {
     /// O arquivo pode ter sido mexido à mão: fora do limite a interface não cabe na janela.
     pub fn no_limite(self) -> Self {
-        Opcoes { volumes: self.volumes.map(|v| v.clamp(0.0, 1.0)), desfoque: self.desfoque.clamp(0.0, 1.0), qualidade: self.qualidade.min(2), tamanho: self.tamanho.clamp(0.85, 1.4), ..self }
+        Opcoes { volumes: self.volumes.map(|v| v.clamp(0.0, 1.0)), desfoque: self.desfoque.clamp(0.0, 1.0), qualidade: self.qualidade.min(2), tamanho: self.tamanho.clamp(0.85, 1.4), bichos: self.bichos.min(2), ..self }
+    }
+    /// O que os insetos podem fazer na vila.
+    pub fn dos_bichos(&self) -> Bichos {
+        [Bichos::Soltos, Bichos::Mansos, Bichos::Longe][self.bichos.min(2) as usize]
     }
 }
 
@@ -79,6 +85,8 @@ pub enum Ferramenta {
     /// Levar uma coisa de um lugar para outro.
     Mover,
     Pincel(Pincel),
+    /// Vestir casas com esta cara, uma por clique.
+    Vestir(Cara),
 }
 
 /// O que a mão está pondo no chão: obra nova ou coisa que mudou de lugar.
@@ -114,6 +122,8 @@ pub struct Vista<'a> {
     pub arruma: Option<Ferramenta>,
     /// O que ela pegaria agora.
     pub aponta: Option<Coisa>,
+    /// O tempo está parado enquanto se arruma a vila.
+    pub quieto: bool,
     /// Cena de teatro (abertura, último cochilo): só falas e faixa.
     pub teatro: bool,
     /// Modo foto: a tela fica limpa.
@@ -135,6 +145,13 @@ pub enum Pedido {
     Consertar(u32),
     Pintar(u32, Pintura, u8),
     Adornar(u32, Adorno),
+    /// Pôr nesta casa a cara de outra.
+    Vestir(u32, Cara),
+    /// Desfazer a última mexida na vila, ou refazer a que se desfez.
+    Desfazer,
+    Refazer,
+    /// Deixar o pedido da vila para depois.
+    Adiar,
     /// Pegar uma ferramenta de arrumar a vila, ou largar a que está na mão.
     Arrumar(Option<Ferramenta>),
     /// Levar este lugar na mão.
@@ -145,6 +162,8 @@ pub enum Pedido {
     Buscar(usize),
     PorNaPanela(Ingrediente),
     TirarDaPanela(usize),
+    /// Pôr na panela, de uma vez, uma sopa que a vila já sabe.
+    Receita(usize),
     Mexer,
     PularNoite,
     Opcoes(Opcoes),
@@ -240,6 +259,8 @@ pub struct Painel {
     pergunta: Option<u32>,
     /// Casa que está sendo enfeitada: a ficha dela vira caixa de costura.
     enfeita: Option<u32>,
+    /// Lugar cujo próximo nível o jogador está espiando na ficha.
+    sonho: Option<u32>,
     /// Aba do rolo: falso = obras, verdadeiro = enfeites.
     enfeites: bool,
     /// Vila nova pedida no título e ainda não confirmada.
@@ -276,7 +297,10 @@ impl Painel {
             Evento::Faixa { titulo, sub, tom } => self.anunciar(titulo, sub, *tom),
             Evento::Aviso { texto, tom } => self.avisar(texto, *tom),
             Evento::Recusou(texto) => self.avisar(texto, simula::Tom::Calmo),
-            Evento::Desejo(_) => self.sons.push(Efeito::DesejoAtendido),
+            Evento::Desejo(k) => {
+                self.sons.push(Efeito::DesejoAtendido);
+                self.desejo.iter_mut().for_each(|d| d.conferir(*k));
+            }
             Evento::Colheu { q, .. } => self.colheu(*q),
             _ => {}
         }
@@ -285,6 +309,7 @@ impl Painel {
     /// Interface durante a partida, com pausa, opções e livro quando estão abertos.
     pub fn jogo(&mut self, t: &mut Tela, v: &Vista, o: &Opcoes) -> Vec<Pedido> {
         let mut ped = vec![];
+        self.sonho = None;
         if v.foto {
             self.foto += t.dt;
             if self.foto < 3.0 {
@@ -313,6 +338,10 @@ impl Painel {
         } else if v.m.dia == 1 && v.m.t < LEMBRA && !self.rolo {
             let f = (v.m.t.min(LEMBRA - v.m.t) / 0.4).clamp(0.0, 1.0).min(1.0 - fora);
             pecas::recado(t, "Arraste o chão para andar. A roda aproxima.", f, [a.ferramentas[1].dir() + 16.0, a.remendos[2].x - 44.0]);
+        }
+        let f = pecas::abre(t, "quieto", v.quieto && !self.parado());
+        if f > 0.01 {
+            t.grupo(f, tela::vec2(0.0, -14.0 * (1.0 - f)), |t| pecas::papelao(t, tela::vec2(a.quieto.x, a.quieto.y), "Tempo parado. Espaço solta."));
         }
         self.faixa(t, &a);
         self.voar(t, v, &a, v.teatro || self.parado());
@@ -371,6 +400,15 @@ impl Painel {
             _ => self.abrir(Aberto::Nada),
         }
         true
+    }
+
+    /// A caixa de costura de uma casa está aberta.
+    pub fn enfeitando(&self) -> bool {
+        self.enfeita.is_some()
+    }
+    /// Lugar que a cena deve mostrar já no próximo nível, meio transparente.
+    pub fn sonho(&self) -> Option<u32> {
+        self.sonho
     }
 
     /// Com livro, pausa ou opções na tela o tempo da vila para.
@@ -461,8 +499,10 @@ mod testes {
 
     #[test]
     fn opcoes_mexidas_a_mao_voltam_para_o_limite() {
-        let o = Opcoes { volumes: [9.0, -1.0, 0.5, 1.0], desfoque: 7.0, qualidade: 77, tamanho: 2.0, ..Opcoes::default() }.no_limite();
-        assert_eq!((o.volumes, o.desfoque, o.qualidade, o.tamanho), ([1.0, 0.0, 0.5, 1.0], 1.0, 2, 1.4));
+        let o = Opcoes { volumes: [9.0, -1.0, 0.5, 1.0], desfoque: 7.0, qualidade: 77, tamanho: 2.0, bichos: 9, ..Opcoes::default() }.no_limite();
+        assert_eq!((o.volumes, o.desfoque, o.qualidade, o.tamanho, o.dos_bichos()), ([1.0, 0.0, 0.5, 1.0], 1.0, 2, 1.4, Bichos::Longe));
+        // Quem nunca mexeu nisto, ou vem de uma versão sem a opção, tem os bichos de sempre.
+        assert_eq!(Opcoes::default().dos_bichos(), Bichos::default());
         assert_eq!(Opcoes::default().no_limite(), Opcoes::default());
     }
 

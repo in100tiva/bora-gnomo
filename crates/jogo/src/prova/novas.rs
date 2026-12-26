@@ -6,7 +6,7 @@ use crate::jogo::Fase;
 use glam::{Vec2, Vec3};
 use painel::{Alvo, Ferramenta, Objeto, Pedido, ident};
 use simula::inseto::Bote;
-use simula::{Adorno, Coisa, Fazer, Ingrediente, Mundo, Pincel, Pintura, Praga, Preso, Tempo, Tipo, rumo};
+use simula::{Adorno, Bichos, Coisa, Fazer, Ingrediente, Mundo, Pincel, Pintura, Praga, Preso, Tempo, Tipo, rumo};
 use tela::id;
 use winit::keyboard::KeyCode;
 
@@ -49,6 +49,21 @@ impl Jogador {
     fn afasta(&mut self) {
         self.j.e.px = Vec2::new(0.97, 0.62) * Vec2::new(self.alvo.w as f32, self.alvo.h as f32);
         self.anda(0.3);
+    }
+
+    /// Aperta `k` com a tecla `segura` embaixo, como Shift Z.
+    fn com(&mut self, segura: KeyCode, k: KeyCode, espera: f32) {
+        self.j.teclas.insert(segura);
+        self.tecla(k, espera);
+        self.j.teclas.remove(&segura);
+    }
+
+    /// Para o mouse em cima do botão `i`, sem apertar.
+    fn paira(&mut self, i: u64) {
+        if let Some(b) = self.j.tela.onde(i) {
+            self.j.e.px = b.meio() * self.j.tela.k;
+        }
+        self.anda(0.6);
     }
 
     /// Aperta com o mouse o botão `i` da interface.
@@ -119,6 +134,17 @@ impl Jogador {
         let nova = m.mapa.enfeites.iter().find(|e| e.nome == de.nome && e.p.distance(para) < 1.6).map(|e| (e.giro - de.giro).rem_euclid(360.0));
         let deu = pegou && m.contas.mudancas == antes + 1 && nova.is_some_and(|g| (g - 90.0).abs() < 1.0);
         r.confere(deu, "a cerca vai arrastada para outro canto, com um quarto de volta");
+        let esta = move |m: &Mundo, p: Vec2, vao: f32| m.mapa.enfeites.iter().any(|e| e.nome == de.nome && e.p.distance(p) < vao);
+        r.tecla(KeyCode::KeyZ, 0.4);
+        r.foto("desfeita");
+        let voltou = esta(r.mundo(), de.p, 0.01) && !esta(r.mundo(), para, 1.6);
+        r.com(KeyCode::ShiftLeft, KeyCode::KeyZ, 0.4);
+        let deu = voltou && esta(r.mundo(), para, 1.6) && !esta(r.mundo(), de.p, 0.01);
+        r.confere(deu, "Z devolve a cerca ao lugar de antes, e Shift Z leva de novo");
+
+        // Com a ferramenta na mão o espaço para só o tempo: o pincel continua valendo.
+        r.tecla(KeyCode::Space, 0.4);
+        let antes = r.mundo().hora;
 
         // Um pedaço reto de relva, longe da água e das obras.
         let m = r.mundo();
@@ -138,14 +164,45 @@ impl Jogador {
         risca(r, KeyCode::Digit2, "caminho");
         let deu = r.j.mao.arruma == Some(Ferramenta::Pincel(Pincel::Caminho)) && r.mundo().mapa.solo(meio)[0] > 0.6;
         r.confere(deu, "o pincel de caminho abre terra batida por onde passa");
+        let deu = r.j.quieto && r.mundo().hora == antes && !r.j.painel.parado();
+        r.confere(deu, "com a ferramenta na mão o espaço para o tempo, sem abrir a pausa");
+        r.tecla(KeyCode::Space, 0.4);
+        let andou = r.mundo().hora > antes;
+        r.tecla(KeyCode::KeyZ, 0.3);
+        let limpou = r.mundo().mapa.solo(meio)[0] < 0.3;
+        r.com(KeyCode::ShiftLeft, KeyCode::KeyZ, 0.3);
+        let deu = andou && limpou && r.mundo().mapa.solo(meio)[0] > 0.6;
+        r.confere(deu, "um Z apaga a pincelada inteira, e Shift Z risca de novo");
         r.tecla(KeyCode::Digit4, 0.15);
         r.leva(move |r| r.chao(meio.x, meio.y), 0.25);
         r.botao(true);
         r.anda(1.6);
         r.botao(false);
         r.foto("morro");
-        let deu = r.mundo().no_alto(meio);
-        r.confere(deu, "segurar o pincel de subir levanta um morro");
+        // O ponto mais alto é o de onde a mão não saiu, mesmo com a câmera subindo junto com o chão.
+        let m = r.mundo();
+        let topo = (0..441).map(|k| meio + Vec2::new((k % 21) as f32 - 10.0, (k / 21) as f32 - 10.0) * 0.3).max_by(|a, b| m.mapa.morro(*a).total_cmp(&m.mapa.morro(*b)));
+        let deu = m.no_alto(meio) && topo.is_some_and(|p| p.distance(meio) < 0.45);
+        r.confere(deu, "segurar o pincel de subir levanta um morro debaixo da mão");
+        r.j.teclas.insert(KeyCode::ControlLeft);
+        r.botao(true);
+        r.anda(2.2);
+        r.botao(false);
+        r.foto("ctrl_cava");
+        r.j.teclas.clear();
+        let deu = !r.mundo().no_alto(meio);
+        r.confere(deu, "com Ctrl o mesmo pincel cava");
+        // A câmera ainda desliza depois que se solta o D, e a mão desliza com ela.
+        r.botao(true);
+        r.j.teclas.insert(KeyCode::KeyD);
+        r.anda(0.3);
+        r.j.teclas.clear();
+        r.anda(1.0);
+        let deu = r.pixel(r.j.mao.chao).distance(r.j.e.px) < r.alvo.h as f32 * 0.02;
+        r.confere(deu, "andando com a câmera, o pincel vai junto com a mão");
+        r.botao(false);
+        r.tecla(KeyCode::KeyZ, 0.3);
+        r.olhar(Olhar::novo(meio.x, meio.y, 16.0, 14.0, 0.0));
         risca(r, KeyCode::Digit3, "relva");
         let deu = r.mundo().mapa.solo(meio)[0] < 0.3;
         r.confere(deu, "o de relva fecha o caminho de novo");
@@ -160,6 +217,14 @@ impl Jogador {
         r.tecla(KeyCode::KeyX, 0.3);
         let deu = r.mundo().mapa.enfeites.len() == antes - 1;
         r.confere(deu, "X tira da vila o que está na mão");
+        r.tecla(KeyCode::KeyZ, 0.3);
+        r.toca(move |r| r.chao(p.x, p.y) + Vec3::Y * 0.4);
+        let pegou = r.j.mao.previa.is_some();
+        r.com(KeyCode::ShiftLeft, KeyCode::KeyZ, 0.3);
+        let largou = pegou && r.j.mao.previa.is_none() && r.mundo().mapa.enfeites.len() == antes;
+        r.com(KeyCode::ShiftLeft, KeyCode::KeyZ, 0.3);
+        let deu = largou && r.mundo().mapa.enfeites.len() == antes - 1;
+        r.confere(deu, "com uma coisa na mão Shift Z só a larga, e de mão vazia refaz");
         r.tecla(KeyCode::Escape, 0.3);
         let deu = r.j.mao.arruma.is_none() && !r.j.painel.parado();
         r.confere(deu, "Esc larga a ferramenta sem pausar o jogo");
@@ -184,14 +249,20 @@ impl Jogador {
         r.aperta(ident("bolso", Tipo::Predio as u32));
         let deu = r.j.mao.previa.is_some_and(|q| q.o == Objeto::Obra(Tipo::Predio));
         r.confere(deu, "o bolso do rolo põe o predinho na mão");
-        let livre = caracol(5.0).find(|p| r.vila().mundo.cabe(Tipo::Predio, *p).is_ok()).ok_or("não há chão livre")?;
+        // A vila do dia 5 pode já ter um: este é outro, longe de cima dele.
+        let livre = caracol(5.0).find(|p| r.vila().mundo.empilha(Tipo::Predio, *p).is_none() && r.vila().mundo.cabe(Tipo::Predio, *p).is_ok()).ok_or("não há chão livre")?;
         r.olhar(Olhar::novo(livre.x, livre.y, 15.0, 14.0, 0.0));
+        let mut giros = vec![];
         for andar in 0..3 {
             if andar > 0 {
                 r.j.pedir(Pedido::Obra(Some(Tipo::Predio)));
             }
             r.leva(move |r| r.chao(livre.x, livre.y), 0.3);
+            if andar == 0 {
+                r.tecla(KeyCode::KeyR, 0.1);
+            }
             r.anda(0.2);
+            giros.push(r.j.mao.previa.map_or(0.0, |q| q.giro));
             r.foto(&format!("andar{}_na_mao", andar + 1));
             r.toca(move |r| r.chao(livre.x, livre.y));
             r.anda(0.8);
@@ -205,13 +276,18 @@ impl Jogador {
         }
         r.anda(1.2);
         r.foto("predio");
-        let deu = r.mundo().lugares.iter().filter(|l| l.tipo == Tipo::Predio).map(|l| (l.nivel, l.camas())).eq([(2, 9)]);
+        let deu = r.mundo().lugares.iter().filter(|l| l.tipo == Tipo::Predio && l.p.distance(livre) < 1.0).map(|l| (l.nivel, l.camas())).eq([(2, 9)]);
         r.confere(deu, "três caixinhas viram um predinho só, de três andares e nove camas");
+        r.confere(giros[1] == giros[0] && giros[2] == giros[0], "depois que se gira uma, a próxima já vem virada igual");
 
         // Melhorar pela ficha.
         let lenheiro = r.mundo().lugares.iter().filter(|l| l.tipo == Tipo::Lenheiro).min_by_key(|l| l.nivel).map(|l| (l.id, l.nivel)).ok_or("sem lenheiro")?;
         r.abre_ficha(lenheiro.0, 13.0);
         r.foto("ficha_lenheiro");
+        r.paira(id("mandar fazer"));
+        r.foto("antes_e_depois");
+        let deu = r.vila().cenario.sonho == Some(lenheiro.0);
+        r.confere(deu, "com o mouse no botão a obra mostra como fica no próximo nível");
         r.aperta(id("mandar fazer"));
         r.anda(0.5);
         r.foto("melhorando");
@@ -239,8 +315,27 @@ impl Jogador {
         r.foto("bota_vestida");
         let deu = r.mundo().lugar(bota).is_some_and(|l| l.cara.cores[Pintura::Parede as usize] == 5 && l.cara.cores[Pintura::Porta as usize] == 2 && Adorno::TODOS[..4].iter().all(|a| l.cara.tem(*a)));
         r.confere(deu, "tinta e enfeite escolhidos na ficha vão para a casa");
-        r.aperta(id("casa enfeitada"));
-        r.aperta(id("fecha a ficha"));
+        r.aperta(id("levar esta cara"));
+        let cara = r.mundo().lugar(bota).map(|l| l.cara).ok_or("sem bota")?;
+        let casa = r.mundo().lugares.iter().filter(|l| l.tipo.casa() && l.pronto() && l.id != bota).min_by(|a, b| a.p.length().total_cmp(&b.p.length())).map(|l| (l.id, l.p, l.cara)).ok_or("só há a bota")?;
+        r.olhar(Olhar::novo(casa.1.x, casa.1.y, 15.0, r.giro_livre(casa.1), 0.0));
+        r.leva(move |r| r.chao(casa.1.x, casa.1.y) + Vec3::Y * 0.8, 0.4);
+        r.anda(0.3);
+        r.foto("vestindo");
+        r.toca(move |r| r.chao(casa.1.x, casa.1.y) + Vec3::Y * 0.8);
+        let vestiu = r.mundo().lugar(casa.0).is_some_and(|l| l.cara == cara);
+        r.tecla(KeyCode::KeyZ, 0.3);
+        let deu = vestiu && r.mundo().lugar(casa.0).is_some_and(|l| l.cara == casa.2);
+        r.confere(deu, "a cara da bota veste outra casa com um clique, e Z devolve a dela");
+        r.tecla(KeyCode::Escape, 0.3);
+
+        // O pedido que não serve agora dá a vez ao próximo.
+        let antes = r.mundo().desejo;
+        r.aperta(id("adiar o pedido"));
+        r.anda(0.5);
+        r.foto("pedido_depois");
+        let deu = r.mundo().desejo != antes;
+        r.confere(deu, "Depois troca o pedido da vila por outro");
         Ok(())
     }
 
@@ -323,6 +418,12 @@ impl Jogador {
         r.foto("besouro_no_ar");
         let deu = mao && r.mundo().insetos.iter().all(|i| matches!(i.fazer, Bote::Voar | Bote::Tonto | Bote::Fugir));
         r.confere(deu, "e vai embora arremessado");
+        let l = r.mundo().lugares.iter().filter(|l| l.dano > 0.1).map(|l| (l.id, l.p)).next().ok_or("ninguém foi mordido")?;
+        let deu = r.ate(60.0, |m| m.lugar(l.0).is_some_and(|l| l.remendo && l.dano == 0.0));
+        r.olhar(Olhar::novo(l.1.x, l.1.y, 9.5, giro, -2.0));
+        r.afasta();
+        r.foto("remendo");
+        r.confere(deu, "quem está à toa remenda a mordida sozinho, e o retalho fica à vista");
 
         // Outro vem e ninguém espanta.
         let m = r.mundo();
@@ -342,6 +443,26 @@ impl Jogador {
         r.anda(0.6);
         r.foto("consertada");
         r.confere(deu, "e os gnomos deixam de pé outra vez");
+
+        // Quem não quer saber de bicho desliga nas opções, no meio da partida.
+        r.mundo().soltar_praga(Praga::Formiga, 1);
+        r.tecla(KeyCode::Escape, 0.6);
+        r.aperta(id("Opções"));
+        r.aperta(ident("Bichos do mato", 2));
+        r.foto("sem_bichos");
+        r.aperta(id("pronto"));
+        r.aperta(id("Voltar para a vila"));
+        r.anda(0.4);
+        // Quem já tinha chegado vai embora, e o que ia chegar não chega.
+        let m = r.mundo();
+        let largam = |m: &Mundo| m.bichos == Bichos::Longe && m.insetos.iter().all(|i| i.fazer == Bote::Fugir);
+        let foram = largam(m);
+        m.praga = Some((Praga::Besouro, 0.0, 1));
+        r.anda(0.3);
+        let m = r.mundo();
+        let deu = foram && largam(m) && m.praga.is_none() && !r.j.painel.parado();
+        r.confere(deu, "com os bichos longe, nas opções, quem veio vai embora e ninguém mais vem");
+        r.j.op.bichos = 0;
         Ok(())
     }
 
@@ -387,6 +508,17 @@ impl Jogador {
             r.anda(1.0);
             r.foto(&format!("sopa_{nome}"));
         }
+        // Da segunda vez não se adivinha: a receita vai do livro para a panela.
+        let m = r.mundo();
+        (m.despensa, m.sopa) = ([3; 6], None);
+        r.aperta(id("ver as receitas"));
+        r.anda(0.6);
+        r.foto("receitas");
+        r.aperta(ident("receita", 4));
+        r.anda(0.6);
+        r.foto("receita_na_panela");
+        let deu = r.mundo().panela.dentro.len() == 3 && !r.j.painel.parado();
+        r.confere(deu, "clicar na receita do livro enche a panela");
         Ok(())
     }
 }

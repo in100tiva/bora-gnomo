@@ -5,11 +5,11 @@ use crate::mao::{Objeto, Previa, na_caixa};
 use crate::montagem::{self, montar};
 use forja::cor;
 use forja::ruido::{Dado, degrau, fbm2};
-use glam::{Affine3A, IVec2, Quat, Vec2, Vec3, vec2, vec3};
+use glam::{Affine3A, IVec2, Quat, Vec2, Vec3, ivec2, vec2, vec3, vec4};
 use motor::{Camera, Cena, Corpo, Id, Lampada, Marca, Motor, Planta, Terreno};
 use rayon::prelude::*;
 use simula::mapa::{AGUA, COMECO, LADO, MARGEM};
-use simula::{Adorno, Coisa, Evento, Fazer, Lugar, Mapa, Mundo, Tipo, Trama};
+use simula::{Adorno, Cara, Coisa, Evento, Fazer, Lugar, Mapa, Mundo, Tipo, Trama};
 use std::collections::HashMap;
 use std::f32::consts::TAU;
 
@@ -133,6 +133,10 @@ pub struct Cenario {
     pub acesa: bool,
     /// O que a mão está mudando de lugar: fica só o vulto onde estava.
     pub levando: Option<Coisa>,
+    /// Lugar que aparece já com o que o próximo nível traz, meio transparente.
+    pub sonho: Option<u32>,
+    /// Casa que prova a cara de outra, antes do clique.
+    pub veste: Option<(u32, Cara)>,
     /// Onde a câmera para, se está andando. Vale só para o próximo quadro.
     pub chega: Option<Camera>,
     /// A câmera do quadro anterior.
@@ -262,6 +266,8 @@ impl Cenario {
             inteiro: false,
             acesa: false,
             levando: None,
+            sonho: None,
+            veste: None,
             chega: None,
             olhou: None,
             some: 1.0,
@@ -523,7 +529,10 @@ impl Cenario {
         let lado = (c.alvo - c.olho).cross(Vec3::Y).normalize_or(Vec3::X) * 1.1;
         self.fugindo.extend(castigo.filter(|p| c.olho.distance(*p) < 20.0).flat_map(|p| [p, p + lado, p - lado]).map(|p| (p, 1.0)));
         for l in &mundo.lugares {
-            self.lugar(cena, mundo, a, l, noite, t12);
+            match self.veste.filter(|v| v.0 == l.id) {
+                Some((_, cara)) => self.lugar(cena, mundo, a, &Lugar { cara, ..l.clone() }, noite, t12),
+                None => self.lugar(cena, mundo, a, l, noite, t12),
+            }
         }
     }
 
@@ -534,8 +543,10 @@ impl Cenario {
         if l.tipo == Tipo::Cesto && v.desde > 4.4 && mundo.gnomos.iter().any(|g| g.fazer == Fazer::Descarregar(l.id) && g.t > 0.75) {
             v.desde = 0.0;
         }
-        let pecas = montar(a, l);
-        v.limites = montagem::limites(&pecas);
+        let hoje = montar(a, l);
+        v.limites = montagem::limites(&hoje);
+        let sonho = (self.sonho == Some(l.id) && l.em_obra().is_none()).then(|| montar(a, &Lugar { nivel: l.nivel + 1, ..l.clone() }));
+        let pecas = sonho.as_ref().unwrap_or(&hoje);
         let Some((min, max)) = v.limites else { return };
         let mut p = vec3(l.p.x, mundo.mapa.altura(l.p), l.p.y);
         let escondido = mundo.gnomos.iter().any(|g| g.fazer == Fazer::Esconder(l.id));
@@ -586,7 +597,8 @@ impl Cenario {
         let (g, desde) = (v.giro, v.desde);
         // Balanço que morre aos poucos depois de um solavanco.
         let baque = |freq: f32, dura: f32| (desde * freq).sin() * (-desde / dura).exp();
-        for q in &pecas {
+        for q in pecas {
+            let antes = cena.corpos.len();
             let (peca, m, erguido) = (q.peca, m * q.m, q.erguido);
             // O que se pendurou na casa tem luz própria, que acende sozinha.
             let aceso = if q.adorno { noite } else { aceso };
@@ -630,6 +642,10 @@ impl Cenario {
                 let brilho = if x.nome == "runas" { (mundo.runas.iter().filter(|r| **r).count() as f32 / 6.0).max(noite * 0.25) } else { aceso };
                 cena.corpos.push(por(Corpo { aceso: brilho, erguido: if erguido == f32::MAX { erguido } else { erguido - x.pivo.y }, tinta: montagem::tinta(l, x), ..Corpo::novo(x.id, m * local) }));
             }
+            // Ainda é só vontade: o que o próximo nível põe ali se vê através.
+            if sonho.is_some() && hoje.iter().all(|x| x.peca.nome != peca.nome) {
+                cena.corpos[antes..].iter_mut().for_each(|c| (c.opacidade, c.sombra) = (0.6, false));
+            }
         }
         // Andaime na obra nova, no que se conserta e na casa que cresce; nos outros ele não caberia em volta.
         if !l.pronto() || (l.reforma.is_some() && matches!(l.tipo, Tipo::CasaCogumelo | Tipo::Predio)) {
@@ -646,6 +662,12 @@ impl Cenario {
         if let Some(q) = a.acha("estrago").filter(|_| l.dano > 0.05) {
             let r = l.tipo.raio() * (0.62 + 0.28 * l.dano.min(1.0));
             cena.corpos.push(por(Corpo::novo(q.id, m * Affine3A::from_scale(vec3(r, 0.8 + 0.2 * r, r)))));
+        }
+        // Tábua nova e retalho do lado da frente: o conserto de hoje fica à vista até amanhã. No predinho, longe da gaveta.
+        if let Some(q) = a.acha("remendo").filter(|_| l.remendo) {
+            let (lado, longe) = if l.tipo == Tipo::Predio { (-0.41, 0.80) } else { (0.85, 0.97) };
+            let onde = Affine3A::from_rotation_y(lado) * Affine3A::from_translation(Vec3::Z * l.tipo.raio() * longe);
+            cena.corpos.push(por(Corpo::novo(q.id, m * onde)));
         }
         if let (Some(q), Some(base)) = (a.acha("monte_neve").filter(|_| l.neve > 0.03), a.acha(l.modelo())) {
             let s = l.neve.min(1.0).sqrt() * 0.62;
@@ -722,6 +744,36 @@ impl Cenario {
             }
         }
         cena.marcas.push(Marca::Anel { p: q.p, raio: raio / 0.86, tracos: (raio * 14.0).round().max(8.0), cor });
+        match q.o {
+            Objeto::Obra(t) => onde_rende(cena, mundo, t, None, q.p),
+            Objeto::Muda(Coisa::Lugar(id)) => mundo.lugar(id).into_iter().for_each(|l| onde_rende(cena, mundo, l.tipo, Some(id), q.p)),
+            Objeto::Muda(_) => {}
+        }
+    }
+}
+
+/// Costura no chão em volta da mão: uma cruz onde a obra renderia mais, um traço onde renderia menos, e maior quanto
+/// mais muda. Os pontos são do chão: a mão passa, e eles ficam onde estão.
+fn onde_rende(cena: &mut Cena, m: &Mundo, t: Tipo, menos: Option<u32>, p: Vec2) {
+    const VAO: Vec2 = vec2(1.3, 1.3 * 0.866);
+    const LONGE: f32 = 7.0;
+    // O maior ganho que se vê por aí: ânimo nas casas, fração da produção no resto.
+    let cheio = if t.casa() { 0.9 } else { 0.45 };
+    let (meio, n) = ((p / VAO).round().as_ivec2(), (LONGE / VAO.y) as i32 + 1);
+    for c in (-n..=n).flat_map(|j| (-n..=n).map(move |i| meio + ivec2(i, j))) {
+        // Fileira sim, fileira não, meio passo para o lado.
+        let q = (c.as_vec2() + vec2((c.y & 1) as f32 * 0.5, 0.0)) * VAO;
+        let longe = q.distance(p);
+        let cabe = || menos.map_or_else(|| m.cabe(t, q), |id| m.cabe_coisa(Coisa::Lugar(id), q)).is_ok();
+        if longe > LONGE || longe < t.raio() || !cabe() {
+            continue;
+        }
+        let soma: f32 = m.bonus(t, q, menos).iter().map(|b| b.quanto).sum();
+        if soma.abs() > 0.01 {
+            let (mais, some) = (soma > 0.0, 0.92 * (1.0 - degrau(LONGE * 0.6, LONGE, longe)));
+            let cor = if mais { vec4(1.0, 0.86, 0.50, some) } else { vec4(0.95, 0.30, 0.17, some) };
+            cena.marcas.push(Marca::Ponto { p: q, raio: 0.16 + 0.18 * (soma.abs() / cheio).min(1.0), mais, cor });
+        }
     }
 }
 

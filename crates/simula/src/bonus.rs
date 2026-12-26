@@ -175,14 +175,28 @@ mod testes {
         assert_eq!(soma(&m), 0.5);
     }
 
-    /// O bônus que aparece ao posicionar é o que sai do posto depois.
+    /// Predinho de dois andares faz sombra. Tirou o de cima, a lata do lado sente na hora.
+    #[test]
+    fn a_sombra_vai_embora_com_o_andar() {
+        let mut m = Mundo::novo(3, Moldes::de_teste());
+        let lata = por(&mut m, Tipo::Canteiro, vec2(-3.0, 9.0));
+        let predio = por(&mut m, Tipo::Predio, vec2(1.8, 9.0));
+        m.lugares.iter_mut().filter(|l| l.id == predio).for_each(|l| l.nivel = 1);
+        m.refazer_bonus();
+        assert_eq!(m.lugar(lata).map(|l| (l.coberto, l.bonus)), Some((true, 0.2)));
+        assert!(m.desmontar(predio));
+        assert_eq!(m.lugar(lata).map(|l| (l.coberto, l.bonus)), Some((false, 0.0)));
+    }
+
+    /// O que a tela promete é o que sai do posto depois: o bônus do canto, e os 15% que a mordida tira.
     #[test]
     fn lata_na_beira_do_riacho_rende_mesmo_mais() {
-        let colhe = |perto: bool| {
+        let colhe = |perto: bool, dano: f32| {
             let mut m = Mundo::novo(3, Moldes::de_teste());
             let p = if perto { m.mapa.riacho[52] - vec2(5.0, 0.0) } else { vec2(-3.0, 9.0) };
             let id = por(&mut m, Tipo::Canteiro, p);
             let ganho = m.lugar(id).map_or(0.0, |l| l.bonus);
+            m.lugares.iter_mut().filter(|l| l.id == id).for_each(|l| l.dano = dano);
             (m.parte, m.hora) = (Parte::Servico, 0.0);
             m.gnomos[0].posto = Some(Posto { lugar: id, vaga: 0 });
             (m.gnomos[0].disposicao, m.gnomos[0].folego) = (7.0, 9e9);
@@ -194,7 +208,8 @@ mod testes {
             }
             (t, ganho)
         };
-        let ((seco, _), (umido, ganho)) = (colhe(false), colhe(true));
+        let ((seco, _), (umido, ganho), (mordida, _)) = (colhe(false, 0.0), colhe(true, 0.0), colhe(false, 0.3));
         assert!(ganho >= 0.25 && (seco / umido - 1.0 - ganho).abs() < 0.02, "{seco} s no seco e {umido} s na beira, com {ganho}");
+        assert!((seco / mordida - 0.85).abs() < 0.02, "{seco} s inteira e {mordida} s mordida");
     }
 }

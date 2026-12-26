@@ -16,11 +16,15 @@ const ENTRA: f32 = 0.18;
 const SAI: f32 = 0.25;
 /// Segundos que o desejo atendido fica na etiqueta, riscado.
 const ATENDIDO: f32 = 1.1;
+/// Altura do "Depois", pendurado debaixo da etiqueta.
+const DEPOIS: f32 = 32.0;
 
 /// Onde cada peça fica, em pontos. Conta pura, para o teste conferir que nada se encosta. Tudo mora nos
 /// cantos: o meio da tela é da vila, da faixa e do pé onde se lê o que a mão está fazendo.
 pub struct Arranjo {
     pub fita: Ret,
+    /// Aviso de tempo parado: no meio, ou encostado na etiqueta do desejo quando a janela é estreita.
+    pub quieto: Ret,
     /// Um por recurso, na ordem de `Recurso`; da esquerda para a direita eles seguem `ORDEM`.
     pub trecho: [Ret; 5],
     /// Encolhe o que vai na fita quando a janela é estreita.
@@ -54,6 +58,7 @@ pub fn arranjo(w: f32, h: f32) -> Arranjo {
     }
     Arranjo {
         fita: ret(-30.0, 16.0, x + 66.0, alto),
+        quieto: ret((w * 0.5 - 118.0).min(desejo.x - 16.0 - 236.0), 16.0 + alto + 34.0, 236.0, 28.0),
         trecho,
         escala,
         bastidor,
@@ -87,8 +92,14 @@ pub struct Desejo {
     feito: u32,
     meta: u32,
     fe: u32,
+    /// Foi cumprido. Pedido que só deu a vez sai da etiqueta sem o risco vermelho.
+    atendido: bool,
 }
 impl Desejo {
+    /// A vila deu por atendido o pedido `k`. É este?
+    pub(crate) fn conferir(&mut self, k: usize) {
+        self.atendido |= self.qual == k;
+    }
     /// Quanto da costura já foi feito. Desejo sem meta conta como atendido.
     fn fracao(&self) -> f32 {
         if self.meta == 0 { 1.0 } else { (self.feito as f32 / self.meta as f32).min(1.0) }
@@ -114,7 +125,7 @@ impl Painel {
         }
         let pe = t.grupo(1.0, vec2(0.0, -230.0 * fora), |t| {
             self.fita(t, v, &a);
-            let pe = self.etiqueta(t, v, &a);
+            let pe = self.etiqueta(t, v, &a, ped);
             bastidor(t, v, &a);
             pe
         });
@@ -188,12 +199,17 @@ impl Painel {
 
     /// O desejo da vez. Atendido, é riscado com linha vermelha, sobe e só então desce o próximo. Devolve onde
     /// a etiqueta acaba.
-    fn etiqueta(&mut self, t: &mut Tela, v: &Vista, a: &Arranjo) -> f32 {
+    fn etiqueta(&mut self, t: &mut Tela, v: &Vista, a: &Arranjo, ped: &mut Vec<Pedido>) -> f32 {
         let (texto, feito, meta, fe) = v.m.desejo_atual();
-        let novo = Desejo { qual: v.m.desejo, texto, como: v.m.desejo_como(), feito, meta, fe };
+        let novo = Desejo { qual: v.m.desejo, texto, como: v.m.desejo_como(), feito, meta, fe, atendido: false };
         let velho = self.desejo.filter(|d| d.qual != novo.qual && self.trocando < ATENDIDO + 0.25);
         let mostra = match velho {
-            Some(d) => Desejo { feito: d.meta, ..d },
+            Some(d) if d.atendido => Desejo { feito: d.meta, ..d },
+            // Ficou para depois: sobe na hora, do jeito que estava.
+            Some(d) => {
+                self.trocando = self.trocando.max(ATENDIDO);
+                d
+            }
             None => novo,
         };
         if velho.is_some() {
@@ -204,8 +220,22 @@ impl Painel {
         }
         self.desejo = Some(mostra);
         let f = abre(t, "desejo", self.trocando < ATENDIDO);
-        let h = t.grupo(1.0, vec2(0.0, -230.0 * (1.0 - f)), |t| desejo(t, &mostra, a, (self.trocando / 0.45).min(1.0)));
-        let pe = a.desejo.0.y + h;
+        let risco = if mostra.atendido { (self.trocando / 0.45).min(1.0) } else { 0.0 };
+        let h = t.grupo(1.0, vec2(0.0, -230.0 * (1.0 - f)), |t| desejo(t, &mostra, a, risco));
+        let mut pe = a.desejo.0.y + h;
+        // Pedido que empaca pode esperar. No primeiro dia não: os pedidos dele ensinam a jogar.
+        let g = abre(t, "adiar", velho.is_none() && v.m.dia > 1 && v.m.pode_adiar());
+        if g > 0.01 {
+            let q = ret(a.desejo.0.x + 24.0, pe - 4.0, 94.0, DEPOIS);
+            if t.grupo(g, vec2(0.0, -DEPOIS * (1.0 - g)), |t| botao(t, id("adiar o pedido"), q, &Botao { tam: 18.0, ..Botao::novo("Depois", Corte::Linho) })) {
+                ped.push(Pedido::Adiar);
+            }
+            if t.em_cima(q) {
+                // A peça é a etiqueta com o botão: a dica sai embaixo dos dois e não tapa o pedido.
+                dica_de(t, ret(a.desejo.0.x, a.desejo.0.y, a.desejo.1, q.baixo() - a.desejo.0.y), "Deixar para depois", "Vem outro pedido no lugar. Feito um dia, este ainda vale fé.");
+            }
+            pe += DEPOIS * g;
+        }
         self.ocupados.push(ret(a.desejo.0.x, 0.0, a.desejo.1 + 24.0, pe));
         pe
     }
@@ -283,7 +313,7 @@ impl Painel {
         }
         for (c, nome, qual, frase, abre) in [
             (a.remendos[0], "ico_engrenagem", "Opções", "Som, imagem e tamanho da interface.", Some(Aberto::Opcoes { da_pausa: false })),
-            (a.remendos[1], "ico_pausa", "Pausa", "A barra de espaço também pausa.", Some(Aberto::Pausa)),
+            (a.remendos[1], "ico_pausa", "Pausa", "A barra de espaço também pausa. Com obra na mão, ela para só o tempo.", Some(Aberto::Pausa)),
             (a.remendos[2], "ico_mover", "Arrumar a vila", "Muda as coisas de lugar, abre caminho e levanta morro. Tecla T.", None),
         ] {
             let q = remendo(t, id(nome), c, 28.0, nome);
@@ -525,8 +555,20 @@ mod testes {
 
     #[test]
     fn desejo_sem_meta_nao_divide_por_zero() {
-        let d = |feito, meta| Desejo { qual: 0, texto: "", como: "", feito, meta, fe: 1 }.fracao();
+        let d = |feito, meta| Desejo { qual: 0, texto: "", como: "", feito, meta, fe: 1, atendido: false }.fracao();
         assert_eq!([d(0, 0), d(0, 3), d(3, 3), d(9, 3)], [1.0, 0.0, 1.0, 1.0]);
+    }
+
+    /// Só o pedido cumprido leva o risco: o que deu a vez a outro não foi atendido.
+    #[test]
+    fn risco_vermelho_so_no_pedido_cumprido() {
+        let mut p = Painel::novo();
+        let m = simula::Mundo::novo(1, simula::Moldes::de_teste());
+        p.desejo = Some(Desejo { qual: 5, texto: "", como: "", feito: 0, meta: 1, fe: 1, atendido: false });
+        p.evento(&m, &simula::Evento::Desejo(8));
+        assert!(!p.desejo.is_some_and(|d| d.atendido), "foi outro que a vila cumpriu");
+        p.evento(&m, &simula::Evento::Desejo(5));
+        assert!(p.desejo.is_some_and(|d| d.atendido));
     }
 
     #[test]
@@ -544,13 +586,13 @@ mod testes {
             for tam in [0.85, 1.0, 1.4] {
                 let (w, h) = pontos(w, h, tam);
                 let a = arranjo(w, h);
-                // A etiqueta mais alta leva duas linhas de pedido, três de explicação e a conta, e a coluna começa
-                // debaixo dela.
-                let etiqueta = ret(a.desejo.0.x, a.desejo.0.y, a.desejo.1, 204.0);
+                // A etiqueta mais alta leva duas linhas de pedido, três de explicação, a conta e o "Depois", e a coluna
+                // começa debaixo dela.
+                let etiqueta = ret(a.desejo.0.x, a.desejo.0.y, a.desejo.1, 204.0 + DEPOIS);
                 let y = a.coluna.0.y.max(etiqueta.baixo() + 14.0);
                 let coluna = ret(a.coluna.0.x, y, a.coluna.1, h - 90.0 - y);
                 let [r0, r1, r2] = a.remendos.map(|c| Ret::em_volta(c, 56.0, 56.0));
-                let pecas = [a.fita, etiqueta, ret(a.bastidor.x - ARO, 8.0, 2.0 * ARO, 2.0 * ARO - 14.0), a.dia, coluna, a.ficha, a.ferramentas[0], a.ferramentas[1], a.dormir, r0, r1, r2];
+                let pecas = [a.fita, etiqueta, ret(a.bastidor.x - ARO, 8.0, 2.0 * ARO, 2.0 * ARO - 14.0), a.dia, coluna, a.ficha, a.ferramentas[0], a.ferramentas[1], a.dormir, r0, r1, r2, a.quieto];
                 for (i, p) in pecas.iter().enumerate() {
                     assert!(p.y >= 8.0 && p.dir() <= w - 8.0 && p.baixo() <= h - 8.0, "peça {i} sai da janela em {w:.0}x{h:.0}: {p:?}");
                     for (j, q) in pecas.iter().enumerate().skip(i + 1).filter(|(j, _)| (i, *j) != (2, 3)) {

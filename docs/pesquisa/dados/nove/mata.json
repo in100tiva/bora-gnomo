@@ -1,0 +1,742 @@
+{
+  "frente": "mata",
+  "data": "2026-12-26",
+  "mecanicas": [
+    {
+      "id": "insetos",
+      "resposta": "Nos jogos que deram certo a praga começa fraca, o estrago aparece sem apagar a obra, a própria vila conserta e dá para desligar tudo. O nosso acerta na dose, mas a mordida some sozinha e o conserto quase não existe: em 3 vilas de 12 dias nada quebrou e ninguém consertou, e em outras 20, de 20 dias, a mão atenta também não perdeu nada. A saída não é mais ataque: é a mordida ficar à vista e um gnomo à toa ir lá remendar.",
+      "jogos": [
+        {
+          "nome": "Oddsparks: An Automation Adventure",
+          "appid": 1817800,
+          "loja": "https://store.steampowered.com/app/1817800",
+          "ano": 2025,
+          "avaliacoes": 1895,
+          "pct_positivas": 82,
+          "como_funciona": "É o caso mais parecido com o nosso. Numa região do mapa, gosmas saem de ninhos e cobrem as construções; a que fica suja para de trabalhar, mas não é destruída. Para limpar, o jogador joga nela um bichinho faxineiro, que também se suja. Só acontece com quem constrói naquela região, e os ninhos ficam mais fortes conforme a defesa cresce.",
+          "como_se_ve": "A construção fica coberta de gosma roxa e parada: não dá para abrir, mover nem apagar. Antes de construir, uma camada por cima do mapa mostra se aquele ponto vai ser atacado e o tamanho do perigo.",
+          "o_que_deu_certo": "O estrago aparece, para o lugar e sai sem perda: quatro semanas antes da versão 1.0 o estúdio fez questão de avisar que a construção suja não é destruída (29/04/2025).",
+          "o_que_irritou": "O fim do jogo vira luta obrigatória com gosma: uma avaliação negativa com 97,5 horas de jogo, útil para 22 pessoas, gostou de quase tudo e detestou as últimas 20 horas.",
+          "numeros": [
+            { "o_que": "avaliações positivas na Steam", "valor": "82% de 1.895", "fonte": "https://store.steampowered.com/app/1817800" },
+            { "o_que": "o que acontece com a construção suja", "valor": "nenhuma é destruída: só para até a limpeza", "fonte": "https://store.steampowered.com/news/app/1817800/view/1797820624622875" },
+            { "o_que": "horas de luta com gosma que uma avaliação negativa detestou", "valor": "as últimas 20 de 97,5", "fonte": "https://steamcommunity.com/app/1817800/negativereviews/?browsefilter=toprated" },
+            { "o_que": "queixa de gosma que volta sem inimigo por perto", "valor": "aberta em 08/07/2025 e ainda comentada em 27/10/2026", "fonte": "https://steamcommunity.com/app/1817800/discussions/3/595153917110769082/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817800/c505cd263cf0cb85f1e69fac24de81b196141212/header.jpg?t=1791461895",
+          "imagem": "https://clan.akamai.steamstatic.com/images/44489382/07a4cf1700a7f01e6deec9494aadcf4766d11692.png",
+          "imagem_mostra": "Imagem do anúncio da versão 1.0, posta logo depois do trecho sobre construções cobertas de gosma. O endereço responde; a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Release Date Announcement", "url": "https://store.steampowered.com/news/app/1817800/view/1797820624622875", "data": "2025-04-29", "prova": "a construção atacada é coberta de gosma roxa, não é destruída e volta depois da limpeza" },
+            { "titulo": "Oddsparks Enters 1.0!", "url": "https://store.steampowered.com/news/app/1817800/view/1800357164573736", "data": "2025-05-27", "prova": "como se limpa, o mapa de perigo antes de construir e o que ajuda na defesa" },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/1817800/negativereviews/?browsefilter=toprated", "data": "consultada em 2026-12-26", "prova": "a queixa da luta obrigatória no fim (97,5 h, útil para 22; outra com 83,5 h, útil para 11)" },
+            { "titulo": "Gosma que volta sem inimigo", "url": "https://steamcommunity.com/app/1817800/discussions/3/595153917110769082/", "data": "2025-07-08", "prova": "estrago sem causa visível irrita" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Kingdom Two Crowns",
+          "appid": 701160,
+          "loja": "https://store.steampowered.com/app/701160",
+          "ano": 2018,
+          "avaliacoes": 33912,
+          "pct_positivas": 89,
+          "como_funciona": "À noite as criaturas batem nos muros, e o muro mostra o quanto apanhou. De dia os construtores voltam e consertam sozinhos, sem o jogador mandar, a não ser que ainda haja inimigo em cima. Muro derrubado precisa ser erguido e pago de novo. Na primeira visita a cada ilha nova as ondas começam com uns 20% da força e chegam ao total em 5 dias. Em maio de 2022 entrou o modo pacífico, sem ondas marcadas e sem conquistas.",
+          "como_se_ve": "Estrago pequeno são rachaduras; estrago grande é metade do muro rasgada.",
+          "o_que_deu_certo": "O conserto é trabalho da vila: um guia do jogo diz que quem está sem tarefa arruma os muros de dia por conta própria.",
+          "o_que_irritou": "Nem todo mundo queria luta: em 20/01/2022 o estúdio, depois de ler os comentários, prometeu níveis mais leves para quem só quer construir, e o modo pacífico veio em maio.",
+          "numeros": [
+            { "o_que": "força das ondas na primeira visita a uma ilha nova", "valor": "uns 20%, cheia depois de 5 dias (não vale para a primeira ilha do primeiro reinado)", "fonte": "https://kingdomthegame.fandom.com/wiki/Difficulty" },
+            { "o_que": "níveis de dificuldade ao começar", "valor": "5, e o primeiro é o pacífico (09/05/2022)", "fonte": "https://store.steampowered.com/news/app/701160/view/4348799082204890526" },
+            { "o_que": "quem conserta o muro ferido", "valor": "quem está sem tarefa, de dia, sem ordem do jogador", "fonte": "https://www.magicgameworld.com/kingdom-two-crowns-walls/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/d72cfd4ce3ae1d24e54bf05d6255d56b6e20d5b5/header.jpg?t=1796200664",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/ss_ca9df45386d8ead4a0cf62a16c2524095a610f6c.jpg?t=1796200664",
+          "imagem_mostra": "Captura da página da loja. O endereço responde, mas a imagem não foi aberta: confira se o muro aparece antes de usar.",
+          "fontes": [
+            { "titulo": "Walls (guia da Magic Game World)", "url": "https://www.magicgameworld.com/kingdom-two-crowns-walls/", "data": "consultada em 2026-12-26", "prova": "de dia, quem está sem tarefa conserta sozinho o muro ferido" },
+            { "titulo": "Wall (enciclopédia do jogo; a página recusa visita automática)", "url": "https://kingdomthegame.fandom.com/wiki/Wall", "data": "consultada em 2026-12-26", "prova": "como o estrago aparece, em etapas" },
+            { "titulo": "Patch Update 1.1.16", "url": "https://store.steampowered.com/news/app/701160/view/4348799082204890526", "data": "2022-05-09", "prova": "chegam os cinco níveis, do pacífico ao amaldiçoado" },
+            { "titulo": "Difficulty (enciclopédia do jogo; a página recusa visita automática)", "url": "https://kingdomthegame.fandom.com/wiki/Difficulty", "data": "consultada em 2026-12-26", "prova": "modo pacífico, conquistas desligadas nele e força de 20% na primeira visita" },
+            { "titulo": "Steam Trading Cards have arrived", "url": "https://store.steampowered.com/news/app/701160/view/4237325463671450263", "data": "2022-01-20", "prova": "o estúdio promete níveis de dificuldade para quem quer construir sem se preocupar com ataque" }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Don't Starve Together",
+          "appid": 322330,
+          "loja": "https://store.steampowered.com/app/322330",
+          "ano": 2016,
+          "avaliacoes": 384097,
+          "pct_positivas": 94,
+          "como_funciona": "Cães atacam a cada 3 a 13 dias, e o jogo avisa antes: 120 segundos nos dias 1 a 10, com 2 cães; 30 segundos do dia 51 em diante, com 5 a 10. Na horta, o rei das moscas só aparece com 15 ou mais plantas crescidas e nunca antes do dia 35; ele volta depois de 20 dias. Quem o vence ganha uma mosca mansa, que passa a cuidar da horta. A frequência dos ataques pode ser 'nunca', 'menos' ou 'mais'.",
+          "como_se_ve": "O aviso é som: rosnados que chegam mais perto, e o personagem comenta.",
+          "o_que_deu_certo": "A mesma praga que estragava a horta vira ajudante depois de vencida: é o melhor exemplo de inseto que ajuda.",
+          "o_que_irritou": "O padrão castigava demais parte do público: em 20/10/2022 entrou o modo Relaxado, em que fome e frio machucam mas não matam, vêm menos cães e o incêndio sai.",
+          "numeros": [
+            { "o_que": "aviso antes do ataque", "valor": "120 s (dias 1 a 10), 60 s (11 a 25), 45 s (26 a 50), 30 s (51 em diante)", "fonte": "https://dontstarve.wiki.gg/wiki/Hound" },
+            { "o_que": "quando a praga da horta pode vir", "valor": "15 ou mais plantas crescidas e depois do dia 35", "fonte": "https://dontstarve.wiki.gg/wiki/Lord_of_the_Fruit_Flies" },
+            { "o_que": "descanso até ela voltar", "valor": "20 dias", "fonte": "https://dontstarve.wiki.gg/wiki/Lord_of_the_Fruit_Flies" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/8f41bb4a25f7f77460894b82356e61e66541cf5b/header_alt_assets_48.jpg?t=1797535746",
+          "imagem": "https://dontstarve.wiki.gg/images/Friendly_Fruit_Fly.png?a9679d",
+          "imagem_mostra": "Desenho da mosca mansa que cuida da horta, pelo nome do arquivo na enciclopédia do jogo. O endereço responde; a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Hound (enciclopédia do jogo)", "url": "https://dontstarve.wiki.gg/wiki/Hound", "data": "consultada em 2026-12-26", "prova": "intervalo, tempo de aviso, quantidade e ajuste de frequência" },
+            { "titulo": "Lord of the Fruit Flies (enciclopédia do jogo)", "url": "https://dontstarve.wiki.gg/wiki/Lord_of_the_Fruit_Flies", "data": "consultada em 2026-12-26", "prova": "15 plantas, dia 35 e volta depois de 20 dias" },
+            { "titulo": "Friendly Fruit Fly (enciclopédia do jogo)", "url": "https://dontstarve.wiki.gg/wiki/Friendly_Fruit_Fly", "data": "consultada em 2026-12-26", "prova": "a mosca que passa a cuidar da horta" },
+            { "titulo": "A Little Drama and QOL Update", "url": "https://store.steampowered.com/news/app/322330/view/4714731755412718439", "data": "2022-10-20", "prova": "o modo Relaxado: menos cães, sem incêndio, frio que não mata" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Grounded",
+          "appid": 962130,
+          "loja": "https://store.steampowered.com/app/962130",
+          "ano": 2022,
+          "avaliacoes": 76793,
+          "pct_positivas": 90,
+          "como_funciona": "Em 10/05/2022 os insetos passaram a atacar a base, conforme o quanto o jogador irrita cada espécie. Oito dias depois o estúdio cortou pela metade os voadores que atacam ao mesmo tempo e tirou uma aranha dos ataques. Em 25/08/2022 a força passou a subir aos poucos, o jogo passou a gravar antes do ataque e qualquer partida já começada ganhou o direito de mudar as regras. Desde 25/04/2023 o martelo arremessado conserta, e há um mosquito ajudante que ergue obra com o material guardado por perto.",
+          "como_se_ve": "Desde a versão 1.0 (27/09/2022) o aviso diz que espécie vem atacar. Para quem tem medo de aranha há uma régua que muda aos poucos a aparência e o som dela.",
+          "o_que_deu_certo": "Poder mudar a regra a qualquer hora e a régua da aranha: a pesquisa do estúdio (27/07/2020) mediu que medo e nojo sobem com textura, número de olhos e som.",
+          "o_que_irritou": "Três dias depois de o ataque chegar já havia pedido para desligar (13/05/2022), porque só valia em partida nova; e até 2025 há queixa de que desligar custa as conquistas.",
+          "numeros": [
+            { "o_que": "tempo entre o ataque chegar e dar para desligar em partida já começada", "valor": "107 dias (10/05 a 25/08/2022)", "fonte": "https://store.steampowered.com/news/app/962130/view/4514316500003542087" },
+            { "o_que": "mensagens do fórum na busca por desligar ataque à base", "valor": "323", "fonte": "https://steamcommunity.com/app/962130/discussions/search/?q=turn%20off%20base%20attacks" },
+            { "o_que": "donos do jogo que domaram um inseto de estimação", "valor": "14,2%", "fonte": "https://steamcommunity.com/stats/962130/achievements" },
+            { "o_que": "donos do jogo que venceram todas as defesas de máquina", "valor": "4,2%", "fonte": "https://steamcommunity.com/stats/962130/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/962130/header.jpg?t=1768264530",
+          "imagem": "https://d1079ywfijtdjs.cloudfront.net/grounded/news-grounded-1-3-customsettings.jpg",
+          "imagem_mostra": "Tela das regras da partida, pelo nome do arquivo na nota de 13/11/2023. O endereço responde; a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "The Bugs Strike Back Update", "url": "https://store.steampowered.com/news/app/962130/view/4348799082209503091", "data": "2022-05-10", "prova": "ataque à base ligado à irritação de cada espécie" },
+            { "titulo": "Pedido para desligar os ataques", "url": "https://steamcommunity.com/app/962130/discussions/0/5154944131321313203/", "data": "2022-05-13", "prova": "jogador com centenas de horas não quer refazer a base nem começar outra partida" },
+            { "titulo": "Hotfix Patch 0.13.1", "url": "https://store.steampowered.com/news/app/962130/view/4292505348822502329", "data": "2022-05-18", "prova": "metade dos voadores e a aranha fora dos ataques" },
+            { "titulo": "The Home Stretch Update", "url": "https://store.steampowered.com/news/app/962130/view/4514316500003542087", "data": "2022-08-25", "prova": "regra trocável em qualquer partida, gravação antes do ataque, força que sobe aos poucos" },
+            { "titulo": "Grounded 1.0 is HERE!", "url": "https://store.steampowered.com/news/app/962130/view/4589754330750832370", "data": "2022-09-27", "prova": "o aviso diz que espécie ataca" },
+            { "titulo": "Super Duper Update", "url": "https://store.steampowered.com/news/app/962130/view/5133583099814245166", "data": "2023-04-25", "prova": "martelo arremessado conserta e mosquito ajudante constrói" },
+            { "titulo": "Queixa: desligar custa conquista", "url": "https://steamcommunity.com/app/962130/discussions/0/664957399129427489/", "data": "2025-06-12", "prova": "trancar conquista na opção continua irritando três anos depois" },
+            { "titulo": "Grounded: Arachnophobia Mode Details", "url": "https://news.xbox.com/en-us/2020/07/27/grounded-arachnophobia-mode-details/", "data": "2020-07-27", "prova": "o que aumenta medo e nojo, medido com pessoas" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Palworld",
+          "appid": 1623730,
+          "loja": "https://store.steampowered.com/app/1623730",
+          "ano": 2026,
+          "avaliacoes": 434196,
+          "pct_positivas": 94,
+          "como_funciona": "Antes do ataque aparece um negociador e corre um relógio de 5 minutos: pagando, o ataque não vem. Na versão 1.0 (10/07/2026) ele passou a vir em ondas, com prêmio para quem vence todas. Na mesma versão acabou o kit de conserto: os ajudantes da base consertam sem gastar item. O ataque pode ser desligado nas opções do mundo.",
+          "como_se_ve": "O negociador na porta é o aviso, com o relógio correndo; a base atacada ganha uma marca.",
+          "o_que_deu_certo": "Escolha antes do estrago (pagar ou lutar) e conserto de graça feito pelos ajudantes, desde 10/07/2026.",
+          "o_que_irritou": "Pôr a base em risco incomodava: em 17/12/2025 o estúdio abriu uma área à parte para enfrentar chefes sem estragar a base, e em 15/12/2026 o conserto passou a ir até o fim com o botão apertado.",
+          "numeros": [
+            { "o_que": "aviso antes do ataque", "valor": "5 minutos", "fonte": "https://palworld.wiki.gg/wiki/Base_Raids" },
+            { "o_que": "material gasto no conserto da base desde a 1.0", "valor": "nenhum", "fonte": "https://store.steampowered.com/news/app/1623730/view/1837955055355658" },
+            { "o_que": "lançamento", "valor": "acesso antecipado em 19/01/2024; versão 1.0 em 10/07/2026", "fonte": "https://store.steampowered.com/app/1623730" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/191f80e09e0374234a87a87a6a258f7f9a7c1eeb/header_alt_assets_4.jpg?t=1797307552",
+          "imagem": "https://clan.akamai.steamstatic.com/images/40671762/3ddebe6a6fa7662cc5b5931f0f0b32909b512a3b.png",
+          "imagem_mostra": "Imagem que abre a parte de ataques e defesa da base na nota da versão 1.0. O endereço responde; a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Base Raids (enciclopédia do jogo)", "url": "https://palworld.wiki.gg/wiki/Base_Raids", "data": "consultada em 2026-12-26", "prova": "negociador, relógio de 5 minutos e como cancelar" },
+            { "titulo": "Palworld v1.0 Official Release Changelog", "url": "https://store.steampowered.com/news/app/1623730/view/1837955055355658", "data": "2026-07-10", "prova": "fim do kit de conserto, ajudantes consertam de graça, ondas com prêmio" },
+            { "titulo": "Palworld v0.7 Home Sweet Home", "url": "https://store.steampowered.com/news/app/1623730/view/1819386365085520", "data": "2025-12-17", "prova": "área à parte para o chefe, sem risco para a base" },
+            { "titulo": "Palworld: Side by Side", "url": "https://store.steampowered.com/news/app/1623730/view/1851729137131696", "data": "2026-12-15", "prova": "conserto contínuo com o botão apertado e menos material para consertar equipamento" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Farthest Frontier",
+          "appid": 1044720,
+          "loja": "https://store.steampowered.com/app/1044720",
+          "ano": 2025,
+          "avaliacoes": 24912,
+          "pct_positivas": 86,
+          "como_funciona": "Saqueadores e bichos bravos atacam a vila e quebram construções. O modo pacífico existe pelo menos desde 25/08/2022 e tira os dois de uma vez. Em 16/11/2022 entrou um botão que põe o conserto de um lugar na frente da fila. Em 18/12/2024 veio a partida sob medida, em que se liga e desliga cada coisa, a começar pelos saqueadores.",
+          "como_se_ve": "Quando os saqueadores chegam, o jogo volta sozinho para a velocidade normal (dá para desligar isso).",
+          "o_que_deu_certo": "Dar a chave de desligar: a busca do fórum traz 426 mensagens sobre o modo pacífico, e em 13/10/2022 um jogador contou que joga para descansar e que este é o modo dele.",
+          "o_que_irritou": "Uma avaliação negativa com 179 horas de jogo, marcada como útil por 624 pessoas, diz que os acampamentos de saqueadores só criaram mais um jeito de a vila desandar.",
+          "numeros": [
+            { "o_que": "mensagens do fórum sobre o modo pacífico", "valor": "426", "fonte": "https://steamcommunity.com/app/1044720/discussions/search/?q=pacifist%20mode" },
+            { "o_que": "pessoas que acharam útil a avaliação contra os saqueadores", "valor": "624 (autor com 179,2 h de jogo)", "fonte": "https://steamcommunity.com/app/1044720/negativereviews/?browsefilter=toprated" },
+            { "o_que": "do pedido de separar saqueador de bicho até virar opção", "valor": "de 13/10/2022 a 18/12/2024", "fonte": "https://store.steampowered.com/news/app/1044720/view/1786409468826542" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1044720/67e7cd8fa5e23c5ec2704b2cc194dc6d09e5db0d/header.jpg?t=1796230803",
+          "imagem": "https://clan.akamai.steamstatic.com/images/39536362/1eece61fc86f2a903cd521a2a5e779913dea0f35.jpg",
+          "imagem_mostra": "Imagem posta logo depois da frase sobre o botão de conserto urgente, na nota de 16/11/2022. O endereço responde; a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Tópico sobre o modo pacífico", "url": "https://steamcommunity.com/app/1044720/discussions/0/3315233099219739480/", "data": "2022-08-25", "prova": "o modo pacífico já existia nesta data" },
+            { "titulo": "Pedido para separar saqueador de bicho", "url": "https://steamcommunity.com/app/1044720/discussions/0/5595184948697580881/", "data": "2022-10-13", "prova": "quem joga para descansar usa o modo pacífico como principal" },
+            { "titulo": "Farthest Frontier v0.8.0", "url": "https://store.steampowered.com/news/app/1044720/view/4789043687471478467", "data": "2022-11-16", "prova": "botão de conserto urgente" },
+            { "titulo": "V0.9.6 is Now Live!", "url": "https://store.steampowered.com/news/app/1044720/view/1786409468826542", "data": "2024-12-18", "prova": "partida sob medida, com chave para cada coisa" },
+            { "titulo": "Basics (página oficial)", "url": "https://www.farthestfrontier.com/about/basics", "data": "consultada em 2026-12-26", "prova": "o jogo volta à velocidade normal quando chegam saqueadores" },
+            { "titulo": "Vila grande arrasada por saque", "url": "https://steamcommunity.com/app/1044720/discussions/0/568171838846324486/", "data": "2026-09-17", "prova": "uma vila grande perdida para o saque; cerca de uma hora depois a própria pessoa viu que o jogo já tem a opção que ela pedia" },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/1044720/negativereviews/?browsefilter=toprated", "data": "consultada em 2026-12-26", "prova": "das 30 lidas, pelo menos 10 reclamam dos saqueadores ou da luta com eles, entre elas as que foram úteis para 624, 367 e 299 pessoas" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Stardew Valley",
+          "appid": 413150,
+          "loja": "https://store.steampowered.com/app/413150",
+          "ano": 2016,
+          "avaliacoes": 912354,
+          "pct_positivas": 98,
+          "como_funciona": "Corvo só come plantação quando há mais de 15 pés plantados e nenhum espantalho por perto. O espantalho custa 50 de madeira, 1 de carvão e 20 de fibra e protege 249 quadrados. Existem 8 espantalhos raros; juntando todos, vem a receita de um maior. A cerca de madeira dura de 48 a 52 dias, e o par do jogador às vezes a conserta. Monstro na fazenda é opcional e não estraga planta.",
+          "como_se_ve": "Clicando no espantalho aparece quantos corvos ele já espantou.",
+          "o_que_deu_certo": "A praga poupa quem está começando (até 15 pés) e a defesa vira coleção: são 8 espantalhos raros.",
+          "o_que_irritou": "Não achei queixa confirmada sobre os corvos: a busca do fórum da Steam recusou os pedidos (erro 429).",
+          "numeros": [
+            { "o_que": "pés plantados até a praga aparecer", "valor": "mais de 15", "fonte": "https://stardewvalleywiki.com/Crops" },
+            { "o_que": "área que um espantalho protege", "valor": "249 quadrados", "fonte": "https://stardewvalleywiki.com/Scarecrow" },
+            { "o_que": "duração da cerca de madeira", "valor": "48 a 52 dias", "fonte": "https://stardewvalleywiki.com/Wood_Fence" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/ss_b887651a93b0525739049eb4194f633de2df75be.jpg?t=1786554168",
+          "imagem_mostra": "Captura da página da loja. O endereço responde, mas a imagem não foi aberta: confira se há espantalho ou plantação antes de usar.",
+          "fontes": [
+            { "titulo": "Crops (enciclopédia do jogo)", "url": "https://stardewvalleywiki.com/Crops", "data": "consultada em 2026-12-26", "prova": "corvo só com mais de 15 pés e sem espantalho" },
+            { "titulo": "Scarecrow (enciclopédia do jogo)", "url": "https://stardewvalleywiki.com/Scarecrow", "data": "consultada em 2026-12-26", "prova": "preço, área, contagem de corvos e os 8 raros" },
+            { "titulo": "Wood Fence (enciclopédia do jogo)", "url": "https://stardewvalleywiki.com/Wood_Fence", "data": "consultada em 2026-12-26", "prova": "duração da cerca e quem a conserta" }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Conserto agradável é a vila que faz, sem clique e sem gastar; só se paga quando cai de vez.",
+          "numero": "5 jogos facilitaram o conserto em atualização: 03/11/2022, 16/11/2022, 25/04/2023, 22/11/2024 e 10/07/2026. No Stranded, o da primeira data, só aparelho com defeito chama conserto sozinho.",
+          "porque": "Um ensaio de 2019 sobre Dragon Quest Builders 2 conta que a aflição não vinha da luta, e sim de consertar peça por peça; ela sumiu no capítulo em que nada quebrava, e o autor queria que os moradores sempre consertassem.",
+          "fontes": [
+            "https://store.steampowered.com/news/app/1324130/view/4732747437202182738",
+            "https://store.steampowered.com/news/app/1044720/view/4789043687471478467",
+            "https://store.steampowered.com/news/app/962130/view/5133583099814245166",
+            "https://store.steampowered.com/news/app/768200/view/1783872412018809",
+            "https://store.steampowered.com/news/app/1623730/view/1837955055355658",
+            "https://www.magicgameworld.com/kingdom-two-crowns-walls/",
+            "https://pixelpoppers.com/2019/09/literal-and-figurative-walls-in-dragon-quest/"
+          ],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Estrago que para o lugar, mas não apaga a obra, é visto sem parecer castigo.",
+          "numero": "No Valheim a chuva gasta a madeira até 50% e para aí, e consertar não custa nada; no Oddsparks nenhuma construção suja é destruída.",
+          "porque": "O jogador vê o problema e perde um pouco de tempo, mas não perde o que fez. No nosso já é assim: o que quebra continua de pé e volta.",
+          "fontes": [
+            "https://steamcommunity.com/app/892970/discussions/0/3494256256414024712/",
+            "https://store.steampowered.com/news/app/1817800/view/1797820624622875"
+          ],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Quem ataca a casa do jogador acaba dando a chave de desligar, e trancar essa chave dá queixa.",
+          "numero": "6 de 6 jogos têm a chave: Farthest Frontier, Stranded: Alien Dawn, Kingdom Two Crowns, Grounded, Palworld e Don't Starve Together.",
+          "porque": "Numa pesquisa em 5 países (12/09/2025), 53% de quem joga jogo calmo diz que joga para descansar do estresse. Quem gosta de luta deixa ligado e não perde nada.",
+          "fontes": [
+            "https://steamcommunity.com/app/1044720/discussions/0/3315233099219739480/",
+            "https://store.steampowered.com/news/app/1324130/view/4979322040016836830",
+            "https://store.steampowered.com/news/app/701160/view/4348799082204890526",
+            "https://store.steampowered.com/news/app/962130/view/4514316500003542087",
+            "https://palworld.wiki.gg/wiki/Base_Raids",
+            "https://dontstarve.wiki.gg/wiki/Hound",
+            "https://sago.com/en/resources/insights/the-rise-of-cozy-gaming-across-borders/"
+          ],
+          "confianca": "alta"
+        },
+        {
+          "licao": "A primeira praga vem fraca e poupa quem tem pouco.",
+          "numero": "Kingdom: 20% da força na primeira visita, cheia em 5 dias. Stardew Valley: corvo só com mais de 15 pés. Don't Starve Together: 2 cães e 120 s de aviso até o dia 10.",
+          "porque": "Quem começa aprende vendo acontecer, sem perder a base do que tem.",
+          "fontes": [
+            "https://kingdomthegame.fandom.com/wiki/Difficulty",
+            "https://stardewvalleywiki.com/Crops",
+            "https://dontstarve.wiki.gg/wiki/Hound"
+          ],
+          "confianca": "media"
+        },
+        {
+          "licao": "Castigo que só cai em quem falha nunca é visto por quem joga bem, e pesa em quem já está mal.",
+          "numero": "No nosso robô: 0 quebras e 0 consertos em 3 vilas de 12 dias.",
+          "porque": "É o que explica um artigo da Game Developer de 11/04/2019. Para a mão atenta ver conserto, o besouro precisa deixar uma marca pequena mesmo quando perde.",
+          "fontes": [
+            "https://www.gamedeveloper.com/design/how-punishment-systems-hurt-gameplay"
+          ],
+          "confianca": "media"
+        },
+        {
+          "licao": "Estrago que vem de uma escolha é jogo; o que vem sozinho todo dia parece imposto.",
+          "numero": "Against the Storm, 19/01/2023: a praga das oficinas deixou de nascer sozinha e passou a vir só de quem usa água demais. Smalland, 25/07/2024: só há ataque se o jogador choca um ovo roubado.",
+          "porque": "No Against the Storm a mudança veio depois de ouvir os jogadores, que viam a praga como imposto; no Smalland já nasceu assim. Pôr mais inseto por semana iria no sentido contrário.",
+          "fontes": [
+            "https://store.steampowered.com/news/app/1336490/view/5035621474411218658",
+            "https://store.steampowered.com/news/app/768200/view/5963413094348531429"
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "A dose está certa: formiga no dia 4, besouro no dia 7, nada dos dias 8 a 10 nem na neve, e depois 2 dias em cada 5. Nenhuma fonte pede mais que isso.",
+          "A defesa é na hora: um peteleco e a formiga devolve tudo; três, ou um arremesso, e o besouro vai embora.",
+          "Só madeira quebra; o que quebra continua de pé e volta a funcionar, e sem material a turma remenda com barbante. Ninguém fica travado.",
+          "O espantalho já diz quantos insetos ainda assusta e se arruma com um clique, sem gastar.",
+          "O inseto que ajuda já existe: o vaga-lume é a luz da vila. Don't Starve Together (mosca que cuida da horta) e Grounded (mosquito que constrói) têm o mesmo encanto.",
+          "Inseto de feltro deve assustar menos (leitura minha): a pesquisa do Grounded, feita com aranha, ligou medo e nojo a textura, número de olhos e som."
+        ],
+        "contraria": [
+          "A mordida some sozinha em até 2 minutos e ninguém vai lá. O 'obrigam a reconstruir ou reparar' que o dono pediu não acontece para quem joga atento.",
+          "A fila de formigas pode levar 10 cogumelos no dia 4, uns 40% do que duas das três vilas do robô tinham (25 e 27), enquanto o ladrão para em um quinto.",
+          "O que a formiga deixa é fixo em 6 cogumelos, o café de 6 bocas; nas vilas do robô já são 7 bocas no dia 4 e 13 ou 14 no dia 12.",
+          "Não há como ficar sem insetos: as Opções têm som, imagem, câmera e tamanho da interface."
+        ],
+        "falta": [
+          "Uma cena de conserto que todo mundo veja pelo menos uma vez, sem perda."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "A mordida fica à vista e um gnomo à toa vai lá remendar.",
+          "de": "O besouro rói 24 s até quebrar. Mordida menor solta lasca, some sozinha em até 2 minutos e ninguém vai lá. Conserto só existe depois de quebrar.",
+          "para": "A primeira dentada já vale 20% (sem encurtar os 24 s até quebrar) e não some sozinha: fica a lasca, o lugar rende 15% menos e quem está à toa vai lá e remenda em 8 s, sem gastar e sem clique. O remendo de pano fica à vista até o dia seguinte. Quebrar de vez continua custando um terço da obra.",
+          "porque": "É o que Kingdom e Palworld fazem: estrago pequeno a vila resolve sozinha. O jogador vê o conserto toda vez que um besouro chega na madeira, e não perde nada. A vassoura da neve já chama quem está à toa do mesmo jeito.",
+          "fontes": [
+            "https://www.magicgameworld.com/kingdom-two-crowns-walls/",
+            "https://store.steampowered.com/news/app/1623730/view/1837955055355658",
+            "https://pixelpoppers.com/2019/09/literal-and-figurative-walls-in-dragon-quest/"
+          ],
+          "peso": 9,
+          "custo": "baixo",
+          "risco": "Tira um braço do serviço em vila pequena: chamar só quem está à toa, um por vez.",
+          "conferido": "Abri o guia de muros do Kingdom (de dia, quem está sem tarefa conserta sozinho), a nota da versão 1.0 do Palworld (o ajudante conserta sem gastar item) e o ensaio sobre Dragon Quest Builders 2, que é a opinião de uma pessoa só. Tirei o Stranded: lá só aparelho com defeito chama conserto. No código, a mordida some em até 120 s e o que quebrou só volta com clique. Em 20 partidas medidas, a mão atenta não viu nada quebrar. Os 20%, os 15% e os 8 s são escolha nossa, sem fonte de fora."
+        },
+        {
+          "ajuste": "Estreia ensaiada: no dia 7 todo mundo vê uma mordida e um conserto, sem perder nada.",
+          "de": "O primeiro besouro é igual aos outros. Quem é rápido o espanta no caminho e nunca vê madeira mordida.",
+          "para": "Só no dia 7 o aviso sai quando ele já deu a primeira dentada numa peça barata (banquinho ou lampião), e nessa estreia o estrago para em 60%. O livro passa a pedir também: veja o conserto ficar pronto.",
+          "porque": "Os outros também seguram a primeira vez: 20% da força no Kingdom, 2 cães e 120 s de aviso no Don't Starve Together. E sem isso a mão atenta continua sem ver o conserto.",
+          "fontes": [
+            "https://kingdomthegame.fandom.com/wiki/Difficulty",
+            "https://dontstarve.wiki.gg/wiki/Hound",
+            "https://www.gamedeveloper.com/design/how-punishment-systems-hurt-gameplay"
+          ],
+          "peso": 8,
+          "custo": "baixo",
+          "risco": "Se o jogador não tiver banquinho nem lampião no dia 7, escolher a peça de madeira mais barata que houver.",
+          "caiu": "As fontes fazem o contrário: na estreia dão mais aviso e ataque mais fraco (120 s no Don't Starve Together, 20% da força no Kingdom), e nenhuma atrasa o aviso para garantir a mordida; com o primeiro ajuste, a primeira dentada já deixa marca, e quem demora uns segundos vê mordida e conserto."
+        },
+        {
+          "ajuste": "Uma linha nas Opções: Bichos do mato.",
+          "de": "Não dá para desligar nem suavizar os insetos.",
+          "para": "Três escolhas: como está, só beliscam (nada quebra) e não vêm. Vale na hora, em qualquer vila já gravada, separada dos ladrões, e não tranca desejo.",
+          "porque": "Os 6 jogos com ataque à base deixam desligar ou baixar o ataque. O que irritou foi valer só em partida nova (Grounded, 2022), custar conquista (Grounded, 2025) e juntar bicho e ladrão na mesma chave (Farthest Frontier, de 2022 a 18/12/2024). Também atende quem tem medo de inseto.",
+          "fontes": [
+            "https://steamcommunity.com/app/962130/discussions/0/5154944131321313203/",
+            "https://steamcommunity.com/app/962130/discussions/0/664957399129427489/",
+            "https://steamcommunity.com/app/1044720/discussions/0/5595184948697580881/",
+            "https://store.steampowered.com/news/app/1044720/view/1786409468826542",
+            "https://store.steampowered.com/news/app/1324130/view/4979322040016836830"
+          ],
+          "peso": 7,
+          "custo": "baixo",
+          "risco": "O desejo 'Ponha os insetos para correr' pede três; sem insetos ele precisa ser trocado por outro ou contar como feito.",
+          "conferido": "Abri as páginas dos seis jogos: todos deixam desligar ou baixar o ataque. Conferi o pedido do Grounded (13/05/2022), a queixa de 12/06/2025 e o pedido do Farthest Frontier (13/10/2022), atendido em 18/12/2024. Das 30 negativas mais votadas dele, pelo menos 10 reclamam de saqueador. No código, as Opções não têm nada de inseto. Na medição, quem nunca toca em inseto fica preso no pedido deles até a noite 10: trocar esse pedido faz parte do conserto."
+        },
+        {
+          "ajuste": "A formiga segue a mesma regra do ladrão.",
+          "de": "A fila leva até 10 cogumelos no dia 4 e até 18 do dia 15 em diante, e sempre deixa 6.",
+          "para": "Leva no máximo um quinto do que havia e deixa um por boca, que é o café de amanhã.",
+          "porque": "Praga de começo de jogo poupa quem tem pouco: corvo só com mais de 15 pés no Stardew Valley, mosca só com 15 plantas no Don't Starve Together. Hoje quem se distrai no dia 4 perde mais para a formiga que para o ladrão.",
+          "fontes": [
+            "https://stardewvalleywiki.com/Crops",
+            "https://dontstarve.wiki.gg/wiki/Lord_of_the_Fruit_Flies"
+          ],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "Com um quinto, a fila do dia 4 leva só 5. Se ficar sem graça, usar um quarto.",
+          "caiu": "As fontes falam de praga que não aparece para quem tem pouco, não de praga que leva uma fração; o nosso já deixa 6 cogumelos, e na medição quem nunca espanta inseto perde 33 em 20 dias e quem é atento não perde nenhum."
+        },
+        {
+          "ajuste": "Um sinal uns 30 segundos antes.",
+          "de": "O recado só sai quando o inseto aparece na borda da mata.",
+          "para": "Uns 30 s antes, uma formiga sozinha atravessa o quintal, ou se ouve um serrote na mata, do lado de onde eles vêm. Sem texto.",
+          "porque": "Don't Starve Together avisa por som 120 s antes no começo e Palworld dá 5 minutos. Dá tempo de pôr a mão ou um espantalho no lugar certo.",
+          "fontes": [
+            "https://dontstarve.wiki.gg/wiki/Hound",
+            "https://palworld.wiki.gg/wiki/Base_Raids"
+          ],
+          "peso": 4,
+          "custo": "baixo",
+          "risco": "Mais um som no meio do serviço: tocar uma vez só.",
+          "caiu": "O recado já sai com o inseto na borda da mata, e ele ainda anda e rói por 24 s: na medição, quem repara 10 ou 18 s depois não perde construção nenhuma; os 120 s e os 5 minutos das fontes são de ataque que mata ou arrasa a base."
+        }
+      ]
+    },
+    {
+      "id": "tempo",
+      "resposta": "Nos jogos que deram certo a chuva e a neve tiram de um lado e dão de outro, o primeiro aperto é fraco e o aviso diz quando vem e quanto dura. Tempo ruim que só tira é, sim, ponto fraco: a neve do Kingdom, a chuva do Against the Storm e a tempestade do The Wandering Village nasceram assim e ganharam um lado bom depois. No nosso não é crise, porque a neve dura quase sempre 1 ou 2 dias de 5 minutos e meio, e ela já dá três coisas (boneco, dia sem inseto e pegada do ladrão) que nenhum aviso conta.",
+      "jogos": [
+        {
+          "nome": "Animal Crossing: New Horizons",
+          "appid": null,
+          "loja": "",
+          "ano": 2020,
+          "avaliacoes": null,
+          "pct_positivas": null,
+          "como_funciona": "No hemisfério norte a neve cobre o chão de 11 de dezembro a 24 de fevereiro. Duas bolas viram um boneco; se sai bem feito, ele dá um floco grande e uma receita da coleção de gelo. O primeiro boneco dá o prêmio saia como sair. Ele leva 4 dias para derreter e, se foi bem feito, dá mais um floco grande em cada um dos 3 dias seguintes. Flocos pequenos caem do céu e se pegam com a rede.",
+          "como_se_ve": "O boneco vai derretendo um pouco por dia, e a música muda com o tempo.",
+          "o_que_deu_certo": "A neve dá receita e material que não existem em outra época, e o primeiro boneco nunca dá errado.",
+          "o_que_irritou": "Não achei queixa confirmada: não pesquisei o fórum deste jogo.",
+          "numeros": [
+            { "o_que": "dias que o boneco dura", "valor": "4", "fonte": "https://nookipedia.com/wiki/Snowboy" },
+            { "o_que": "presentes depois de pronto, se bem feito", "valor": "1 floco grande por dia, por 3 dias", "fonte": "https://nookipedia.com/wiki/Snowboy" },
+            { "o_que": "preço de venda do floco pequeno e do grande", "valor": "200 e 2.500", "fonte": "https://nookipedia.com/wiki/Snowflake" }
+          ],
+          "capa": "",
+          "imagem": "https://dodo.ac/np/images/b/be/Snowboy_NH.png",
+          "imagem_mostra": "O boneco de neve deste jogo, segundo a legenda da enciclopédia. O endereço responde; a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Snowboy (enciclopédia da série)", "url": "https://nookipedia.com/wiki/Snowboy", "data": "consultada em 2026-12-26", "prova": "o que o boneco dá, quanto dura e o prêmio certo no primeiro" },
+            { "titulo": "Snowflake (enciclopédia da série)", "url": "https://nookipedia.com/wiki/Snowflake", "data": "consultada em 2026-12-26", "prova": "época da neve e preço dos flocos" },
+            { "titulo": "Weather (enciclopédia da série)", "url": "https://nookipedia.com/wiki/Weather", "data": "consultada em 2026-12-26", "prova": "chuva e neve regam as plantas e a música muda" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Kingdom Two Crowns",
+          "appid": 701160,
+          "loja": "https://store.steampowered.com/app/701160",
+          "ano": 2018,
+          "avaliacoes": 33912,
+          "pct_positivas": 89,
+          "como_funciona": "O inverno dura 16 dias (até o dia 64) e corta quase toda a renda. Um dia tem uns 4 minutos, então são mais de 60 minutos. Seis dias depois de lançar (17/12/2018) o estúdio pôs 'melhorar o inverno' na lista. Em 04/04/2019 os fazendeiros passaram a catar frutinha e surgiu um animal só de inverno; em 20/04/2021 vieram mais veados e moitas; em 03/10/2024 o inverno foi refeito conforme a dificuldade.",
+          "como_se_ve": "A neve cobre o chão, a plantação para e os bichos pequenos somem.",
+          "o_que_deu_certo": "Dar ao inverno caça e coleta só dele: o estúdio voltou nisso três vezes, em 2019, 2021 e 2024.",
+          "o_que_irritou": "Em 23/12/2018, doze dias depois do lançamento, um jogador contou uns 15 dias de jogo sem nada para fazer, e outro sugeriu deixar o jogo aberto por uns 50 minutos.",
+          "numeros": [
+            { "o_que": "duração do inverno", "valor": "16 dias, até o dia 64", "fonte": "https://steamcommunity.com/app/701160/discussions/0/1743355067097020171" },
+            { "o_que": "tempo entre lançar e prometer melhorar o inverno", "valor": "6 dias", "fonte": "https://store.steampowered.com/news/app/701160/view/3244179105175290614" },
+            { "o_que": "tempo entre lançar e a atualização de inverno", "valor": "114 dias (04/04/2019)", "fonte": "https://store.steampowered.com/news/app/701160/view/2508976515643049798" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/d72cfd4ce3ae1d24e54bf05d6255d56b6e20d5b5/header.jpg?t=1796200664",
+          "imagem": "https://i.imgur.com/OrQTcTY.gif",
+          "imagem_mostra": "Animação que o estúdio pôs na atualização de inverno, logo depois do trecho sobre os fazendeiros catando comida na neve. O endereço responde; não foi aberta.",
+          "fontes": [
+            { "titulo": "A Complete Guide to Kingdom: Two Crowns (guia da comunidade na Steam)", "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1588497381", "data": "consultada em 2026-12-26", "prova": "no inverno a plantação congela, os veados somem e não há jeito fácil de ganhar dinheiro" },
+            { "titulo": "Updates Incoming in QoL Update #1", "url": "https://store.steampowered.com/news/app/701160/view/3244179105175290614", "data": "2018-12-17", "prova": "melhorar o inverno já estava na lista" },
+            { "titulo": "Tópico sobre o inverno que não acaba", "url": "https://steamcommunity.com/app/701160/discussions/0/1743355067097020171", "data": "2018-12-23", "prova": "estação de 16 dias, uns 4 minutos por dia, sem renda e sem nada para fazer" },
+            { "titulo": "Kingdom Two Crowns: Winter Update", "url": "https://store.steampowered.com/news/app/701160/view/2508976515643049798", "data": "2019-04-04", "prova": "caça e coleta só de inverno" },
+            { "titulo": "Never Alone Patch Notes", "url": "https://store.steampowered.com/news/app/701160/view/4570566565009270041", "data": "2021-04-20", "prova": "o estúdio admite que o inverno é lento e põe mais veados e moitas" },
+            { "titulo": "Development Blog #8", "url": "https://store.steampowered.com/news/app/701160/view/6350729003494477106", "data": "2024-10-03", "prova": "inverno refeito conforme a dificuldade" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Against the Storm",
+          "appid": 1336490,
+          "loja": "https://store.steampowered.com/app/1336490",
+          "ano": 2023,
+          "avaliacoes": 34300,
+          "pct_positivas": 94,
+          "como_funciona": "O jogo se passa debaixo de chuva. Em 19/01/2023 o estúdio contou que queria, desde o começo, a chuva como perigo e como ajuda, mas só tinha a primeira metade. Então a água virou recurso: tira-se de poços e ela apressa as oficinas. Quem usa demais atrai uma praga que toma as construções. Em 20/11/2025 entrou um bônus que faz a água guardada apressar a comida em 40% a cada 50.",
+          "como_se_ve": "O calendário das estações fica na tela; desde 24/09/2026 ele mostra um cadeado e explica quando a estação está travada.",
+          "o_que_deu_certo": "Dar um lado bom à chuva sem tirar o perigo: 94% de avaliações positivas, e 52,3% dos donos já venceram uma partida sem nenhuma morte.",
+          "o_que_irritou": "A praga antiga das oficinas nascia sozinha, igual todo dia, e os jogadores a viam como imposto; o estúdio refez em 19/01/2023.",
+          "numeros": [
+            { "o_que": "quando a chuva ganhou o lado bom", "valor": "19/01/2023", "fonte": "https://store.steampowered.com/news/app/1336490/view/5035621474411218658" },
+            { "o_que": "bônus da água guardada", "valor": "+40% na comida a cada 50 guardadas", "fonte": "https://store.steampowered.com/news/app/1336490/view/1816849002010836" },
+            { "o_que": "donos que venceram uma partida sem morte", "valor": "52,3%", "fonte": "https://steamcommunity.com/stats/1336490/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/4df5edc84dea5dae1269f3f95c2bd2cf22333af6/header.jpg?t=1797516394",
+          "imagem": "https://clan.akamai.steamstatic.com/images/37925331/d11cebb4efddc70020d3a4f5facb9ed97b8b9c57.jpg",
+          "imagem_mostra": "Fundição com o motor movido a água de tempestade, segundo a legenda do anúncio. O endereço responde; a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Rainpunk Update (Part 1)", "url": "https://store.steampowered.com/news/app/1336490/view/5035621474411218658", "data": "2023-01-19", "prova": "a chuva passa a ajudar e a praga deixa de nascer sozinha" },
+            { "titulo": "Brineworks Update (1.9)", "url": "https://store.steampowered.com/news/app/1336490/view/1816849002010836", "data": "2025-11-20", "prova": "bônus por água de garoa guardada" },
+            { "titulo": "Rebel Hideout Update (1.11)", "url": "https://store.steampowered.com/news/app/1336490/view/1844751498221342", "data": "2026-09-24", "prova": "calendário explica quando a estação está travada" },
+            { "titulo": "Conquistas", "url": "https://steamcommunity.com/stats/1336490/achievements", "data": "consultada em 2026-12-26", "prova": "52,3% com vitória sem morte (porcentagem de quem tem o jogo)" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Timberborn",
+          "appid": 1062090,
+          "loja": "https://store.steampowered.com/app/1062090",
+          "ano": 2026,
+          "avaliacoes": 40623,
+          "pct_positivas": 96,
+          "como_funciona": "No nível normal há de 13 a 17 dias bons e depois de 5 a 9 de seca. As primeiras secas vêm com 38% do tamanho e só chegam ao normal depois de 5 rodadas; a água suja não vem nas 4 primeiras. No fácil a seca dura de 2 a 4 dias e começa em 25%. Cada castor adulto gasta 2 de comida e 2 de água por dia, então dá para fazer a conta do estoque.",
+          "como_se_ve": "A previsão fica no canto de cima, à direita; começada a seca, ela mostra quanto dura. O chão racha e fica marrom.",
+          "o_que_deu_certo": "A primeira seca não derruba quase ninguém: 35,3% dos donos a venceram, contra 35,5% que acenderam a primeira fogueira.",
+          "o_que_irritou": "Uma avaliação negativa com 87,5 horas, útil para 51 pessoas, diz que a seca é feia e lenta, e que quanto mais difícil o jogo, menos se tem para fazer.",
+          "numeros": [
+            { "o_que": "tamanho das primeiras secas", "valor": "38% no normal, 25% no fácil, 20% no difícil", "fonte": "https://timberborn.wiki.gg/wiki/Difficulty" },
+            { "o_que": "duração da primeira seca", "valor": "1 dia no fácil, 2 a 3 no normal, 3 a 6 no difícil", "fonte": "https://timberborn.wiki.gg/wiki/Drought" },
+            { "o_que": "donos que venceram a primeira seca e a primeira água suja", "valor": "35,3% e 26,3%", "fonte": "https://steamcommunity.com/stats/1062090/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/eeb2babf15cbf4ebc175316a5d3e42a060f3d97c/header.jpg?t=1788438437",
+          "imagem": "https://clan.akamai.steamstatic.com/images/36026812/42f964fbc64d06479a2656df1375e3f03d68d371.png",
+          "imagem_mostra": "Imagem do anúncio de véspera da versão 1.0, posta entre o trecho da seca e o da água suja. O endereço responde; a imagem não foi aberta.",
+          "fontes": [
+            { "titulo": "Difficulty (enciclopédia do jogo)", "url": "https://timberborn.wiki.gg/wiki/Difficulty", "data": "consultada em 2026-12-26", "prova": "dias bons, dias de seca e força das primeiras" },
+            { "titulo": "Drought (enciclopédia do jogo)", "url": "https://timberborn.wiki.gg/wiki/Drought", "data": "consultada em 2026-12-26", "prova": "previsão na tela e duração da primeira seca" },
+            { "titulo": "Como sobreviver à seca (Gamepressure)", "url": "https://www.gamepressure.com/timberborn/drought-how-to-survive/z21000a", "data": "2022-07-12", "prova": "aviso no canto da tela, quanto dura e consumo por castor" },
+            { "titulo": "Conquistas", "url": "https://steamcommunity.com/stats/1062090/achievements", "data": "consultada em 2026-12-26", "prova": "quantos passaram pela primeira seca" },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/1062090/negativereviews/?browsefilter=toprated", "data": "consultada em 2026-12-26", "prova": "a seca como espera lenta" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Farthest Frontier",
+          "appid": 1044720,
+          "loja": "https://store.steampowered.com/app/1044720",
+          "ano": 2025,
+          "avaliacoes": 24912,
+          "pct_positivas": 86,
+          "como_funciona": "O primeiro inverno é a prova de entrada: sem lenha as pessoas morrem de frio dentro de casa. Um guia manda chegar à primeira neve com mais de 200 de lenha e 6 meses de comida. 35,3% dos donos passaram o primeiro inverno sem perder ninguém, contra 45,4% que ergueram o centro da vila: uns 78% de quem fundou. Em 09/04/2026 a versão 1.1 ganhou uma jornada guiada feita para chegar ao fim desse inverno.",
+          "como_se_ve": "A comida é contada em meses, com outro número para o que vai estragar. A faixa de cima mostra a estação, o tempo de agora e quanta lenha há.",
+          "o_que_deu_certo": "Contar a comida em meses poupa a conta de cabeça, mas não basta: num tópico de 30/12/2022, uma pessoa nova tinha os meses na tela e não entendia por que a comida faltava.",
+          "o_que_irritou": "Uma avaliação negativa útil para 164 pessoas conta que a vila inteira morreu de frio porque largou casas quentes quando o valor do bairro caiu 1%.",
+          "numeros": [
+            { "o_que": "donos que passaram o primeiro inverno sem morte", "valor": "35,3%", "fonte": "https://steamcommunity.com/stats/1044720/achievements" },
+            { "o_que": "donos que ergueram o centro da vila", "valor": "45,4%", "fonte": "https://steamcommunity.com/stats/1044720/achievements" },
+            { "o_que": "estoque que um guia recomenda antes da neve", "valor": "mais de 200 de lenha e 6 meses de comida", "fonte": "https://grindnstrat.com/farthest-frontier-1-0-beginner-guide-food-safe-storage/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1044720/67e7cd8fa5e23c5ec2704b2cc194dc6d09e5db0d/header.jpg?t=1796230803",
+          "imagem": "https://clan.akamai.steamstatic.com/images/39536362/e52a7aac5a08f8540339b447e9efca787f7ba5e8.jpg",
+          "imagem_mostra": "Imagem posta logo depois do trecho sobre a jornada guiada até o fim do primeiro inverno, na nota da versão 1.1. O endereço responde; não foi aberta.",
+          "fontes": [
+            { "titulo": "Conquistas", "url": "https://steamcommunity.com/stats/1044720/achievements", "data": "consultada em 2026-12-26", "prova": "quantos passaram o primeiro inverno" },
+            { "titulo": "Farthest Frontier v1.1.0", "url": "https://store.steampowered.com/news/app/1044720/view/1829528821308061", "data": "2026-04-09", "prova": "jornada guiada para o primeiro inverno" },
+            { "titulo": "Basics (página oficial)", "url": "https://www.farthestfrontier.com/about/basics", "data": "consultada em 2026-12-26", "prova": "estação, tempo e lenha na faixa de cima" },
+            { "titulo": "Tópico sobre falta de comida", "url": "https://steamcommunity.com/app/1044720/discussions/0/3725071921962492725", "data": "2022-12-30", "prova": "os meses de comida e os que vão estragar estão na tela e, mesmo assim, quem é novo não entende a falta" },
+            { "titulo": "Guia para o primeiro ano (PC Gamer)", "url": "https://www.pcgamer.com/farthest-frontier-tips-guide", "data": "consultada em 2026-12-26", "prova": "sem lenha no primeiro inverno as pessoas morrem de frio em casa" },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/1044720/negativereviews/?browsefilter=toprated", "data": "consultada em 2026-12-26", "prova": "morte de frio por motivo que o jogador não vê" }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Frostpunk",
+          "appid": 323190,
+          "loja": "https://store.steampowered.com/app/323190",
+          "ano": 2018,
+          "avaliacoes": 116214,
+          "pct_positivas": 92,
+          "como_funciona": "A história tem 48 dias e guarda uma tempestade para o fim, que chega no máximo no dia 43. Ela dura 7 dias, derruba o calor em 2 a 3 níveis e para as estufas e os caçadores. No modo sem fim, o nível calmo traz 1 dia de nevasca a cada 15; no difícil a primeira vem no dia 14 e o intervalo encurta até 8 dias, com 2 de nevasca.",
+          "como_se_ve": "Refugiados avisam antes. No mapa a tempestade vem como névoa que se aproxima; na cidade o céu escurece e a música troca. Depois dela o tempo esquenta.",
+          "o_que_deu_certo": "Aviso, aperto e alívio na mesma cena: 41,1% dos donos terminaram a história, em que a tempestade é o fim.",
+          "o_que_irritou": "Não achei queixa confirmada sobre a tempestade nas páginas que li.",
+          "numeros": [
+            { "o_que": "duração da tempestade final", "valor": "7 dias", "fonte": "https://frostpunk.fandom.com/wiki/Storm" },
+            { "o_que": "de quanto em quanto tempo vem a nevasca no modo sem fim", "valor": "a cada 15 dias, mais ou menos", "fonte": "https://steamcommunity.com/sharedfiles/filedetails/?id=1611262953" },
+            { "o_que": "donos que terminaram a história principal", "valor": "41,1%", "fonte": "https://steamcommunity.com/stats/323190/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/abcd2bf3c275092d637d7dd98e0061dbdd2fd2da/header.jpg?t=1796730944",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/ss_98f6b65baef49d0557a04aa701c1b72b66b33c55.jpg?t=1796730944",
+          "imagem_mostra": "Captura da página da loja. O endereço responde, mas a imagem não foi aberta: confira se a neve aparece antes de usar.",
+          "fontes": [
+            { "titulo": "A New Home (enciclopédia do jogo; a página recusa visita automática)", "url": "https://frostpunk.fandom.com/wiki/A_New_Home", "data": "consultada em 2026-12-26", "prova": "48 dias, aviso dos refugiados e dia 43" },
+            { "titulo": "Storm (enciclopédia do jogo; a página recusa visita automática)", "url": "https://frostpunk.fandom.com/wiki/Storm", "data": "consultada em 2026-12-26", "prova": "duração, o que para e como se vê" },
+            { "titulo": "Endless Frostpunk (guia da comunidade na Steam)", "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1611262953", "data": "consultada em 2026-12-26", "prova": "nevasca a cada 15 dias, mais ou menos, marcada no calendário do jogo" },
+            { "titulo": "Endless mode (enciclopédia do jogo; a página recusa visita automática)", "url": "https://frostpunk.fandom.com/wiki/Endless_mode", "data": "consultada em 2026-12-26", "prova": "frequência das nevascas por nível" },
+            { "titulo": "Conquistas", "url": "https://steamcommunity.com/stats/323190/achievements", "data": "consultada em 2026-12-26", "prova": "41,1% terminaram a história" }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Stardew Valley",
+          "appid": 413150,
+          "loja": "https://store.steampowered.com/app/413150",
+          "ano": 2016,
+          "avaliacoes": 912354,
+          "pct_positivas": 98,
+          "como_funciona": "No primeiro ano sempre chove no dia 3 e faz sol nos dias 1, 2, 4 e 5, igual à nossa primeira chuva. Chover rega a plantação de graça; na primavera isso acontece em 18,3% dos dias. No inverno neva em 63% dos dias e quase nada se planta. Em troca, há festas só dele (dias 8, 12 e 13, 15 a 17 e 25) e 5 achados que só nascem nessa época.",
+          "como_se_ve": "A televisão da casa diz o tempo de amanhã.",
+          "o_que_deu_certo": "Chuva é folga: não é preciso regar, e a enciclopédia sugere usar o dia para melhorar o regador.",
+          "o_que_irritou": "Em duas enquetes do fórum oficial o inverno teve 14,7% de 34 votos e 15,7% de 51; o outono teve 41,2% nas duas. Quem não gosta fala em vazio e branco demais.",
+          "numeros": [
+            { "o_que": "chance de chuva na primavera", "valor": "18,3%", "fonte": "https://stardewvalleywiki.com/Modding:Weather_data" },
+            { "o_que": "chance de neve no inverno", "valor": "63%", "fonte": "https://stardewvalleywiki.com/Modding:Weather_data" },
+            { "o_que": "festas que só existem no inverno", "valor": "4", "fonte": "https://stardewvalleywiki.com/Winter" },
+            { "o_que": "votos no inverno como estação preferida", "valor": "14,7% e 15,7%", "fonte": "https://forums.stardewvalley.net/threads/what-is-you-favorite-season-and-why.21139/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/ss_4fa0866709ede3753fdf2745349b528d5e8c4054.jpg?t=1786554168",
+          "imagem_mostra": "Captura da página da loja. O endereço responde, mas a imagem não foi aberta: confira se há chuva ou neve antes de usar.",
+          "fontes": [
+            { "titulo": "Weather (enciclopédia do jogo)", "url": "https://stardewvalleywiki.com/Weather", "data": "consultada em 2026-12-26", "prova": "previsão na televisão e tempo fixo nos primeiros dias" },
+            { "titulo": "Weather data (enciclopédia do jogo)", "url": "https://stardewvalleywiki.com/Modding:Weather_data", "data": "consultada em 2026-12-26", "prova": "chance de chuva e de neve" },
+            { "titulo": "Winter (enciclopédia do jogo)", "url": "https://stardewvalleywiki.com/Winter", "data": "consultada em 2026-12-26", "prova": "festas e achados só do inverno" },
+            { "titulo": "Watering Cans (enciclopédia do jogo)", "url": "https://stardewvalleywiki.com/Watering_Cans", "data": "consultada em 2026-12-26", "prova": "dia de chuva é bom para melhorar o regador" },
+            { "titulo": "Enquete: estação preferida (34 votos)", "url": "https://forums.stardewvalley.net/threads/what-is-you-favorite-season-and-why.21139/", "data": "consultada em 2026-12-26", "prova": "inverno com 14,7%" },
+            { "titulo": "Enquete: estação preferida (51 votos)", "url": "https://forums.stardewvalley.net/threads/what%E2%80%99s-your-favorite-season.35930/", "data": "consultada em 2026-12-26", "prova": "inverno com 15,7%" }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Tempo ruim que só tira foi remendado depois de lançar, em três jogos.",
+          "numero": "Kingdom prometeu melhorar 6 dias depois de lançar e entregou em 04/04/2019; Against the Storm em 19/01/2023; The Wandering Village em 04/11/2024 (tempestade passou a deixar pedra e poça de chuva passou a virar argila).",
+          "porque": "Nenhum dos três tirou o perigo. Puseram ao lado dele uma coisa que só aparece naquele tempo.",
+          "fontes": [
+            "https://store.steampowered.com/news/app/701160/view/3244179105175290614",
+            "https://store.steampowered.com/news/app/701160/view/2508976515643049798",
+            "https://store.steampowered.com/news/app/1336490/view/5035621474411218658",
+            "https://store.steampowered.com/news/app/1121640/view/6146943657174025290"
+          ],
+          "confianca": "alta"
+        },
+        {
+          "licao": "O boneco de neve é o presente mais simples que existe, desde que deixe alguma coisa.",
+          "numero": "Animal Crossing: dura 4 dias, dá uma receita e mais 3 presentes enquanto derrete; o primeiro sempre premia.",
+          "porque": "O jogador faz por graça, e o derretimento vira espera boa em vez de perda.",
+          "fontes": [
+            "https://nookipedia.com/wiki/Snowboy"
+          ],
+          "confianca": "alta"
+        },
+        {
+          "licao": "O primeiro tempo ruim é fraco de propósito, e quase ninguém cai nele.",
+          "numero": "Timberborn: primeiras secas com 38% do tamanho, e 35,3% as venceram contra 35,5% que acenderam a fogueira. Farthest Frontier, com inverno cheio logo no primeiro ano: 35,3% contra 45,4%.",
+          "porque": "Onde o primeiro inverno veio com força total, o estúdio acabou criando uma jornada guiada só para ele (09/04/2026).",
+          "fontes": [
+            "https://timberborn.wiki.gg/wiki/Difficulty",
+            "https://steamcommunity.com/stats/1062090/achievements",
+            "https://steamcommunity.com/stats/1044720/achievements",
+            "https://store.steampowered.com/news/app/1044720/view/1829528821308061"
+          ],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Aviso bom diz quando começa e quanto dura, e fica na tela.",
+          "numero": "Timberborn mostra no canto quanto a seca ainda dura. O Farthest Frontier conta a comida em meses, e mesmo assim uma pessoa nova (30/12/2022) não entendeu por que ela faltava.",
+          "porque": "Quem vê na tela não precisa lembrar de um recado que já passou. Mostrar o estoque só ajuda quem já sabe quanto gasta (leitura minha).",
+          "fontes": [
+            "https://steamcommunity.com/app/1044720/discussions/0/3725071921962492725",
+            "https://www.gamepressure.com/timberborn/drought-how-to-survive/z21000a",
+            "https://timberborn.wiki.gg/wiki/Drought"
+          ],
+          "confianca": "media"
+        },
+        {
+          "licao": "O que mata o inverno é a espera longa sem nada para fazer.",
+          "numero": "Kingdom: 16 dias de uns 4 minutos, mais de uma hora. O nosso: no máximo 2 dias seguidos no começo, 11 minutos.",
+          "porque": "Uma avaliação do Timberborn útil para 51 pessoas diz o mesmo da seca: quanto pior, menos se faz. Alongar a neve seria o erro.",
+          "fontes": [
+            "https://steamcommunity.com/sharedfiles/filedetails/?id=1588497381",
+            "https://steamcommunity.com/app/701160/discussions/0/1743355067097020171",
+            "https://steamcommunity.com/app/1062090/negativereviews/?browsefilter=toprated"
+          ],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Festa sozinha não salva a estação: quem gosta da neve gosta porque trabalha menos.",
+          "numero": "Stardew Valley tem 4 festas só de inverno e mesmo assim ele levou 14,7% e 15,7% dos votos em duas enquetes.",
+          "porque": "Quem o prefere fala da música, da calma, da feira noturna e de ter menos plantação para cuidar. São 85 votos ao todo: serve de pista, não de prova.",
+          "fontes": [
+            "https://stardewvalleywiki.com/Winter",
+            "https://forums.stardewvalley.net/threads/what-is-you-favorite-season-and-why.21139/",
+            "https://forums.stardewvalley.net/threads/what%E2%80%99s-your-favorite-season.35930/",
+            "https://forums.stardewvalley.net/threads/your-favorite-season.30136/"
+          ],
+          "confianca": "media"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "A chuva dá e tira: cogumelo rende 40% mais, lenha 20% menos, e o achado raro da mata sobe de 35% para 60%. É o que Against the Storm só conseguiu depois.",
+          "A primeira chuva cai sempre no dia 3, igual ao Stardew Valley.",
+          "O aviso vem de véspera e com número: quanto de lenha e de cogumelo guardar, mais um ícone no aro do relógio.",
+          "A neve é curta: quase sempre 1 ou 2 dias de 5 minutos e meio.",
+          "Ninguém morre de frio, e uma sopa quente cancela a neve inteira. Don't Starve Together precisou criar um modo assim em 20/10/2022.",
+          "Quem está à toa varre o posto sem o jogador mandar."
+        ],
+        "contraria": [
+          "Na neve quase tudo é perda: a lata descoberta rende até metade, o posto atola, anda-se 20% mais devagar e a noite come de 6 a 8 de lenha.",
+          "O boneco de neve custa 1 lenha e 1 tralha bem quando a lenha cai (em duas das três vilas do robô ela foi de 26 e 27 no dia 8 para 3 e 5 no dia 10), vale o mesmo que qualquer enfeite e some sem deixar nada.",
+          "O aviso da chuva conta os dois lados ('o cogumelo agradece, a lenha não'); o da neve só cobra, em tom de perigo, e as três falas dos gnomos na neve são de mau humor."
+        ],
+        "falta": [
+          "Uma coisa que só a neve dá.",
+          "Uma cena de folga: no dia de neve se trabalha como em qualquer outro."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "O boneco de neve fica de graça e deixa uma pimenta quando derrete.",
+          "de": "Custa 1 lenha e 1 tralha, vale 0,25 de humor para a casa ao lado, cabem 3, e some com o sol sem deixar nada.",
+          "para": "Não custa nada, porque é neve. Continuam cabendo 3 e valendo como enfeite. Na manhã em que o sol volta, um deles deixa no chão uma pimenta (o nariz laranja dele já parece uma): 1 por nevada, não 1 por boneco.",
+          "porque": "A neve passa a ter uma coisa que só ela dá, como a caça de inverno do Kingdom e o boneco do Animal Crossing. Na primeira nevada a pimenta aparece na manhã do dia 10, a tempo da sopa que dá coragem na noite grande; nas outras, serve para a sopa quente da próxima neve. Usa ingrediente e receitas que já existem.",
+          "fontes": [
+            "https://nookipedia.com/wiki/Snowboy",
+            "https://store.steampowered.com/news/app/701160/view/2508976515643049798",
+            "https://store.steampowered.com/news/app/1336490/view/5035621474411218658",
+            "https://store.steampowered.com/news/app/1121640/view/6146943657174025290"
+          ],
+          "peso": 7,
+          "custo": "baixo",
+          "risco": "Pimenta demais deixa a sopa quente fácil: por isso só uma por nevada.",
+          "conferido": "Abri a página do boneco (deixa um presente por dia enquanto derrete), a nota de inverno do Kingdom (caça e coleta só dele), a da chuva do Against the Storm e a da tempestade do The Wandering Village. No código: neva nos dias 8 e 9, o dia 10 é sempre de sol, a noite grande é a décima, e a pimenta entra na sopa da coragem e na sopa quente. Corrigi o motivo: o que mais falta na neve é lenha e cogumelo, não pimenta."
+        },
+        {
+          "ajuste": "A conta da neve fica na tela até a noite chegar.",
+          "de": "Na véspera passa um recado (com 10 gnomos: 'Amanhã neva. Guarde 7 de lenha e 25 cogumelos'). Depois sobra um ícone no relógio, e o número da lenha só com o mouse em cima.",
+          "para": "Da tarde da véspera até a noite de neve, embaixo da lenha e do cogumelo fica 'tem 19 de 25', que vira verde quando dá.",
+          "porque": "Responde a 'dá para aguentar?' com um olhar, como os meses de comida do Farthest Frontier e o tempo de seca do Timberborn. Nas três vilas do robô a lenha sobrava na manhã do dia 8 (12 a 27, para 7 pedidas) e faltava cogumelo (16 a 22, para 25 a 28 pedidos): é a conta que hoje ninguém vê.",
+          "fontes": [
+            "https://steamcommunity.com/app/1044720/discussions/0/3725071921962492725",
+            "https://www.gamepressure.com/timberborn/drought-how-to-survive/z21000a"
+          ],
+          "peso": 6,
+          "custo": "baixo",
+          "risco": "Mais um número na tela: mostrar só quando vem neve e sumir depois da noite.",
+          "caiu": "A fonte principal mostra o contrário: no tópico do Farthest Frontier os meses de comida estão na tela e a pessoa nova não entende por que falta; no Timberborn aparece quanto a seca dura, não se o estoque dá; e a nossa neve não é crise, porque o jogador atento ficou sem lenha em 0,4 de 3,6 noites de neve."
+        },
+        {
+          "ajuste": "O aviso da neve começa pelo lado bom.",
+          "de": "'Amanhã neva. Guarde 7 de lenha e 25 cogumelos.' As três falas dos gnomos na neve são de mau humor.",
+          "para": "'Amanhã neva: dia de boneco, e inseto não sai. Guarde 7 de lenha e 25 cogumelos.' Duas das três falas da neve viram falas alegres.",
+          "porque": "Boneco, dia sem inseto e pegada do ladrão já existem e nenhum aviso conta. Quem prefere o inverno no Stardew Valley fala justamente da calma e de ter menos o que cuidar.",
+          "fontes": [
+            "https://forums.stardewvalley.net/threads/your-favorite-season.30136/",
+            "https://forums.stardewvalley.net/threads/what%E2%80%99s-your-favorite-season.35930/"
+          ],
+          "peso": 4,
+          "custo": "baixo",
+          "risco": "Texto mais comprido: conferir se cabe no recado.",
+          "conferido": "No código é verdade: boneco só na neve, inseto não sai e as três falas da neve são de mau humor. As enquetes e o tópico do Stardew Valley abrem e falam de calma e de menos serviço, mas é pouca gente: 13 votos de inverno em 85. Fica porque custa uma linha de texto; o peso baixou."
+        },
+        {
+          "ajuste": "Guerra de bola de neve no fim da tarde.",
+          "de": "No dia de neve a única cena diferente é alguém varrendo.",
+          "para": "No fim da tarde do primeiro dia de cada nevada, quem está à toa brinca por 20 a 30 s e acorda com 0,5 a mais de disposição. Ninguém larga posto.",
+          "porque": "Folga e festa curta são o que o inverno do Stardew Valley oferece no lugar da plantação. Dá à neve uma cena boa de ver, sem mexer nas perdas.",
+          "fontes": [
+            "https://stardewvalleywiki.com/Winter",
+            "https://nookipedia.com/wiki/Snowboy"
+          ],
+          "peso": 5,
+          "custo": "medio",
+          "risco": "Precisa de gesto novo para os gnomos; se apertar, deixar para depois dos outros três.",
+          "caiu": "A própria pesquisa conclui que festa sozinha não salva a estação, e as fontes mostram festa com prêmio e boneco com presente, não uma cena de 20 segundos; pede gesto novo para todos os gnomos sem que nenhuma fonte peça."
+        }
+      ]
+    }
+  ],
+  "lacunas": [
+    "Nenhuma imagem foi aberta: a regra era não baixar. Os endereços de imagem responderam 200 em 26/12/2026, mas em quatro fichas (Stardew Valley duas vezes, Kingdom em insetos e Frostpunk) a captura é da loja e precisa ser olhada antes de usar.",
+    "Quantas pessoas desligam os ataques ou usam o modo para medo de aranha: nenhum estúdio publicou.",
+    "Quanto a produção cai no tempo ruim quase nunca é publicado em porcentagem; só achei casos em que ela para de vez (Kingdom, Frostpunk) ou quase (Stardew Valley).",
+    "Kingdom e Banished não têm conquista de primeiro inverno, então não dá para saber quantos caem nele.",
+    "A previsão de cinco dias do Frostpunk e a duração das estações do Against the Storm não foram confirmadas: as páginas recusaram leitura ou não existem mais.",
+    "RimWorld (praga de insetos) ficou de fora: a enciclopédia do jogo recusa leitura automática.",
+    "Não consegui medir quanto se fala de 'inverno chato' nos fóruns da Steam: a busca recusou os pedidos (erro 429). A queixa vem de um tópico do Kingdom e das duas enquetes do Stardew Valley.",
+    "O pacote de cães e gatos do Farthest Frontier, em que bichos protegem a vila das pragas, tem 56% de 125 avaliações positivas; as avaliações que consegui ler não explicam por quê.",
+    "Terra Nil, Microtopia, Empire of the Ants, Dinkum, Banished e Kingdoms and Castles foram olhados e não trouxeram nada diferente sobre estas duas mecânicas.",
+    "No nosso: os primeiros números de quebra e conserto vieram do robô de 12 dias, em que o besouro só vem com certeza uma vez (dia 7). Depois medimos 20 partidas de 20 dias: quem repara no besouro até 18 s depois não perde construção nenhuma; quem nunca mexe com inseto perde três.",
+    "As páginas da enciclopédia do Kingdom (muro e dificuldade) e do Frostpunk respondem 403 a quem confere por roteiro; o texto foi lido pela interface da própria enciclopédia. Por isso a confiança dessas fichas baixou."
+  ]
+}

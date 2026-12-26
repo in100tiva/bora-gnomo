@@ -1,16 +1,17 @@
 //! O estado da vila e a passagem do tempo: partes do dia, estoque, chegadas, despedidas e gravação.
 use crate::caminho::Grade;
-use crate::desejo::DESEJOS;
+use crate::desejo::{DESEJOS, NOITE_GRANDE};
 use crate::falas::{self, Vez};
 use crate::casa::{Adorno, MIMO};
 use crate::gente::{self, FIM, Fazer, Gnomo, Jeito, VELHO, batizar};
-use crate::inseto::{Bote, Inseto, Praga};
+use crate::inseto::{Bichos, Bote, Inseto, Praga};
 use crate::ladrao::{Ladrao, Noite, QUATRO_MEIAS, Trama, planejar};
 use crate::mapa::{COMECO, LADOS, Mapa};
 use crate::obra::{Lugar, Moldes, Tipo};
 use crate::sopa::{Efeito, Panela, RECEITAS};
 use crate::tempo::Tempo;
 use crate::terreno::Arranjo;
+use crate::volta::Voltas;
 use crate::{Evento, Motivo, Recurso, Tom, rumo};
 use forja::ruido::Dado;
 use glam::{Vec2, Vec3, vec2};
@@ -22,8 +23,8 @@ pub const PARTES: [f32; 4] = [45.0, 150.0, 60.0, 75.0];
 pub const TRANCA: u32 = 10;
 /// Ninguém mais chega quando a vila tem este tanto de gente.
 pub const LOTADA: usize = 28;
-/// Regras com que se grava a partida. A 2 é a da vila que cresce, a 1.2 do jogo.
-const VERSAO: u32 = 2;
+/// Regras com que se grava a partida. A 2 é a da vila que cresce, a 1.2 do jogo; na 3 os pedidos perdem e retomam a vez.
+const VERSAO: u32 = 3;
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Debug, Default, Serialize, Deserialize)]
 pub enum Parte {
@@ -96,6 +97,8 @@ pub struct Contas {
     pub insetos: u32,
     pub pragas: u32,
     pub quebrados: u32,
+    /// Mordidas que alguém à toa foi lá e remendou.
+    pub remendos: u32,
     /// Idas à mata atrás de ingrediente, e sopas servidas.
     pub buscas: u32,
     pub sopas: u32,
@@ -138,8 +141,13 @@ pub struct Mundo {
     pub desejo_base: u32,
     /// Segundos que o desejo já está na tela.
     pub desejo_t: f32,
-    /// Desejos cumpridos antes da versão que mudou a lista: um bit por posição.
+    /// Desejos da história já cumpridos, um bit por posição, e os que ficaram para depois.
     pub(crate) feitos: u64,
+    pub(crate) adiados: Vec<usize>,
+    /// Quantos dos que se repetem já foram atendidos.
+    pub(crate) sem_fim: usize,
+    /// O pedido desta manhã e quanto dele já ia feito.
+    pub(crate) desejo_ontem: Option<(usize, u32)>,
     versao: u32,
     /// O livro da vila: dia e o que aconteceu.
     pub cronica: Vec<(u32, String)>,
@@ -167,6 +175,8 @@ pub struct Mundo {
     pub sopa: Option<(u8, f32)>,
     /// Receitas já descobertas, na ordem de `RECEITAS`.
     pub receitas: [bool; 10],
+    /// Misturas que já deram gororoba: um bit para cada conjunto de ingredientes.
+    pub gororobas: u64,
     #[serde(skip)]
     pub tempo: Tempo,
     #[serde(skip)]
@@ -174,6 +184,12 @@ pub struct Mundo {
     /// Tempo de pincel que ainda não virou um passo.
     #[serde(skip)]
     pub(crate) pincel_t: f32,
+    /// O que a mão arrumou e ainda dá para desfazer.
+    #[serde(skip)]
+    pub(crate) voltas: Voltas,
+    /// Quanto os insetos podem fazer. É escolha de quem joga, e vale para qualquer vila.
+    #[serde(skip)]
+    pub bichos: Bichos,
     /// Quanto quem está pendurado sai do ponto da mão para não entrar numa obra: x, altura e z.
     #[serde(skip)]
     pub mao_fora: Vec3,
@@ -242,7 +258,8 @@ impl Mundo {
         let certo = m.dia > 0
             && !m.gnomos.is_empty()
             && m.gnomos.len() < 200
-            && m.lugares.len() < 500
+            // Cada despedida deixa um cogumelo de luz que não sai mais: vila de anos junta centenas.
+            && m.lugares.len() < 5000
             && Tipo::TODOS[..9].iter().all(|t| m.lugares.iter().any(|l| l.tipo == *t))
             && m.lugares.iter().all(|l| l.p.is_finite() && l.p.length() < 40.0 && l.giro.is_finite() && l.obra.is_finite())
             && m.gnomos.iter().all(|g| g.p.is_finite() && g.t.is_finite() && g.posto.is_none_or(|p| id_ok(p.lugar)))
@@ -256,6 +273,7 @@ impl Mundo {
             && m.insetos.len() < 60
             && m.insetos.iter().all(|i| i.p.is_finite() && i.lado < LADOS.len())
             && m.praga.is_none_or(|q| q.2 < LADOS.len())
+            && m.adiados.iter().all(|k| *k < DESEJOS.len())
             && m.panela.dentro.len() <= 3
             && m.sopa.is_none_or(|s| usize::from(s.0) <= RECEITAS.len() && s.1.is_finite());
         if !certo {
@@ -277,7 +295,7 @@ impl Mundo {
             }
         }
         if m.versao < VERSAO {
-            m.trazer_desejos(m.desejo);
+            m.trazer_desejos(m.versao, m.desejo);
             m.versao = VERSAO;
         }
         m.refazer_grade();
@@ -485,8 +503,8 @@ impl Mundo {
         }
         if self.dia == QUATRO_MEIAS && !self.trama.fila.is_empty() {
             self.faixa("Noite das Quatro Meias", "O bando inteiro vem de dois lados", Tom::Perigo);
-            // Nesta noite só existe um pedido, mesmo para quem ainda devia outros.
-            self.desejo = self.desejo.max(DESEJOS.len() - 1);
+            // Nesta noite só existe um pedido. Quem ainda deve outros volta a eles depois.
+            self.chamar_desejo(NOITE_GRANDE);
         } else if self.trama.fila.is_empty() || self.trama.espia {
             self.faixa("Noite calma", "Só grilo e ronco", Tom::Calmo);
         } else {
@@ -504,6 +522,7 @@ impl Mundo {
         self.olhar_o_ceu();
         self.derreter();
         self.praga = Praga::do_dia(self.semente, self.dia);
+        self.rever_o_desejo();
         let frio = std::mem::take(&mut self.frio);
         let doce = if self.sob(Efeito::Doce) { 1.0 } else { 0.0 };
         // Quem já caiu na mão, na sua ou na da vila, não escapa só porque o sol nasceu.
@@ -511,6 +530,7 @@ impl Mundo {
         self.soltos.clear();
         let boas: Vec<u32> = self.lugares.iter().filter(|l| l.aceso).map(|l| l.id).collect();
         self.lugares.iter_mut().filter(|l| l.tipo != Tipo::Fogueira).for_each(|l| l.aceso = false);
+        self.lugares.iter_mut().for_each(|l| l.remendo = false);
 
         for i in 0..self.gnomos.len() {
             let mut d = self.dado();

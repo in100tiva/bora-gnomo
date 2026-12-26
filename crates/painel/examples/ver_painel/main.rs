@@ -14,7 +14,7 @@ use glam::{Vec2, vec2};
 use motor::{Motor, Reserva, salvar_png};
 use painel::{Alvo, Ferramenta, Folha, LUVA, Objeto, Opcoes, Painel, Pedido, Previa, Resumo, Vista};
 use simula::ladrao::{QUATRO_MEIAS, planejar};
-use simula::{Adorno, Coisa, DESEJOS, Evento, Fazer, Humor, Ingrediente, Jeito, Lugar, Meia, Moldes, Motivo, Mundo, Parte, Pincel, Preso, Recurso, Tempo, Tipo, Tom, Trama, robo::Robo};
+use simula::{Adorno, Cara, Coisa, DESEJOS, Evento, Fazer, Humor, Ingrediente, Jeito, Lugar, Meia, Moldes, Motivo, Mundo, Parte, Pincel, Pintura, Preso, Recurso, Tempo, Tipo, Tom, Trama, robo::Robo};
 use std::collections::HashMap;
 use std::time::Instant;
 use tela::{CELULA, Rato, Ret, Tela, ret};
@@ -41,6 +41,7 @@ struct Estado {
     previa: Option<Previa>,
     arruma: Option<Ferramenta>,
     aponta: Option<Coisa>,
+    quieto: bool,
     teatro: bool,
     foto: bool,
 }
@@ -141,7 +142,7 @@ impl Prova {
 }
 
 fn vista<'a>(f: &'a Fundo, m: &'a Mundo, e: &Estado) -> Vista<'a> {
-    Vista { m, camera: &f.camera, topos: &f.topos, sobre: e.sobre, escolhido: e.escolhido, seguindo: e.seguindo, previa: e.previa, arruma: e.arruma, aponta: e.aponta, teatro: e.teatro, foto: e.foto }
+    Vista { m, camera: &f.camera, topos: &f.topos, sobre: e.sobre, escolhido: e.escolhido, seguindo: e.seguindo, previa: e.previa, arruma: e.arruma, aponta: e.aponta, quieto: e.quieto, teatro: e.teatro, foto: e.foto }
 }
 
 /// O jogador automático leva a vila até um dia e uma hora do relógio.
@@ -248,16 +249,23 @@ fn main() {
     p.jogo("comeco_grande", &comeco, &primeira, GRANDE, 1.0, Mao::Longe, nada(), |_| {});
     p.jogo("comeco_estreito", &comeco, &primeira, ESTREITO, 1.0, Mao::Longe, nada(), |_| {});
     p.jogo("dia", &dia, &dia.m, FULL, 1.0, Mao::Longe, nada(), |_| {});
-    // O desejo muda no meio do caminho: o atendido está sendo riscado.
-    if p.quer("atendido") {
+    // O desejo muda no meio do caminho: o atendido está sendo riscado, e o que ficou para depois só sobe.
+    for (nome, cumprido) in [("atendido", true), ("adiado", false)] {
+        if !p.quer(nome) {
+            continue;
+        }
         let (mut q, mut k, op) = (Painel::novo(), 0, Opcoes::default());
         let mut depois = dia.m.clone();
         depois.desejo += 1;
-        p.tirar("atendido", "dia", FULL, 0.45, Mao::Longe, |t| {
+        p.tirar(nome, "dia", FULL, if cumprido { 0.45 } else { 0.25 }, Mao::Longe, |t| {
             k += 1;
+            if k == 5 && cumprido {
+                q.evento(&depois, &Evento::Desejo(dia.m.desejo));
+            }
             q.jogo(t, &vista(&dia, if k < 5 { &dia.m } else { &depois }, &nada()), &op)
         });
     }
+    p.jogo("dica_depois", &dia, &dia.m, FULL, 0.6, Mao::Sobre(1406.0, 136.0), nada(), |_| {});
     p.jogo("dia_720", &dia, &dia.m, HD, 1.0, Mao::Longe, nada(), |_| {});
     p.jogo("dia_grande", &dia, &dia.m, GRANDE, 1.0, Mao::Longe, nada(), |_| {});
     p.jogo("dia_noite", &noite, &noite.m, FULL, 1.0, Mao::Longe, nada(), |_| {});
@@ -373,14 +381,23 @@ fn main() {
     let cerca = Coisa::Enfeite(dia.m.mapa.enfeites.iter().position(|e| e.nome.starts_with("cerca")).unwrap_or(0));
     p.jogo("previa_muda", &dia, &povoada, FULL, 1.0, Mao::Sobre(900.0, 640.0), na_mao(Objeto::Muda(cerca), casa, Ok(())), |_| {});
 
-    // Arrumando a vila.
+    // Arrumando a vila, com o que desfazer e o que refazer.
+    let mut mexida = povoada.clone();
+    mexida.estoque = [9, 2, 1, 0, 0];
+    for tinta in [2, 5] {
+        assert!(mexida.pintar(900, Pintura::Telhado, tinta));
+    }
+    mexida.desfazer().unwrap();
+    let vestida = Ferramenta::Vestir(Cara { cores: [4, 7, 3], adornos: 1 << Adorno::Floreira as u8 | 1 << Adorno::Laco as u8 | 1 << Adorno::Lanternas as u8 });
     for (nome, tam, f, aponta) in [
         ("arrumar", FULL, Ferramenta::Mover, Some(cerca)),
         ("arrumar_caminho", FULL, Ferramenta::Pincel(Pincel::Caminho), None),
         ("arrumar_estreito", ESTREITO, Ferramenta::Mover, None),
         ("arrumar_grande", GRANDE, Ferramenta::Pincel(Pincel::Subir), None),
+        ("vestir", FULL, vestida, Some(Coisa::Lugar(900))),
+        ("vestir_estreito", ESTREITO, vestida, None),
     ] {
-        p.jogo(nome, if tam == ESTREITO { &dia } else { &tarde }, &dia.m, tam, 1.0, Mao::Sobre(700.0, 420.0), Estado { arruma: Some(f), aponta, ..nada() }, |_| {});
+        p.jogo(nome, if tam == ESTREITO { &dia } else { &tarde }, &mexida, tam, 1.0, Mao::Sobre(700.0, 420.0), Estado { arruma: Some(f), aponta, quieto: nome != "arrumar_caminho", ..nada() }, |_| {});
     }
 
     // Fichas do que melhora, quebra e se enfeita. O botão "Enfeitar" é o primeiro do pé da ficha.
@@ -393,12 +410,18 @@ fn main() {
     let canteiro = dia.m.lugares.iter().find(|l| l.tipo == Tipo::Canteiro).map_or(0, |l| l.id);
     for (nome, id, muda, mao) in [
         ("ficha_melhorar", canteiro, (&|_: &mut Lugar| {}) as &dyn Fn(&mut Lugar), Mao::Longe),
+        // Do lado da fogueira: a linha vermelha e o botão que resolve.
+        ("ficha_ruim", canteiro, &|l: &mut Lugar| l.p = vec2(3.4, 3.4), Mao::Longe),
+        ("ficha_mordida", canteiro, &|l: &mut Lugar| l.dano = 0.45, Mao::Longe),
+        ("ficha_remendo", canteiro, &|l: &mut Lugar| (l.dano, l.conserto) = (0.45, Some(0.4)), Mao::Longe),
         ("ficha_nivel", canteiro, &|l: &mut Lugar| l.nivel = 1, Mao::Longe),
         ("ficha_reforma", canteiro, &|l: &mut Lugar| l.reforma = Some(0.4), Mao::Longe),
         ("ficha_quebrada", 900, &|l: &mut Lugar| l.dano = 1.0, Mao::Longe),
         ("ficha_neve", canteiro, &|l: &mut Lugar| l.neve = 1.0, Mao::Longe),
         ("ficha_casa", 900, &|l: &mut Lugar| l.nivel = 1, Mao::Longe),
         ("ficha_predio", 902, &|l: &mut Lugar| l.nivel = 2, Mao::Longe),
+        // A pergunta do predinho: sai um andar só.
+        ("ficha_andar", 902, &|l: &mut Lugar| l.nivel = 2, Mao::Clica(360.0, 930.0)),
         ("ficha_flores", 901, &|_: &mut Lugar| {}, Mao::Longe),
         ("enfeitar", 900, &|l: &mut Lugar| (l.cara.cores, l.cara.adornos) = ([0, 7, 3], 1 << Adorno::Floreira as u8 | 1 << Adorno::Laco as u8), Mao::Clica(100.0, 930.0)),
     ] {
@@ -417,7 +440,13 @@ fn main() {
     (sopa.despensa, sopa.panela.dentro) = ([3, 0, 1, 12, 2, 0], vec![Ingrediente::Bolota, Ingrediente::Urtiga]);
     p.jogo("panela", &dia, &sopa, FULL, 1.0, Mao::Sobre(136.0, 760.0), fogueira.clone(), |_| {});
     p.jogo("panela_estreito", &dia, &sopa, ESTREITO, 1.0, Mao::Longe, fogueira.clone(), |_| {});
+    // Mistura que já deu errado uma vez, e o terceiro que a completaria apagado na prateleira.
+    sopa.receitas = [true, false, true, false, false, true, false, false, true, false];
+    sopa.gororobas = u64::MAX;
+    p.jogo("panela_sabida", &dia, &sopa, FULL, 1.0, Mao::Longe, fogueira.clone(), |_| {});
+    p.jogo("panela_sabida_estreito", &dia, &sopa, ESTREITO, 1.0, Mao::Longe, fogueira.clone(), |_| {});
     sopa.panela.dentro.push(Ingrediente::Mel);
+    p.jogo("panela_gororoba", &dia, &sopa, FULL, 1.0, Mao::Longe, fogueira.clone(), |_| {});
     sopa.panela.fogo = Some(0.4);
     sopa.sopa = Some((3, 130.0));
     p.jogo("panela_fogo", &dia, &sopa, FULL, 1.0, Mao::Longe, fogueira, |_| {});

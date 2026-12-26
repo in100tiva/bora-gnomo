@@ -89,6 +89,8 @@ pub enum Marca {
     Sombra { p: Vec2, raio: f32, cor: Vec4 },
     /// `f` vai de 0 a 1 enquanto a onda abre.
     Onda { p: Vec2, raio: f32, f: f32, cor: Vec4 },
+    /// Ponto de costura: uma cruz se é para `mais`, um traço se é para menos. Fica direito para quem olha.
+    Ponto { p: Vec2, raio: f32, mais: bool, cor: Vec4 },
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

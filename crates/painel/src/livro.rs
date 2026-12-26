@@ -90,7 +90,13 @@ impl Painel {
                 bando(t, v.m, paginas, self.pagina)
             }
             Folha::Runas => self.runas(t, v.m, paginas, ped),
-            Folha::Panela => panela::receitas(t, v.m, paginas),
+            Folha::Panela => {
+                if let Some(k) = panela::receitas(t, v.m, paginas) {
+                    ped.push(Pedido::Receita(k));
+                    self.abrir(Aberto::Nada);
+                }
+                1
+            }
             Folha::Fim => self.fim(t, v.m, paginas),
         };
         if quantas > 1 {

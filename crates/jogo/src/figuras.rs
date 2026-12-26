@@ -33,8 +33,9 @@ pub enum Fixa {
     Luva(Dedos),
 }
 
-pub fn fixas(a: &Acervo) -> Vec<Fixa> {
-    let icones = a.pecas().filter(|p| p.nome.starts_with("ico_")).map(|p| Fixa::Modelo(p.nome.clone(), p.nome.clone(), DE_FRENTE));
+/// `modelos`: o nome de tudo que há no acervo.
+pub fn fixas<'a>(modelos: impl Iterator<Item = &'a str>) -> Vec<Fixa> {
+    let icones = modelos.filter(|n| n.starts_with("ico_")).map(|n| Fixa::Modelo(n.into(), n.into(), DE_FRENTE));
     let obras = OBRAS.iter().chain(&ENFEITES).map(|f| Fixa::Modelo(format!("obra_{:?}", f.tipo), f.tipo.modelo().into(), OBRA));
     let pragas = Praga::TODAS.map(|q| Fixa::Modelo(format!("praga_{q:?}"), insetos::modelo(q).into(), PRAGA));
     // Os que mudam de forma com a casa têm ícone próprio e não estão no acervo com este nome.
@@ -111,10 +112,11 @@ impl Carinhas {
     pub fn conferir(&mut self, mt: &mut Motor, tela: &mut Tela, m: &Mundo, at: &Atores) {
         // Uma por quadro: retrato custa uns milissegundos.
         let falta = m.gnomos.iter().find(|g| self.0.get(&g.id) != Some(&(g.fase() as u8)));
-        if let Some(g) = falta
+        // Com a folha cheia, espera alguém ir embora: a foto tirada agora não teria onde ficar.
+        if let Some((g, nome)) = falta.map(|g| (g, format!("gnomo_{}", g.id))).filter(|x| tela.cabe_figura(&x.1))
             && let Some(px) = carinha(mt, at, g)
         {
-            tela.guardar_figura(&mt.gpu, &format!("gnomo_{}", g.id), CELULA, CELULA, &px);
+            tela.guardar_figura(&mt.gpu, &nome, CELULA, CELULA, &px);
             self.0.insert(g.id, g.fase() as u8);
         }
         self.0.retain(|id, _| {
@@ -127,6 +129,33 @@ impl Carinhas {
     }
     pub fn limpar(&mut self, tela: &mut Tela) {
         self.0.drain().for_each(|(id, _)| tela.largar_figura(&format!("gnomo_{id}")));
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    /// Na 1.2 as obras, os enfeites e os insetos novos encheram a folha, e do sétimo morador em diante só aparecia o botão
+    /// que marca o lugar da foto.
+    #[test]
+    fn a_vila_lotada_cabe_na_folha() {
+        let catalogos = [painel::ICONES, quintal::CATALOGO, casas::CATALOGO, postos::CATALOGO, praca::CATALOGO, engenhocas::CATALOGO, mata::CATALOGO, letreiro::CATALOGO, gente::CATALOGO];
+        let nomes: Vec<&str> = catalogos.into_iter().flatten().map(|v| v.0).collect();
+        let mut folha = tela::Folha::default();
+        for f in fixas(nomes.iter().copied()) {
+            let (nome, lado) = match f {
+                // Sem modelo com esse nome, `tirar` não guarda nada.
+                Fixa::Modelo(_, modelo, _) if !nomes.contains(&modelo.as_str()) => continue,
+                Fixa::Modelo(nome, ..) => (nome, 1),
+                Fixa::Ladrao(q) => (format!("meia_{q:?}"), 1),
+                Fixa::Luva(d) => (nome_da_mao(d).into(), 2),
+            };
+            assert!(folha.lugar(&nome, lado, lado).is_some(), "{nome} ficou de fora");
+        }
+        for k in 1..=simula::mundo::LOTADA {
+            assert!(folha.lugar(&format!("gnomo_{k}"), 1, 1).is_some(), "o {k}º morador ficou sem foto");
+        }
     }
 }
 

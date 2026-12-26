@@ -16,6 +16,8 @@ fn miudo(rotulo: &str, corte: Corte) -> Botao<'_> {
 /// O serviço de martelo que se pode mandar fazer num lugar.
 struct Servico {
     frase: String,
+    /// O que muda no próximo nível, em lugar da frase: nome, quanto é e quanto passa a ser.
+    muda: Vec<(&'static str, String, String)>,
     custo: [u32; 5],
     /// Nome do botão e se ele atende. Sem botão, a frase diz por quê.
     botao: Option<(&'static str, bool)>,
@@ -26,14 +28,33 @@ fn servico(v: &Vista, l: &Lugar) -> Option<Servico> {
     let m = v.m;
     if l.quebrado() && l.conserto.is_none() {
         let frase = if m.falta_do_conserto(l).is_empty() { "Com material novo fica bom logo." } else { "Falta material: vai no barbante, em dobro de tempo." };
-        return Some(Servico { frase: frase.into(), custo: m.custo_do_conserto(l), botao: Some(("Consertar", true)) });
+        return Some(Servico { frase: frase.into(), muda: vec![], custo: m.custo_do_conserto(l), botao: Some(("Consertar", true)) });
     }
     let n = l.tipo.nivel(l.nivel + 1).filter(|_| l.pronto() && l.em_obra().is_none())?;
     if m.dia < n.dia {
-        return Some(Servico { frase: format!("Dá para melhorar a partir do dia {}.", n.dia), custo: [0; 5], botao: None });
+        return Some(Servico { frase: format!("Dá para melhorar a partir do dia {}.", n.dia), muda: vec![], custo: [0; 5], botao: None });
     }
     let pode = n.custo.iter().zip(&m.estoque).all(|(c, tem)| c <= tem);
-    Some(Servico { frase: frases::melhoria(l), custo: n.custo, botao: Some(("Melhorar", pode)) })
+    Some(Servico { frase: String::new(), muda: frases::melhoria(l), custo: n.custo, botao: Some(("Melhorar", pode)) })
+}
+
+/// Enquanto o canto tira do que o lugar rende, o botão que resolve isso fica aceso.
+fn corte_de_mudar(ganha: &[(String, bool)]) -> Corte {
+    if ganha.iter().all(|g| g.1) { Corte::Linho } else { Corte::Principal }
+}
+
+/// Numa linha só, como está, uma setinha e como fica.
+fn antes_e_depois(t: &mut Tela, mut p: Vec2, muda: &[(&str, String, String)]) {
+    for (nome, antes, depois) in muda {
+        p.x += t.texto(p, &corpo(19.0, TINTA2), &format!("{nome}  {antes}")) + 18.0;
+        let c = p - vec2(0.0, 6.5);
+        t.cordao(c - vec2(9.0, 0.0), c, c + vec2(9.0, 0.0), 2.6, MUSGO);
+        for y in [-5.5, 5.5] {
+            t.cordao(c + vec2(3.5, y), c + vec2(6.0, y * 0.5), c + vec2(9.0, 0.0), 2.6, MUSGO);
+        }
+        p.x += 17.0;
+        p.x += t.texto(p, &forte(21.0, MUSGO), depois) + 22.0;
+    }
 }
 
 impl Painel {
@@ -111,17 +132,20 @@ impl Painel {
             t.fio(ret(r.x + F, y + 2.0, r.w - 2.0 * F, 3.0), 0.0, NADA, alfa(TINTA2, 0.45));
             let letra = cabe(t, lt, &s.frase, r.w - 2.0 * F);
             t.texto(vec2(r.x + F, y + 28.0), &letra, &s.frase);
+            antes_e_depois(t, vec2(r.x + F, y + 29.0), &s.muda);
             if let Some((rotulo, pode)) = s.botao {
                 let b = ret(r.dir() - F - 146.0, y + 40.0, 146.0, 48.0);
                 Preco::novo(t, s.custo, 23.0, b.x - r.x - F - 12.0).pintar(t, vec2(r.x + F, b.meio().y), &v.m.estoque, [TINTA, BRASA_NO_CLARO]);
                 if botao(t, id("mandar fazer"), b, &Botao { ligado: pode, ..miudo(rotulo, Corte::Principal) }) {
                     ped.push(if quebrou { Pedido::Consertar(l.id) } else { Pedido::Melhorar(l.id) });
                 }
+                // Com a mão no botão, a vila mostra como o lugar vai ficar.
+                self.sonho = (!quebrou && t.em_cima(b)).then_some(l.id);
             }
         }
         let y = r.baixo() - 66.0;
         if pergunta {
-            t.texto(vec2(r.dir() - F, y - 14.0), &corpo(20.0, TINTA).dir(), if l.tipo.enfeite() { "Devolve todo o material." } else { "Devolve metade do material." });
+            t.texto(vec2(r.dir() - F, y - 14.0), &corpo(20.0, TINTA).dir(), frases::devolve(l));
             if botao(t, id("nao desmontar"), ret(r.dir() - F - 110.0, y, 110.0, 48.0), &miudo("Voltar", Corte::Feltro)) {
                 self.pergunta = None;
             }
@@ -140,7 +164,7 @@ impl Painel {
             }
             if anda {
                 x -= 112.0;
-                if botao(t, id("mudar de lugar"), ret(x, y, 112.0, 48.0), &miudo("Mudar", Corte::Linho)) {
+                if botao(t, id("mudar de lugar"), ret(x, y, 112.0, 48.0), &miudo("Mudar", corte_de_mudar(&ganha))) {
                     ped.push(Pedido::Mudar(l.id));
                 }
                 x -= 9.0;
@@ -210,4 +234,18 @@ fn gnomo(t: &mut Tela, v: &Vista, onde: Ret, g: &Gnomo, ped: &mut Vec<Pedido>) -
         ped.push(Pedido::Seguir(!v.seguindo));
     }
     r
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use simula::{Moldes, Mundo};
+
+    #[test]
+    fn mudar_se_acende_quando_o_canto_e_ruim() {
+        let m = Mundo::novo(7, Moldes::de_teste());
+        let corte = |t: Tipo, p: Vec2| corte_de_mudar(&m.bonus(t, p, None).iter().map(|b| (frases::bonus(t, b), b.quanto > 0.0)).collect::<Vec<_>>());
+        // Do lado do fogo a lata resseca; longe dele, não.
+        assert!(corte(Tipo::Canteiro, vec2(3.0, 3.0)) == Corte::Principal && corte(Tipo::Canteiro, vec2(9.0, 9.0)) == Corte::Linho);
+    }
 }

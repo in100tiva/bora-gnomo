@@ -1,4 +1,5 @@
 //! Os insetos que descem da mata de dia: a fila de formigas que quer cogumelo e o besouro que rói construção.
+use crate::desejo::INSETOS;
 use crate::falas::{self, Vez};
 use crate::gente::Fazer;
 use crate::mao::{G, PENDURA};
@@ -46,13 +47,22 @@ impl Praga {
         let qual = match dia {
             4 => Praga::Formiga,
             // De longe do riacho ela precisa dar a volta: na estreia vem de onde se vê bem.
-            7 => Praga::Besouro,
+            ESTREIA => Praga::Besouro,
             0..=10 => return None,
             _ if !matches!((dia - 11) % 5, 0 | 2) || Tempo::do_dia(semente, dia) == Tempo::Neve => return None,
             _ => qual,
         };
         Some((qual, d.entre(25.0, 70.0), lado))
     }
+}
+
+/// Quanto os insetos podem fazer: o jogo todo, só morder sem nunca quebrar, ou nem aparecer.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default, Serialize, Deserialize)]
+pub enum Bichos {
+    #[default]
+    Soltos,
+    Mansos,
+    Longe,
 }
 
 /// O que o inseto está aprontando.
@@ -89,8 +99,12 @@ pub struct Inseto {
     pub foi: bool,
 }
 
-/// Segundos que um besouro leva para quebrar uma construção inteira.
+/// Segundos que um besouro leva para quebrar uma construção inteira, e o que já sai na primeira dentada.
 pub const ROER: f32 = 24.0;
+pub const DENTADA: f32 = 0.2;
+/// O dia do primeiro besouro. Ele é mais fraco: para no meio da mordida, como os mansos, e não quebra nada.
+const ESTREIA: u32 = 7;
+const MEIO: f32 = 0.6;
 /// Até onde o espantalho assusta, e quantos sustos ele dá antes de precisar de arrumação.
 pub const ESPANTA: f32 = 6.0;
 pub const SUSTOS: f32 = 6.0;
@@ -137,13 +151,15 @@ impl Mundo {
             self.farejar(self.insetos.len() - 1, k as usize);
         }
         self.contas.pragas += 1;
+        self.chamar_desejo(INSETOS);
         self.eventos.push(Evento::Praga { praga, lado });
+        // O aviso diz o gesto que espanta: é na hora do susto que se lê.
         let de = LADOS[lado].0;
         self.avisar(
             match praga {
-                Praga::Formiga => format!("Fila de formiga pelo {de}! Elas querem os cogumelos."),
-                Praga::Besouro if quantos == 1 => format!("Um besouro vem pelo {de}! Ele rói madeira."),
-                Praga::Besouro => format!("{quantos} besouros vêm pelo {de}! Eles roem madeira."),
+                Praga::Formiga => format!("Fila de formiga pelo {de}! Dê um peteleco em cada uma."),
+                Praga::Besouro if quantos == 1 => format!("Um besouro vem pelo {de}! Três petelecos, ou pegue e arremesse."),
+                Praga::Besouro => format!("{quantos} besouros vêm pelo {de}! Três petelecos em cada um."),
             },
             Tom::Perigo,
         );
@@ -154,7 +170,7 @@ impl Mundo {
     }
 
     /// Escolhe para onde o inseto vai.
-    fn farejar(&mut self, k: usize, da_fila: usize) {
+    pub(crate) fn farejar(&mut self, k: usize, da_fila: usize) {
         let (praga, p, id) = (self.insetos[k].praga, self.insetos[k].p, self.insetos[k].id);
         let alvo = match praga {
             Praga::Formiga => self.mapa.enfeites.iter().find(|e| e.nome == "estoque_cogumelo").map(|e| (0, self.grade.perto(e.p + rumo(graus(p - e.p) + 34.0 * (da_fila as f32 - 2.0)) * 1.1))),
@@ -219,6 +235,14 @@ impl Mundo {
     }
 
     pub(crate) fn cuidar_dos_insetos(&mut self, dt: f32) {
+        if self.bichos == Bichos::Longe {
+            self.praga = None;
+            for k in 0..self.insetos.len() {
+                if matches!(self.insetos[k].fazer, Bote::Vir | Bote::Comer | Bote::Tonto) {
+                    self.assustar_inseto(k, 99.0);
+                }
+            }
+        }
         if self.parte == Parte::Servico
             && let Some((praga, _, lado)) = self.praga.filter(|q| q.1 <= self.hora)
         {
@@ -233,11 +257,11 @@ impl Mundo {
             self.zanzar(k, dt);
         }
         self.insetos.retain(|i| !i.foi);
-        // Sem ninguém roendo, o que ficou só mordido se ajeita sozinho.
+        // Sem ninguém roendo, a mordida vira serviço de agulha. Ela não some sozinha.
         for k in 0..self.lugares.len() {
             let l = &self.lugares[k];
-            if l.dano > 0.0 && !l.quebrado() && !self.insetos.iter().any(|i| i.fazer == Bote::Comer && i.alvo == Some(l.id)) {
-                self.lugares[k].dano = (l.dano - dt / 120.0).max(0.0);
+            if l.mordido() && l.conserto.is_none() && !self.insetos.iter().any(|i| i.fazer == Bote::Comer && i.alvo == Some(l.id)) {
+                self.lugares[k].conserto = Some(0.0);
             }
         }
     }
@@ -334,14 +358,18 @@ impl Mundo {
 
     /// O besouro rói. Quando a construção cede, ele vai embora satisfeito.
     fn roer(&mut self, k: usize, dt: f32) {
+        let manso = self.bichos == Bichos::Mansos || self.dia == ESTREIA;
         let Some(l) = self.insetos[k].alvo.and_then(|a| self.lugar_mut(a)).filter(|l| l.pronto()) else { return self.debandar(k) };
         let antes = l.dano;
-        l.dano = (l.dano + dt / ROER).min(1.0);
+        l.dano = (antes.max(DENTADA) + dt * (1.0 - DENTADA) / ROER).min(1.0);
+        l.conserto = None;
         let (id, tipo, dano) = (l.id, l.tipo, l.dano);
         if (antes * 24.0).floor() != (dano * 24.0).floor() {
             self.eventos.push(Evento::Roeu(id));
         }
-        if dano >= 1.0 {
+        if manso && dano >= MEIO {
+            self.debandar(k);
+        } else if dano >= 1.0 {
             self.quebrar(id, tipo);
             self.debandar(k);
         }
@@ -349,7 +377,7 @@ impl Mundo {
 
     fn quebrar(&mut self, id: u32, tipo: Tipo) {
         if let Some(l) = self.lugar_mut(id) {
-            (l.dano, l.aceso, l.reforma) = (1.0, false, None);
+            (l.dano, l.aceso, l.reforma, l.conserto, l.remendo) = (1.0, false, None, None, false);
         }
         self.contas.quebrados += 1;
         let (a, o) = if tipo.dela() { ("A", "a") } else { ("O", "o") };
@@ -399,6 +427,7 @@ mod testes {
     use super::*;
     use crate::Moldes;
     use crate::robo::Robo;
+    use crate::terreno::Coisa;
     use glam::vec2;
 
     const DT: f32 = 1.0 / 30.0;
@@ -507,9 +536,147 @@ mod testes {
             }
             ate(&mut m, 40.0, |m| m.insetos.is_empty());
             assert_eq!((m.contas.insetos, m.contas.quebrados), (1, 0));
-            // O que ele mordeu se ajeita com o tempo.
-            ate(&mut m, 130.0, |m| m.lugares.iter().all(|l| l.dano == 0.0));
+            // O que ele mordeu alguém remenda.
+            ate(&mut m, 60.0, |m| m.lugares.iter().all(|l| l.dano == 0.0));
         }
+    }
+
+    /// Uma vila de um lugar só para roer: o lenheiro.
+    fn so_o_lenheiro(m: &mut Mundo) -> u32 {
+        m.lugares.iter_mut().filter(|l| l.tipo == Tipo::Barril).for_each(|l| l.tipo = Tipo::Moita);
+        m.lugares.iter().find(|l| l.tipo == Tipo::Lenheiro).map_or(0, |l| l.id)
+    }
+
+    /// Mordida não some sozinha: fica à vista e atrapalha até alguém à toa passar com a agulha, de graça e sem clique.
+    #[test]
+    fn mordida_espera_quem_esta_a_toa_remendar() {
+        let mut m = vila();
+        let id = so_o_lenheiro(&mut m);
+        m.gnomos.iter_mut().for_each(|g| (g.fazer, g.ate) = (Fazer::Fora, f32::MAX));
+        m.soltar_praga(Praga::Besouro, 1);
+        ate(&mut m, 60.0, |m| m.lugar(id).is_some_and(|l| l.dano > 0.0));
+        assert!(m.lugar(id).is_some_and(|l| (0.2..0.22).contains(&l.dano)), "a primeira dentada é grande");
+        m.cutucar_inseto(m.insetos[0].id);
+        m.assustar_inseto(0, 9.0);
+        let dano = m.lugar(id).map(|l| l.dano);
+        (0..2400).for_each(|_| m.passar(DT));
+        let l = m.lugar(id).expect("o lenheiro");
+        assert!(Some(l.dano) == dano && l.conserto == Some(0.0) && l.pronto() && !l.remendo, "sarou sozinho");
+        assert!((l.firmeza() - 0.85).abs() < 1e-6);
+        let tem = m.estoque;
+        m.mudar(0, Fazer::Parado, 1.0);
+        m.gnomos[0].p = vec2(0.0, 5.0);
+        (m.parte, m.hora) = (Parte::Servico, 0.0);
+        ate(&mut m, 40.0, |m| m.lugar(id).is_some_and(|l| l.remendo));
+        let l = m.lugar(id).expect("o lenheiro");
+        assert_eq!((l.dano, l.conserto, l.firmeza(), m.contas.remendos, m.contas.consertos), (0.0, None, 1.0, 1, 0));
+        assert!((0..3).all(|k| m.estoque[k] >= tem[k]), "remendo gastou material");
+        assert!(m.eventos.iter().any(|e| matches!(e, Evento::Aviso { texto, .. } if texto.contains("remendou o lenheiro"))));
+        // O pano some com o sol seguinte.
+        (m.parte, m.hora) = (Parte::Noite, 74.99);
+        m.passar(0.05);
+        assert!(m.lugares.iter().all(|l| !l.remendo));
+    }
+
+    /// Mudar de lugar o que eles querem dá tempo, e só: eles vão atrás, e nada se rói nem se leva de longe.
+    #[test]
+    fn inseto_vai_atras_do_que_mudou_de_lugar() {
+        let outro = |m: &Mundo, id: u32, longe: f32| {
+            let de = m.lugar(id).map_or(Vec2::ZERO, |l| l.p);
+            (0..900).map(|k| rumo(k as f32 * 137.5) * (6.0 + 13.0 * k as f32 / 900.0)).find(|p| p.distance(de) > longe && m.cabe_coisa(Coisa::Lugar(id), *p).is_ok()).expect("um canto livre")
+        };
+        let mut m = vila();
+        let id = so_o_lenheiro(&mut m);
+        m.gnomos.iter_mut().for_each(|g| (g.fazer, g.ate) = (Fazer::Fora, f32::MAX));
+        m.soltar_praga(Praga::Besouro, 1);
+        for volta in [false, true] {
+            ate(&mut m, 90.0, |m| m.insetos[0].fazer == Bote::Comer && m.lugar(id).is_some_and(Lugar::mordido));
+            let dano = m.lugar(id).map(|l| l.dano);
+            if volta {
+                m.desfazer().expect("volta");
+            } else {
+                let p = outro(&m, id, 14.0);
+                m.mudar_de_lugar(Coisa::Lugar(id), p, 0.0).expect("cabe");
+            }
+            assert_eq!((m.insetos[0].fazer, m.insetos[0].alvo), (Bote::Vir, Some(id)));
+            (0..60).for_each(|_| m.passar(DT));
+            assert_eq!(m.lugar(id).map(|l| l.dano), dano, "roeu de longe");
+            ate(&mut m, 60.0, |m| m.insetos[0].fazer == Bote::Comer);
+            assert!(m.lugar(id).is_some_and(|l| l.p.distance(m.insetos[0].p) < l.tipo.raio() + 1.0));
+        }
+        // As formigas também acham o monte de cogumelo que foi embora com o galpão.
+        let mut m = vila();
+        m.gnomos.iter_mut().for_each(|g| (g.fazer, g.ate) = (Fazer::Fora, f32::MAX));
+        m.soltar_praga(Praga::Formiga, 0);
+        (0..60).for_each(|_| m.passar(DT));
+        let galpao = m.lugares[2].id;
+        let p = outro(&m, galpao, 8.0);
+        m.mudar_de_lugar(Coisa::Lugar(galpao), p, 0.0).expect("cabe");
+        let monte = m.mapa.enfeites.iter().find(|e| e.nome == "estoque_cogumelo").map_or(Vec2::ZERO, |e| e.p);
+        for k in 0..m.insetos.len() {
+            ate(&mut m, 90.0, |m| m.insetos[k].fazer != Bote::Vir);
+            assert!(m.insetos[k].p.distance(monte) < 2.5, "a formiga {k} comeu longe do monte");
+        }
+    }
+
+    /// A melhoria cai junto com a construção. Z e Shift Z não devolvem o que ela custou, nem uma vez nem vinte.
+    #[test]
+    fn melhoria_que_o_besouro_derrubou_nao_vira_material() {
+        let mut m = vila();
+        m.estoque = [90; 5];
+        let id = so_o_lenheiro(&mut m);
+        m.melhorar(id).expect("paga");
+        let tem = m.estoque;
+        m.quebrar(id, Tipo::Lenheiro);
+        for _ in 0..3 {
+            assert!(m.desfazer().is_err() && m.refazer().is_err());
+        }
+        assert_eq!(m.estoque, tem);
+        // E a que se desfez a tempo não recomeça numa construção no chão.
+        m.lugares.iter_mut().filter(|l| l.id == id).for_each(|l| l.dano = 0.0);
+        m.melhorar(id).expect("paga");
+        m.desfazer().expect("devolve");
+        m.quebrar(id, Tipo::Lenheiro);
+        assert!(m.refazer().is_err() && m.estoque == tem && m.lugar(id).is_some_and(|l| l.reforma.is_none()));
+    }
+
+    /// O aviso diz o gesto que espanta, e o besouro da estreia, no dia 7, só morde. Deixado em paz, o seguinte quebra.
+    #[test]
+    fn o_primeiro_besouro_ensina_sem_quebrar() {
+        for (dia, quebra) in [(7, 0), (12, 1)] {
+            let mut m = vila();
+            so_o_lenheiro(&mut m);
+            m.dia = dia;
+            m.soltar_praga(Praga::Besouro, 1);
+            assert_eq!(m.desejo, INSETOS);
+            assert!(m.eventos.iter().any(|e| matches!(e, Evento::Aviso { texto, .. } if texto.contains("Três petelecos, ou pegue e arremesse"))));
+            m.gnomos.iter_mut().for_each(|g| (g.fazer, g.ate) = (Fazer::Fora, f32::MAX));
+            ate(&mut m, 90.0, |m| m.insetos.is_empty());
+            assert_eq!((m.contas.quebrados, m.lugares.iter().any(Lugar::mordido)), (quebra, quebra == 0), "dia {dia}");
+        }
+    }
+
+    /// Três jeitos de jogar com inseto, que valem na hora em qualquer vila.
+    #[test]
+    fn quem_joga_escolhe_o_que_o_inseto_pode() {
+        let depois = |bichos: Bichos| {
+            let mut m = vila();
+            so_o_lenheiro(&mut m);
+            (m.bichos, m.praga) = (bichos, Some((Praga::Besouro, 0.0, 1)));
+            m.gnomos.iter_mut().for_each(|g| (g.fazer, g.ate) = (Fazer::Fora, f32::MAX));
+            m.passar(DT);
+            let vieram = m.contas.pragas;
+            ate(&mut m, 120.0, |m| m.insetos.is_empty() && m.praga.is_none());
+            (vieram, m.contas.quebrados, m.lugares.iter().any(Lugar::mordido))
+        };
+        assert_eq!([Bichos::Soltos, Bichos::Mansos, Bichos::Longe].map(depois), [(1, 1, false), (1, 0, true), (0, 0, false)]);
+        // Desligou com a fila já na vila: elas largam tudo e vão embora.
+        let mut m = vila();
+        m.soltar_praga(Praga::Formiga, 0);
+        ate(&mut m, 60.0, |m| m.insetos.iter().any(|i| i.leva > 0));
+        m.bichos = Bichos::Longe;
+        ate(&mut m, 60.0, |m| m.insetos.is_empty());
+        assert!(m.contas.roubado <= 2, "a fila levou {}", m.contas.roubado);
     }
 
     #[test]

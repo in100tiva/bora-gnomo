@@ -187,6 +187,9 @@ impl Painel {
                 let s = if f.max == 1 { "Já tem" } else if f.tipo.dela() { "Já tem todas" } else { "Já tem todos" };
                 t.texto_em(ret(c, base, 0.0, 0.0), &forte(18.0, GIZ2).meio(), s);
             }
+            _ if v.m.custo(f.tipo) == [0; 5] => {
+                t.texto_em(ret(c, base, 0.0, 0.0), &forte(18.0, GIZ).meio(), "De graça");
+            }
             _ => {
                 let p = Preco::novo(t, v.m.custo(f.tipo), 20.0, q.w - 26.0);
                 p.pintar(t, vec2(c - p.larg * 0.5, base), &v.m.estoque, [GIZ, BRASA_NO_ESCURO]);

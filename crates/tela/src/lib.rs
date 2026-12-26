@@ -199,10 +199,41 @@ pub struct Toque {
     pub calor: f32,
 }
 
-/// Lado de uma célula do mapa de figuras, em pixels, e quantas cabem por lado.
+/// Lado de uma célula do mapa de figuras, em pixels, e quantas cabem por lado. Figura nova come o lugar dos retratos: o
+/// teste de `jogo::figuras` confere se a vila lotada ainda cabe.
 pub const CELULA: u32 = 256;
-const FIG: u32 = 10;
+const FIG: u32 = 12;
 const NIVEIS: u32 = 5;
+
+/// Quem ocupa cada célula do mapa de figuras.
+pub struct Folha {
+    figuras: HashMap<String, [u32; 4]>,
+    livres: Vec<[u32; 2]>,
+}
+impl Default for Folha {
+    fn default() -> Folha {
+        Folha { figuras: HashMap::new(), livres: (0..FIG * FIG).rev().map(|k| [k % FIG, k / FIG]).collect() }
+    }
+}
+impl Folha {
+    /// O canto que já é de `nome` ou o primeiro livre onde cabe o bloco inteiro, de `w` por `h` células; quase sempre é
+    /// 1 × 1. `None`: a folha encheu.
+    pub fn lugar(&mut self, nome: &str, w: u32, h: u32) -> Option<[u32; 2]> {
+        if let Some(l) = self.figuras.get(nome) {
+            return Some([l[0], l[1]]);
+        }
+        let livre = |x, y| self.livres.contains(&[x, y]);
+        let &[x, y] = self.livres.iter().rev().find(|c| (0..h).all(|j| (0..w).all(|i| livre(c[0] + i, c[1] + j))))?;
+        self.livres.retain(|c| !(c[0] >= x && c[0] < x + w && c[1] >= y && c[1] < y + h));
+        self.figuras.insert(nome.to_string(), [x, y, w, h]);
+        Some([x, y])
+    }
+    fn largar(&mut self, nome: &str) {
+        if let Some([x, y, w, h]) = self.figuras.remove(nome) {
+            self.livres.extend((0..h).flat_map(|j| (0..w).map(move |i| [x + i, y + j])));
+        }
+    }
+}
 
 pub struct Tela {
     /// Tamanho da janela em pontos e quantos pixels tem um ponto.
@@ -237,8 +268,7 @@ pub struct Tela {
     parado: Vec2,
     /// O último clique do mouse: em quem (0 = em nenhum botão), quando e em que pixel.
     clique: (u64, f32, Vec2),
-    figuras: HashMap<String, [u32; 4]>,
-    livres: Vec<[u32; 2]>,
+    folha: Folha,
     pipe: wgpu::RenderPipeline,
     grupo: wgpu::BindGroup,
     layout: wgpu::BindGroupLayout,
@@ -317,8 +347,7 @@ impl Tela {
             tapado: vec![],
             parado: Vec2::ZERO,
             clique: (0, -1.0, Vec2::ZERO),
-            figuras: HashMap::new(),
-            livres: (0..FIG * FIG).rev().map(|k| [k % FIG, k / FIG]).collect(),
+            folha: Folha::default(),
             pipe,
             grupo,
             layout,
@@ -555,18 +584,7 @@ impl Tela {
     /// Guarda uma figura RGBA com cor já multiplicada pela opacidade. `w` e `h` são múltiplos de `CELULA`.
     /// O mesmo nome troca a imagem no lugar.
     pub fn guardar_figura(&mut self, gpu: &Gpu, nome: &str, w: u32, h: u32, rgba: &[u8]) {
-        let (cw, ch) = (w / CELULA, h / CELULA);
-        let lugar = match self.figuras.get(nome) {
-            Some(l) => [l[0], l[1]],
-            None => {
-                // O canto livre onde cabe o bloco inteiro; quase sempre é 1 × 1.
-                let livre = |v: &Vec<[u32; 2]>, x, y| v.contains(&[x, y]);
-                let Some(&[x, y]) = self.livres.iter().rev().find(|c| (0..ch).all(|j| (0..cw).all(|i| livre(&self.livres, c[0] + i, c[1] + j)))) else { return };
-                self.livres.retain(|c| !(c[0] >= x && c[0] < x + cw && c[1] >= y && c[1] < y + ch));
-                [x, y]
-            }
-        };
-        self.figuras.insert(nome.to_string(), [lugar[0], lugar[1], cw, ch]);
+        let Some(lugar) = self.folha.lugar(nome, w / CELULA, h / CELULA) else { return };
         let (mut dados, mut lw, mut lh) = (rgba.to_vec(), w, h);
         for m in 0..NIVEIS {
             gpu.fila.write_texture(
@@ -580,12 +598,14 @@ impl Tela {
         }
     }
     pub fn tem_figura(&self, nome: &str) -> bool {
-        self.figuras.contains_key(nome)
+        self.folha.figuras.contains_key(nome)
+    }
+    /// Uma figura de uma célula teria onde ficar?
+    pub fn cabe_figura(&self, nome: &str) -> bool {
+        self.tem_figura(nome) || !self.folha.livres.is_empty()
     }
     pub fn largar_figura(&mut self, nome: &str) {
-        if let Some([x, y, w, h]) = self.figuras.remove(nome) {
-            self.livres.extend((0..h).flat_map(|j| (0..w).map(move |i| [x + i, y + j])));
-        }
+        self.folha.largar(nome);
     }
     pub fn figura(&mut self, r: Ret, nome: &str, c: Cor, giro: f32) {
         self.figura_tingida(r, nome, c, giro, [0.0; 4]);
@@ -596,7 +616,7 @@ impl Tela {
     }
     /// Só o pedaço `parte` da figura, de 0 a 1 dentro dela, enchendo `r`. Girado, o corte acompanha a moldura.
     pub fn pedaco(&mut self, r: Ret, nome: &str, parte: Ret, c: Cor, giro: f32, tinta: Cor) {
-        if let Some([x, y, w, h]) = self.figuras.get(nome).map(|f| f.map(|v| v as f32 / FIG as f32)) {
+        if let Some([x, y, w, h]) = self.folha.figuras.get(nome).map(|f| f.map(|v| v as f32 / FIG as f32)) {
             let uv = [x + w * parte.x, y + h * parte.y, x + w * parte.dir(), y + h * parte.baixo()];
             self.por(r, Peca { cor: c, cor2: tinta, uv, par: [giro, 2.0, 0.0, 0.0], ..Peca::zeroed() });
         }

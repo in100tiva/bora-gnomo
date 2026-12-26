@@ -21,7 +21,7 @@ vila de gnomos preguiçosos sobreviver à noite.
 | Simulação de colônia tem a melhor taxa entre os gêneros olhados | Trabalho, estoque, obras e moradores com nome |
 | "Aconchegante + construção" sobe para 23,4% | Sem derrota, sem fome mortal, sem pressa. A noite aperta, mas leva no máximo um quinto |
 | Companheiro de mesa lotou: 144 lançamentos em novembro de 2026 | Fica para depois do lançamento, como modo extra |
-| O maior risco dos parecidos é crescer demais | 27 lugares, 8 manias, 4 ladrões, 6 runas. A 1.2 abriu a vila: o que entrou está em "A vila que cresce", e nada além |
+| O maior risco dos parecidos é crescer demais | 27 lugares, 8 manias, 4 ladrões, 6 runas. A 1.2 abriu a vila: o que entrou está em "A vila que cresce", e nada além. A 1.3 não pôs mecânica nova: acertou as nove |
 
 ## O laço
 
@@ -129,8 +129,8 @@ Todo ladrão pego larga o que levava e cai no chão, vendo estrela. Até quatro 
 | Mirante de carretel | 6 | 28 + 20 | Avisa cedo e mostra o ladrão no escuro |
 | Bola de gude, caixinha de música, relógio de bolso | achado | 4 + 2 | O andarilho traz da mata |
 
-Cada cópia custa 15% a mais. Desmontar devolve metade. Casa, lata e lampião têm três caras cada um: a cópia
-nova vem sempre com a cara menos repetida, para a vila não parecer carimbada.
+Cada cópia custa 15% a mais. Desmontar devolve metade. Do predinho sai um andar por vez, o de cima primeiro. Casa, lata
+e lampião têm três caras cada um: a cópia nova vem sempre com a cara menos repetida, para a vila não parecer carimbada.
 
 **Runas** (fé): Galo 6, Assobio 10, Sonho 12, Fôlego 14, Mão grande 16, Lua 20.
 
@@ -141,7 +141,8 @@ Nove coisas novas, e uma regra para todas: **nada trava a partida.** Falta de ma
 ### Níveis
 
 Lenheiro, lata de cogumelos, Bota, casa-cogumelo e predinho têm nível. Melhora-se na ficha do lugar, com
-material e com gnomo martelando em volta. O lugar segue funcionando durante a reforma.
+material e com gnomo martelando em volta. O lugar segue funcionando durante a reforma. Com o mouse no botão, o nível
+seguinte aparece meio transparente na vila, e a ficha põe o antes e o depois na mesma linha.
 
 | Lugar | Nível 2 (dia 3) | Nível 3 (dia 5) | O que muda na vista |
 |---|---|---|---|
@@ -156,6 +157,13 @@ Caixas de fósforo empilhadas. Cada andar abriga três e ocupa o chão de uma: s
 um raio de 1,7 u. Solte uma caixinha em cima da outra, ou use o botão da ficha. Com cama sobrando chega gente todo
 dia, e não só nos pares. A vila para em 28 moradores.
 
+| Andar | Lenha | Cogumelo | Tralha |
+|---|---|---|---|
+| térreo | 12 | 10 | 9 |
+| segundo | 8 | 12 | 7 |
+| terceiro | 9 | 15 | 9 |
+| quarto | 10 | 19 | 11 |
+
 Numa ponta de cada caixa a gaveta puxada mostra a cama. Na outra há uma sacada, e ela conta quem mora ali: um cuida de
 vaso, um estende roupa, um pesca na cama do vizinho de baixo e um olha a lua.
 
@@ -163,7 +171,9 @@ vaso, um estende roupa, um pesca na cama do vizinho de baixo e um olha a lua.
 
 Na ficha de toda casa há **Enfeitar**: cor do telhado, da parede e da porta, de graça, e oito enfeites que custam
 pouco: lanternas de vaga-lume, bandeirinhas, floreira, trepadeira, cata-vento, guirlanda, caixa de correio e laço.
-As lanternas acendem sozinhas toda noite. Cada enfeite faz quem dorme ali acordar mais disposto.
+As lanternas acendem sozinhas toda noite. Cada enfeite faz quem dorme ali acordar mais disposto, e tirar um devolve o
+material. **Levar esta cara** põe a tinta e os enfeites de uma casa em outra, com um clique: a tinta é de graça, e o
+enfeite sai pelo preço de sempre.
 
 ### Arrumar a vila (tecla T)
 
@@ -171,14 +181,22 @@ As lanternas acendem sozinhas toda noite. Cada enfeite faz quem dorme ali acorda
 - **Caminho e relva:** abre caminho de terra ou planta por cima. Em caminho anda-se 20% mais ligeiro, e o gnomo prefere ir por ele.
 - **Subir, cavar e aplainar:** morro de até 1,4 u e vala rasa. Vigia e moinho no alto rendem mais.
 - **Tirar:** guarda o enfeite que não se quer.
+- **Desfazer:** Z volta a última mexida e Shift Z refaz, até quarenta seguidas. Vale para o que se ergueu, mudou, vestiu,
+  pincelou ou mandou melhorar com a partida aberta. A pincelada inteira, do apertar ao soltar, é uma mexida só. Nada volta
+  para cima do que se ergueu depois: espera o canto vagar.
+- **Ctrl** troca o pincel pelo contrário dele: abre e fecha caminho, sobe e cava. **Espaço**, com a ferramenta na mão, para
+  só o tempo. Pincel parado fica onde está, mesmo com o morro crescendo debaixo dele.
 
 ### Rotação
 
 Q e E giram 15° e R gira 90°, para obra, enfeite e o que se muda de lugar. A seta no chão mostra para onde fica a frente.
+Cada obra nasce virada como a última do mesmo tipo. Flor não tem frente: nasce cada uma para um lado.
 
 ### Lugar certo rende mais
 
-A conta aparece ao posicionar, linha por linha, e depois na ficha.
+A conta aparece ao posicionar, linha por linha, e depois na ficha. Com a obra na mão, o chão marca com cruz onde ela rende
+mais e com traço onde rende menos, e um fio vai até o vizinho que entra na conta. Na ficha de quem está num canto ruim, o
+botão Mudar se acende.
 
 | Quem | Onde | Quanto |
 |---|---|---|
@@ -201,7 +219,8 @@ despedida da Vó é na neve. Depois do dia 10, um em quatro chove e um em cinco 
 - **Chuva:** lata +40%, lenheiro −20%. Ninguém dorme no chão: quem está à toa corre para casa. Meia molhada pesa: o bando anda 20% mais devagar.
 - **Neve:** a lata rende a metade se não estiver coberta. De noite a fogueira come lenha (4, mais uma para cada três
   gnomos) e a janta gasta metade a mais. Sem lenha, todos acordam moles. Anda-se 20% mais devagar fora do caminho. A
-  neve junta nos postos e alguém larga tudo para varrer. O ladrão deixa pegada e não se esconde no escuro.
+  neve junta nos postos e alguém larga tudo para varrer. O ladrão deixa pegada e não se esconde no escuro. Boneco de
+  neve é de graça: quando o sol volta ele derrete e deixa o nariz, uma pimenta para a panela. Um nariz por nevasca.
 
 ### Insetos
 
@@ -210,12 +229,16 @@ Na neve não vem nenhum.
 
 | Inseto | O que quer | Como espantar |
 |---|---|---|
-| Formigas, em fila | Cada uma leva dois cogumelos do galpão | Um peteleco em cada, ou um gnomo solto em cima da fila |
-| Besouro-serrote | Rói uma construção até quebrar, em 24 s | Três petelecos, ou pegue e arremesse para a mata |
+| Formigas, em fila | Cada uma leva dois cogumelos do galpão, até sobrarem seis | Um peteleco em cada, ou um gnomo solto em cima da fila |
+| Besouro-serrote | Rói uma construção até quebrar, em 24 s. O do dia 7 para no meio | Três petelecos, ou pegue e arremesse para a mata |
 
-O que quebrou para de funcionar até ser **consertado**: um terço do material e alguém martelando. Sem material eles
-remendam com barbante, e demora o dobro. O espantalho afasta inseto num raio de 6 u. Depois de seis sustos ele
-desmancha, e um clique arruma de graça.
+- **Mudar de lugar** o que eles querem dá tempo, e só: eles vão atrás.
+- **Mordida:** fica à vista e o lugar rende 15% menos. Quem está à toa vai lá e remenda em 8 s, de graça e sem clique. O
+  retalho xadrez fica até o amanhecer.
+- **Quebra:** o lugar para de funcionar até ser **consertado**: um terço do material e alguém martelando. Sem material
+  eles remendam com barbante, e demora o dobro.
+- **Espantalho:** afasta inseto num raio de 6 u. Depois de seis sustos ele desmancha, e um clique arruma de graça.
+- **Bichos do mato**, nas opções: soltos, mansos (mordem e não quebram) ou longe. Nenhum pedido da vila depende deles.
 
 ### Sopa na panela
 
@@ -223,8 +246,19 @@ Clique na panela da fogueira. Dali se manda alguém buscar ingrediente numa das 
 beira da mata faz o mesmo. São seis ingredientes: bolota, urtiga, mel, amora, pimenta e cogumelo-azul. Três
 deles, mais quatro cogumelos e duas lenhas, dão uma sopa que vale um dia inteiro.
 
-Dez misturas têm nome e entram no Livro quando descobertas. Dois ingredientes fazem a sopa e o terceiro é tempero. O
-resto é gororoba: enche a barriga e estraga o humor.
+| Lado da mata | Comum | Raro |
+|---|---|---|
+| Norte | bolota | pimenta |
+| Oeste | amora | pimenta |
+| Sul | mel | cogumelo-azul |
+| Riacho | urtiga | cogumelo-azul |
+
+Até a vila inventar a primeira sopa, o raro vem sempre: duas idas à mata, para onde for, já dão uma sopa boa.
+
+Dez misturas têm nome e entram no Livro quando descobertas. Dois ingredientes fazem a sopa e o terceiro é tempero. Três
+diferentes nunca dão errado, e a panela diz isso. O resto é gororoba: enche a barriga e estraga o humor. A panela lembra a
+mistura que já deu gororoba, e gororoba não apaga a sopa boa que ainda está valendo. Clicar numa receita do Livro põe os
+ingredientes dela na panela.
 
 | Sopa | O que faz por um dia |
 |---|---|
@@ -238,6 +272,27 @@ resto é gororoba: enche a barriga e estraga o humor.
 | Chá de abraço | bom humor geral, ninguém faz birra |
 | Pé de meia (ruim) | trabalham menos, mas inseto não chega perto |
 | Melado pesado (ruim) | a preguiça vem mais cedo |
+
+### O que a segunda pesquisa mudou (1.3)
+
+Em 26/12/2026 as nove mecânicas passaram pelo mesmo caminho do jogo inteiro: pesquisa, conferência e conta na nossa vila.
+
+| Achado | O que fizemos |
+|---|---|
+| *Town to City* ouviu o pedido de desfazer dois dias depois de sair, e só entregou seis meses depois, em 17/03/2026 | Z e Shift Z, em tudo que a mão arruma |
+| De 450 críticas lidas, 42 falam de ataque, e 33 delas reclamam. O *Farthest Frontier* pôs chave para desligar | Bichos do mato nas opções, mordida que alguém à toa remenda, besouro do dia 7 que não quebra nada |
+| A casa é o que mais se elogia: 47 de 76 críticas que falam dela | Levar a cara de uma casa para outra, e enfeite tirado devolve o material |
+| O *TerraScape* e o *Kingdoms and Castles* pintam no chão o que rende; o *Against the Storm* acende o botão de mudar | Cruz e traço no chão, fio até o vizinho, botão Mudar aceso |
+| No *Havendock*, casa que só gastava madeira era erguer e esquecer | Os andares de cima do predinho pedem mais cogumelo: 12, 15 e 19 |
+| Conta nossa: duas idas à mata, para lados quaisquer, davam sopa boa em só 72 de cada 100 vezes | O raro vem sempre até a primeira receita |
+| Conta nossa: em 33 de 48 vilas, um pedido se perdia para sempre na Noite das Quatro Meias | Pedido parado dá a vez e volta depois |
+
+Ficaram guardados, nesta ordem: a casa levar o quintal junto quando muda de lugar, e três tamanhos de pincel. Quinze
+sugestões caíram na conferência, e nenhuma está no jogo: enfeite que dá mais conforto, porta que se vira sozinha para o
+caminho, treino de besouro antes da estreia, guerra de bola de neve, e outras.
+
+O humor da vila já vive no teto. Em 36 vilas jogadas pelo robô, do dia 2 em diante, quem cuida dos gnomos passa de 72% a
+97% do serviço com ele cheio. Nada que pague em humor muda a partida, e foi isso que derrubou cinco das quinze.
 
 ## Gerações
 
@@ -261,8 +316,9 @@ costura feita de carretel e remenda os gorros da vila. Depois do dia 8, qualquer
 6. Cai a tarde: erga um lampião e deixe alguém cochilar para acendê-lo.
 
 São 38 desejos assim, um por vez, sem janela de tutorial. Cada um diz o que fazer com a mão, e os que o
-jogador já cumpriu sem saber somem no mesmo pacote. Depois da história, cinco se repetem
-para sempre, cada vez maiores.
+jogador já cumpriu sem saber somem no mesmo pacote. **Depois** troca o pedido por outro, e o que amanhece sem ter andado dá
+a vez sozinho: feito um dia, ainda vale fé. Quando a coisa acontece antes, como a formiga ou a noite grande, o pedido dela
+passa na frente. Depois da história, cinco se repetem para sempre, cada vez maiores.
 
 ## Cara e som
 

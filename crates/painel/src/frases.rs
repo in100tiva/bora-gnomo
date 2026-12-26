@@ -4,6 +4,7 @@ use forja::ruido::Dado;
 pub use simula::falas::{conta, falta, juntar, porcao};
 use simula::ladrao::{QUATRO_MEIAS, planejar};
 use simula::mapa::LADOS;
+use simula::obra::MORDIDO;
 use glam::Vec2;
 use simula::{Ato, Bonus, Bote, Fazer, Gnomo, Inseto, Ladrao, Lugar, Meia, Motivo, Mundo, Parte, Praga, Recurso, Tempo, Tipo, Trama};
 
@@ -19,11 +20,12 @@ pub fn no(t: Tipo) -> String {
 fn o(t: Tipo) -> String {
     format!("{} {}", if t.dela() { "a" } else { "o" }, t.nome().to_lowercase())
 }
-/// O que a turma faz na obra: erguer do zero, consertar o que quebrou ou melhorar o que está de pé.
+/// O que a turma faz na obra: erguer do zero, consertar o que quebrou, remendar uma mordida ou melhorar o que está de pé.
 fn verbo(l: &Lugar) -> (&'static str, &'static str) {
     match (l.obra < 1.0, l.quebrado()) {
         (true, _) => ("erguer", "Erguendo"),
         (_, true) => ("consertar", "Consertando"),
+        _ if l.conserto.is_some() => ("remendar", "Remendando"),
         _ => ("melhorar", "Melhorando"),
     }
 }
@@ -141,12 +143,20 @@ pub fn estado(m: &Mundo, l: &Lugar) -> String {
         let que = match verbo(l).0 {
             "erguer" => format!("{quanto}% pront{}", genero("o", "a")),
             "consertar" => format!("Conserto {quanto}% feito"),
+            "remendar" if n == 0 => {
+                let perde = if l.tipo.rende().is_some() || l.tipo == Tipo::Moinho { format!(" Rende {:.0}% menos.", MORDIDO * 100.0) } else { String::new() };
+                return format!("Mordid{} de besouro.{perde} Quem estiver à toa remenda.", genero("o", "a"));
+            }
+            "remendar" => format!("Remendo {quanto}% feito"),
             _ => format!("Melhoria {quanto}% feita"),
         };
         return if n == 0 { format!("{que}. Obra quase parada, falta gente.") } else { format!("{que}, {} na obra.", conta(n, "gnomo", "gnomos")) };
     }
     if l.quebrado() {
         return format!("Quebrad{}. Para de funcionar até alguém consertar.", genero("o", "a"));
+    }
+    if l.mordido() {
+        return "Um besouro está roendo. Três petelecos e ele larga.".into();
     }
     if l.neve > 0.5 {
         return format!("Atolad{} na neve. Alguém precisa varrer.", genero("o", "a"));
@@ -332,6 +342,10 @@ fn com_sinal(q: f32) -> String {
 pub fn bonus(t: Tipo, b: &Bonus) -> String {
     if t.casa() { format!("{} de humor  {}", com_sinal(b.quanto), b.nome) } else { format!("{}%  {}", com_sinal((b.quanto * 100.0).round()), b.nome) }
 }
+/// Só o tanto, para a ponta do fio que vai até o vizinho: "+0,25", "−15%".
+pub fn so_o_tanto(t: Tipo, quanto: f32) -> String {
+    if t.casa() { com_sinal(quanto) } else { com_sinal((quanto * 100.0).round()) + "%" }
+}
 /// O que os vizinhos ganham ou perdem com uma coisa do tipo `t` posta em `p`: a frase e se é bom. Quem muda igual vai junto.
 pub fn em_volta(m: &Mundo, t: Tipo, p: Vec2, menos: Option<u32>) -> Vec<(String, bool)> {
     let mut v: Vec<(Tipo, f32, u32)> = vec![];
@@ -345,12 +359,21 @@ pub fn em_volta(m: &Mundo, t: Tipo, p: Vec2, menos: Option<u32>) -> Vec<(String,
     let diz = |(t, quanto, n): (Tipo, f32, u32)| (bonus(t, &Bonus { nome: t.nome(), quanto }) + &if n > 1 { format!(" ({n})") } else { String::new() }, quanto > 0.0);
     v.into_iter().map(diz).collect()
 }
-/// O que a próxima melhoria traz.
-pub fn melhoria(l: &Lugar) -> String {
+/// O que a próxima melhoria muda: o nome da conta, quanto é hoje e quanto passa a ser.
+pub fn melhoria(l: &Lugar) -> Vec<(&'static str, String, String)> {
     let n = Lugar { nivel: l.nivel + 1, ..l.clone() };
-    match (l.rende(), n.rende()) {
-        (Some(a), Some(b)) => format!("{:.0}% mais ligeiro, {} por viagem.", (a.tempo / b.tempo - 1.0) * 100.0, b.lote),
-        _ => format!("Mais {}.", conta((n.camas() - l.camas()) as u32, "cama", "camas")),
+    if let (Some(a), Some(b)) = (l.rende(), n.rende()) {
+        let s = |t: f32| format!("{t:.1}").trim_end_matches(".0").replace('.', ",") + " s";
+        return vec![("Por viagem", a.lote.to_string(), b.lote.to_string()), ("Cada carga", s(a.tempo), s(b.tempo))];
+    }
+    vec![("Camas", l.camas().to_string(), n.camas().to_string())]
+}
+/// O que sai e o que volta para o estoque quando se desmonta.
+pub fn devolve(l: &Lugar) -> &'static str {
+    match l.tipo {
+        t if t.enfeite() => "Devolve todo o material.",
+        _ if l.tem_andar_em_cima() => "Sai o andar de cima, com metade dele de volta.",
+        _ => "Devolve metade do material.",
     }
 }
 /// "Nível 2", "3 andares". Vazio para quem ainda está como nasceu.
@@ -426,7 +449,7 @@ pub fn ceu(m: &Mundo) -> String {
         _ if m.parte < Parte::Tarde => "",
         Tempo::Sol => " Amanhã, sol.",
         Tempo::Chuva => " Amanhã, chuva.",
-        Tempo::Neve => " Amanhã, neve.",
+        Tempo::Neve => " Amanhã, neve: inseto não sai e dá para fazer boneco.",
     };
     format!("{hoje}{amanha}")
 }
@@ -506,6 +529,38 @@ mod testes {
             m.ladroes[0].fazer = fazer;
             assert_eq!(bando(&m), Some(("A vila pegou: uma Meia-Fina".into(), "Não vem mais ninguém".into())));
         }
+    }
+
+    /// A ficha compara o de hoje com o do próximo nível, e o que não muda não aparece.
+    #[test]
+    fn melhoria_diz_o_antes_e_o_depois() {
+        let diz = |t: Tipo, nivel: u8| melhoria(&Lugar { nivel, ..Lugar::novo(900, t, Vec2::ZERO, 0.0) }).into_iter().map(|(a, b, c)| format!("{a} {b}>{c}")).collect::<Vec<_>>();
+        assert_eq!(diz(Tipo::Lenheiro, 0), ["Por viagem 3>4", "Cada carga 11 s>8,8 s"]);
+        assert_eq!(diz(Tipo::CasaCogumelo, 1), ["Camas 3>4"]);
+        assert_eq!(diz(Tipo::Predio, 0), ["Camas 3>6"]);
+    }
+
+    /// Do predinho sai um andar por vez, e a pergunta diz isso antes do clique.
+    #[test]
+    fn a_ficha_diz_o_que_sai_quando_se_desmonta() {
+        let diz = |t: Tipo, nivel: u8| devolve(&Lugar { nivel, ..Lugar::novo(900, t, Vec2::ZERO, 0.0) });
+        assert!(diz(Tipo::Predio, 1).starts_with("Sai o andar de cima"));
+        assert_eq!([diz(Tipo::Predio, 0), diz(Tipo::CasaCogumelo, 2)], ["Devolve metade do material."; 2]);
+        assert_eq!(diz(Tipo::Flores, 0), "Devolve todo o material.");
+    }
+
+    /// Lugar mordido não é lugar em melhoria: a frase diz o que aconteceu e quem resolve.
+    #[test]
+    fn mordida_tem_palavra_propria() {
+        let m = Mundo::novo(7, Moldes::de_teste());
+        let mut l = Lugar { dano: 0.4, conserto: Some(0.0), ..Lugar::novo(900, Tipo::Lenheiro, Vec2::ZERO, 0.0) };
+        assert_eq!(estado(&m, &l), "Mordido de besouro. Rende 15% menos. Quem estiver à toa remenda.");
+        l.tipo = Tipo::Sineta;
+        assert_eq!(estado(&m, &l), "Mordida de besouro. Quem estiver à toa remenda.");
+        l.conserto = None;
+        assert!(estado(&m, &l).starts_with("Um besouro está roendo."), "o conserto só espera quando ele larga");
+        (l.dano, l.conserto) = (1.0, Some(0.0));
+        assert!(estado(&m, &l).starts_with("Conserto 0% feito"));
     }
 
     #[test]

@@ -124,8 +124,9 @@ struct Marca {
   let xz = c.xy + vec2f(l.x * cs.x + l.y * cs.y, l.y * cs.x - l.x * cs.y);
   var s: Marca;
   s.p = vec3f(xz.x, altura(xz) + 0.03, xz.y);
-  // Puxa um fio para a câmera: não briga com a grama rasteira.
-  s.pos = q.vp * vec4f(s.p + normalize(q.olho.xyz - s.p) * 0.06, 1.0);
+  // Puxa um fio para a câmera: não briga com a grama rasteira. O ponto de costura vem mais, por cima do capim alto; quem
+  // está mesmo na frente dele, como uma casa, continua na frente.
+  s.pos = q.vp * vec4f(s.p + normalize(q.olho.xyz - s.p) * select(0.06, 1.1, k.x > 3.5), 1.0);
   s.uv = g;
   s.cor = cor;
   s.k = vec4f(k.x, k.y, c.z, k.z);
@@ -135,8 +136,10 @@ struct Marca {
   let r = length(v.uv);
   let ang = atan2(v.uv.y, v.uv.x);
   let px = fwidth(r) + 1e-4;
+  let beira = fwidth(v.uv) * 1.2 + 1e-4;
   let esp = 0.055 / v.k.z;
   var a = 0.0;
+  var cor = v.cor.rgb;
   if (v.k.x < 0.5) {
     // Anel de escolha: tracejado de linha de costura, girando devagar.
     let traco = smoothstep(0.30, 0.36, abs(fract(ang / TAU * v.k.y + q.olho.w * 0.05) - 0.5) + 0.12);
@@ -147,15 +150,25 @@ struct Marca {
   } else if (v.k.x < 2.5) {
     // Sombra macia de quem está no ar.
     a = pow(saturate(1.0 - r), 1.6);
-  } else {
+  } else if (v.k.x < 3.5) {
     // Onda que abre e some (toque do dedo).
     let f = v.k.y;
     a = (1.0 - smoothstep(0.0, 0.10, abs(r - f * 0.95))) * (1.0 - f);
+  } else {
+    // Ponto de costura: cruz onde a obra renderia mais, traço onde renderia menos. Linha grossa de ponta redonda, com um fio
+    // escuro em volta para se ler também na grama ao sol.
+    let u = abs(v.uv);
+    let deitado = length(vec2f(max(u.x - 0.58, 0.0), u.y));
+    let em_pe = length(vec2f(u.x, max(u.y - 0.58, 0.0)));
+    let fio = min(deitado, select(9.0, em_pe, v.k.y > 0.5));
+    let grosso = max(beira.x, beira.y);
+    a = 1.0 - smoothstep(0.34, 0.34 + grosso, fio);
+    cor = mix(vec3f(0.05, 0.07, 0.04), v.cor.rgb * 1.5, 1.0 - smoothstep(0.21, 0.21 + grosso, fio));
   }
   let luz = 0.35 + 0.65 * saturate(dot(q.sol_cor.rgb + q.ceu.rgb, vec3f(0.3)));
   let d = length(q.olho.xyz - v.p);
   let al = a * v.cor.a * (1.0 - quanto_neblina(v.p, d));
-  return vec4f(v.cor.rgb * luz * al, al);
+  return vec4f(cor * luz * al, al);
 }
 
 // ---------- partículas ----------

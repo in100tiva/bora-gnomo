@@ -1,0 +1,651 @@
+{
+  "frente": "panela",
+  "data": "2026-12-26",
+  "mecanicas": [
+    {
+      "id": "sopa",
+      "resposta": "Nos jogos em que inventar comida dá gosto, o chute quase sempre rende alguma coisa, a pista aparece antes e o jogo lembra o que já deu errado. No nosso o chute já é generoso: três ingredientes tirados ao acaso dão sopa com nome em 83,3% das vezes, e três diferentes nunca falham. O que trava é a mata: dois dos quatro lados, sozinhos, nunca dão receita nenhuma, e nada na tela avisa. Em média a primeira sopa com nome sai em 2,2 idas; para quem insiste num desses dois lados, não sai nunca.",
+      "jogos": [
+        {
+          "nome": "The Legend of Zelda: Breath of the Wild e Tears of the Kingdom",
+          "appid": null,
+          "loja": null,
+          "ano": 2017,
+          "avaliacoes": null,
+          "pct_positivas": null,
+          "como_funciona": "Até cinco ingredientes por panela, postos com a mão. Cada um soma 30 segundos ao efeito; os exemplos da wiki duram 5 min 30 s, 6 min 10 s e 12 min 30 s, com teto de 30 min. São 11 efeitos. Um em cada dez pratos sai melhorado por sorte. O que não casa vira comida duvidosa, que ainda devolve um pouco de vida.",
+          "como_se_ve": "O prato que deu errado aparece borrado. As pistas estão no mundo: cartaz de estábulo, livro, conversa. O jogo de 2023 anota sozinho cada prato feito; no de 2017 era preciso lembrar.",
+          "o_que_deu_certo": "Errar quase não dói: o prato ruim ainda cura, e há uma personagem que ensina três receitas das quais duas dão nele, de piada.",
+          "o_que_irritou": "No primeiro jogo não havia onde rever o que se cozinhou; o segundo corrigiu isso.",
+          "numeros": [
+            { "o_que": "ingredientes por panela", "valor": "até 5", "fonte": "https://zeldatearsofthekingdom.wiki.fextralife.com/Crafting+and+Cooking" },
+            { "o_que": "quanto cada ingrediente soma ao efeito", "valor": "30 s", "fonte": "https://zelda.fandom.com/wiki/Cooking" },
+            { "o_que": "teto do efeito", "valor": "30 min", "fonte": "https://zelda.fandom.com/wiki/Cooking" },
+            { "o_que": "chance de o prato sair melhorado", "valor": "10%", "fonte": "https://zelda.fandom.com/wiki/Cooking" }
+          ],
+          "capa": null,
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Cooking, wiki de Zelda (a página recusa visita automática)", "url": "https://zelda.fandom.com/wiki/Cooking", "data": "lida em 2026-12-26", "prova": "cinco ingredientes, 30 s por ingrediente, teto de 30 min, 11 efeitos, 10% de melhora por sorte" },
+            { "titulo": "Dubious Food, Zelda Wiki", "url": "https://zeldawiki.wiki/wiki/Dubious_Food", "data": "lida em 2026-12-26", "prova": "a comida duvidosa ainda cura, e a personagem que ensina a errar" },
+            { "titulo": "Crafting and Cooking, wiki de Tears of the Kingdom", "url": "https://zeldatearsofthekingdom.wiki.fextralife.com/Crafting+and+Cooking", "data": "lida em 2026-12-26", "prova": "no máximo cinco ingredientes; o jogo de 2023 anota sozinho as receitas feitas" }
+          ],
+          "confianca": "média"
+        },
+        {
+          "nome": "Don't Starve e Don't Starve Together",
+          "appid": 219740,
+          "loja": "https://store.steampowered.com/app/219740",
+          "ano": 2013,
+          "avaliacoes": 97514,
+          "pct_positivas": 96,
+          "como_funciona": "A panela tem quatro espaços e só acende cheia; fica pronta em 10 a 20 segundos. São 58 receitas, e a maioria pede menos de quatro coisas: o resto é enchimento, igual ao nosso tempero. O que não casa vira uma gosma que não faz bem nem mal. A gosma serve de isca para porco.",
+          "como_se_ve": "Cada personagem diz uma frase diferente ao olhar para a gosma. No Together, um livro guarda as receitas que a pessoa já fez, e os números do prato só aparecem depois que alguém come.",
+          "o_que_deu_certo": "O prato que deu errado tem graça e serventia, então provar não parece desperdício.",
+          "o_que_irritou": "O livro de receitas só existe no Together, chegou em agosto de 2020 e depois teve de ficar mais barato: pedia seda e caneta, hoje pede um papiro e uma cenoura.",
+          "numeros": [
+            { "o_que": "espaços na panela", "valor": "4, todos cheios", "fonte": "https://dontstarve.wiki.gg/wiki/Crock_Pot" },
+            { "o_que": "receitas", "valor": "58", "fonte": "https://dontstarve.wiki.gg/wiki/Crock_Pot" },
+            { "o_que": "tempo no fogo", "valor": "10 a 20 s", "fonte": "https://dontstarve.wiki.gg/wiki/Crock_Pot" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219740/88641e235d75934ea9f7ed4e947edfd9da682732/header.jpg?t=1790876891",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Crock Pot, wiki de Don't Starve", "url": "https://dontstarve.wiki.gg/wiki/Crock_Pot", "data": "lida em 2026-12-26", "prova": "quatro espaços, 58 receitas, enchimento, tempo no fogo" },
+            { "titulo": "Wet Goop, wiki de Don't Starve", "url": "https://dontstarve.wiki.gg/wiki/Wet_Goop", "data": "lida em 2026-12-26", "prova": "a gosma não faz bem nem mal, serve de isca, e cada personagem fala dela" },
+            { "titulo": "Cookbook, wiki de Don't Starve", "url": "https://dontstarve.wiki.gg/wiki/Cookbook", "data": "lida em 2026-12-26", "prova": "o que o livro guarda, quanto custava e custa, e que veio em agosto de 2020" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "The Elder Scrolls V: Skyrim Special Edition (alquimia)",
+          "appid": 489830,
+          "loja": "https://store.steampowered.com/app/489830",
+          "ano": 2016,
+          "avaliacoes": 226588,
+          "pct_positivas": 94,
+          "como_funciona": "Duas ou três coisas por mistura, e só dá certo se elas tiverem um efeito em comum. Cada ingrediente tem quatro efeitos escondidos: comer um revela o primeiro, os outros saem misturando. O que se descobre fica anotado na própria mesa, e dá para procurar por efeito.",
+          "como_se_ve": "Ao escolher um ingrediente, ficam apagados todos os que já foram tentados com ele e falharam. O que continua aceso é o que falta tentar.",
+          "o_que_deu_certo": "Ninguém repete um erro sem querer: a tela guarda os fracassos, não só os acertos.",
+          "o_que_irritou": "Não procurei queixa deste; entrou na lista só pela tela que lembra o que falhou.",
+          "numeros": [
+            { "o_que": "ingredientes por mistura", "valor": "2 ou 3", "fonte": "https://en.uesp.net/wiki/Skyrim:Alchemy" },
+            { "o_que": "efeitos escondidos em cada ingrediente", "valor": "4", "fonte": "https://en.uesp.net/wiki/Skyrim:Alchemy" },
+            { "o_que": "donos com a conquista que pede uma poção, uma peça forjada e uma encantada", "valor": "26,0%", "fonte": "https://steamcommunity.com/stats/489830/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg?t=1786648247",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Alchemy, UESP", "url": "https://en.uesp.net/wiki/Skyrim:Alchemy", "data": "lida em 2026-12-26", "prova": "a regra da mistura e o que já falhou ficando apagado" },
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/489830/achievements", "data": "2026-12-26", "prova": "26,0% dos donos" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Potion Craft",
+          "appid": 1210320,
+          "loja": "https://store.steampowered.com/app/1210320",
+          "ano": 2022,
+          "avaliacoes": 38617,
+          "pct_positivas": 92,
+          "como_funciona": "Achar a receita é a parte boa; repetir é a chata. A 1.0 (13/12/2022) dobrou de seis para doze as páginas de receita do começo e deixou refazer a poção pelo livro com o caldeirão ocupado. A 1.1 (12/12/2023) reduziu isso a um clique na figura. Os ingredientes vêm de vendedores sorteados, com um teto: o mesmo vendedor principal não aparece mais de duas vezes seguidas.",
+          "como_se_ve": "O livro guarda cada poção com a sua figura, e clicar na figura refaz tudo.",
+          "o_que_deu_certo": "74,8% dos donos fecham o capítulo I e 45,0% o III, num jogo em que quase tudo é misturar.",
+          "o_que_irritou": "Uma avaliação (12/01/2022, útil para 166 pessoas) conta que às 3 ou 4 horas de jogo já se faz a mesma poção sem parar; outra (06/04/2024, útil para 64) gostou por umas 10 horas e cansou de moer e mexer.",
+          "numeros": [
+            { "o_que": "cliques para repetir uma poção conhecida, desde a 1.1", "valor": "1", "fonte": "https://store.steampowered.com/news/app/1210320/view/5395938616813249245" },
+            { "o_que": "páginas de receita no começo, desde a 1.0", "valor": "12 (eram 6)", "fonte": "https://store.steampowered.com/news/app/1210320/view/4980448574127412687" },
+            { "o_que": "vezes seguidas que o mesmo vendedor principal pode vir", "valor": "no máximo 2", "fonte": "https://store.steampowered.com/news/app/1210320/view/4732747437206014077" },
+            { "o_que": "donos que fecham o capítulo I, o III e o X", "valor": "74,8%, 45,0% e 6,5%", "fonte": "https://steamcommunity.com/stats/1210320/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1210320/header.jpg?t=1793194728",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Nota da versão 1.0", "url": "https://store.steampowered.com/news/app/1210320/view/4980448574127412687", "data": "2022-12-13", "prova": "doze páginas no começo e repetir pelo livro com o caldeirão ocupado" },
+            { "titulo": "Nota da versão 1.1", "url": "https://store.steampowered.com/news/app/1210320/view/5395938616813249245", "data": "2023-12-12", "prova": "um clique na figura refaz a poção" },
+            { "titulo": "Diário 19, tipos de personagem", "url": "https://store.steampowered.com/news/app/1210320/view/4732747437206014077", "data": "2022-11-04", "prova": "o teto de duas vezes seguidas para o vendedor principal" },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/1210320/negativereviews/?browsefilter=toprated", "data": "2026-12-26", "prova": "o cansaço de repetir" },
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/1210320/achievements", "data": "2026-12-26", "prova": "os capítulos" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Doodle God",
+          "appid": 348360,
+          "loja": "https://store.steampowered.com/app/348360",
+          "ano": 2015,
+          "avaliacoes": 1088,
+          "pct_positivas": 77,
+          "como_funciona": "Juntam-se elementos de dois em dois para criar outros. É o contraexemplo: a combinação certa é a que o autor achou boa, sem regra que a pessoa possa aprender. Quem trava usa a dica. Só 11,9% dos donos fecham o primeiro episódio sem ela, contra 42,4% que o fecham de qualquer jeito.",
+          "como_se_ve": "A tela mostra o que já se achou. Esconder o que já se tentou era um recurso pago, segundo as avaliações.",
+          "o_que_deu_certo": "O começo pega: 77,8% dos donos acham seis elementos.",
+          "o_que_irritou": "Nas negativas: combinação sem lógica, tentar tudo com tudo, e ter de pagar pela dica e para esconder o que já falhou.",
+          "numeros": [
+            { "o_que": "donos que acharam seis elementos", "valor": "77,8%", "fonte": "https://steamcommunity.com/stats/348360/achievements" },
+            { "o_que": "donos que fecharam o episódio 1", "valor": "42,4%", "fonte": "https://steamcommunity.com/stats/348360/achievements" },
+            { "o_que": "donos que o fecharam sem dica", "valor": "11,9%", "fonte": "https://steamcommunity.com/stats/348360/achievements" },
+            { "o_que": "donos que acharam todas as reações", "valor": "4,8%", "fonte": "https://steamcommunity.com/stats/348360/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/348360/header.jpg?t=1738058626",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/348360/achievements", "data": "2026-12-26", "prova": "quantos avançam com e sem dica" },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/348360/negativereviews/?browsefilter=toprated", "data": "2026-12-26", "prova": "a falta de lógica e o que era pago" }
+          ],
+          "confianca": "média"
+        },
+        {
+          "nome": "Cult of the Lamb",
+          "appid": 1313140,
+          "loja": "https://store.steampowered.com/app/1313140",
+          "ano": 2022,
+          "avaliacoes": 115707,
+          "pct_positivas": 95,
+          "como_funciona": "A receita é fixa e o acerto está num jogo rápido de tempo. Cada prato vale de uma a três estrelas. O interessante é o prato ruim com serventia: a carne de seguidor dá 75% de chance de doença, mas 25% de lealdade e 40% de acalmar um rebelde. A tigela de cocô dá 50% de doença e tira 20 de fé.",
+          "como_se_ve": "Cada prato traz escrita a chance do que faz de bom e de ruim.",
+          "o_que_deu_certo": "41,3% dos donos cozinharam a carne de seguidor; para comparar, 70,6% chegaram a dez seguidores.",
+          "o_que_irritou": "Não procurei queixa da cozinha; entrou na lista pelo prato ruim que serve para algo.",
+          "numeros": [
+            { "o_que": "donos que cozinharam a carne de seguidor", "valor": "41,3%", "fonte": "https://steamcommunity.com/stats/1313140/achievements" },
+            { "o_que": "donos que chegaram a dez seguidores", "valor": "70,6%", "fonte": "https://steamcommunity.com/stats/1313140/achievements" },
+            { "o_que": "o que a carne de seguidor faz", "valor": "75% doença, 25% lealdade, 40% acalma rebelde", "fonte": "https://cultofthelamb.wiki.fextralife.com/Cooking" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1313140/19f32bb477a6e9d058e05193b4e282149bd70644/header.jpg?t=1786554901",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Cooking, wiki de Cult of the Lamb", "url": "https://cultofthelamb.wiki.fextralife.com/Cooking", "data": "lida em 2026-12-26", "prova": "as chances de cada prato" },
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/1313140/achievements", "data": "2026-12-26", "prova": "quantos cozinharam o prato proibido" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Stardew Valley (cozinha)",
+          "appid": 413150,
+          "loja": "https://store.steampowered.com/app/413150",
+          "ano": 2016,
+          "avaliacoes": 912354,
+          "pct_positivas": 98,
+          "como_funciona": "Só se cozinha depois da primeira reforma da casa. A receita se aprende, não se chuta. Vale um efeito de comida por vez e o novo apaga o anterior; comida sem efeito não apaga nada, e bebida conta à parte. A duração mais comum é de 7 minutos, metade de um dia de 14.",
+          "como_se_ve": "O efeito vira um desenho pequeno com o tempo que falta, no alto à direita. O prato que não se sabe aparece como sombra com interrogações.",
+          "o_que_deu_certo": "A regra de um efeito por vez é a mesma do nosso e convive com 98% de avaliações positivas; não prova que é por causa dela, mas mostra que não atrapalha.",
+          "o_que_irritou": "Pouca gente cozinha: 42,4% dos donos fazem a reforma que abre a cozinha e só 12,4% chegam a dez receitas.",
+          "numeros": [
+            { "o_que": "donos que cozinharam 10, 25 e todas as receitas", "valor": "12,4%, 7,2% e 3,3%", "fonte": "https://steamcommunity.com/stats/413150/achievements" },
+            { "o_que": "donos que reformaram a casa", "valor": "42,4%", "fonte": "https://steamcommunity.com/stats/413150/achievements" },
+            { "o_que": "efeitos de comida ao mesmo tempo", "valor": "1", "fonte": "https://stardewvalleywiki.com/Cooking" },
+            { "o_que": "duração mais comum do efeito", "valor": "7 min", "fonte": "https://stardewvalleywiki.com/Cooking" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Cooking, wiki oficial", "url": "https://stardewvalleywiki.com/Cooking", "data": "lida em 2026-12-26", "prova": "quando abre, um efeito por vez, duração, como aparece" },
+            { "titulo": "Lista das conquistas, wiki oficial", "url": "https://stardewvalleywiki.com/Modding:Achievement_data", "data": "lida em 2026-12-26", "prova": "que conquista corresponde a quantas receitas" },
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/413150/achievements", "data": "2026-12-26", "prova": "os por cento" }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Acaso precisa de teto: quem tem azar não pode ficar parado.",
+          "numero": "no Potion Craft o mesmo vendedor principal não vem mais de 2 vezes seguidas; no nosso, sete idas ao mesmo lado sem ver o raro acontecem em 4,9% dos casos",
+          "porque": "Azar seguido parece defeito do jogo, não azar. No nosso cada ida é sorteada do zero, sem lembrar da anterior.",
+          "fontes": ["https://store.steampowered.com/news/app/1210320/view/4732747437206014077"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Quem lembra da mistura é o jogo, não a pessoa.",
+          "numero": "o Skyrim apaga na lista tudo o que já falhou; o Don't Starve Together tem um livro com as receitas já feitas; o Zelda só passou a anotar no segundo jogo",
+          "porque": "Repetir um erro sem querer é a parte chata de experimentar. Os três puseram a memória na tela, mas só o Skyrim guarda os erros; os outros dois guardam o que deu certo.",
+          "fontes": ["https://en.uesp.net/wiki/Skyrim:Alchemy", "https://dontstarve.wiki.gg/wiki/Cookbook", "https://zeldatearsofthekingdom.wiki.fextralife.com/Crafting+and+Cooking"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "De quem chega ao fim, três em cada quatro usaram a dica; a queixa só vem quando ela é paga ou quando o enigma não sai sem ela.",
+          "numero": "no Strange Horticulture 51,0% dos donos terminam e 11,7% terminam sem dica: 77% de quem chega ao fim usou; no Doodle God, 42,4% e 11,9%: 72%",
+          "porque": "A pessoa quer descobrir, mas com um empurrão. A regra por trás tem de ser uma que se aprende.",
+          "fontes": ["https://steamcommunity.com/stats/1574580/achievements", "https://steamcommunity.com/stats/348360/achievements", "https://steamcommunity.com/app/348360/negativereviews/?browsefilter=toprated", "https://steamcommunity.com/app/1574580/negativereviews/?browsefilter=toprated"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Prato ruim com graça ou serventia vira parte da brincadeira.",
+          "numero": "41,3% dos donos do Cult of the Lamb cozinharam a carne de seguidor; 25,6% dos do My Time at Portia têm a conquista de errar um prato",
+          "porque": "Quando errar rende uma frase, uma isca ou uma risada, a pessoa prova de novo.",
+          "fontes": ["https://steamcommunity.com/stats/1313140/achievements", "https://steamcommunity.com/stats/666140/achievements", "https://dontstarve.wiki.gg/wiki/Wet_Goop"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Repetir o que já se sabe tem de custar um clique.",
+          "numero": "o Potion Craft já deixava refazer pelo livro e, um ano depois da 1.0, pôs isso em um clique na figura (1.1, 12/12/2023); há queixa de que a repetição começa às 3 ou 4 horas",
+          "porque": "Descobrir diverte uma vez. Da segunda em diante é serviço.",
+          "fontes": ["https://store.steampowered.com/news/app/1210320/view/5395938616813249245", "https://store.steampowered.com/news/app/1210320/view/4980448574127412687", "https://steamcommunity.com/app/1210320/negativereviews/?browsefilter=toprated"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "A coleção inteira é de poucos; a primeira receita é de todos. O esforço vai na primeira.",
+          "numero": "todas as receitas: 3,3% no Stardew Valley e 8,8% no Spiritfarer; 100 receitas no Core Keeper: 6,7%; dez pratos no Magical Delicacy: 55,6%",
+          "porque": "Quem para na segunda sopa nunca vê a décima. Vale mais acertar as duas primeiras do que esconder melhor as últimas.",
+          "fontes": ["https://steamcommunity.com/stats/413150/achievements", "https://steamcommunity.com/stats/972660/achievements", "https://steamcommunity.com/stats/1621690/achievements", "https://steamcommunity.com/stats/2231190/achievements"],
+          "confianca": "alta"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "Três ingredientes, dois que definem e um de tempero: é a mesma ideia da maioria das 58 receitas do Don't Starve. Das 216 formas de tirar três ao acaso, 77,8% dão sopa boa, 5,6% dão ruim e 16,7% dão gororoba. Não mexer.",
+          "Três ingredientes diferentes dão sopa boa em 20 de 20 misturas. As duas sopas ruins só saem com ingrediente repetido. É um começo seguro, falta contar.",
+          "A sopa vale na hora e não se guarda. Dois autores que escreveram sobre isso contam o mesmo: poção que se guarda ninguém usa, e o jogo acaba com a mochila cheia (https://bottomfeeder.substack.com/p/understanding-the-player-brain-pt, 24/11/2025; https://www.gamedeveloper.com/design/avoiding-the-hoarder-trap-in-game-design, 26/4/2016).",
+          "Um efeito por vez, com cartão que traz nome, o que faz e barra de tempo. A regra é a do Stardew Valley, que mostra só um desenho e o tempo que falta.",
+          "A pista vem antes do chute: o livro diz o gosto dos dois que faltam, a despensa diz o gosto de cada um, e o botão de cada lado da mata mostra o comum e o raro. O Zelda faz isso com cartaz e livro.",
+          "Sopa ruim já tem graça: alguém solta uma frase e a vila se assusta. É o que o Don't Starve faz com a gosma.",
+          "A panela já chama sozinha quando há três ingredientes e nenhuma sopa valendo, e o pedido da primeira sopa aceita até gororoba."
+        ],
+        "contraria": [
+          "Dois dos quatro lados da mata (amora com cogumelo-azul, mel com pimenta) nunca dão receita sozinhos, por mais idas que se façam. Os outros dois dão em 57,7% dos casos com duas idas e 82,1% com quatro.",
+          "Quem manda duas vezes para o mesmo lugar, que é o gesto natural, só consegue sopa com nome em 28,9% das vezes. Mandando para lados diferentes, em 100%. O jogo não diz isso.",
+          "Diante de uma mistura que já deu gororoba, a panela diz que ninguém nunca provou aquilo. Não é verdade e faz repetir o erro.",
+          "Gororoba ocupa o lugar da sopa por um dia inteiro e apaga a boa que estava valendo. Quem experimenta é castigado por isso."
+        ],
+        "falta": [
+          "Um teto para o azar até a primeira sopa.",
+          "A regra dos três diferentes, dita com todas as letras.",
+          "Memória do que falhou e repetição com um clique."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "A primeira sopa boa sai sempre em duas idas à mata, mande para onde mandar.",
+          "de": "Cada lado dá um comum e, em 35% das idas, um raro. Dois lados nunca dão receita sozinhos. Com duas idas, dá para fazer sopa boa em 71,7% dos casos mandando ao acaso e em 28,9% mandando duas vezes para o mesmo lado.",
+          "para": "Trocar os raros de dois lados (amora com pimenta, mel com cogumelo-azul) e, enquanto a vila não souber nenhuma receita, a cesta trazer sempre o raro. Aí duas idas dão sopa boa em 100% dos casos. Depois da primeira receita, volta aos 35%. Só a troca, sem a garantia, já leva a 78,9% ao acaso e 57,8% no mesmo lado.",
+          "porque": "O Potion Craft põe teto no azar do vendedor, e o Go-Go Town! anunciou em 27/09/2024, por causa do que ouviu dos jogadores, que ia tirar a sorte da coleta. O nosso não tem teto: uma das três partidas do robô fez sete idas e juntou treze bolotas antes da primeira sopa.",
+          "fontes": ["https://store.steampowered.com/news/app/1210320/view/4732747437206014077", "https://store.steampowered.com/news/app/2195120/view/6339469370184459997"],
+          "peso": 7,
+          "custo": "baixo",
+          "risco": "A primeira sopa perde um pouco do sorteio; as outras nove continuam iguais. Todo ingrediente continua tendo pelo menos um lado.",
+          "conferido": "Refiz a conta dos lados da mata: 71,7% ao acaso, 28,9% no mesmo lado, 78,9% e 57,8% só com a troca, 100% com a garantia. Abri a nota do Potion Craft (o mesmo vendedor não vem mais de duas vezes seguidas) e a do Go-Go Town! (a coleta deixa de ser sorteada). Na medição, a primeira sopa, boa ou ruim, saiu em 2 idas: o ganho é para quem tem azar ou insiste num lado. Por isso o peso baixou."
+        },
+        {
+          "ajuste": "Contar a regra que já é verdade: três ingredientes diferentes nunca dão errado.",
+          "de": "A panela diz que o que sai só se sabe provando, e o pedido 24 diz 'Três ingredientes na panela. O efeito dura um dia.' Parece loteria.",
+          "para": "Pedido 24: 'Três ingredientes diferentes nunca dão errado.' Pedido 23: 'Clique na panela e mande um gnomo para cada lado.' Panela vazia: 'Ponha três diferentes e não dá errado. O que sai, só provando.' A duração já está na barra do cartão.",
+          "porque": "Das 20 misturas de três diferentes, 20 são boas; com dois iguais, uma em cada três vira gororoba; com três iguais, todas. E dica à mão se usa: 77% de quem termina o Strange Horticulture, que é jogo de enigma, usou.",
+          "fontes": ["https://steamcommunity.com/stats/1574580/achievements", "https://steamcommunity.com/stats/348360/achievements"],
+          "peso": 6,
+          "custo": "baixo",
+          "risco": "Tira um pouco do suspense. As duas sopas ruins continuam escondidas, porque só saem com ingrediente repetido.",
+          "conferido": "Refiz as 20 misturas de três diferentes: as 20 são boas. No código, o pedido 24 ainda fala só de três ingredientes e da duração. Os 77% do Strange Horticulture batem com as conquistas, mas é jogo de enigma, outro público: o que segura o ajuste é a conta, não a comparação."
+        },
+        {
+          "ajuste": "A panela lembra do que já deu gororoba.",
+          "de": "Mistura que já falhou recebe a frase 'Ninguém nunca provou isso.'",
+          "para": "Dizer 'Isso já deu gororoba.' e apagar na despensa o ingrediente que já falhou com o que está na panela. Só onze combinações falham (seis de um ingrediente só e cinco pares), então a lembrança cabe num número na partida salva.",
+          "porque": "O Skyrim apaga da lista o que já falhou. O Don't Starve Together e o Zelda de 2023 guardam só o que deu certo, mas a ideia é a mesma: quem lembra é a tela.",
+          "fontes": ["https://en.uesp.net/wiki/Skyrim:Alchemy", "https://dontstarve.wiki.gg/wiki/Cookbook", "https://zeldatearsofthekingdom.wiki.fextralife.com/Crafting+and+Cooking"],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "Partida já começada parte sem lembrança dos erros antigos.",
+          "conferido": "No código, a panela diz que ninguém nunca provou aquilo também para mistura que já deu gororoba: a frase é falsa. Abri a página de alquimia do Skyrim (apaga o que já falhou). O Don't Starve Together e o Zelda de 2023 guardam só acerto: corrigi o motivo. Se a regra dos três diferentes for contada, gororoba fica rara e isto pesa menos."
+        },
+        {
+          "ajuste": "Gororoba não apaga a sopa boa que está valendo.",
+          "de": "Toda sopa nova toma o lugar da anterior por um dia, gororoba incluída: perde-se a boa e fica-se 5 min 30 s com uma que não faz nada.",
+          "para": "Se já há uma sopa valendo, a gororoba só custa o ânimo (−1, como hoje) e a boa continua. Sem nenhuma valendo, tudo igual.",
+          "porque": "Onde se experimenta sem medo, errar não tira o que se tinha: no Stardew Valley comida sem efeito não apaga o que está valendo, a gosma do Don't Starve não faz bem nem mal, e a comida duvidosa do Zelda ainda cura.",
+          "fontes": ["https://stardewvalleywiki.com/Cooking", "https://dontstarve.wiki.gg/wiki/Wet_Goop", "https://zeldawiki.wiki/wiki/Dubious_Food"],
+          "peso": 4,
+          "custo": "baixo",
+          "risco": "Quase nenhum: os ingredientes, a lenha e o ânimo já pagam o erro.",
+          "conferido": "No código, toda sopa nova toma o lugar da anterior, gororoba incluída. A página de cozinha do Stardew Valley diz que comida sem efeito não apaga o que está valendo: é a mesma regra. As da gosma e da comida duvidosa também conferem. Com a regra dos três diferentes contada, isto acontece menos: o peso baixou."
+        },
+        {
+          "ajuste": "Repetir sopa conhecida com um clique.",
+          "de": "Toda sopa pede três cliques na despensa e um em Mexer, mesmo a que já se sabe.",
+          "para": "Clicar na sopa conhecida, no livro ou na panela vazia, põe os três de uma vez quando a despensa tem. O jogo escolhe um tempero que não muda o resultado.",
+          "porque": "O Potion Craft acabou pondo isso em um clique; no My Time at Portia, mesmo a receita sabida se põe de novo à mão.",
+          "fontes": ["https://store.steampowered.com/news/app/1210320/view/5395938616813249245", "https://steamcommunity.com/sharedfiles/filedetails/?id=1303999337"],
+          "peso": 3,
+          "custo": "baixo",
+          "risco": "A pessoa pode ficar sempre na mesma sopa e parar de inventar. Pesa menos nos 11 dias da história do que no jogo sem fim.",
+          "conferido": "Abri a nota 1.1 do Potion Craft (um clique na figura refaz) e um guia do My Time at Portia (os ingredientes vão à mão toda vez, em 20 segundos). Lá se repete a poção o dia inteiro; aqui é uma sopa por dia, e até o dia 12 o robô tinha 3 ou 4 receitas. Ajuda mais no jogo sem fim: o peso baixou."
+        }
+      ]
+    },
+    {
+      "id": "ensino",
+      "resposta": "Quem ensina muita coisa sem afogar solta uma de cada vez, mostra na hora em que serve, deixa pular e só cutuca quem ficou parado. Nove mecânicas em 38 pedidos é boa conta, e nada trava por causa deles; o que está torto é a distribuição. Metade dos pedidos passa nos primeiros 10 minutos, quatro das nove chegam juntas no dia 2, e quase não há pedido do dia 7 ao 10. E a fila é rígida: quem ignora o pedido da vez não perde a mecânica, mas deixa de ver todos os de trás. Foi essa fila única que o Timberborn largou em março de 2026.",
+      "jogos": [
+        {
+          "nome": "Timberborn",
+          "appid": 1062090,
+          "loja": "https://store.steampowered.com/app/1062090",
+          "ano": 2026,
+          "avaliacoes": 40623,
+          "pct_positivas": 96,
+          "como_funciona": "As lições vinham numa fila só. A 1.0, de 12/3/2026, trocou a fila por trilhas que andam cada uma por si e criou outras: bem-estar, horas de trabalho, ver por camadas, construir em altura. Uma trilha pode esperar uma condição para começar, e a da ciência só vem depois da de horas de trabalho. O estúdio diz que assim cobre mais do jogo e fica fácil pôr trilha nova.",
+          "como_se_ve": "Na tela de jogo novo há uma caixinha para ligar ou não as lições, só para um dos povos. As notícias da colônia foram para o lado esquerdo e podem ser recolhidas.",
+          "o_que_deu_certo": "A troca foi feita com o jogo já à venda e bem avaliado (96% em 40.623): o estúdio achou que valia refazer o que já funcionava (leitura minha).",
+          "o_que_irritou": "O próprio estúdio escreveu que o básico podia estar mais bem explicado e que a fila única deixava partes do jogo de fora.",
+          "numeros": [
+            { "o_que": "data em que a fila única acabou", "valor": "12/3/2026, versão 1.0", "fonte": "https://store.steampowered.com/news/app/1062090/view/1826992588592887" },
+            { "o_que": "trilhas novas citadas na nota", "valor": "4", "fonte": "https://store.steampowered.com/news/app/1062090/view/1826992588592887" },
+            { "o_que": "trilha da ciência passa a esperar a de horas de trabalho", "valor": "3/2/2026", "fonte": "https://store.steampowered.com/news/app/1062090/view/1823191198616437" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/eeb2babf15cbf4ebc175316a5d3e42a060f3d97c/header.jpg?t=1788438437",
+          "imagem": "https://clan.akamai.steamstatic.com/images/36026812/85bd7e069970d368423893b27d21ddc963dbe404.png",
+          "imagem_mostra": "a figura que o estúdio pôs no título da parte sobre as lições, na nota da 1.0; conferi que o endereço responde, não abri a figura",
+          "fontes": [
+            { "titulo": "Nota da versão 1.0", "url": "https://store.steampowered.com/news/app/1062090/view/1826992588592887", "data": "2026-03-12", "prova": "a troca da fila por trilhas, as trilhas novas e a caixinha" },
+            { "titulo": "Nota de 3/3/2026", "url": "https://store.steampowered.com/news/app/1062090/view/1825727806719504", "data": "2026-03-03", "prova": "trilha com condição para começar" },
+            { "titulo": "Nota de 3/2/2026", "url": "https://store.steampowered.com/news/app/1062090/view/1823191198616437", "data": "2026-02-03", "prova": "a ciência depois das horas de trabalho" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Rusty's Retirement",
+          "appid": 2666510,
+          "loja": "https://store.steampowered.com/app/2666510",
+          "ano": 2024,
+          "avaliacoes": 14026,
+          "pct_positivas": 96,
+          "como_funciona": "Cada sistema abre com a casa de um morador, e cada uma delas foi erguida por 57% a 79% dos donos. A de enfeites está entre elas: 69,9% chegam nela, 51,7% põem 25 enfeites e 30,3% põem cem. Mudar uma construção de lugar também é conquista, com 70,8%. São 155 enfeites, que mudam de lugar na hora e de graça.",
+          "como_se_ve": "Os enfeites ganham um menu próprio quando a loja fica pronta. Quem traz a novidade é um morador, não uma janela de texto.",
+          "o_que_deu_certo": "De quem abriu a loja, três em cada quatro puseram 25 enfeites.",
+          "o_que_irritou": "Pediram tanto para mudar construção um quadradinho de lado que isso abriu a atualização de 14/6/2024; nas negativas, a queixa é que o jogo acaba em umas 22 horas.",
+          "numeros": [
+            { "o_que": "donos que jogaram uma hora", "valor": "83,7%", "fonte": "https://steamcommunity.com/stats/2666510/achievements" },
+            { "o_que": "donos que puseram ao menos um enfeite", "valor": "92,8%", "fonte": "https://steamcommunity.com/stats/2666510/achievements" },
+            { "o_que": "donos que abriram a loja de enfeites", "valor": "69,9%", "fonte": "https://steamcommunity.com/stats/2666510/achievements" },
+            { "o_que": "donos com 25 enfeites numa fazenda", "valor": "51,7%", "fonte": "https://steamcommunity.com/stats/2666510/achievements" },
+            { "o_que": "donos que mudaram uma construção de lugar", "valor": "70,8%", "fonte": "https://steamcommunity.com/stats/2666510/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2666510/48f3782d6d4dcd996abb980f6c3b2b8ddc53cd5d/header_alt_assets_4.jpg?t=1797437473",
+          "imagem": "https://clan.akamai.steamstatic.com/images/44767508/b6be23a8c36c09a8416ab056b6d5ecde80abc6fc.gif",
+          "imagem_mostra": "a figura que fecha o trecho sobre mudar construção um quadradinho de lado, na nota de 14/6/2024; conferi que o endereço responde, não abri a figura",
+          "fontes": [
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/2666510/achievements", "data": "2026-12-26", "prova": "uma hora, loja, enfeites, mudar de lugar" },
+            { "titulo": "Decorations, wiki do jogo (a página recusa visita automática)", "url": "https://rustys-retirement.fandom.com/wiki/Decorations", "data": "lida em 2026-12-26", "prova": "155 enfeites, abrem com a loja, mudam de graça" },
+            { "titulo": "Nota de melhorias", "url": "https://store.steampowered.com/news/app/2666510/view/6890025005352641137", "data": "2024-06-14", "prova": "mudar construção um quadradinho foi muito pedido" },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/2666510/negativereviews/?browsefilter=toprated", "data": "2026-12-26", "prova": "acaba em umas 22 horas" }
+          ],
+          "confianca": "média"
+        },
+        {
+          "nome": "Against the Storm",
+          "appid": 1336490,
+          "loja": "https://store.steampowered.com/app/1336490",
+          "ano": 2023,
+          "avaliacoes": 34300,
+          "pct_positivas": 94,
+          "como_funciona": "As primeiras missões são as lições, e o estúdio ainda mexe nelas três anos depois. A 1.10 (8/7/2026) tirou o posto de troca da primeira, para não confundir. A 1.11 (24/9/2026) passou a avisar só quem ainda não ergueu a primeira cabana de lenha no tempo esperado. A mesma versão acende o botão de mudar o acampamento quando não há mais o que colher por perto.",
+          "como_se_ve": "O botão certo se destaca na hora em que serve. Quem já fez não recebe aviso.",
+          "o_que_deu_certo": "49,2% dos donos vencem a primeira expedição.",
+          "o_que_irritou": "Uma avaliação com 61,6 horas descreve o começo como uma avalanche de materiais, oficinas e regras, embora diga que gostou dele.",
+          "numeros": [
+            { "o_que": "versão que tirou coisa da primeira missão", "valor": "1.10, 8/7/2026", "fonte": "https://store.steampowered.com/news/app/1336490/view/1836506165580607" },
+            { "o_que": "versão que avisa só o atrasado e acende o botão de mudar", "valor": "1.11, 24/9/2026", "fonte": "https://store.steampowered.com/news/app/1336490/view/1844751498221342" },
+            { "o_que": "donos que venceram a primeira expedição", "valor": "49,2%", "fonte": "https://steamcommunity.com/stats/1336490/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/4df5edc84dea5dae1269f3f95c2bd2cf22333af6/header.jpg?t=1797516394",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Nota da versão 1.10", "url": "https://store.steampowered.com/news/app/1336490/view/1836506165580607", "data": "2026-07-08", "prova": "o posto de troca saiu da primeira missão" },
+            { "titulo": "Nota da versão 1.11", "url": "https://store.steampowered.com/news/app/1336490/view/1844751498221342", "data": "2026-09-24", "prova": "o aviso só para o atrasado e o botão de mudar que acende" },
+            { "titulo": "Diário do estúdio", "url": "https://store.steampowered.com/news/app/1336490/view/1844115010492019", "data": "2026-09-17", "prova": "o básico primeiro, o resto no ritmo de cada um" },
+            { "titulo": "Avaliações negativas mais votadas", "url": "https://steamcommunity.com/app/1336490/negativereviews/?browsefilter=toprated", "data": "2026-12-26", "prova": "a avalanche do começo" },
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/1336490/achievements", "data": "2026-12-26", "prova": "a primeira expedição" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Tiny Glade",
+          "appid": 2198150,
+          "loja": "https://store.steampowered.com/app/2198150",
+          "ano": 2024,
+          "avaliacoes": 23400,
+          "pct_positivas": 97,
+          "como_funciona": "Não há meta nem conquista: só ferramentas. Em 16/12/2024 a lição virou uma coleção de dicas de controle, que se pode dar todas por vistas, e toda ferramenta nova passou a trazer a sua. Em 23/9/2026 entrou uma caixa fixa à esquerda com o que dá para fazer com a ferramenta da mão e com aquilo que está debaixo dela. Dá para desligar.",
+          "como_se_ve": "A caixa muda conforme a ferramenta e o objeto apontado. Na mesma versão, a barra de espaço abre uma barra de ferramentas pequena onde a mão está.",
+          "o_que_deu_certo": "97% de avaliações positivas em 23.400 sem um único pedido. Os autores contam que refizeram partes cinco ou seis vezes depois de ver gente jogando.",
+          "o_que_irritou": "O próprio estúdio avisa que a caixa sempre aberta pode incomodar, e por isso deixou desligar.",
+          "numeros": [
+            { "o_que": "dicas que se pode dar todas por vistas", "valor": "desde 16/12/2024", "fonte": "https://store.steampowered.com/news/app/2198150/view/1785774543659134" },
+            { "o_que": "caixa fixa com o que a mão pode fazer", "valor": "desde 23/9/2026", "fonte": "https://store.steampowered.com/news/app/2198150/view/1844751498218119" },
+            { "o_que": "vezes que uma parte foi refeita por causa de teste com gente", "valor": "5 ou 6", "fonte": "https://80.lv/articles/exclusive-tiny-glade-developers-discuss-bevy-proceduralism-publishers-cozy-games" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/header.jpg?t=1797256555",
+          "imagem": "https://clan.akamai.steamstatic.com/images/43278662/13fdd77f02be190689fda5a9dacc0d240c2dce1b.gif",
+          "imagem_mostra": "pelo título do trecho na nota de 23/9/2026, a barra de ferramentas pequena que abre onde a mão está; conferi que o endereço responde, não abri a figura",
+          "fontes": [
+            { "titulo": "Nota de dezembro de 2024", "url": "https://store.steampowered.com/news/app/2198150/view/1785774543659134", "data": "2024-12-16", "prova": "a lição virou dicas, e coisa nova traz a sua" },
+            { "titulo": "Nota de setembro de 2026", "url": "https://store.steampowered.com/news/app/2198150/view/1844751498218119", "data": "2026-09-23", "prova": "a caixa fixa à esquerda, a barra na mão e como desligar" },
+            { "titulo": "Entrevista com os autores, 80 Level", "url": "https://80.lv/articles/exclusive-tiny-glade-developers-discuss-bevy-proceduralism-publishers-cozy-games", "data": "lida em 2026-12-26", "prova": "partes refeitas cinco ou seis vezes" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Stardew Valley (primeiros dias)",
+          "appid": 413150,
+          "loja": "https://store.steampowered.com/app/413150",
+          "ano": 2016,
+          "avaliacoes": 912354,
+          "pct_positivas": 98,
+          "como_funciona": "O diário guarda vários pedidos ao mesmo tempo; os da história não têm prazo, e largar um não dá castigo. A pesca chega por carta no dia 2 e a mina abre no dia 5. Um dia dura 14 minutos, então são duas novidades grandes em menos de uma hora. Desde a versão 1.6, quem chega ao dia 28 sem pescar recebe o pescador em casa, com vara e lição.",
+          "como_se_ve": "O desenho do diário fica junto do relógio, no alto à direita. A novidade chega por carta ou por visita, não por janela.",
+          "o_que_deu_certo": "A ajuda procura quem ficou para trás: a visita do pescador só acontece para quem nunca pescou.",
+          "o_que_irritou": "O que abre tarde pouca gente vê: 42,4% dos donos reformam a casa e 22,6% fecham o centro comunitário.",
+          "numeros": [
+            { "o_que": "dia em que a pesca chega", "valor": "dia 2", "fonte": "https://stardewvalleywiki.com/Quests" },
+            { "o_que": "dia em que a mina abre", "valor": "dia 5", "fonte": "https://stardewvalleywiki.com/The_Mines" },
+            { "o_que": "duração de um dia", "valor": "14 min", "fonte": "https://stardewvalleywiki.com/Day_Cycle" },
+            { "o_que": "dia em que o pescador vai à casa de quem não pescou", "valor": "dia 28", "fonte": "https://stardewvalleywiki.com/Fishing" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Quests, wiki oficial", "url": "https://stardewvalleywiki.com/Quests", "data": "lida em 2026-12-26", "prova": "vários pedidos juntos, sem prazo nem castigo, a carta do dia 2" },
+            { "titulo": "The Mines, wiki oficial", "url": "https://stardewvalleywiki.com/The_Mines", "data": "lida em 2026-12-26", "prova": "a mina no dia 5" },
+            { "titulo": "Day Cycle, wiki oficial", "url": "https://stardewvalleywiki.com/Day_Cycle", "data": "lida em 2026-12-26", "prova": "um dia de 14 minutos" },
+            { "titulo": "Fishing, wiki oficial", "url": "https://stardewvalleywiki.com/Fishing", "data": "lida em 2026-12-26", "prova": "a visita do dia 28" },
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/413150/achievements", "data": "2026-12-26", "prova": "reforma da casa e centro comunitário" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Animal Crossing: New Horizons",
+          "appid": null,
+          "loja": null,
+          "ano": 2020,
+          "avaliacoes": null,
+          "pct_positivas": null,
+          "como_funciona": "Mexer no chão só abre depois que a ilha ganha três estrelas e recebe o show que vem com elas. Começa pequeno: só caminho de terra e relva. Morro e água são licenças à parte, de 6.000 milhas cada. O estúdio pôs fabricar e mexer no chão para dar mudança na hora a um jogo em que quase tudo espera o dia seguinte.",
+          "como_se_ve": "A ferramenta vira um aplicativo no telefone do jogo.",
+          "o_que_deu_certo": "Quando a ferramenta chega, já existe uma ilha cheia para arrumar (leitura minha).",
+          "o_que_irritou": "Uma jornalista contou que levou mais de duas semanas, jogando quase sem parar, até abrir o chão.",
+          "numeros": [
+            { "o_que": "o que abre a ferramenta", "valor": "3 estrelas e o show", "fonte": "https://nookipedia.com/wiki/Island_Designer" },
+            { "o_que": "preço da licença de morro e da de água", "valor": "6.000 milhas cada", "fonte": "https://nookipedia.com/wiki/Island_Designer" },
+            { "o_que": "tempo que a jornalista levou para abrir", "valor": "mais de duas semanas", "fonte": "https://www.gamesradar.com/animal-crossing-new-horizons-island-designer-app/" }
+          ],
+          "capa": null,
+          "imagem": "https://dodo.ac/np/images/8/84/NH_Making_Path.jpg",
+          "imagem_mostra": "um jogador abrindo caminho no chão, pela legenda da própria wiki; conferi que o endereço responde, não abri a figura",
+          "fontes": [
+            { "titulo": "Island Designer, Nookipedia", "url": "https://nookipedia.com/wiki/Island_Designer", "data": "lida em 2026-12-26", "prova": "quando abre, com o que começa e quanto custam as licenças" },
+            { "titulo": "Como abrir o Island Designer, GamesRadar", "url": "https://www.gamesradar.com/animal-crossing-new-horizons-island-designer-app/", "data": "2020-03-26", "prova": "as duas semanas" },
+            { "titulo": "Por que as novidades permitem mudar na hora, Game Developer", "url": "https://www.gamedeveloper.com/design/why-nintendo-s-new-i-animal-crossing-i-features-allow-instant-change-in-the-real-time-game", "data": "lida em 2026-12-26", "prova": "a intenção do estúdio" }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Dorfromantik",
+          "appid": 1455840,
+          "loja": "https://store.steampowered.com/app/1455840",
+          "ano": 2022,
+          "avaliacoes": 27631,
+          "pct_positivas": 96,
+          "como_funciona": "O pedido mora na própria peça que se põe na mesa. O estúdio pensou em outros tipos e ficou com os de contar (tantas árvores, tantos trilhos), os mais fáceis de explicar. Em 2026 o estúdio contou que aprendeu a dizer não ao que foge do centro do jogo e que hoje soma mais variedade de desenho do que regra.",
+          "como_se_ve": "O pedido aparece na peça, onde a pessoa já está olhando.",
+          "o_que_deu_certo": "89,1% dos donos terminam a lição e 86,8% põem cem peças: quase ninguém se perde entre uma coisa e outra.",
+          "o_que_irritou": "Não procurei queixa da lição; o que se vê é metade dos donos parando antes das 500 peças.",
+          "numeros": [
+            { "o_que": "donos que terminaram a lição", "valor": "89,1%", "fonte": "https://steamcommunity.com/stats/1455840/achievements" },
+            { "o_que": "donos com 100, 500 e 1.000 peças", "valor": "86,8%, 49,9% e 35,9%", "fonte": "https://steamcommunity.com/stats/1455840/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/header.jpg?t=1786951108",
+          "imagem": null,
+          "imagem_mostra": null,
+          "fontes": [
+            { "titulo": "Conquistas na Steam", "url": "https://steamcommunity.com/stats/1455840/achievements", "data": "2026-12-26", "prova": "a lição e as peças" },
+            { "titulo": "Entrevista na Game Developer", "url": "https://www.gamedeveloper.com/disciplines/sparking-joy-through-tile-placement-in-idyllic-village-builder-i-dorfromantik-i-", "data": "lida em 2026-12-26", "prova": "o pedido na peça e a escolha pelos de contar" },
+            { "titulo": "Entrevista na 80 Level", "url": "https://80.lv/articles/how-dorfromantik-expands-its-cozy-world-through-minimalist-design", "data": "2026-05-25", "prova": "dizer não ao que foge do centro do jogo; mais desenho novo, menos regra nova" }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Fila única de lições não aguenta muitos sistemas: um passo parado esconde o resto.",
+          "numero": "o Timberborn trocou a fila por trilhas independentes em 12/3/2026; no nosso robô, o pedido da sopa parou do dia 4 ao 6 e segurou os nove de trás",
+          "porque": "Com nove sistemas soltos, a ordem certa é diferente para cada pessoa.",
+          "fontes": ["https://store.steampowered.com/news/app/1062090/view/1826992588592887"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Lição serve na hora em que a coisa acontece, e só para quem precisa.",
+          "numero": "num teste com 70 pessoas e quatro aplicativos de telefone, quem viu a aula antes acertou 91% e quem não viu, 94% (empate), e quem viu achou a tarefa mais difícil: facilidade 4,92 contra 5,49, de 7",
+          "porque": "Aula adiantada interrompe e se esquece. O Against the Storm avisa só quem está atrasado, e o criador do Plants vs. Zombies recomenda dica só para quem está errando.",
+          "fontes": ["https://www.nngroup.com/articles/mobile-tutorials/", "https://www.nngroup.com/articles/onboarding-tutorials/", "https://store.steampowered.com/news/app/1336490/view/1844751498221342", "https://www.gamedeveloper.com/design/gdc-2012-10-tutorial-tips-from-i-plants-vs-zombies-i-creator-george-fan"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Novidade se espalha pelo jogo inteiro, em vez de sair toda no começo.",
+          "numero": "no Plants vs. Zombies o dinheiro só entra depois de 10 fases; no Stardew Valley são duas novidades grandes em menos de uma hora; no nosso, nove em 22 a 28 minutos",
+          "porque": "Cada coisa precisa de um tempo de uso antes da próxima. E guardar novidade dá motivo para continuar.",
+          "fontes": ["https://www.gamedeveloper.com/design/gdc-2012-10-tutorial-tips-from-i-plants-vs-zombies-i-creator-george-fan", "https://stardewvalleywiki.com/Quests", "https://stardewvalleywiki.com/The_Mines"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Ensinar paga em jogo complicado; no simples, a pessoa descobre mexendo.",
+          "numero": "oito tutoriais em três jogos, mais de 45.000 pessoas: até 29% mais tempo de jogo no mais complicado e nada que se note nos dois simples",
+          "porque": "Dos nove, girar, pintar e enfeitar se descobrem na mão. Panela, conserto e predinho é que precisam de uma frase.",
+          "fontes": ["https://grail.cs.washington.edu/projects/game-abtesting/chi2012/"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Enfeitar pega cedo: quase todo dono põe um enfeite, e de quem abre a loja três em cada quatro chegam a 25.",
+          "numero": "no Rusty's Retirement 92,8% dos donos põem ao menos um enfeite, 69,9% abrem a loja, 51,7% põem 25 e 70,8% mudam uma construção de lugar",
+          "porque": "Os números não dizem se pedir ajuda ou atrapalha. O nosso já tem tinta e mudança de graça, e o pedido de pintar vem logo depois da primeira casa.",
+          "fontes": ["https://steamcommunity.com/stats/2666510/achievements"],
+          "confianca": "média"
+        },
+        {
+          "licao": "Cada sistema novo deixa gente para trás, e a primeira hora é a que mais conta.",
+          "numero": "16,3% dos donos do Rusty's não chegam a uma hora; no Oxygen Not Included, cama e banheiro 70,7%, comida cozida 44,8%, encanamento 35,5%, automação 27,2%; no Hollow Knight, 26% param antes do primeiro amuleto",
+          "porque": "A nossa história inteira cabe em uma hora, então as nove podem ser vistas. O perigo é o contrário: ver todas sem usar nenhuma.",
+          "fontes": ["https://steamcommunity.com/stats/2666510/achievements", "https://steamcommunity.com/stats/457140/achievements", "https://www.gamedeveloper.com/design/how-to-judge-game-design-with-achievement-analytics"],
+          "confianca": "alta"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "Um pedido por vez, sem janela que pare o jogo. Quem vê uma lista tenta esvaziá-la, mesmo o que é opcional (https://www.gamedeveloper.com/design/the-anti-pattern-of-optional-goals-in-tasklists). Continuar mostrando um só.",
+          "Pedido curto: em média 4,6 palavras, mais 8,7 no jeito de fazer. O criador do Plants vs. Zombies recomenda no máximo 8 palavras de cada vez na tela.",
+          "O que já foi feito sem saber passa sozinho, vários no mesmo pacote. Quem descobre por conta própria não é mandado refazer.",
+          "Os lugares abrem por dia, não por pedido: quem ignora a lista não fica trancado fora de nada. No Stardew Valley também não há castigo.",
+          "O pedido de pintar a casa vem logo depois da primeira casa: é a coisa certa na hora certa.",
+          "O chão começa pelo caminho e o morro fica para ser descoberto dentro da mesma ferramenta, na mesma ordem do Animal Crossing.",
+          "38 pedidos em uma hora é boa conta. Não cortar nem somar: só mudar de lugar."
+        ],
+        "contraria": [
+          "19 dos 38 pedidos, metade, passam nos dias 1 e 2, que somam 10 minutos: um a cada 32 segundos. Nos dias 7 a 10, 22 minutos, passam cinco: um a cada 4 min 24 s.",
+          "Só no dia 2 passam dez pedidos, com quatro das nove novas (pintar a casa, enfeites, mudar de lugar, caminho), junto com a primeira casa, a runa e a primeira meia ladra.",
+          "A fila é rígida: o pedido só sai quando é cumprido. Numa das três partidas do robô, um deles ficou parado três dias e dez passaram de uma vez depois.",
+          "A formiga chega no dia 4, mas em duas das três partidas o pedido que ensina o peteleco só virou o da vez no dia 5 ou 6. O aviso diz o que elas querem, não o que fazer."
+        ],
+        "falta": [
+          "Um jeito de deixar um pedido para depois.",
+          "A lição que chega junto com a coisa: formiga, véspera de neve, lugar ruim."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "Pedido parado dá a vez ao seguinte.",
+          "de": "Fila rígida: o pedido só sai quando é cumprido, e ninguém vê os de trás. Não há 'depois'.",
+          "para": "Continua um por vez. Se amanhecer com o mesmo pedido de ontem e sem ter andado nada, ele diz 'Fica para depois.' e vai para o fim da fila; com a mão na fita, um 'Depois' faz isso na hora. A fé continua valendo quando for cumprido. Pedido de coisa que ainda não abriu espera sem contar o dia.",
+          "porque": "O Timberborn largou a fila única em 2026 e o Stardew Valley deixa largar pedido sem castigo. No nosso, um parado segurou nove, e quem nunca toca em inseto fica preso no pedido deles até a noite 10. O jogo já guarda quais foram feitos, então falta pouco.",
+          "fontes": ["https://store.steampowered.com/news/app/1062090/view/1826992588592887", "https://stardewvalleywiki.com/Quests"],
+          "peso": 9,
+          "custo": "baixo",
+          "risco": "Quem joga devagar pode ver sair um pedido que ia fazer. Por isso só troca depois de um dia inteiro sem andar.",
+          "conferido": "Abri a nota 1.0 do Timberborn (a fila única de lições virou trilhas independentes) e a página de pedidos do Stardew Valley (vários ao mesmo tempo, com botão para largar). No código, o pedido só sai quando é cumprido. No robô, o da sopa ficou três dias parado e segurou nove; na medição, quem nunca toca em inseto fica preso no pedido deles até a noite 10."
+        },
+        {
+          "ajuste": "Tirar do dia 2 três dos quatro pedidos de enfeitar e mexer na vila.",
+          "de": "Dia 2: dez pedidos, um a cada 33 s, com pintar a casa, três enfeites, mudar de lugar e caminho. Dias 7 a 10: cinco pedidos em 22 minutos.",
+          "para": "No dia 2 fica só pintar a casa. 'Três enfeites' vai para depois da primeira sopa; 'Mude alguma coisa de lugar', para depois do predinho, quando o espaço aperta; 'Abra um caminho de terra', para depois dos cinco lampiões, perto da véspera da neve do dia 8, quando fora do caminho se anda devagar. O dia 2 cai de dez para sete.",
+          "porque": "O Plants vs. Zombies segura o dinheiro por 10 fases; o Animal Crossing só abre o chão com a ilha cheia. O caminho pedido na véspera da neve tem motivo; no dia 2, não.",
+          "fontes": ["https://www.gamedeveloper.com/design/gdc-2012-10-tutorial-tips-from-i-plants-vs-zombies-i-creator-george-fan", "https://nookipedia.com/wiki/Island_Designer"],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "A ordem está na partida salva e na lista dos pedidos que a 1.2 trouxe: as duas precisam acompanhar. Quem achar a ferramenta antes não perde nada, porque o pedido passa sozinho.",
+          "conferido": "Abri a palestra do Plants vs. Zombies (dinheiro só depois de 10 fases) e a página do Animal Crossing (o chão só abre com três estrelas). A ordem dos pedidos e o caminho onde a neve não atrasa o passo conferem no código. Os 33 segundos são do robô, que é rápido: gente leva mais tempo, e o aperto do dia 2 é menor. Cuidado: enfeitar é o que pega mais cedo no Rusty's Retirement (92,8% dos donos) e o que mais se elogia nos vizinhos (31 de 230 positivas), então não vale empurrar os enfeites para muito longe. O peso baixou."
+        },
+        {
+          "ajuste": "Quando a coisa acontece, o pedido dela passa na frente.",
+          "de": "A lição da formiga chegou depois da formiga em duas de três partidas. O aviso diz 'Elas querem os cogumelos.'",
+          "para": "Na primeira formiga, 'Ponha os insetos para correr' vira o pedido da vez e o que estava espera. O mesmo com a véspera da neve e o caminho de terra. E o aviso ganha o gesto: 'Fila de formiga pelo leste! Dê um peteleco em cada uma.'",
+          "porque": "O Against the Storm passou a avisar na hora e só quem precisa; no teste da Nielsen Norman, aula antes da hora não melhorou o acerto (91% contra 94%).",
+          "fontes": ["https://store.steampowered.com/news/app/1336490/view/1844751498221342", "https://www.nngroup.com/articles/mobile-tutorials/"],
+          "peso": 6,
+          "custo": "médio (só a frase do aviso: baixo)",
+          "risco": "Se duas coisas acontecem juntas, a fita não pode ficar trocando: vale a primeira.",
+          "conferido": "Abri a nota 1.11 do Against the Storm (dica só para quem atrasou a primeira cabana) e o teste da Nielsen Norman (91% contra 94%, sem diferença; quem viu a aula achou mais difícil, 4,92 contra 5,49). No código, o aviso diz o que a formiga quer, não o que fazer. A frase do aviso é barata e pode ir primeiro; passar o pedido na frente tem de combinar com a fila que dá a vez."
+        },
+        {
+          "ajuste": "O botão Mudar se destaca na ficha quando o lugar está ruim.",
+          "de": "A ficha já mostra em vermelho o que se perde por estar ali e já tem o botão Mudar, mas uma coisa não aponta para a outra.",
+          "para": "Com linha vermelha na ficha (lata perto da fogueira, −15%), o botão Mudar troca o linho pela cor de destaque. É uma condição no desenho da ficha.",
+          "porque": "O Against the Storm fez exatamente isso em 24/9/2026, para quem começa aprender mais cedo que dá para mudar.",
+          "fontes": ["https://store.steampowered.com/news/app/1336490/view/1844751498221342"],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "Quem pôs ali de propósito vê o botão aceso à toa. Por isso é cor, não aviso.",
+          "conferido": "Abri a nota 1.11 do Against the Storm: o botão de mudar acende quando não há o que colher por perto, para quem começa aprender mais cedo. No código, a linha ruim já sai em vermelho e o botão Mudar é sempre de linho: é uma condição só."
+        },
+        {
+          "ajuste": "A vila mostra que dá para enfeitar antes de o texto pedir.",
+          "de": "Tinta, enfeite e caminho aparecem pela primeira vez como pedido escrito. Só a panela já chama sozinha.",
+          "para": "Na manhã seguinte à primeira casa pronta, quem mora nela pendura uma bandeirinha de graça e olha para a mão. Clicar na casa abre a ficha, com o Enfeitar à vista.",
+          "porque": "No Rusty's Retirement quem traz os enfeites é um morador, e três em cada quatro que abrem a loja põem 25. No Stardew Valley o pescador vai à casa de quem nunca pescou.",
+          "fontes": ["https://steamcommunity.com/stats/2666510/achievements", "https://stardewvalleywiki.com/Fishing"],
+          "peso": 4,
+          "custo": "médio",
+          "risco": "Mexer na casa sem o jogador mandar pode incomodar: um enfeite só, que sai com um clique.",
+          "caiu": "Nenhuma fonte mostra que uma demonstração faz a pessoa enfeitar: no Rusty's Retirement a loja é obra que o jogador ergue, e o pescador do Stardew Valley ensina a pescar; o nosso já pede para pintar logo depois da primeira casa, e mexer na casa sem o jogador mandar é um risco à toa."
+        }
+      ]
+    }
+  ],
+  "lacunas": [
+    "A conta da panela é nossa: todas as 56 misturas e todas as idas à mata, com os números do código da 1.2.0. Não há fonte de fora para ela.",
+    "Os tempos dos pedidos vêm do robô, em três partidas de 12 dias. Ele é atento e só cozinha receita boa; gente de verdade é mais lenta, mas também cozinha qualquer coisa, então a sopa deve travar menos do que na partida 42.",
+    "Conquista da Steam é por cento de donos, e muitos nunca abriram o jogo. Só serve para comparar uma com a outra no mesmo jogo.",
+    "Imagem da cozinha ficou vazia nos sete jogos: as wikis que põem legenda recusam pedido automático ao endereço da figura, e as capturas da loja não dizem o que mostram. O comando 'node jogos.mjs <número>' lista as capturas para quem puder olhar.",
+    "As quatro imagens do ensino foram escolhidas pela legenda ou pelo título do trecho em que aparecem. Respondem 200, mas não foram abertas.",
+    "Nenhuma página diz em quantas tentativas ao acaso sai um prato bom nos outros jogos. Dá para comparar as regras, não a sorte.",
+    "Não achei medida de quanta gente guarda comida e nunca usa: só o relato de dois autores.",
+    "Não achei por cento de gente que pula tutorial, nem quantos minutos cada jogo deixa entre uma novidade e outra. As contas por hora são minhas, a partir do dia em que cada coisa abre.",
+    "Não achei fala dos autores de Kingdom e de Rusty's Retirement sobre como ensinam, nem da Nintendo sobre a cozinha do Zelda: as páginas que tratam disso recusam leitura automática.",
+    "O fórum da Steam respondeu que havia pedidos demais (429) nas buscas sobre dica, tutorial que prende e alquimia no chute. A wiki do Against the Storm recusa leitura.",
+    "Little Alchemy não está na Steam e ficou de fora. Potionomics, Moonstone Island e Travellers Rest foram lidos só pelas conquistas e não ensinaram nada diferente dos sete escolhidos.",
+    "As páginas de cozinha do Zelda e de enfeites do Rusty's Retirement respondem 403 a quem confere por roteiro; o texto foi lido pela interface da própria enciclopédia. Por isso a confiança dessas fichas baixou."
+  ]
+}

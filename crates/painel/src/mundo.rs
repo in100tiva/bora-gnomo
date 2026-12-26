@@ -4,7 +4,7 @@ use crate::hud::Arranjo;
 use crate::pecas::*;
 use crate::{Alvo, Painel, Vista, frases};
 use glam::{Vec3, vec3};
-use simula::{Fazer, Mundo, Parte, Preso, Recurso, Tom};
+use simula::{Bote, Fazer, Mundo, Parte, Praga, Preso, Recurso, Tom};
 use som::Efeito;
 use tela::*;
 
@@ -37,11 +37,11 @@ pub struct Faixa {
 }
 
 /// Do mundo para a tela, em pontos. `None` atrás da câmera ou longe da janela.
-fn na_tela(t: &Tela, v: &Vista, p: Vec3) -> Option<Vec2> {
+pub(crate) fn na_tela(t: &Tela, v: &Vista, p: Vec3) -> Option<Vec2> {
     let q = v.camera.na_tela(p, t.w / t.h)?.0 * vec2(t.w, t.h);
     ret(-40.0, -40.0, t.w + 80.0, t.h + 80.0).tem(q).then_some(q)
 }
-fn topo(t: &Tela, v: &Vista, a: Alvo) -> Option<Vec2> {
+pub(crate) fn topo(t: &Tela, v: &Vista, a: Alvo) -> Option<Vec2> {
     v.topos.iter().find(|x| x.0 == a).and_then(|x| na_tela(t, v, x.1))
 }
 
@@ -84,13 +84,16 @@ impl Painel {
     }
 
     /// Remendos com anel, presos por um fio a quem cochila (linha amarela, a cor da luz), ao que está em obra (linha
-    /// crua), ao que quebrou (anel fechado na cor de atenção) e à panela que tem o que fazer. Balão desvia deles, e
-    /// eles não passam por cima da interface nem saem pela metade da janela.
+    /// crua), ao que um besouro está roendo (o anel fecha até quebrar), ao que quebrou (anel fechado na cor de atenção) e
+    /// à panela que tem o que fazer. Balão desvia deles, e eles não passam por cima da interface nem saem pela metade da
+    /// janela.
     pub(crate) fn marcas(&mut self, t: &mut Tela, v: &Vista) {
         let sono = v.m.gnomos.iter().filter(|g| g.fazer == Fazer::Cochilar).map(|g| (Alvo::Gnomo(g.id), g.sono, "ico_vagalume".to_string(), FITA));
+        let roem = |id: u32| v.m.insetos.iter().any(|i| i.praga == Praga::Besouro && i.fazer == Bote::Comer && i.alvo == Some(id));
         let obra = v.m.lugares.iter().filter_map(|l| match l.em_obra() {
+            _ if l.obra >= 1.0 && !l.quebrado() && roem(l.id) => Some((Alvo::Lugar(l.id), l.dano, format!("praga_{:?}", Praga::Besouro), BRASA_NO_ESCURO)),
             Some(f) if l.obra < 1.0 => Some((Alvo::Lugar(l.id), f, format!("obra_{:?}", l.tipo), LINHA)),
-            Some(f) => Some((Alvo::Lugar(l.id), f, if l.quebrado() { "ico_consertar" } else { "ico_melhorar" }.to_string(), LINHA)),
+            Some(f) => Some((Alvo::Lugar(l.id), f, if l.conserto.is_some() { "ico_consertar" } else { "ico_melhorar" }.to_string(), LINHA)),
             None if l.quebrado() => Some((Alvo::Lugar(l.id), 1.0, "ico_consertar".to_string(), BRASA_NO_ESCURO)),
             None => None,
         });

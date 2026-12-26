@@ -28,6 +28,12 @@ pub struct Enfeite {
     pub giro: f32,
     pub escala: f32,
 }
+impl Enfeite {
+    /// Quanto chão ele toma, para a mão que o leva.
+    pub fn raio(&self) -> f32 {
+        (corpo(self.nome) * self.escala).max(0.4)
+    }
+}
 
 #[derive(Clone, Debug, Default)]
 pub struct Mapa {

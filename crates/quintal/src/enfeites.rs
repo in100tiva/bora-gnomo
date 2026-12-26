@@ -1,5 +1,6 @@
 //! Enfeites de chão: o que só deixa a vila bonita, e um pouco mais que isso. Todos pequenos, de sobra de gente grande.
 use crate::adornos::com_pas;
+use crate::icones::pimenta;
 use casas::comum::{amarrado, bandeirola, dedal, fosforo, varal_de};
 use engenhocas::oficina::{botao_gordo, capim, flor, fio, graveto, montinho, noz, pinta, retalho, saco, seixo};
 use forja::prelude::*;
@@ -266,7 +267,7 @@ pub fn monte_neve() -> Modelo {
     Modelo::novo("monte_neve", m.pintar(Mat::Cera, cor::hex(0xE9EEF1)).tingir(|v| Vec3::splat(0.94 + 0.08 * ruido3(v.p * 6.0, 5)))).acabar(0.5, 0.5)
 }
 
-/// Boneco de neve com chapéu de bolota.
+/// Boneco de neve com chapéu de bolota e nariz de pimenta: é ela que sobra quando ele derrete.
 pub fn boneco_neve() -> Modelo {
     let neve = cor::hex(0xE9EEF1);
     let bola = |r: f32, y: f32, s: u32| esfera(r, 9).deformar(move |p| p + ruido_vec(p * 1.6 / r, s) * r * 0.07).escalar(1.0, 0.92, 1.0).mover(0.0, y, 0.0).pintar(Mat::Cera, neve).tingir(|v| Vec3::splat(0.94 + 0.08 * ruido3(v.p * 7.0, 5)));
@@ -279,7 +280,8 @@ pub fn boneco_neve() -> Modelo {
     for x in [-0.095, 0.095] {
         m.somar(esfera(0.034, 3).mover(x - 0.01, 1.58, 0.285).pintar(Mat::Louca, cor::hex(0x26221F)));
     }
-    m.somar(cone(0.045, 0.30, 9).girar_x(97.0).mover(-0.01, 1.52, 0.27).pintar(Mat::Barro, cor::hex(0xD87A2C)));
+    m.somar(pimenta(&[vec3(-0.01, 1.53, 0.26), vec3(-0.01, 1.54, 0.38), vec3(0.0, 1.51, 0.51), vec3(0.03, 1.55, 0.64)], 0.056, cor::hex(0xC92A1E)));
+    m.somar(elipsoide(0.066, 0.036, 0.066, 3).girar_x(90.0).mover(-0.01, 1.53, 0.285).pintar(Mat::Folha, cor::hex(0x5E8A34)));
     for k in 0..5 {
         let a = -0.5 + 0.25 * k as f32;
         m.somar(esfera(0.018, 2).mover(a.sin() * 0.16 - 0.01, 1.435 - 0.028 * (a * 4.0).cos().abs(), 0.275).pintar(Mat::Louca, cor::hex(0x26221F)));

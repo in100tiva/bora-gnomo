@@ -1,7 +1,7 @@
 //! Caixa de costura de uma casa: tinta do telhado, da parede e da porta em botões de camisa, e o que se pendura nela.
 use crate::ficha::{F, moldura};
 use crate::pecas::*;
-use crate::{Painel, Pedido, Vista};
+use crate::{Ferramenta, Painel, Pedido, Vista};
 use simula::{Adorno, Lugar, Pintura, TINTAS};
 use tela::*;
 
@@ -13,7 +13,7 @@ const BOLSO: Vec2 = vec2(92.0, 98.0);
 const VAO: f32 = 8.0;
 
 /// Os que são feitos sob medida para cada casa não têm um modelo só: no bolso vai um desenho deles.
-fn figura(a: Adorno) -> &'static str {
+pub(crate) fn figura(a: Adorno) -> &'static str {
     match a {
         Adorno::Lanternas => "ico_lanternas",
         Adorno::Bandeirinhas => "ico_bandeirinhas",
@@ -25,7 +25,7 @@ fn figura(a: Adorno) -> &'static str {
 impl Painel {
     /// Toma o lugar da ficha da casa. A vila continua andando e a cor muda na hora.
     pub(crate) fn enfeitar(&mut self, t: &mut Tela, v: &Vista, onde: Ret, l: &Lugar, ped: &mut Vec<Pedido>) -> Ret {
-        let r = moldura(t, onde, 74.0 + 3.0 * LINHA_DE_TINTA + 2.0 * (BOLSO.y + VAO) + 76.0);
+        let r = moldura(t, onde, 74.0 + 3.0 * LINHA_DE_TINTA + 2.0 * (BOLSO.y + VAO) + 126.0);
         let x = r.x + F;
         let nome = cabe(t, titulo(30.0, TINTA), l.tipo.nome(), r.w - 2.0 * F - 30.0);
         t.texto(vec2(x, r.y + 46.0), &nome, l.tipo.nome());
@@ -79,20 +79,27 @@ impl Painel {
                 p.pintar(t, vec2(q.meio().x - p.larg * 0.5, base), &v.m.estoque, [GIZ, BRASA_NO_ESCURO]);
             }
             if toque.sobre {
-                fala = (a.nome(), if tem { "Clique tira." } else if a == Adorno::Lanternas { "Acende sozinha de noite." } else { "Quem dorme aqui acorda melhor." }.into());
+                fala = (a.nome(), if tem { "Clique tira, e o material volta." } else if a == Adorno::Lanternas { "Acende sozinha de noite." } else { "Quem dorme aqui acorda melhor." }.into());
             }
             if toque.clicou {
                 ped.push(Pedido::Adornar(l.id, a));
             }
         }
 
-        let b = ret(r.dir() - F - 110.0, r.baixo() - 64.0, 110.0, 46.0);
-        let larg = b.x - x - 14.0;
+        let (b, larg) = (ret(r.dir() - F - 110.0, r.baixo() - 64.0, 110.0, 46.0), r.w - 2.0 * F);
+        let empresta = ret(x, b.y, 188.0, 46.0);
+        let outras = v.m.lugares.iter().any(|q| q.tipo.casa() && q.obra >= 1.0 && q.id != l.id);
+        if outras && t.em_cima(empresta) {
+            fala = ("Levar esta cara", "Pinte e enfeite outras casas igual, uma por clique.".into());
+        }
         let (ln, lf) = (cabe(t, forte(20.0, TINTA), fala.0, larg), cabe(t, corpo(18.0, TINTA2), &fala.1, larg));
-        t.texto(vec2(x, b.y + 19.0), &ln, fala.0);
-        t.texto(vec2(x, b.y + 41.0), &lf, &fala.1);
+        t.texto(vec2(x, b.y - 33.0), &ln, fala.0);
+        t.texto(vec2(x, b.y - 11.0), &lf, &fala.1);
         if botao(t, id("casa enfeitada"), b, &Botao { tam: 21.0, ..Botao::novo("Pronto", Corte::Principal) }) {
             self.enfeita = None;
+        }
+        if outras && botao(t, id("levar esta cara"), empresta, &Botao { tam: 21.0, ..Botao::novo("Levar esta cara", Corte::Linho) }) {
+            ped.push(Pedido::Arrumar(Some(Ferramenta::Vestir(l.cara))));
         }
         r
     }

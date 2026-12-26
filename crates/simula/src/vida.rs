@@ -520,7 +520,7 @@ impl Mundo {
         }
         let ritmo = self.ritmo(i);
         let g = &self.gnomos[i];
-        let Some((rende, ajuda)) = g.posto.and_then(|p| self.lugar(p.lugar)).and_then(|l| Some((l.rende()?, self.clima_no(l) * (1.0 + l.bonus)))) else { return self.decidir(i) };
+        let Some((rende, ajuda)) = g.posto.and_then(|p| self.lugar(p.lugar)).and_then(|l| Some((l.rende()?, self.clima_no(l) * (1.0 + l.bonus) * l.firmeza()))) else { return self.decidir(i) };
         let g = &mut self.gnomos[i];
         g.folego -= dt;
         g.monte += dt * ritmo * ajuda / rende.tempo;

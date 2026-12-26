@@ -47,6 +47,7 @@ pub const CATALOGO: &[Verbete] = &[
     ("formiga", insetos::formiga),
     ("besouro", insetos::besouro),
     ("estrago", insetos::estrago),
+    ("remendo", insetos::remendo),
     // Ícones: meio na origem, de frente para +Z.
     ("ico_bolota", icones::ico_bolota),
     ("ico_urtiga", icones::ico_urtiga),

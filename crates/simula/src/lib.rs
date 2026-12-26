@@ -22,13 +22,14 @@ pub mod sopa;
 pub mod tempo;
 pub mod terreno;
 pub mod vida;
+pub mod volta;
 
 pub use bonus::Bonus;
 pub use casa::{Adorno, Cara, Pintura, TINTAS};
 pub use castigo::Ato;
 pub use desejo::{DESEJOS, Desejo};
 pub use gente::{Fase, Fazer, Gnomo, Jeito, Motivo};
-pub use inseto::{Bote, Inseto, Praga};
+pub use inseto::{Bichos, Bote, Inseto, Praga};
 pub use ladrao::{Ladrao, Meia, Noite, Trama};
 pub use mapa::{Enfeite, Mapa};
 pub use mundo::{Mundo, Parte, Preso, RUNAS, Runa};
@@ -112,6 +113,8 @@ pub enum Evento {
     /// Mais uma mordida nesta construção.
     Roeu(u32),
     Quebrou(u32),
+    /// Costuraram um pano por cima da mordida.
+    Remendou(u32),
     /// O espantalho deste número deu um susto.
     Espantou(u32),
     /// O toque arrumou o espantalho.

@@ -1,5 +1,6 @@
 // Junta a pesquisa (dados/*.json), o desenho do jogo (../03-desenho-do-jogo.md) e as linhas curtas (textos.mjs)
-// e põe tudo dentro do index.html, com a lista de fotos e uma cópia de quadro.js.
+// e põe tudo dentro do index.html, com a lista de fotos e uma cópia de quadro.js. A fileira das nove mecânicas da vila,
+// que veio de uma segunda pesquisa (dados/nove/*.json), mora em nove.mjs.
 //
 //   node montar.mjs
 //
@@ -13,10 +14,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as T from './textos.mjs';
+import { fazNove } from './nove.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const json = (n) => JSON.parse(fs.readFileSync(path.join(AQUI, n), 'utf8'));
-const D = Object.fromEntries(['mercado', 'mecanicas', 'analogos', 'concorrentes', 'arte'].map((n) => [n, json(`dados/${n}.json`)]));
+const D = Object.fromEntries(['mercado', 'mecanicas', 'analogos', 'concorrentes', 'arte', 'nove/crescer', 'nove/arrumar', 'nove/mata', 'nove/panela', 'nove/publico'].map((n) => [n.replace('nove/', ''), json(`dados/${n}.json`)]));
 const FOTOS = json('fotos/lista.json');
 const ARQUIVO_DOC = path.join(AQUI, '..', '03-desenho-do-jogo.md');
 const DOC = fs.readFileSync(ARQUIVO_DOC, 'utf8').replace(/\r/g, '');
@@ -437,6 +439,9 @@ const grandes = T.ANALOGOS_GRANDES.map(([id, cena]) => analogo(analogoPorId(id),
 const quem = { grandes, lista: T.GRUPOS_ANALOGOS.map((nome) => ({ nome, ids: D.analogos.jogos.filter((j) => maiuscula(j.grupo) === nome && !grandes.includes(`ana-${j.appid}`)).map((j) => analogo(j)) })) };
 const nLista = quem.lista.flatMap((g) => g.ids).length;
 
+// ---------- as nove mecânicas da vila ----------
+const nove = fazNove({ D, no, confere, conf, peca, menor, data, frases, site, pagina, unicas, tabela, erros, DOC_FONTE });
+
 // ---------- todas as fontes ----------
 const porTitulo = (l) => l.sort((a, b) => a[0].localeCompare(b[0], 'pt-BR'));
 const painel = [
@@ -446,6 +451,7 @@ const painel = [
   ['Vizinhos', [...mapa, ...fora].flatMap((x) => pecas[x.id].f)],
   ['Arte', [...refs.map((_, i) => pecas[`ref-${i}`].f[0]), ...[...PAL, ...D.arte.principios].flatMap((p) => fontes(p.fontes)), ...D.arte.objetos.flatMap((_, i) => pecas[`obj-${i}`].f)]],
   ['Nosso jogo', [DOC_FONTE, ...[...D.mecanicas.licoes, ...D.mecanicas.diferenciais].flatMap((v) => fontes(v.fontes, minuscula(v.tema || v.ideia.split(/[:.]/)[0]).trim()))]],
+  ['As nove mecânicas', nove.ids.flatMap((id) => pecas[id].f)],
 ].map(([nome, l]) => ({ nome, itens: porTitulo(unicas(l)) }));
 
 // ---------- o que não pode passar ----------
@@ -469,13 +475,13 @@ const PAGINA = path.join(AQUI, 'index.html'), ABRE = '<!-- montar:inicio', FECHA
 if (de < 0 || ate < de) erros.push(`index.html perdeu as marcas ${ABRE} e ${FECHA}`);
 // Títulos e subtítulos moram em index.html, escritos à mão: se a pesquisa mudar, a montagem para em vez de deixar a tela mentir.
 const escrito = html.slice(0, de).replace(/&nbsp;/g, ' '), G = D.mercado.generos;
-for (const [frase, certo, n] of [['quatro fatos', 4, veredito.fatos.length], ['os três', 3, veredito.trio.length], ['dos 32 vizinhos', 32, mapa.length], [`larga (${decimal(G[0].pct_mil_avaliacoes)})`, 1, 1], [`dura (${T.GENEROS[0].dura})`, 1, 1], [`dura (${decimal(G[2].pct_mil_avaliacoes)})`, 1, 1], ['Cinco lições', 5, vender.licoes.length + 1], ['Onze mecânicas', 11, nMecanicas], ['Vinte e quatro jogos', 24, D.analogos.jogos.length], ['Dezoito', 18, nLista], ['34 em lista', 34, mapa.length + fora.length], ['Seis jeitos', 6, preguica.length], ['o gnomo tem 15 cm', 15, arte.gnomo[0]]])
+for (const [frase, certo, n] of [['quatro fatos', 4, veredito.fatos.length], ['os três', 3, veredito.trio.length], ['dos 32 vizinhos', 32, mapa.length], [`larga (${decimal(G[0].pct_mil_avaliacoes)})`, 1, 1], [`dura (${T.GENEROS[0].dura})`, 1, 1], [`dura (${decimal(G[2].pct_mil_avaliacoes)})`, 1, 1], ['Cinco lições', 5, vender.licoes.length + 1], ['Onze mecânicas', 11, nMecanicas], ['Vinte e quatro jogos', 24, D.analogos.jogos.length], ['Dezoito', 18, nLista], ['34 em lista', 34, mapa.length + fora.length], ['Seis jeitos', 6, preguica.length], ['o gnomo tem 15 cm', 15, arte.gnomo[0]], ...nove.escrito])
   if (!escrito.includes(frase) || n !== certo) erros.push(`index.html: "${frase}" não bate com a pesquisa, que tem ${n}`);
 const JS = fs.readFileSync(path.join(AQUI, 'quadro.js'), 'utf8');
 if (/<\/script|<!--/i.test(JS)) erros.push('quadro.js tem "</script" ou "<!--", que fecharia a página no meio');
 
 if (erros.length) { console.error(`Parei: ${erros.length} problema(s).\n- ${erros.join('\n- ')}`); process.exit(1); }
-const saida = JSON.stringify({ lido: LIDO, pecas, veredito, pequeno, mercado, vender, mecanicas, quem, vizinhos, arte, preguica, jogo, fontes: painel }).replace(/</g, '\\u003c');
+const saida = JSON.stringify({ lido: LIDO, pecas, veredito, pequeno, mercado, vender, mecanicas, quem, vizinhos, arte, preguica, jogo, nove: nove.dados, fontes: painel }).replace(/</g, '\\u003c');
 const fotos = Object.entries(FOTOS).map(([n, [w, h]]) => `<img data-n="${n}" src="fotos/${n}.jpg" width="${w}" height="${h}" alt="">`).join('\n');
 fs.writeFileSync(PAGINA, `${html.slice(0, de)}${ABRE}: daqui até o fim é cópia feita por montar.mjs. Mexa em quadro.js, textos.mjs ou dados/ e rode "node montar.mjs". -->
 <template id="t-fotos">

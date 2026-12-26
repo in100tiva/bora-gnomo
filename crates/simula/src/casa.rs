@@ -1,6 +1,7 @@
 //! A cara de cada casa: pintura do telhado, da parede e da porta, e o que se pendura nela.
 use crate::mundo::Mundo;
-use crate::{Evento, falas};
+use crate::volta::Era;
+use crate::{Evento, Tom, falas};
 use serde::{Deserialize, Serialize};
 
 /// O que se pinta. A ordem é a de `Cara::cores`.
@@ -93,6 +94,10 @@ impl Cara {
     pub(crate) fn certa(&self) -> bool {
         self.cores.iter().all(|c| usize::from(*c) < TINTAS.len())
     }
+    /// O preço dos enfeites que esta cara tem e `outra` não.
+    pub fn preco_sem(&self, outra: Cara) -> [u32; 5] {
+        Adorno::TODOS.into_iter().filter(|a| self.tem(*a) && !outra.tem(*a)).map(Adorno::custo).fold([0; 5], |s, c| std::array::from_fn(|k| s[k] + c[k]))
+    }
 }
 
 /// Ânimo que cada enfeite pendurado dá por noite a quem dorme na casa.
@@ -102,16 +107,23 @@ impl Mundo {
     /// Pinta uma parte da casa. É de graça.
     pub fn pintar(&mut self, id: u32, parte: Pintura, tinta: u8) -> bool {
         let Some(l) = self.lugar_mut(id).filter(|l| l.tipo.casa() && usize::from(tinta) < TINTAS.len()) else { return false };
-        let mudou = std::mem::replace(&mut l.cara.cores[parte as usize], tinta) != tinta;
-        self.contas.caras += u32::from(mudou);
+        let era = l.cara;
+        l.cara.cores[parte as usize] = tinta;
+        let mudou = l.cara != era;
+        if mudou {
+            self.contas.caras += 1;
+            self.lembrar(Era::Cara(id, era));
+        }
         mudou
     }
 
-    /// Pendura o enfeite na casa ou, se já está lá, tira.
+    /// Pendura o enfeite na casa ou, se já está lá, tira e devolve o material.
     pub fn adornar(&mut self, id: u32, a: Adorno) -> Result<bool, String> {
         let Some(l) = self.lugar(id).filter(|l| l.tipo.casa() && l.obra >= 1.0) else { return Err("Só casa pronta ganha enfeite".into()) };
-        let tinha = l.cara.tem(a);
-        if !tinha && !self.gastar(a.custo()) {
+        let (era, tinha) = (l.cara, l.cara.tem(a));
+        if tinha {
+            self.devolver(a.custo());
+        } else if !self.gastar(a.custo()) {
             let aviso = format!("{}.", falas::falta(&a.custo(), &self.estoque));
             self.eventos.push(Evento::Recusou(aviso.clone()));
             return Err(aviso);
@@ -120,7 +132,43 @@ impl Mundo {
             l.cara.adornos ^= 1 << a as u8;
         }
         self.contas.caras += u32::from(!tinha);
+        self.lembrar(Era::Cara(id, era));
         Ok(!tinha)
+    }
+
+    /// Põe nesta casa a cara de outra. A tinta é de graça, enfeite que sai devolve o material e enfeite que entra se
+    /// paga. O que o estoque não paga fica de fora, e volta na lista.
+    pub fn vestir(&mut self, id: u32, cara: Cara) -> Result<Vec<Adorno>, String> {
+        let Some(era) = self.lugar(id).filter(|l| l.tipo.casa() && l.obra >= 1.0).map(|l| l.cara) else { return Err("Só casa pronta ganha enfeite".into()) };
+        let (mut nova, mut fora) = (Cara { adornos: era.adornos & cara.adornos, ..cara }, vec![]);
+        self.devolver(era.preco_sem(cara));
+        for a in Adorno::TODOS.into_iter().filter(|a| cara.tem(*a) && !era.tem(*a)) {
+            if self.gastar(a.custo()) { nova.adornos |= 1 << a as u8 } else { fora.push(a) }
+        }
+        if nova != era {
+            self.lugares.iter_mut().filter(|l| l.id == id).for_each(|l| l.cara = nova);
+            self.contas.caras += 1;
+            self.lembrar(Era::Cara(id, era));
+        }
+        if !fora.is_empty() {
+            let nomes: Vec<String> = fora.iter().map(|a| a.nome().to_lowercase()).collect();
+            self.avisar(format!("Faltou material para {}.", falas::juntar(&nomes)), Tom::Calmo);
+        }
+        Ok(fora)
+    }
+
+    /// Troca a cara inteira, com o material que sai e o que entra. É o que o desfazer usa: ou tudo, ou nada.
+    pub(crate) fn trocar_cara(&mut self, id: u32, cara: Cara) -> Result<(), String> {
+        let Some(era) = self.lugar(id).map(|l| l.cara) else { return Ok(()) };
+        let (volta, falta) = (era.preco_sem(cara), cara.preco_sem(era));
+        self.devolver(volta);
+        if !self.gastar(falta) {
+            let aviso = format!("{}.", falas::falta(&falta, &self.estoque));
+            self.gastar(volta);
+            return Err(aviso);
+        }
+        self.lugares.iter_mut().filter(|l| l.id == id).for_each(|l| l.cara = cara);
+        Ok(())
     }
 }
 
@@ -144,9 +192,42 @@ mod testes {
         let l = n.lugar(900).expect("a casa");
         assert_eq!((l.cara.cores, l.cara.quantos()), ([6, 0, 2], 1));
         assert!(l.luz() > 3.0 && l.cara.tem(Adorno::Lanternas), "a lanterna não acende");
-        // Tirar é de graça e apaga.
+        // Tirar apaga e devolve o material: experimentar não custa.
         assert_eq!(m.adornar(900, Adorno::Lanternas), Ok(false));
         assert!(m.lugar(900).is_some_and(|l| l.luz() == 0.0));
+        assert_eq!(m.estoque, [1, 0, 0, 2, 0]);
+        // Casa desmontada devolve também o que estava pendurado nela.
+        assert_eq!(m.adornar(900, Adorno::Lanternas), Ok(true));
+        assert!(m.desmontar(900));
+        assert_eq!(m.estoque[3], 2);
+    }
+
+    /// Enfeitar a segunda casa é um clique, e cada enfeite se paga uma vez só.
+    #[test]
+    fn a_cara_de_uma_casa_veste_outra() {
+        let mut m = Mundo::novo(1, Moldes::de_teste());
+        for (id, x) in [(900, 2.0), (901, 8.0)] {
+            m.lugares.push(Lugar::novo(id, Tipo::CasaCogumelo, vec2(x, 9.0), 0.0));
+        }
+        m.estoque = [20; 5];
+        assert!(m.pintar(900, Pintura::Telhado, 6) && m.pintar(900, Pintura::Parede, 9));
+        for a in [Adorno::Lanternas, Adorno::Floreira] {
+            assert_eq!(m.adornar(900, a), Ok(true));
+        }
+        assert_eq!(m.adornar(901, Adorno::Laco), Ok(true));
+        let cara = m.lugar(900).map(|l| l.cara).expect("a casa");
+        m.estoque = [1, 0, 0, 2, 0];
+        // Dá para a lanterna, não para a floreira. O laço sai e devolve a tralha dele.
+        assert_eq!(m.vestir(901, cara), Ok(vec![Adorno::Floreira]));
+        assert_eq!(m.estoque, [0, 0, 1, 0, 0]);
+        let l = m.lugar(901).expect("a outra");
+        assert!(l.cara.cores == cara.cores && l.cara.tem(Adorno::Lanternas) && l.cara.quantos() == 1);
+        // Com material, o clique seguinte completa, e outro igual não muda nem cobra nada.
+        m.estoque = [9; 5];
+        assert_eq!((m.vestir(901, cara), m.lugar(901).map(|l| l.cara)), (Ok(vec![]), Some(cara)));
+        let (tem, lembra) = (m.estoque, m.voltas().0);
+        assert_eq!((m.vestir(901, cara), m.estoque, m.voltas().0), (Ok(vec![]), tem, lembra));
+        assert!(m.vestir(1, cara).is_err(), "fogueira de laço");
     }
 
     #[test]

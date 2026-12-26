@@ -1,0 +1,812 @@
+{
+  "frente": "arrumar",
+  "data": "2026-12-26",
+  "mecanicas": [
+    {
+      "id": "casa",
+      "resposta": "Falta copiar a cara de uma casa para outra: Town to City já tinha o conta-gotas nos primeiros dias, e Tiny Glade e Hello Kitty puseram o deles em setembro e outubro de 2026. O segundo ponto é só nosso: tirar um enfeite da casa perde o material, e tirar um do chão devolve tudo. O bônus de humor dos enfeites pesa pouco, porque o humor já vive perto do teto.",
+      "jogos": [
+        {
+          "nome": "Town to City",
+          "appid": 3115220,
+          "loja": "https://store.steampowered.com/app/3115220/",
+          "ano": 2026,
+          "avaliacoes": 6932,
+          "pct_positivas": 97,
+          "como_funciona": "As cores da casa saem por sorteio, e o conta-gotas copia uma casa inteira com tudo o que está pendurado nela. Um jogador conta que mantém uns 10 modelos de casa e vai copiando deles. Desde 17/03/2026 dá para trocar a cor da casa já pronta. Em 27/10/2026 a casa passou a ser montada em peças, todas pintáveis. Subir a casa de classe apaga os enfeites, e o estúdio pôs um aviso antes.",
+          "como_se_ve": "Vilarejo mediterrâneo do século XIX visto de cima; a casa ganha enfeites nela e em volta.",
+          "o_que_deu_certo": "Mais da metade enfeita muito: 54,3% dos donos puseram 500 enfeites e 38,9% passaram de 1.000.",
+          "o_que_irritou": "A repetição: uma crítica negativa que 24 pessoas acharam útil (27 horas de jogo) diz que enfeitar vira tarefa lá pelo 40º jardim e pelo 200º poste.",
+          "numeros": [
+            { "o_que": "Donos que puseram 500 enfeites", "valor": "54,3%", "fonte": "https://steamcommunity.com/stats/3115220/achievements" },
+            { "o_que": "Donos que puseram 1.000 enfeites", "valor": "38,9%", "fonte": "https://steamcommunity.com/stats/3115220/achievements" },
+            { "o_que": "Donos que juntaram 500 pontos de enfeite numa casa só", "valor": "12,3%", "fonte": "https://steamcommunity.com/stats/3115220/achievements" },
+            { "o_que": "Mensagens do fórum com a palavra “decorations”", "valor": "379 (com “color”, 51; com “copy”, 32)", "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=decorations" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3115220/header.jpg?t=1797346956",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3115220/005d9abe0e09e6fedda1ad9010b9b93e703631ed/ss_005d9abe0e09e6fedda1ad9010b9b93e703631ed.jpg?t=1797346956",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Tópico sobre o conta-gotas que copia a casa", "url": "https://steamcommunity.com/app/3115220/discussions/2/592909007187873060/", "data": "2025-09-25", "prova": "Repetir a mesma decoração cansa (21/09); a resposta de 25/09 diz que o conta-gotas leva junto o que está pendurado." },
+            { "titulo": "Tópico sobre modelos de casa guardados", "url": "https://steamcommunity.com/app/3115220/discussions/3/685240979008007795/", "data": "2025-12-20", "prova": "Um jogador mantém uns 10 modelos e copia deles." },
+            { "titulo": "Atualização de terreno", "url": "https://store.steampowered.com/news/app/3115220/view/1826992588603592", "data": "2026-03-17", "prova": "Trocar a cor da casa pronta e aviso de que subir de classe apaga enfeites." },
+            { "titulo": "Atualização 1.1", "url": "https://store.steampowered.com/news/app/3115220/view/1847286114049049", "data": "2026-10-27", "prova": "Casas montadas em peças, todas pintáveis." },
+            { "titulo": "Pedido para escolher as cores que entram no sorteio", "url": "https://steamcommunity.com/app/3115220/discussions/2/592910270842537585/", "data": "2025-10-05", "prova": "Quem usa o sorteio quer escolher quais cores entram nele, sobretudo nas flores." },
+            { "titulo": "Pedido de casas com feitio diferente", "url": "https://steamcommunity.com/app/3115220/discussions/2/563660860618207818/", "data": "2026-07-12", "prova": "Só mudar a cor não basta para a casa parecer outra." },
+            { "titulo": "Críticas negativas mais votadas", "url": "https://steamcommunity.com/app/3115220/negativereviews/?browsefilter=toprated", "data": "lido em 2026-12-26", "prova": "Enfeitar em série cansa; outra crítica queria bairros pelo gosto de quem mora." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Tiny Glade",
+          "appid": 2198150,
+          "loja": "https://store.steampowered.com/app/2198150/",
+          "ano": 2024,
+          "avaliacoes": 23400,
+          "pct_positivas": 97,
+          "como_funciona": "Uma ferramenta com ícone de balde copia o estilo de um prédio, muro, escada, cerca ou janela e aplica em outro. Ela apareceu na versão de teste em 08/09/2026 e na versão final em 23/09/2026, exatos dois anos depois da estreia. O jogo também lembra a última cor usada. Não há preço nem estoque: tudo é livre.",
+          "como_se_ve": "Maquete de castelo e chalé; a pessoa pega o estilo de um e passa nos outros.",
+          "o_que_deu_certo": "Copiar o estilo ganhou um dos trechos da nota da atualização de 23/09/2026, com animação própria.",
+          "o_que_irritou": "Antes dela, pintar janela por janela cansava (02/10/2024), e copiar e colar foi pedido no próprio dia da estreia (23/09/2024).",
+          "numeros": [
+            { "o_que": "Tempo entre a estreia e a ferramenta de copiar estilo", "valor": "2 anos (23/09/2024 a 23/09/2026)", "fonte": "https://store.steampowered.com/news/app/2198150/view/1844751498218119" },
+            { "o_que": "Tipos de coisa que o balde copia", "valor": "5: prédio, muro, escada, cerca e janela", "fonte": "https://store.steampowered.com/news/app/2198150/view/1844751498218119" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/header.jpg?t=1797256555",
+          "imagem": "https://clan.akamai.steamstatic.com/images/43278662/a326f301a6af655ddc8779d0950553306d73d63a.gif",
+          "imagem_mostra": "Animação do estúdio ao lado do trecho sobre a ferramenta de copiar estilo (pelo texto da nota; não vi a imagem).",
+          "fontes": [
+            { "titulo": "Nota da atualização de setembro", "url": "https://store.steampowered.com/news/app/2198150/view/1844751498218119", "data": "2026-09-23", "prova": "Ferramenta de copiar estilo na versão final." },
+            { "titulo": "Nota da versão de teste", "url": "https://store.steampowered.com/news/app/2198150/view/1842846814455841", "data": "2026-09-08", "prova": "O balde em teste, duas semanas antes." },
+            { "titulo": "Tópico sobre pintar janelas", "url": "https://steamcommunity.com/app/2198150/discussions/0/4842023128329779880/", "data": "2024-10-02", "prova": "Pintar uma por uma cansa." },
+            { "titulo": "Pedido de copiar e colar", "url": "https://steamcommunity.com/app/2198150/discussions/0/4844274022647136236/", "data": "2024-09-23", "prova": "O pedido veio no dia da estreia." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Animal Crossing: New Horizons",
+          "appid": null,
+          "loja": "https://www.nintendo.com/us/store/products/animal-crossing-new-horizons-switch/",
+          "ano": 2020,
+          "avaliacoes": null,
+          "pct_positivas": null,
+          "como_funciona": "A fachada abre em etapas: telhado e caixa de correio na 3ª ampliação da casa, porta na 4ª, parede e formato na 5ª. Cada troca é um pedido de 5.000 Bells e fica pronta no dia seguinte. Quitada a dívida, sai de graça. No fim são 4 formatos de casa. Mexer na casa de um vizinho exige a expansão paga e custa 9.000 Bells por vez.",
+          "como_se_ve": "Balcão de atendimento com um catálogo de peças; a casa amanhece trocada.",
+          "o_que_deu_certo": "O preço acaba: depois da dívida, a pessoa troca quando quiser, de graça.",
+          "o_que_irritou": "Não achei queixa medida; pelo desenho, a cor da porta só muda depois de quatro ampliações e de um dia de espera.",
+          "numeros": [
+            { "o_que": "Preço de uma troca de fachada", "valor": "5.000 Bells, pronta no dia seguinte", "fonte": "https://nookipedia.com/wiki/House_customization" },
+            { "o_que": "Formatos de casa depois da 5ª ampliação", "valor": "4", "fonte": "https://nookipedia.com/wiki/House_customization" },
+            { "o_que": "Preço de mexer na casa de um vizinho (com a expansão)", "valor": "9.000 Bells", "fonte": "https://nookipedia.com/wiki/Resident_Services" }
+          ],
+          "capa": "",
+          "imagem": "",
+          "imagem_mostra": "",
+          "fontes": [
+            { "titulo": "Personalizar a casa", "url": "https://nookipedia.com/wiki/House_customization", "data": "lido em 2026-12-26", "prova": "Etapas, preços, formatos e o fim da cobrança." },
+            { "titulo": "Balcão de serviços", "url": "https://nookipedia.com/wiki/Resident_Services", "data": "lido em 2026-12-26", "prova": "Preço e condição para mexer na casa de vizinho." }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Hello Kitty Island Adventure",
+          "appid": 2495100,
+          "loja": "https://store.steampowered.com/app/2495100/",
+          "ano": 2025,
+          "avaliacoes": 10460,
+          "pct_positivas": 93,
+          "como_funciona": "Cada cabana recebe um visitante, e cada visitante tem um tipo de coisa de que gosta. Ele só vem se a cabana vazia atende ao que ele pede. Cada objeto do gosto dele vale um coração, até cinco, e aumenta a chance de ele vir. Em 08/10/2026 entrou guardar a arrumação inteira de uma cabana, levar para outra e dar para outro jogador.",
+          "como_se_ve": "Cabanas espalhadas pela ilha; um menu lista os visitantes e o que cada um pede.",
+          "o_que_deu_certo": "O gosto de quem mora dá motivo para uma cabana ser diferente da outra; 60,2% dos donos abriram ao menos uma.",
+          "o_que_irritou": "Não achei queixa medida; levar a arrumação para outra cabana só chegou vinte meses depois da estreia no PC (30/01/2025).",
+          "numeros": [
+            { "o_que": "Donos que abriram uma cabana", "valor": "60,2%", "fonte": "https://steamcommunity.com/stats/2495100/achievements" },
+            { "o_que": "Corações que uma cabana junta com um visitante", "valor": "até 5, um por objeto do gosto dele", "fonte": "https://hellokittyislandadventure.wiki.gg/wiki/Visitors" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2495100/33b3efa148506359eb8d6e973f59a38cb95cc794/header.jpg?t=1796410798",
+          "imagem": "https://clan.akamai.steamstatic.com/images/45303325/c3822432e3cfde2742d40638ac69a967c9b063fd.png",
+          "imagem_mostra": "Quadro do estúdio ao lado do trecho sobre guardar e levar a arrumação da cabana (pelo texto da nota; não vi a imagem).",
+          "fontes": [
+            { "titulo": "Atualização das casas", "url": "https://store.steampowered.com/news/app/2495100/view/1846018067929792", "data": "2026-10-08", "prova": "Guardar, levar e compartilhar a arrumação de uma cabana." },
+            { "titulo": "Visitantes da ilha", "url": "https://hellokittyislandadventure.wiki.gg/wiki/Visitors", "data": "lido em 2026-12-26", "prova": "Gosto de cada visitante, exigência para vir e corações." },
+            { "titulo": "Conquistas", "url": "https://steamcommunity.com/stats/2495100/achievements", "data": "lido em 2026-12-26", "prova": "Parte dos donos que abriu cabana." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Stardew Valley",
+          "appid": 413150,
+          "loja": "https://store.steampowered.com/app/413150/",
+          "ano": 2016,
+          "avaliacoes": 912354,
+          "pct_positivas": 98,
+          "como_funciona": "Pintar prédio é de graça e na hora, em três áreas. A cor pode ser guardada e aplicada em outro prédio. Galpão, celeiro, galinheiro e cabana só aceitam tinta no último nível; a casa da fazenda, antes disso, só no telhado. Reforma da casa se desfaz na hora e devolve o dinheiro.",
+          "como_se_ve": "Tela da carpinteira com três áreas para colorir.",
+          "o_que_deu_certo": "Guardar a cor e passar para outro prédio: a mesma ideia do conta-gotas, só que simples.",
+          "o_que_irritou": "Não achei queixa medida; pelo desenho, a cor chega tarde, porque depende do último nível.",
+          "numeros": [
+            { "o_que": "Áreas que se pintam em cada prédio", "valor": "3", "fonte": "https://stardewvalleywiki.com/Carpenter's_Shop" },
+            { "o_que": "Preço da tinta", "valor": "de graça e na hora", "fonte": "https://stardewvalleywiki.com/Carpenter's_Shop" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/ss_b887651a93b0525739049eb4194f633de2df75be.jpg?t=1786554168",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Loja da carpinteira", "url": "https://stardewvalleywiki.com/Carpenter's_Shop", "data": "lido em 2026-12-26", "prova": "Pintura grátis em três áreas, cor guardada, exigência do último nível e reforma que devolve o dinheiro." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Disney Dreamlight Valley",
+          "appid": 1401590,
+          "loja": "https://store.steampowered.com/app/1401590/",
+          "ano": 2023,
+          "avaliacoes": 22931,
+          "pct_positivas": 92,
+          "como_funciona": "A fachada da casa vem pronta, boa parte pela loja paga. Em 09/12/2026 o estúdio deu de graça uma que a comunidade escolheu no voto. Em 21/09/2026 a casa de um morador ganhou fachada própria pela primeira vez. Na mesma nota, duplicar um enfeite que falta no estoque passou a deixar uma “miragem” no lugar, e a pessoa continua arrumando.",
+          "como_se_ve": "Casas de personagem com fachada temática; o que falta aparece como imagem de reserva.",
+          "o_que_deu_certo": "A falta de um item deixou de parar a arrumação: fica a marca, e a pessoa busca depois.",
+          "o_que_irritou": "Não achei queixa medida; pelas datas, casa de morador ficou sem fachada própria até setembro de 2026.",
+          "numeros": [
+            { "o_que": "Donos que levaram a própria casa ao máximo", "valor": "49,5%", "fonte": "https://steamcommunity.com/stats/1401590/achievements" },
+            { "o_que": "Donos que fizeram 12 casas de amigos", "valor": "43,3%", "fonte": "https://steamcommunity.com/stats/1401590/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1401590/75d93354f2e88500f256a1cd75ef8c6d25591d14/header.jpg?t=1796825933",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1401590/c27dfdeb531337d0084e1894057209cb04fea3ff/ss_c27dfdeb531337d0084e1894057209cb04fea3ff.jpg?t=1796825933",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Notas da atualização de setembro", "url": "https://store.steampowered.com/news/app/1401590/view/1844115010502065", "data": "2026-09-21", "prova": "Miragem ao duplicar e primeira fachada de casa de morador." },
+            { "titulo": "Fachada escolhida pela comunidade", "url": "https://store.steampowered.com/news/app/1401590/view/1851729137110555", "data": "2026-12-09", "prova": "Fachada dada de graça depois de votação." },
+            { "titulo": "Conquistas", "url": "https://steamcommunity.com/stats/1401590/achievements", "data": "lido em 2026-12-26", "prova": "Parte dos donos que cuidou das casas." }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Copiar a cara de uma casa poupa trabalho quando a vila cresce.",
+          "numero": "Tiny Glade pôs em 23/09/2026 e Hello Kitty em 08/10/2026; Town to City já tinha nos primeiros dias, em setembro de 2025.",
+          "porque": "A escolha é divertida uma vez. Repetir onze cliques em cada casa não é escolha, é trabalho.",
+          "fontes": ["https://store.steampowered.com/news/app/2198150/view/1844751498218119", "https://store.steampowered.com/news/app/2495100/view/1846018067929792", "https://steamcommunity.com/app/3115220/discussions/2/592909007187873060/"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Parece que muita gente enfeita porque quer, não para fechar conta.",
+          "numero": "Em Town to City, 54,3% puseram 500 enfeites, mas só 12,3% juntaram 500 pontos numa casa. Em Fae Farm, 4,4% chegaram ao conforto máximo.",
+          "porque": "É pista, não prova: juntar 500 pontos numa casa só também é mais difícil do que espalhar 500 enfeites pela cidade.",
+          "fontes": ["https://steamcommunity.com/stats/3115220/achievements", "https://steamcommunity.com/stats/2230110/achievements"],
+          "confianca": "baixa"
+        },
+        {
+          "licao": "Tinta livre e na hora é o certo; preço e espera só fazem sentido como meta de começo.",
+          "numero": "Stardew: de graça e na hora. Animal Crossing: 5.000 Bells e um dia de espera, até quitar a dívida.",
+          "porque": "Cor se escolhe experimentando. Quem paga por tentativa tenta menos.",
+          "fontes": ["https://stardewvalleywiki.com/Carpenter's_Shop", "https://nookipedia.com/wiki/House_customization"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Baratear enfeite foi escolha de estúdio para soltar a mão de quem enfeita.",
+          "numero": "Na 2.1.0 de Fae Farm (22/01/2024), muitos tapetes e cercas ficaram mais baratos com esse motivo escrito na nota, e recolher uma peça já posta devolve o que ela custa hoje.",
+          "porque": "No nosso, tirar um enfeite da casa perde o material, e tirar um do chão devolve tudo. A regra da casa é a que desanima.",
+          "fontes": ["https://store.steampowered.com/news/app/2230110/view/5510784213098550304"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Gosto de quem mora dá razão para uma casa ser diferente da outra.",
+          "numero": "Em Hello Kitty cada visitante só vem se a cabana atende ao pedido dele; 60,2% dos donos abriram uma. Em Town to City, 30 pessoas acharam útil a crítica que pedia bairros por gosto.",
+          "porque": "Sem gosto, a única régua é a quantidade, e quantidade iguala.",
+          "fontes": ["https://hellokittyislandadventure.wiki.gg/wiki/Visitors", "https://steamcommunity.com/stats/2495100/achievements", "https://steamcommunity.com/app/3115220/negativereviews/?browsefilter=toprated"],
+          "confianca": "media"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "Tinta de graça e na hora, em três partes: é a regra de Stardew, sem a exigência do último nível.",
+          "Dá para enfeitar desde a primeira casa; em Animal Crossing a fachada só começa a abrir na 3ª ampliação.",
+          "Nove tintas mais a cor natural em três partes dão 1.000 combinações por casa: não falta cor.",
+          "A cor muda na casa no clique, sem janela separada."
+        ],
+        "contraria": [
+          "Cada enfeite soma 0,15 de ânimo e os oito somam 1,2 por noite, quase o valor de uma noite boa (1,5). No papel, a melhor casa é a que tem tudo. Na prática pesa pouco, porque o humor já vive perto do teto.",
+          "Tirar um enfeite da casa não devolve o material; tirar um enfeite do chão devolve tudo."
+        ],
+        "falta": [
+          "Passar a cara de uma casa para outra: hoje são até 11 cliques por casa (3 tintas e 8 enfeites).",
+          "Um sinal de quem mora ali: os moradores enchem as casas por ordem de chegada, e o painel não usa isso. É pista fraca, vinda de um jogo só."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "Só os três primeiros enfeites da casa contam",
+          "de": "0,15 de ânimo por enfeite, oito vezes: 1,2 por noite.",
+          "para": "0,40 em cada um dos três primeiros: os mesmos 1,2. Do quarto em diante é só beleza, e o painel diz isso.",
+          "porque": "O teto continua igual e a pessoa escolhe quais três. O quintal da casa já funciona assim: conta até quatro tipos.",
+          "fontes": ["https://steamcommunity.com/stats/3115220/achievements", "https://steamcommunity.com/app/3115220/negativereviews/?browsefilter=toprated"],
+          "peso": 7,
+          "custo": "baixo",
+          "risco": "Casa com um ou dois enfeites passa a render mais que hoje (0,40 contra 0,15); conferir o equilíbrio dos primeiros dias.",
+          "caiu": "O humor já vive perto do teto de 10, então mudar a conta dos enfeites não muda o que a pessoa faz; e os 54,3% contra 12,3% de Town to City não falam de teto de bônus."
+        },
+        {
+          "ajuste": "Levar a cara de uma casa para outra",
+          "de": "Cada casa se veste do zero, com até 11 cliques.",
+          "para": "No painel Enfeitar, um botão “Levar esta cara”. A mão vira um balde e cada clique veste outra casa. A tinta é de graça; os enfeites que faltam são cobrados. Se faltar material, a tinta entra e o jogo diz o que ficou de fora.",
+          "porque": "Três jogos já têm isso: Town to City, nos primeiros dias, e Tiny Glade e Hello Kitty, desde setembro e outubro de 2026. Em Town to City, repetir a mesma decoração casa por casa é queixa de fórum e de crítica negativa bem votada.",
+          "fontes": ["https://store.steampowered.com/news/app/2198150/view/1844751498218119", "https://store.steampowered.com/news/app/2495100/view/1846018067929792", "https://steamcommunity.com/app/3115220/discussions/2/592909007187873060/", "https://steamcommunity.com/app/3115220/discussions/3/685240979008007795/"],
+          "peso": 6,
+          "custo": "baixo",
+          "risco": "Vila toda igual: por isso a mão veste uma casa por clique, nunca todas de uma vez.",
+          "conferido": "Abri as notas de Tiny Glade (23/09/2026) e Hello Kitty (08/10/2026) e os dois tópicos de Town to City (21/09 e 20/12/2025). No código não há nada que copie a cara. Peso de 8 para 6: aqui são no máximo nove casas, então a repetição cansa menos, e num dos tópicos há quem prefira cada casa diferente."
+        },
+        {
+          "ajuste": "Tirar enfeite da casa devolve o material",
+          "de": "Tirar é de graça, mas o material se perde.",
+          "para": "Devolve tudo, como já acontece com enfeite do chão.",
+          "porque": "Quem experimenta não pode pagar por ter mudado de ideia. Fae Farm devolve o preço da peça recolhida, Stardew devolve o dinheiro da reforma desfeita, e Satisfactory devolve tudo ao desmontar.",
+          "fontes": ["https://store.steampowered.com/news/app/2230110/view/5510784213098550304", "https://stardewvalleywiki.com/Carpenter's_Shop", "https://satisfactory.wiki.gg/wiki/Build_Gun"],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "Nenhum que eu veja: devolve exatamente o que cobrou.",
+          "conferido": "Abri as três páginas. No código, tirar um enfeite da casa apaga o enfeite e não devolve nada (crates/simula/src/casa.rs, adornar), e tirar um do chão devolve tudo (crates/simula/src/mao.rs)."
+        },
+        {
+          "ajuste": "A casa tem dono, e o dono tem gosto",
+          "de": "Nada no painel diz quem mora ali.",
+          "para": "O primeiro morador da casa vira o dono: o painel mostra “Casa de Fulano” e um enfeite de que ele gosta, tirado da semente que cada gnomo já tem. Com o querido pendurado, ele comenta de manhã, e esse enfeite vale por dois na conta dos três.",
+          "porque": "Dá motivo para as casas ficarem diferentes e resolve o nome da casa sem ninguém digitar.",
+          "fontes": ["https://hellokittyislandadventure.wiki.gg/wiki/Visitors", "https://steamcommunity.com/app/3115220/negativereviews/?browsefilter=toprated"],
+          "peso": 5,
+          "custo": "médio",
+          "risco": "Quando um morador antigo parte, a fila anda e a casa troca de dono. É preciso prender o dono à casa ou contar a troca na crônica.",
+          "caiu": "Depende do ajuste dos três enfeites, que caiu, e paga em humor, que já vive perto do teto; e o dono mudaria toda vez que um morador antigo parte."
+        },
+        {
+          "ajuste": "Um dado que sorteia as três tintas",
+          "de": "Só escolha parte por parte.",
+          "para": "Um botão de dado no painel sorteia telhado, parede e porta; clicar de novo sorteia outra vez.",
+          "porque": "Ajuda quem trava na escolha. Em Town to City o sorteio agrada, e o pedido foi escolher as cores que entram nele.",
+          "fontes": ["https://steamcommunity.com/app/3115220/discussions/2/592910270842537585/"],
+          "peso": 4,
+          "custo": "baixo",
+          "risco": "Combinação feia: sortear entre trios já aprovados, não entre as dez cores soltas.",
+          "caiu": "A prova é um tópico só, com uma resposta, e fala de escolher as cores que entram no sorteio, sobretudo de flores; nada mostra gente travada na cor da casa."
+        }
+      ]
+    },
+    {
+      "id": "terreno",
+      "resposta": "Falta desfazer. Town to City estreou sem isso em 16/09/2025, ouviu o pedido dois dias depois e só pôs em 17/03/2026; nesse meio um jogador largou a cidade e outro parou de jogar. O resto do nosso está na frente da maioria: mudar é de graça e na hora, e o caminho muda o jogo de verdade.",
+      "jogos": [
+        {
+          "nome": "Town to City",
+          "appid": 3115220,
+          "loja": "https://store.steampowered.com/app/3115220/",
+          "ano": 2026,
+          "avaliacoes": 6932,
+          "pct_positivas": 97,
+          "como_funciona": "Estreou em acesso antecipado em 16/09/2025 sem desfazer; a demonstração daquele dia já trazia um atalho que troca o pincel de rua pela borracha por um instante. Em 01/10/2025 veio um pincel maior. Em 17/03/2026 vieram desfazer e refazer em todos os pincéis, subir, descer, alisar e aplainar o chão, água e uma tecla para o tamanho do pincel. Em 27/10/2026 entrou um pincel que só troca o tipo de chão em que começou.",
+          "como_se_ve": "Ruas pintadas no chão com pincel; o pincel quadrado também gira.",
+          "o_que_deu_certo": "O estúdio perguntou em outubro o que mais queriam e pôs os quatro pedidos do topo na atualização de março.",
+          "o_que_irritou": "A falta de desfazer: em 03/10/2025 um jogador conta que largou a cidade depois de estragar as ruas, e em 20/11/2025 outro diz que pagou e parou de jogar por isso. No tópico maior, dois acham a falta menos grave.",
+          "numeros": [
+            { "o_que": "Tempo até o desfazer chegar", "valor": "6 meses (16/09/2025 a 17/03/2026)", "fonte": "https://store.steampowered.com/news/app/3115220/view/1826992588603592" },
+            { "o_que": "Mensagens do fórum com a palavra “undo”", "valor": "43", "fonte": "https://steamcommunity.com/app/3115220/discussions/search/?q=undo" },
+            { "o_que": "Donos que melhoraram um trecho de rua", "valor": "50,6%", "fonte": "https://steamcommunity.com/stats/3115220/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3115220/header.jpg?t=1797346956",
+          "imagem": "https://clan.akamai.steamstatic.com/images/45467811/10dc37d66f86e42d2715a32d3c7bfd98ab7ab545.jpg",
+          "imagem_mostra": "Quadro do estúdio com os quatro pedidos mais votados pela comunidade (pelo texto da nota de 17/03/2026; não vi a imagem).",
+          "fontes": [
+            { "titulo": "Atualização de terreno", "url": "https://store.steampowered.com/news/app/3115220/view/1826992588603592", "data": "2026-03-17", "prova": "Desfazer em todo pincel, relevo, água e tamanho do pincel." },
+            { "titulo": "Primeiro pedido de desfazer", "url": "https://steamcommunity.com/app/3115220/discussions/3/592908590021519457/", "data": "2025-09-18", "prova": "Pedido dois dias depois da estreia; o estúdio disse que ainda não tinha e anotou." },
+            { "titulo": "Tópico pedindo desfazer", "url": "https://steamcommunity.com/app/3115220/discussions/2/592909945662347954/", "data": "2025-10-01", "prova": "11 respostas, resposta do estúdio dois dias depois e relato de cidade abandonada." },
+            { "titulo": "Outro tópico pedindo desfazer", "url": "https://steamcommunity.com/app/3115220/discussions/2/598541260271474734/", "data": "2025-10-24", "prova": "Relato de quem parou de jogar por causa disso." },
+            { "titulo": "Nota da demonstração, no dia da estreia", "url": "https://store.steampowered.com/news/app/3115220/view/1810503566584931", "data": "2025-09-16", "prova": "Atalho que troca o pincel de rua pela borracha." },
+            { "titulo": "Primeira atualização", "url": "https://store.steampowered.com/news/app/3115220/view/1811772772436563", "data": "2025-10-01", "prova": "Pincel maior e pincel quadrado que gira." },
+            { "titulo": "Atualização 1.1", "url": "https://store.steampowered.com/news/app/3115220/view/1847286114049049", "data": "2026-10-27", "prova": "Pincel que só troca o tipo de chão em que começou." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Tiny Glade",
+          "appid": 2198150,
+          "loja": "https://store.steampowered.com/app/2198150/",
+          "ano": 2024,
+          "avaliacoes": 23400,
+          "pct_positivas": 97,
+          "como_funciona": "Desde a estreia, Z desfaz e X refaz tudo. Em 08/03/2025 o relevo passou a subir o dobro e cada pedaço de terreno pôde ser arrastado. Em 07/09/2026, na versão de teste, vieram mover e girar várias peças em grupo e segurar Ctrl para o pincel virar borracha.",
+          "como_se_ve": "Morros macios que se puxam com o mouse; muros e casas acompanham o chão.",
+          "o_que_deu_certo": "Tudo se desfaz: em 30/10/2026 um jogador acalma outro, perdido nos filtros de foto, dizendo que dá para testar qualquer botão porque tudo volta.",
+          "o_que_irritou": "Mover várias peças juntas só chegou quase dois anos depois da estreia.",
+          "numeros": [
+            { "o_que": "Mensagens do fórum com a palavra “undo”", "valor": "72", "fonte": "https://steamcommunity.com/app/2198150/discussions/search/?q=undo" },
+            { "o_que": "Altura máxima do relevo depois da atualização", "valor": "2 vezes a antiga", "fonte": "https://store.steampowered.com/news/app/2198150/view/1793384379441162" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/header.jpg?t=1797256555",
+          "imagem": "https://clan.akamai.steamstatic.com/images/43278662/fbb26d27fddb15305b9be788fe33ba0718783024.gif",
+          "imagem_mostra": "Animação do estúdio ao lado do trecho sobre mover peças em grupo (pelo texto da nota; não vi a imagem).",
+          "fontes": [
+            { "titulo": "Tópico sobre desfazer", "url": "https://steamcommunity.com/app/2198150/discussions/0/4844274022647069568/", "data": "2024-09-23", "prova": "Z desfaz e X refaz no dia da estreia." },
+            { "titulo": "Tópico de jogador novo", "url": "https://steamcommunity.com/app/2198150/discussions/0/573805072991197398/", "data": "2026-10-30", "prova": "Conselho a quem se perdeu nos filtros de foto: tudo se desfaz." },
+            { "titulo": "Nota da versão de teste", "url": "https://store.steampowered.com/news/app/2198150/view/1842846814453353", "data": "2026-09-07", "prova": "Mover em grupo e Ctrl que troca para a borracha." },
+            { "titulo": "Atualização 1.13", "url": "https://store.steampowered.com/news/app/2198150/view/1793384379441162", "data": "2025-03-08", "prova": "Relevo mais alto e terreno que se arrasta." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Dinkum",
+          "appid": 1062520,
+          "loja": "https://store.steampowered.com/app/1062520/",
+          "ano": 2025,
+          "avaliacoes": 24814,
+          "pct_positivas": 92,
+          "como_funciona": "Mudar um prédio de lugar custa 25 mil da moeda do jogo. O lugar novo não pode encostar no antigo: para ajustar um pouquinho, é preciso levar o prédio embora e trazer de volta, pagando duas vezes. O chão embaixo do prédio também não se troca com ele em cima.",
+          "como_se_ve": "Escolhe-se o lugar novo no chão e espera-se a mudança ficar pronta.",
+          "o_que_deu_certo": "Não achei elogio medido a esta parte do jogo.",
+          "o_que_irritou": "Pagar para experimentar: em 14/02/2023 um jogador diz que isso castiga quem planeja mexendo, e a regra do lugar encostado volta em tópicos de 2022 e 2023.",
+          "numeros": [
+            { "o_que": "Preço para mudar um prédio", "valor": "25 mil", "fonte": "https://steamcommunity.com/app/1062520/discussions/2/3767860527655442512/" },
+            { "o_que": "Mensagens do fórum com “move building”", "valor": "602", "fonte": "https://steamcommunity.com/app/1062520/discussions/search/?q=move%20building" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062520/04b22b3889c6d2c903745595c3acd29842473399/header.jpg?t=1767607973",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062520/ss_767bcbda803dfceedee650dfcbae8a52fbd2b1b7.jpg?t=1767607973",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Tópico sobre o preço de mudar", "url": "https://steamcommunity.com/app/1062520/discussions/2/3767860527655442512/", "data": "2023-02-14", "prova": "Preço e queixa de quem planeja mexendo." },
+            { "titulo": "Tópico sobre o lugar encostado", "url": "https://steamcommunity.com/app/1062520/discussions/2/3380537111200371807/", "data": "2022-09-13", "prova": "O prédio não pode sobrepor o próprio lugar antigo." },
+            { "titulo": "O mesmo assunto, no ano seguinte", "url": "https://steamcommunity.com/app/1062520/discussions/0/3815160338738900008/", "data": "2023-06-25", "prova": "A regra continuava incomodando." },
+            { "titulo": "Tópico sobre mudar para o mesmo lugar", "url": "https://steamcommunity.com/app/1062520/discussions/1/3713810544745666072/", "data": "2022-12-04", "prova": "É preciso mudar duas vezes para trocar o chão embaixo." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Animal Crossing: New Horizons",
+          "appid": null,
+          "loja": "https://www.nintendo.com/us/store/products/animal-crossing-new-horizons-switch/",
+          "ano": 2020,
+          "avaliacoes": null,
+          "pct_positivas": null,
+          "como_funciona": "A ferramenta de chão só abre quando a ilha chega a 3 estrelas. Dois tipos de caminho são de graça; os outros custam 2.000 milhas cada, e mexer em penhasco ou em água custa 6.000 milhas cada. O trabalho é um quadrado por vez. Caminho duro impede flor e pedra de nascer ali. Mudar um prédio de lugar é pago.",
+          "como_se_ve": "O personagem risca o chão quadrado a quadrado.",
+          "o_que_deu_certo": "O caminho faz algo além de enfeitar: segura flor e pedra fora dali.",
+          "o_que_irritou": "Um quadrado por vez: um pedido de editor visto de cima, com vários quadrados de uma vez, passou de 12.000 votos (27/10/2021).",
+          "numeros": [
+            { "o_que": "Votos no pedido de editor visto de cima", "valor": "mais de 12.000", "fonte": "https://gamesradar.com/animal-crossing-new-horizon-fans-want-the-happy-home-paradise-editor-for-everything" },
+            { "o_que": "Preço de cada licença de penhasco ou de água", "valor": "6.000 milhas", "fonte": "https://nookipedia.com/wiki/Island_Designer" },
+            { "o_que": "Preço para mudar loja, museu ou casa de vizinho", "valor": "10.000 Bells (uma fonte só)", "fonte": "https://nookipedia.com/wiki/Resident_Services" }
+          ],
+          "capa": "",
+          "imagem": "",
+          "imagem_mostra": "",
+          "fontes": [
+            { "titulo": "Ferramenta de chão", "url": "https://nookipedia.com/wiki/Island_Designer", "data": "lido em 2026-12-26", "prova": "Quando abre, quanto custa e o que o caminho faz." },
+            { "titulo": "Reportagem sobre o pedido de editor", "url": "https://gamesradar.com/animal-crossing-new-horizon-fans-want-the-happy-home-paradise-editor-for-everything", "data": "2021-10-27", "prova": "Pedido com mais de 12.000 votos." },
+            { "titulo": "Balcão de serviços", "url": "https://nookipedia.com/wiki/Resident_Services", "data": "lido em 2026-12-26", "prova": "Mudar prédio é pago." }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "Against the Storm",
+          "appid": 1336490,
+          "loja": "https://store.steampowered.com/app/1336490/",
+          "ano": 2023,
+          "avaliacoes": 34300,
+          "pct_positivas": 94,
+          "como_funciona": "Obra que ainda não ficou pronta muda de lugar de graça desde 12/10/2023. Desde 16/01/2024 o botão de mover é azul quando custa e verde quando é de graça. Desde 24/09/2026 ele acende quando um acampamento de coleta ficou sem recurso por perto, para quem é novo descobrir cedo que dá para mudar.",
+          "como_se_ve": "Um botão na ficha do prédio, com cor que diz o preço.",
+          "o_que_deu_certo": "O próprio jogo aponta o prédio que está no lugar errado e oferece a mudança.",
+          "o_que_irritou": "Não achei queixa medida; a cor no botão veio para a pessoa saber o preço antes de clicar.",
+          "numeros": [
+            { "o_que": "Data em que obra não pronta passou a mudar de graça", "valor": "12/10/2023", "fonte": "https://store.steampowered.com/news/app/1336490/view/6438516944120599181" },
+            { "o_que": "Data do botão que acende em lugar ruim", "valor": "24/09/2026", "fonte": "https://store.steampowered.com/news/app/1336490/view/1844751498221342" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/4df5edc84dea5dae1269f3f95c2bd2cf22333af6/header.jpg?t=1797516394",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/ss_c7a8ad6065ddaa4789935d28d99e24c940c2181c.jpg?t=1797516394",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Nota de outubro de 2023", "url": "https://store.steampowered.com/news/app/1336490/view/6438516944120599181", "data": "2023-10-12", "prova": "Obra não pronta muda de graça." },
+            { "titulo": "Nota de janeiro de 2024", "url": "https://store.steampowered.com/news/app/1336490/view/6300039510138226505", "data": "2024-01-16", "prova": "Cor do botão conforme o preço." },
+            { "titulo": "Nota de setembro de 2026", "url": "https://store.steampowered.com/news/app/1336490/view/1844751498221342", "data": "2026-09-24", "prova": "Botão que acende quando o acampamento ficou sem recurso por perto." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Fae Farm",
+          "appid": 2230110,
+          "loja": "https://store.steampowered.com/app/2230110/",
+          "ano": 2023,
+          "avaliacoes": 2766,
+          "pct_positivas": 78,
+          "como_funciona": "Desde a 2.1.0 (22/01/2024) o relógio do dia para enquanto a pessoa está no modo de construir ou de enfeitar, dentro e fora de casa. Os bichos terminam o gesto e param também. Nas telas de fabricar o tempo continua correndo. A mesma atualização baixou o preço de muitos tapetes e cercas, e recolher uma peça devolve o que ela custa hoje.",
+          "como_se_ve": "Um modo próprio para construir e outro para enfeitar, com o relógio parado.",
+          "o_que_deu_certo": "A mudança veio de pedido de jogador, e o motivo está escrito na nota.",
+          "o_que_irritou": "O dia passando enquanto a pessoa enfeitava, até janeiro de 2024.",
+          "numeros": [
+            { "o_que": "Data em que o relógio passou a parar no modo de arrumar", "valor": "22/01/2024", "fonte": "https://store.steampowered.com/news/app/2230110/view/5510784213098550304" },
+            { "o_que": "Donos que chegaram ao conforto máximo da casa", "valor": "4,4%", "fonte": "https://steamcommunity.com/stats/2230110/achievements" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2230110/header.jpg?t=1777982329",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2230110/ss_a1f1fd1a79c86ece30a15275abd0d3cb70d47be1.jpg?t=1777982329",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Nota da 2.1.0", "url": "https://store.steampowered.com/news/app/2230110/view/5510784213098550304", "data": "2024-01-18", "prova": "Relógio parado ao construir e enfeitar, a pedido dos jogadores." },
+            { "titulo": "Conquistas", "url": "https://steamcommunity.com/stats/2230110/achievements", "data": "lido em 2026-12-26", "prova": "Pouca gente busca o conforto máximo." }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "Sem desfazer, há quem pare de riscar.",
+          "numero": "Town to City ouviu o pedido em 18/09/2025 e pôs em 17/03/2026; no meio, duas pessoas contam que largaram a cidade ou o jogo. Tiny Glade tem desde a estreia (23/09/2024). Foundation esticou o dele para o monumento inteiro em 26/11/2025, e Timberborn pôs no editor de mapa em 12/03/2026.",
+          "porque": "Um escorregão do mouse entorta a rua, e sem volta o conserto é na mão.",
+          "fontes": ["https://steamcommunity.com/app/3115220/discussions/3/592908590021519457/", "https://steamcommunity.com/app/3115220/discussions/2/592909945662347954/", "https://steamcommunity.com/app/3115220/discussions/2/598541260271474734/", "https://store.steampowered.com/news/app/3115220/view/1826992588603592", "https://steamcommunity.com/app/2198150/discussions/0/4844274022647069568/", "https://store.steampowered.com/news/app/690830/view/1817483467034011", "https://store.steampowered.com/news/app/1062090/view/1826992588592887"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Quem arruma quer mexer em muita coisa de uma vez.",
+          "numero": "A modificação feita por fã que move e alinha várias coisas em Cities: Skylines tem 3.556.961 assinantes; Tiny Glade pôs mover e girar em grupo na versão de teste de 07/09/2026.",
+          "porque": "Mudar a casa e depois buscar, um por um, cada enfeite em volta dela desanima.",
+          "fontes": ["https://steamcommunity.com/sharedfiles/filedetails/?id=1619685021", "https://store.steampowered.com/news/app/2198150/view/1842846814453353"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Mudar de lugar tem de ser barato, na hora e sem birra com o lugar antigo.",
+          "numero": "Dinkum cobra 25 mil e não deixa encostar no lugar antigo: 602 mensagens no fórum com “move building”. Stardew faz de graça e na hora, com tudo dentro.",
+          "porque": "Ninguém acerta a vila de primeira. Cobrar pela correção é cobrar pelo planejamento.",
+          "fontes": ["https://steamcommunity.com/app/1062520/discussions/2/3767860527655442512/", "https://steamcommunity.com/app/1062520/discussions/2/3380537111200371807/", "https://stardewvalleywiki.com/Carpenter's_Shop"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "O contrário do pincel tem de estar na mesma mão.",
+          "numero": "Town to City trouxe o atalho em 16/09/2025 e Tiny Glade em 07/09/2026: segurar uma tecla troca pincel por borracha.",
+          "porque": "Riscar e corrigir são o mesmo gesto. Ir ao menu a cada erro quebra o ritmo.",
+          "fontes": ["https://store.steampowered.com/news/app/3115220/view/1810503566584931", "https://store.steampowered.com/news/app/2198150/view/1842846814453353"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "O dia não deve correr contra quem está enfeitando.",
+          "numero": "Fae Farm parou o relógio nesses modos em 22/01/2024, a pedido dos jogadores. Stardew para o tempo com qualquer menu aberto, jogando só.",
+          "porque": "Enfeitar é a parte calma do jogo. Com a noite chegando, vira pressa.",
+          "fontes": ["https://store.steampowered.com/news/app/2230110/view/5510784213098550304", "https://stardewvalleywiki.com/Day_Cycle"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Caminho que muda o jogo é raro, e o nosso já é forte.",
+          "numero": "Em Stardew o piso soma 0,1 a uma velocidade de 5 (2%). No nosso, andar no caminho rende 20%, e na neve a diferença vai de 0,8 para 1,2.",
+          "porque": "Assim, riscar caminho é decisão e não só desenho.",
+          "fontes": ["https://stardewvalleywiki.com/Speed"],
+          "confianca": "alta"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "Mudar de lugar é de graça e na hora, e a coisa pode encostar no próprio lugar antigo: exatamente o que falta em Dinkum.",
+          "O caminho acelera 20%, dez vezes o efeito do piso de Stardew.",
+          "A ferramenta abre cedo; em Animal Crossing só com a ilha em 3 estrelas.",
+          "Enquanto a coisa está na mão, o jogo mostra o que o lugar novo dá e tira, e o que os vizinhos ganham ou perdem."
+        ],
+        "contraria": [
+          "Ao mudar a casa, os enfeites em volta ficam para trás, e o canto precisa ser montado de novo, um por um.",
+          "O tempo corre enquanto se arruma, e Espaço abre o menu por cima de tudo: não dá para arrumar com o dia parado."
+        ],
+        "falta": [
+          "Desfazer.",
+          "Trocar para a ferramenta contrária sem soltar a que está na mão.",
+          "Escolher o tamanho do pincel: hoje o raio é fixo, 0,75 u para caminho e relva e 2,4 u para o relevo."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "Desfazer com Z",
+          "de": "Para consertar, só riscando por cima com a ferramenta contrária ou levando a coisa de volta na mão.",
+          "para": "Z desfaz e Shift+Z refaz as últimas 20 mexidas: uma pincelada inteira, do apertar ao soltar, ou uma mudança de lugar com posição e giro. A lista vale só enquanto a partida está aberta.",
+          "porque": "Em Town to City foi pedido dois dias depois da estreia e levou seis meses; nesse meio duas pessoas contam que desistiram. Tiny Glade tem desde o primeiro dia. Foundation e Timberborn mexeram no deles em 2025 e 2026, e Timberborn diz que era o pedido de todo criador de mapa. No nosso sai barato: tudo o que a pessoa mudou no chão já mora num lugar só e pode ser guardado como cópia.",
+          "fontes": ["https://steamcommunity.com/app/3115220/discussions/3/592908590021519457/", "https://steamcommunity.com/app/3115220/discussions/2/592909945662347954/", "https://steamcommunity.com/app/3115220/discussions/2/598541260271474734/", "https://store.steampowered.com/news/app/3115220/view/1826992588603592", "https://store.steampowered.com/news/app/3115220/view/1827626365768148", "https://store.steampowered.com/news/app/690830/view/1817483467034011", "https://store.steampowered.com/news/app/1062090/view/1826992588592887"],
+          "peso": 9,
+          "custo": "baixo",
+          "risco": "O lugar antigo pode ter sido ocupado: nesse caso não desfaz e diz por quê. O próprio Town to City precisou corrigir o desfazer dele oito dias depois (25/03/2026).",
+          "conferido": "Abri os três tópicos de Town to City (18/09, 01/10 e 24/10/2025), a nota de 17/03/2026 e a correção de 25/03/2026, mais as notas de Foundation e Timberborn. Há quem ache a falta menos grave, mas ninguém é contra. No código não há desfazer, a tecla Z está livre, e o chão mudado mora em Arranjo (crates/simula/src/terreno.rs)."
+        },
+        {
+          "ajuste": "Segurar Ctrl troca para a ferramenta contrária",
+          "de": "Cada ferramenta tem um número; corrigir um risco pede trocar e destrocar.",
+          "para": "Com Ctrl, caminho vira relva e subir vira cavar, e ao soltar volta. A frase da ferramenta diz isso.",
+          "porque": "Dois estúdios puseram o mesmo atalho: segurar uma tecla troca o pincel pela borracha.",
+          "fontes": ["https://store.steampowered.com/news/app/3115220/view/1810503566584931", "https://store.steampowered.com/news/app/2198150/view/1842846814453353"],
+          "peso": 6,
+          "custo": "baixo",
+          "risco": "Não substitui o desfazer: Town to City já tinha o atalho e a queixa continuou. Quem não souber dele joga como hoje.",
+          "conferido": "Abri a nota da demonstração de Town to City (16/09/2025) e a da versão de teste de Tiny Glade (07/09/2026). No código, cada ferramenta tem um número e Ctrl está livre."
+        },
+        {
+          "ajuste": "Espaço para o tempo enquanto se arruma",
+          "de": "Com ferramenta na mão, o dia corre, e Espaço abre o menu de pausa.",
+          "para": "Com ferramenta, obra ou painel Enfeitar abertos, Espaço para o tempo sem abrir o menu, e de novo solta. Fora disso, Espaço continua como é.",
+          "porque": "Fae Farm teve de parar o relógio nesses modos a pedido dos jogadores, e Stardew para o tempo com qualquer menu aberto, jogando só.",
+          "fontes": ["https://store.steampowered.com/news/app/2230110/view/5510784213098550304", "https://stardewvalleywiki.com/Day_Cycle"],
+          "peso": 6,
+          "custo": "baixo",
+          "risco": "Vila parada perde a graça de ver os gnomos reagirem; por isso é escolha da pessoa, e não automático.",
+          "conferido": "Abri a nota da 2.1.0 de Fae Farm e a página do relógio de Stardew. No código, com ferramenta, obra ou painel Enfeitar o tempo corre, e Espaço abre a pausa por cima (crates/painel/src/lib.rs)."
+        },
+        {
+          "ajuste": "A casa leva o quintal junto",
+          "de": "A casa vai sozinha, e os enfeites a menos de 3 u (a distância que conta para o ânimo) ficam no lugar antigo.",
+          "para": "Ao pegar uma casa, os enfeites soltos a menos de 3 u vêm junto e giram com ela. Com Alt, vai só a casa. O que não couber no lugar novo fica onde estava.",
+          "porque": "É mover várias coisas de uma vez, na versão que cabe no nosso. A modificação que faz isso em Cities: Skylines tem 3.556.961 assinantes, e Tiny Glade pôs mover em grupo em 07/09/2026.",
+          "fontes": ["https://steamcommunity.com/sharedfiles/filedetails/?id=1619685021", "https://store.steampowered.com/news/app/2198150/view/1842846814453353"],
+          "peso": 5,
+          "custo": "médio",
+          "risco": "Duas casas vizinhas dividindo o mesmo enfeite: ele vai só com a casa mais perto dele.",
+          "conferido": "Abri a página da modificação e a nota de Tiny Glade. No código, a casa muda sozinha e os enfeites ficam. Peso de 6 para 5: a modificação faz bem mais que isso, e o pedido de Animal Crossing saiu da prova porque era de um editor visto de cima."
+        },
+        {
+          "ajuste": "Três tamanhos de pincel",
+          "de": "Tamanho fixo.",
+          "para": "Pequeno, médio (o de hoje) e grande, trocados por uma tecla, com o círculo no chão mostrando o tamanho.",
+          "porque": "Town to City mexeu nisso duas vezes em seis meses: pincel maior em 01/10/2025 e tecla de tamanho em 17/03/2026.",
+          "fontes": ["https://store.steampowered.com/news/app/3115220/view/1811772772436563", "https://store.steampowered.com/news/app/3115220/view/1826992588603592"],
+          "peso": 4,
+          "custo": "baixo",
+          "risco": "Pincel grande no relevo desmancha a vila num gesto: só pôr depois do desfazer. E pesa: Town to City mostra um aviso quando o tamanho é exagerado.",
+          "conferido": "Abri as duas notas de Town to City. No código o raio é fixo, 0,75 u e 2,4 u. Peso de 5 para 4: a prova é de um jogo só."
+        }
+      ]
+    },
+    {
+      "id": "girar",
+      "resposta": "No passo não falta nada: 15° e 90° atendem quem quer capricho e quem quer pressa. Falta memória entre uma obra e outra: com Shift o giro já fica, mas a obra nova volta ao giro zero. Core Keeper passou a guardar o giro ao trocar de item em 10/03/2025, e Satisfactory deixou escolher o giro inicial em 02/06/2026. É um campo a mais, não uma ferramenta nova.",
+      "jogos": [
+        {
+          "nome": "Satisfactory",
+          "appid": 526870,
+          "loja": "https://store.steampowered.com/app/526870/",
+          "ano": 2024,
+          "avaliacoes": 241091,
+          "pct_positivas": 97,
+          "como_funciona": "A roda do mouse gira a peça. Em cima de fundação o passo é de 45° ou 90°; pondo fundação sobre fundação, Ctrl baixa para 10°. A tecla H prende a peça no lugar e as setas a empurram 1 metro, ou meio metro com Ctrl. Na 1.2 (02/06/2026) a pessoa passou a escolher como a peça nasce: com giro parado, de frente para ela na hora, ou sempre de frente para ela. Também dá para lembrar o encaixe usado.",
+          "como_se_ve": "A peça aparece como um desenho transparente e gira antes de ser posta.",
+          "o_que_deu_certo": "Em vez de adivinhar o giro inicial, o jogo deixa cada um escolher entre três jeitos.",
+          "o_que_irritou": "Tirar um passo conhecido dá trabalho: em 04/11/2026 o de 45° teve de voltar para os suportes.",
+          "numeros": [
+            { "o_que": "Passo com Ctrl, só de fundação sobre fundação", "valor": "10°", "fonte": "https://satisfactory.wiki.gg/wiki/Build_Gun" },
+            { "o_que": "Jeitos de a peça nascer virada", "valor": "3, desde 02/06/2026", "fonte": "https://store.steampowered.com/news/app/526870/view/1833968530900760" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/header.jpg?t=1791192059",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_9083ccf8fbb22c4068a6e233e3de343f815f9dc1.jpg?t=1791192059",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Ferramenta de construir", "url": "https://satisfactory.wiki.gg/wiki/Build_Gun", "data": "lido em 2026-12-26", "prova": "Roda, passos, trava e empurrão." },
+            { "titulo": "Versão 1.2", "url": "https://store.steampowered.com/news/app/526870/view/1833968530900760", "data": "2026-06-02", "prova": "Escolha do giro inicial e do encaixe lembrado." },
+            { "titulo": "Correção de novembro", "url": "https://store.steampowered.com/news/app/526870/view/1848557880479256", "data": "2026-11-04", "prova": "Volta do passo de 45° nos suportes." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Valheim",
+          "appid": 892970,
+          "loja": "https://store.steampowered.com/app/892970/",
+          "ano": 2026,
+          "avaliacoes": 504246,
+          "pct_positivas": 93,
+          "como_funciona": "A roda gira em passos de 22,5°, e Shift solta o encaixe. Desde 01/03/2022 o marcador da obra mostra para que lado a peça está virada. Desde 22/08/2023 dá para escolher o ponto de encaixe com Q e E, e a muda de planta já nasce com giro sorteado.",
+          "como_se_ve": "Antes de pôr, um marcador indica para que lado a peça está virada.",
+          "o_que_deu_certo": "Planta com giro sorteado: a horta não parece carimbo, e quem quer ainda gira na mão.",
+          "o_que_irritou": "Quem quer giro livre precisa de modificação feita por fã. Uma delas passou de 99 mil downloads, mas traz outros recursos e hoje está marcada como abandonada: o número não mede quem quer isso.",
+          "numeros": [
+            { "o_que": "Passo do giro", "valor": "22,5° (visto na página de uma modificação, que diz manter a roda do jogo original)", "fonte": "https://thunderstore.io/c/valheim/p/Enigma_Prime/Enigmas_Snug_Fit/changelog" },
+            { "o_que": "Downloads de uma modificação com giro livre e outros recursos", "valor": "99,2 mil", "fonte": "https://thunderstore.io/c/valheim/p/Azumatt/PerfectPlacement/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/df65cafab20dae97a243c7cc988e8bf959e4b906/header.jpg?t=1791544831",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/5a31353178f635b67f0c8720ebb8a1a95b637276/ss_5a31353178f635b67f0c8720ebb8a1a95b637276.jpg?t=1791544831",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Nota 0.217.14", "url": "https://store.steampowered.com/news/app/892970/view/5127964289190953602", "data": "2023-08-22", "prova": "Escolha do ponto de encaixe e muda com giro sorteado." },
+            { "titulo": "Nota 0.207.20", "url": "https://store.steampowered.com/news/app/892970/view/4246335832525730188", "data": "2022-03-01", "prova": "Marcador que mostra o lado da peça." },
+            { "titulo": "Construção, na wiki do jogo", "url": "https://valheim.weirdgloop.org/w/Building", "data": "lido em 2026-12-26", "prova": "Roda gira e Shift solta o encaixe." },
+            { "titulo": "Modificação com giro livre", "url": "https://thunderstore.io/c/valheim/p/Azumatt/PerfectPlacement/", "data": "lido em 2026-12-26", "prova": "Quantidade de downloads e aviso de que foi abandonada." }
+          ],
+          "confianca": "media"
+        },
+        {
+          "nome": "The Sims 4",
+          "appid": 1222670,
+          "loja": "https://store.steampowered.com/app/1222670/",
+          "ano": 2020,
+          "avaliacoes": 204580,
+          "pct_positivas": 86,
+          "como_funciona": "Clique direito com o objeto na mão gira 45°. As teclas vírgula e ponto fazem o mesmo, para um lado e para o outro. Segurando Alt, o giro fica livre, mas só no mouse. O ano aqui é o da chegada à Steam.",
+          "como_se_ve": "O objeto fica preso ao cursor e vira em saltos.",
+          "o_que_deu_certo": "Três jeitos convivem: clique para a pressa, tecla para escolher o lado, Alt para o capricho.",
+          "o_que_irritou": "Não achei queixa medida; o giro livre não existe no teclado.",
+          "numeros": [
+            { "o_que": "Passo do giro", "valor": "45°", "fonte": "https://help.ea.com/en/help/the-sims/the-sims-4/how-to-rotate-sims-4/" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg?t=1796320862",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222670/ss_537683e5e29c2d6d02c64aa7321dcb26166f7d82.jpg?t=1796320862",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Ajuda oficial: como girar", "url": "https://help.ea.com/en/help/the-sims/the-sims-4/how-to-rotate-sims-4/", "data": "lido em 2026-12-26", "prova": "Passo, teclas e giro livre com Alt." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Terra Nil",
+          "appid": 1593030,
+          "loja": "https://store.steampowered.com/app/1593030/",
+          "ano": 2023,
+          "avaliacoes": 8364,
+          "pct_positivas": 86,
+          "como_funciona": "Com Shift a pessoa põe vários prédios em seguida. Até o fim de 2023 o giro se perdia a cada um. A versão de teste de 15/12/2023 passou a manter o giro. O jogo tem desfazer, e mudar um trilho e desfazer devolve o que custou.",
+          "como_se_ve": "Fileira de máquinas postas uma atrás da outra.",
+          "o_que_deu_certo": "Uma linha na nota resolveu: com Shift, o giro atual fica. O nosso já faz isso.",
+          "o_que_irritou": "Girar de novo a cada prédio, por quase nove meses depois da estreia (28/03/2023).",
+          "numeros": [
+            { "o_que": "Data em que o giro passou a ficar", "valor": "15/12/2023, na versão de teste", "fonte": "https://store.steampowered.com/news/app/1593030/view/5409450219976695948" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593030/60d7b58280ba8d126365e4d5186ae497f6c10b39/header.jpg?t=1776447714",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593030/ss_6cd1cb55eaa724b291f669f8d9d17b88ecb1f2e9.jpg?t=1776447714",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Versão de teste de dezembro", "url": "https://store.steampowered.com/news/app/1593030/view/5409450219976695948", "data": "2023-12-15", "prova": "Giro mantido ao pôr vários com Shift." },
+            { "titulo": "Correção 1.1.2", "url": "https://store.steampowered.com/news/app/1593030/view/5969041959961596259", "data": "2024-07-17", "prova": "Desfazer uma mudança devolve o que custou." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Tiny Glade",
+          "appid": 2198150,
+          "loja": "https://store.steampowered.com/app/2198150/",
+          "ano": 2024,
+          "avaliacoes": 23400,
+          "pct_positivas": 97,
+          "como_funciona": "Na estreia só se girava depois de pôr. As torres redondas passaram a girar em 08/03/2025, por uma seta curva em volta delas. Muro e cerca à mão livre e grupos inteiros passaram a girar em 07/09/2026, na versão de teste.",
+          "como_se_ve": "Seta curva em volta da torre; arrastar a seta vira a torre.",
+          "o_que_deu_certo": "A seta fica na própria peça: a pessoa vê para onde está virando.",
+          "o_que_irritou": "Um dia depois da estreia já pediam para girar antes de pôr (24/09/2024); em 10/10/2024 pediram giro em passos, porque o livre não alinha.",
+          "numeros": [
+            { "o_que": "Mensagens do fórum com a palavra “rotate”", "valor": "206", "fonte": "https://steamcommunity.com/app/2198150/discussions/search/?q=rotate" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/header.jpg?t=1797256555",
+          "imagem": "https://clan.akamai.steamstatic.com/images/43278662/7e483081d98197fd14e4bfd956b769033a287925.gif",
+          "imagem_mostra": "Animação do estúdio ao lado do trecho sobre as torres que giram (pelo texto da nota; não vi a imagem).",
+          "fontes": [
+            { "titulo": "Pedido de girar antes de pôr", "url": "https://steamcommunity.com/app/2198150/discussions/0/4844274259591649701/", "data": "2024-09-24", "prova": "Queriam girar antes de pôr." },
+            { "titulo": "Pedido de giro em passos", "url": "https://steamcommunity.com/app/2198150/discussions/0/6781949392678770378/", "data": "2024-10-10", "prova": "Giro só livre atrapalha quem quer alinhar." },
+            { "titulo": "Atualização 1.13", "url": "https://store.steampowered.com/news/app/2198150/view/1793384379441162", "data": "2025-03-08", "prova": "Torres redondas giram por uma seta." },
+            { "titulo": "Nota da versão de teste", "url": "https://store.steampowered.com/news/app/2198150/view/1842846814453353", "data": "2026-09-07", "prova": "Grupos e muros livres giram." }
+          ],
+          "confianca": "alta"
+        },
+        {
+          "nome": "Planet Zoo 2",
+          "appid": 3219030,
+          "loja": "https://store.steampowered.com/app/3219030/",
+          "ano": 2026,
+          "avaliacoes": 8074,
+          "pct_positivas": 69,
+          "como_funciona": "Mover e girar com capricho usa eixos escolhidos à parte. Na 1.0.13, de 02/12/2026, o jogo passou a lembrar o ajuste de eixo ao mover e ao duplicar, 50 dias depois da estreia (13/10/2026). O jogo tem desfazer e refazer, também no relevo.",
+          "como_se_ve": "No modo avançado, um controle de eixos aparece junto da peça.",
+          "o_que_deu_certo": "Lembrar o ajuste entrou logo nas primeiras correções. O que fica é o eixo da ferramenta, não o giro da peça.",
+          "o_que_irritou": "Refazer o ajuste a cada peça nas primeiras sete semanas.",
+          "numeros": [
+            { "o_que": "Tempo até o jogo lembrar o ajuste", "valor": "50 dias", "fonte": "https://store.steampowered.com/news/app/3219030/view/1851095567568870" }
+          ],
+          "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3219030/a5131aa4b84d04a55e3b9c561d7c886cc22bbe1c/header.jpg?t=1796056795",
+          "imagem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3219030/cd9c22ffb7ab15497c8db78764fac7c4a9ed95ac/ss_cd9c22ffb7ab15497c8db78764fac7c4a9ed95ac.jpg?t=1796056795",
+          "imagem_mostra": "Captura oficial da página da loja. Só conferi que o endereço abre; não vi a imagem.",
+          "fontes": [
+            { "titulo": "Atualização 1.0.13", "url": "https://store.steampowered.com/news/app/3219030/view/1851095567568870", "data": "2026-12-02", "prova": "Ajuste de eixo lembrado ao mover e duplicar." },
+            { "titulo": "Atualização 1.0.4", "url": "https://store.steampowered.com/news/app/3219030/view/1846651706673795", "data": "2026-10-14", "prova": "Desfazer e refazer, também com as ferramentas de relevo." }
+          ],
+          "confianca": "alta"
+        }
+      ],
+      "licoes": [
+        {
+          "licao": "A mão espera que o giro fique.",
+          "numero": "Terra Nil passou a manter o giro com Shift em 15/12/2023, Core Keeper passou a guardá-lo ao trocar de item em 10/03/2025, e Satisfactory deu a escolha do giro inicial em 02/06/2026.",
+          "porque": "Quem põe três casas em fila quer as três viradas igual. Girar de novo a cada uma parece defeito.",
+          "fontes": ["https://store.steampowered.com/news/app/1593030/view/5409450219976695948", "https://store.steampowered.com/news/app/1621690/view/1793384379497261", "https://store.steampowered.com/news/app/526870/view/1833968530900760"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Passo curto com salto grande basta.",
+          "numero": "The Sims 4 usa 45°, Valheim 22,5°, Satisfactory 45° ou 90°. O nosso usa 15° e 90°.",
+          "porque": "Em passos dá para alinhar uma casa com a outra. Em Tiny Glade, onde o giro era só livre, pediram os passos.",
+          "fontes": ["https://help.ea.com/en/help/the-sims/the-sims-4/how-to-rotate-sims-4/", "https://thunderstore.io/c/valheim/p/Enigma_Prime/Enigmas_Snug_Fit/changelog", "https://satisfactory.wiki.gg/wiki/Build_Gun", "https://steamcommunity.com/app/2198150/discussions/0/6781949392678770378/"],
+          "confianca": "alta"
+        },
+        {
+          "licao": "Tecla que gira sem parar enquanto se segura é imprecisa; um toque, um passo é melhor.",
+          "numero": "Em 06/11/2026 um jogador de Town to City reclama da pouca precisão das teclas de girar; em 14/10/2025 o estúdio já tinha encurtado o passo do pincel de 12,5° para 7,5°.",
+          "porque": "O nosso já gira um passo por toque.",
+          "fontes": ["https://steamcommunity.com/app/3115220/discussions/4/574931717228495975/", "https://store.steampowered.com/news/app/3115220/view/1813041031370527"],
+          "confianca": "media"
+        },
+        {
+          "licao": "Virar a casa sozinha só apareceu onde a rua manda ou quem constrói é o computador.",
+          "numero": "Em Cities: Skylines II a construção vira sozinha ao encaixar na rua. Em Manor Lords quem vira os prédios é o vizinho comandado pelo computador (31/10/2026). Fabledom tratou como defeito a casa que girava sozinha (17/04/2023).",
+          "porque": "Com a mão da pessoa no comando, a casa que vira por conta própria pode parecer erro do jogo.",
+          "fontes": ["https://www.gamesradar.com/cities-skylines-2-rotate-buildings", "https://store.steampowered.com/news/app/1363080/view/1847920302241640", "https://store.steampowered.com/news/app/1651560/view/6539831519500402453"],
+          "confianca": "media"
+        },
+        {
+          "licao": "Planta não pede giro certo: pede giro sorteado.",
+          "numero": "Valheim faz isso com a muda desde 22/08/2023, e Cities: Skylines II com árvore e arbusto desde 25/03/2024; em Town to City pediram em 23/09/2025 e de novo em 03/07/2026.",
+          "porque": "Flor igual virada igual parece carimbo.",
+          "fontes": ["https://store.steampowered.com/news/app/892970/view/5127964289190953602", "https://store.steampowered.com/news/app/949230/view/5686430301733123169", "https://steamcommunity.com/app/3115220/discussions/2/592909007188077567/", "https://steamcommunity.com/app/3115220/discussions/1/563661399292709684/"],
+          "confianca": "alta"
+        }
+      ],
+      "no_nosso": {
+        "apoia": [
+          "Passo de 15° e salto de 90°: mais fino que o passo normal de The Sims 4, Valheim e Satisfactory.",
+          "Gira antes de pôr e também depois, ao mudar de lugar.",
+          "Um toque, um passo: não passa do ponto.",
+          "Uma seta mostra a frente das obras maiores antes de pôr; Valheim só pôs um marcador assim em 01/03/2022.",
+          "Com Shift o giro fica de uma obra para a seguinte, e a cerca emenda na ponta da outra.",
+          "A roda do mouse só aproxima a câmera: numa vila vista de cima, isso é mais útil que girar na roda."
+        ],
+        "contraria": [
+          "Sem Shift, cada obra nova começa com giro zero, mesmo logo depois de girar outra igual."
+        ],
+        "falta": [
+          "Lembrar o último giro."
+        ]
+      },
+      "ajustes": [
+        {
+          "ajuste": "Lembrar o último giro",
+          "de": "A obra nova nasce sempre no giro zero.",
+          "para": "Nasce com o giro da última obra que a pessoa girou. Vale até sair da partida.",
+          "porque": "Core Keeper passou a guardar o giro ao trocar de item, e Satisfactory deixou escolher como a peça nasce virada. Terra Nil só guarda com Shift, que o nosso já faz. Aqui é guardar um número.",
+          "fontes": ["https://store.steampowered.com/news/app/1621690/view/1793384379497261", "https://store.steampowered.com/news/app/526870/view/1833968530900760", "https://store.steampowered.com/news/app/1593030/view/5409450219976695948"],
+          "peso": 7,
+          "custo": "baixo",
+          "risco": "Um giro torto esquecido na mão; nas obras maiores a seta da frente já mostra.",
+          "conferido": "Abri as três notas (10/03/2025, 02/06/2026 e 15/12/2023). No código, pegar uma obra põe o giro em zero, e ele só fica com Shift ou na cerca (crates/jogo/src/mao.rs, por_na_mao). Planet Zoo 2 saiu da prova: lá o que fica é o eixo da ferramenta."
+        },
+        {
+          "ajuste": "Enquanto ninguém girou, a obra nasce de frente para o caminho",
+          "de": "Giro zero, igual para todas, sem olhar o lugar.",
+          "para": "A frente acompanha o caminho mais perto, até 3 u; sem caminho perto, olha para a fogueira. Tocou em Q, E ou R, vale o giro da pessoa.",
+          "porque": "Quem não liga para giro ganha uma vila bem virada sem fazer nada.",
+          "fontes": ["https://store.steampowered.com/news/app/1363080/view/1847920302241640", "https://store.steampowered.com/news/app/526870/view/1833968530900760"],
+          "peso": 5,
+          "custo": "baixo",
+          "risco": "Perto de uma esquina a obra pode ficar virando de um lado para o outro; só trocar de lado quando a diferença for clara.",
+          "caiu": "Não achei jogo que faça isso com a mão da pessoa: em Manor Lords quem vira é o vizinho do computador, em Satisfactory a peça olha para quem constrói e só se a pessoa escolher, e Fabledom tratou casa que girava sozinha como defeito."
+        },
+        {
+          "ajuste": "Flor nasce com giro sorteado",
+          "de": "Toda flor nasce virada igual.",
+          "para": "Flores e dedal de flor nascem com giro ao acaso, e o próximo da fila sorteia outro.",
+          "porque": "Valheim e Cities: Skylines II fazem assim com planta, e em Town to City pediram duas vezes.",
+          "fontes": ["https://store.steampowered.com/news/app/892970/view/5127964289190953602", "https://store.steampowered.com/news/app/949230/view/5686430301733123169", "https://steamcommunity.com/app/3115220/discussions/2/592909007188077567/", "https://steamcommunity.com/app/3115220/discussions/1/563661399292709684/"],
+          "peso": 3,
+          "custo": "baixo",
+          "risco": "Nenhum, se valer só para planta.",
+          "conferido": "Abri as duas notas e os dois tópicos (23/09/2025, com 12 respostas, e 03/07/2026). No código, flor nasce no giro zero como tudo."
+        }
+      ]
+    }
+  ],
+  "lacunas": [
+    "Reddit, TechRaptor, Destructoid, Siliconera, Twinfinite, Dot Esports e a wiki da Hooded Horse recusam leitura automática e ficaram de fora.",
+    "Manor Lords: não achei página aberta que confirme as teclas e o passo do giro. A regra de virar prédio é do vizinho comandado pelo computador, não da mão do jogador.",
+    "Planet Coaster: o guia oficial confirma que existe giro em passos, mas não diz quantos graus; os números que vi estavam só em resumo de busca.",
+    "Spiritfarer: a wiki confirma que todo prédio do barco pode mudar de lugar; não diz se custa.",
+    "Minecraft: li uma página e não achei nada que sirva aqui.",
+    "Animal Crossing: os 10.000 Bells para mudar prédio vêm de uma fonte só, e não confirmei se há limite de uma mudança por dia. A contagem de telhados e paredes saiu, porque a página não traz os totais.",
+    "Valheim: os 22,5° vêm da página de uma modificação feita por fã, não do estúdio. A página da Fandom recusa pedido direto (403) e deu lugar a outra wiki do jogo.",
+    "Fae Farm: que móvel aconchegante aumenta vida e energia só apareceu em resumo de busca; não usei.",
+    "O fórum da Steam limitou as buscas no fim: faltou contar mensagens sobre conta-gotas em Town to City e sobre o relógio parado em Dinkum e Fae Farm.",
+    "A wiki de Stardew e a página de ajuda de The Sims 4, que tinham falhado numa conferência antes, responderam ao pedido direto nesta.",
+    "Conquista mede quem chegou lá, não quem gostou. Não achei número de quantos donos pintam casa em nenhum dos jogos.",
+    "Não abri nenhuma imagem: só conferi que os endereços respondem. As legendas vêm do texto ao lado delas.",
+    "As quantidades de mensagens no fórum contam a palavra, não a queixa: servem para comparar assunto, não para medir irritação.",
+    "O teto do humor foi lido no código (crates/simula/src/vida.rs e mundo.rs), não medido. Numa partida guardada para teste, no dia 7, sete dos oito gnomos estavam em 10. Vale o robô anotar o humor por dia antes de criar prêmio pago em humor."
+  ]
+}

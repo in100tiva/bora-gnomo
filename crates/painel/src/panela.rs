@@ -1,7 +1,7 @@
 //! A panela da fogueira: os três ingredientes da vez, o que há na despensa e quem vai buscar mais na mata.
 use crate::ficha::{F, moldura};
 use crate::pecas::*;
-use crate::{Painel, Pedido, Vista, frases};
+use crate::{Folha, Painel, Pedido, Vista, frases};
 use simula::mapa::LADOS;
 use simula::sopa::{CUSTO, DA_MATA, DURA, GOROROBA, da_sopa, prova};
 use simula::{Fazer, Ingrediente, Motivo, Mundo, Parte, RECEITAS, Tom};
@@ -16,10 +16,11 @@ const BARRO: Cor = cor(0x4A3226, 1.0);
 fn palpite(m: &Mundo) -> String {
     let faltam = 3 - m.panela.dentro.len().min(3);
     if faltam > 0 {
-        return if faltam == 3 { "Ponha três ingredientes. O que sai, só provando.".into() } else { format!("Falta pôr {}.", frases::conta(faltam as u32, "ingrediente", "ingredientes")) };
+        return if faltam == 3 { "Ponha três diferentes e não dá errado. Que sopa sai, só provando.".into() } else { format!("Falta pôr {}.", frases::conta(faltam as u32, "ingrediente", "ingredientes")) };
     }
     match prova(&m.panela.dentro) {
         k if k != GOROROBA && m.receitas[usize::from(k)] => format!("Vai dar {}.", da_sopa(k).0),
+        _ if m.ja_deu_gororoba(&m.panela.dentro) => "Isso já deu gororoba uma vez.".into(),
         _ => "Ninguém nunca provou isso.".into(),
     }
 }
@@ -31,6 +32,9 @@ impl Painel {
         let r = moldura(t, onde, 500.0);
         let (x, larg) = (r.x + F, r.w - 2.0 * F);
         t.texto(vec2(x, r.y + 46.0), &titulo(30.0, TINTA), "Panela da vila");
+        if botao(t, id("ver as receitas"), ret(r.dir() - F - 138.0, r.y + 15.0, 112.0, 40.0), &Botao { tam: 19.0, ..Botao::novo("Receitas", Corte::Linho) }) {
+            self.livro(Folha::Panela);
+        }
         let (lt, lb) = (corpo(19.0, TINTA), forte(19.0, TINTA));
         let estado = match (m.panela.fogo, m.sopa) {
             (Some(f), _) => format!("No fogo, {:.0}% cozida.", f.min(1.0) * 100.0),
@@ -76,12 +80,14 @@ impl Painel {
         t.texto(vec2(x, y), &lb, "Na despensa");
         for (k, q) in Ingrediente::TODOS.into_iter().enumerate() {
             let (n, c) = (m.despensa[k], vec2(x + 30.0 + k as f32 * 66.4, y + 42.0));
+            // Com dois na panela, o terceiro que já estragou esta mistura fica apagado. Ainda dá para pôr: teimosia é direito.
+            let ruim = n > 0 && matches!(m.panela.dentro[..], [a, b] if m.ja_deu_gororoba(&[a, b, q]));
             let i = ident("despensa", k as u32);
             let toque = t.toque(i, Ret::em_volta(c, 62.0, 60.0), n > 0 && !cozinha && m.panela.dentro.len() < 3);
             let o = ergue(Ret::em_volta(c, 58.0, 58.0), &toque);
             foco(t, i, o, 29.0);
             t.pano(o, &acende(Pano { sombra: if n > 0 { 6.0 } else { 0.0 }, bisel: 3.0, ..feltro(if n > 0 { BARRO } else { cor(0x8F8672, 1.0) }).com(Forma::Redondo, 0.0).costurado(alfa(LINHA, if n > 0 { 1.0 } else { 0.5 }), 5.0, 6.0, 1.4) }, toque.calor));
-            t.grupo(if n > 0 { 1.0 } else { 0.35 }, Vec2::ZERO, |t| icone(t, Ret::em_volta(o.meio(), 42.0, 42.0), FIGURAS[k]));
+            t.grupo(if n > 0 && !ruim { 1.0 } else { 0.35 }, Vec2::ZERO, |t| icone(t, Ret::em_volta(o.meio(), 42.0, 42.0), FIGURAS[k]));
             if n > 0 {
                 let l = forte(18.0, TINTA).meio();
                 let conta = Ret::em_volta(o.meio() + vec2(20.0, 20.0), (t.largura(&l, &n.to_string()) + 12.0).max(24.0), 23.0);
@@ -89,7 +95,7 @@ impl Painel {
                 t.texto_em(conta, &l, &n.to_string());
             }
             if t.em_cima(o) {
-                fala = format!("{}: {}.", q.nome(), q.gosto());
+                fala = if ruim { format!("{} com esses dois já deu gororoba.", q.nome()) } else { format!("{}: {}.", q.nome(), q.gosto()) };
             }
             if toque.clicou {
                 ped.push(Pedido::PorNaPanela(q));
@@ -157,20 +163,32 @@ impl Painel {
     }
 }
 
-/// Folha do caderno com as sopas: as provadas, com o que levam e o que fazem; das outras, só o gosto.
-pub(crate) fn receitas(t: &mut Tela, m: &Mundo, paginas: [Ret; 2]) -> usize {
+/// Folha do caderno com as sopas: as provadas, com o que levam e o que fazem; das outras, só o gosto. Devolve a que o
+/// jogador mandou pôr na panela.
+pub(crate) fn receitas(t: &mut Tela, m: &Mundo, paginas: [Ret; 2]) -> Option<usize> {
+    let mut escolhida = None;
     let sabidas = m.receitas.iter().filter(|r| **r).count();
     let [e, d] = paginas;
     icone(t, ret(e.x - 4.0, e.y - 8.0, 44.0, 44.0), "ico_panela");
     t.texto(vec2(e.x + 48.0, e.y + 26.0), &titulo(30.0, TINTA), "Sopas");
     t.texto(vec2(e.dir(), e.y + 26.0), &corpo(19.0, TINTA2).dir(), &format!("{sabidas} de {}", RECEITAS.len()));
-    t.texto(vec2(d.x, d.y + 26.0), &corpo(20.0, TINTA), "Dois fazem a sopa. O terceiro é tempero.");
+    t.texto(vec2(d.x, d.y + 26.0), &corpo(20.0, TINTA), if sabidas > 0 { "Clique numa sopa e ela vai inteira para a panela." } else { "Dois fazem a sopa. O terceiro é tempero." });
     let metade = RECEITAS.len().div_ceil(2);
     let passo = (e.h - 58.0) / metade as f32;
     for (k, q) in RECEITAS.iter().enumerate() {
         let c = paginas[k / metade];
         let r = ret(c.x, c.y + 58.0 + (k % metade) as f32 * passo, c.w, passo);
         let sabe = m.receitas[k];
+        let i = ident("receita", k as u32);
+        let toque = t.toque(i, ret(r.x, r.y, r.w, r.h - 8.0), sabe && m.panela.fogo.is_none());
+        if t.em_foco(i) {
+            t.liso(ret(r.x - 8.0, r.y - 2.0, r.w + 16.0, r.h - 6.0), 8.0, FITA);
+        }
+        // Como na lista de moradores: debaixo da mão a costura aparece em volta.
+        t.pano(ret(r.x - 8.0, r.y - 2.0, r.w + 16.0, r.h - 6.0), &Pano { sombra: 0.0, bisel: 0.0, raio: 8.0, ..Pano::novo(NADA, None) }.costurado(alfa(TINTA, toque.calor), 4.0, 8.0, 2.4));
+        if toque.clicou {
+            escolhida = Some(k);
+        }
         for (n, g) in [q.par.0, q.par.1].into_iter().enumerate() {
             let o = Ret::em_volta(vec2(r.x + 26.0 + n as f32 * 44.0, r.y + 32.0 + n as f32 * 12.0), 50.0, 50.0);
             t.pano(o, &Pano { sombra: 5.0, ..feltro(if sabe { BARRO } else { cor(0x9FA59C, 1.0) }).com(Forma::Redondo, 0.0).costurado(LINHA, 4.5, 6.0, 1.4) });
@@ -185,5 +203,23 @@ pub(crate) fn receitas(t: &mut Tela, m: &Mundo, paginas: [Ret; 2]) -> usize {
         t.texto(vec2(x, r.y + 24.0), &titulo(24.0, tinta), nome);
         t.paragrafo(vec2(x, r.y + 31.0), &corpo(19.0, tinta), &frase, r.dir() - x, 24.0);
     }
-    1
+    escolhida
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use simula::Moldes;
+
+    /// A panela lembra do que já deu errado e para de dizer que ninguém provou.
+    #[test]
+    fn palpite_nao_esquece_a_gororoba() {
+        let mut m = Mundo::novo(1, Moldes::de_teste());
+        assert!(palpite(&m).starts_with("Ponha três diferentes"));
+        let ruim = [Ingrediente::TODOS[0]; 3];
+        m.panela.dentro = ruim.to_vec();
+        assert_eq!(palpite(&m), "Ninguém nunca provou isso.");
+        m.gororobas |= 1 << 1;
+        assert_eq!(palpite(&m), "Isso já deu gororoba uma vez.");
+    }
 }

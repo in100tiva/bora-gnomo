@@ -1,7 +1,7 @@
 //! O que o lenheiro e a lata de cogumelos ganham quando sobem de nível. Cada peça é desenhada por cima do posto
 //! original, com a mesma origem: nada aqui pode depender da safra nem tapar lugar de gente trabalhando.
 use casas::comum::{amarrado, fosforo};
-use engenhocas::oficina::{cogu, enrolado, fio, graveto, palito, pinta, polia, roda, seixo};
+use engenhocas::oficina::{cogu, enrolado, fio, graveto, lapis, palito, pinta, polia, roda, seixo};
 use forja::prelude::*;
 
 const CREME: Vec3 = cor::hex(0xEDE3C8);
@@ -93,10 +93,39 @@ fn verso() -> Malha {
     m
 }
 
-/// Terceiro nível: uma engrenagem de relógio virou serra de mesa. A parte `serra` gira em volta de Z.
+/// Guindaste de faz de conta: um cabide na ponta de um lápis, com lenha de um lado e uma porca do outro. É por ele que se
+/// sabe, de longe, que este lenheiro é dos grandes.
+fn guindaste() -> Malha {
+    let alto = 4.62;
+    // Meio do cabide, e até onde vão os braços.
+    let (y, braco) = (alto - 0.34, 1.12);
+    let mut m = lapis(alto, 0.12, cor::hex(0xE0A92E), false, true);
+    let pau = |l: &[Vec3], r: f32| tubo(&curva(l, 9), |_| r, 8, Ponta::Redonda).pintar(Mat::MadeiraPintada, cor::hex(0xB8432F));
+    for s in [-1.0f32, 1.0] {
+        m.somar(pau(&[vec3(0.0, y + 0.42, 0.0), vec3(s * 0.34, y + 0.36, 0.0), vec3(s * 0.84, y + 0.10, 0.0), vec3(s * (braco + 0.08), y - 0.11, 0.0)], 0.085));
+    }
+    m.somar(pau(&[vec3(-braco, y - 0.06, 0.0), vec3(braco, y - 0.06, 0.0)], 0.05));
+    m.somar(amarrado(0.125, 3, 0.024, 9).mover(0.0, y - 0.12, 0.0));
+    let gancho = [vec3(0.0, y + 0.40, 0.0), vec3(0.0, y + 0.68, 0.0), vec3(0.20, y + 0.84, 0.0), vec3(0.16, y + 1.08, 0.0), vec3(-0.08, y + 1.12, 0.0), vec3(-0.22, y + 0.94, 0.0)];
+    m.somar(tubo(&curva(&gancho, 18), |_| 0.032, 6, Ponta::Redonda).pintar(Mat::Metal, cor::hex(0xD5D9D7)));
+    // De um lado o feixe que sobe; do outro a porca que faz o peso.
+    let feixe = vec3(braco, y - 1.42, 0.0);
+    m.somar(fio(&[vec3(braco, y - 0.05, 0.0), feixe + Vec3::Y * 0.16], 0.018, 3, 5, Mat::Corda, cor::LINHO));
+    for (k, (x, sobe)) in [(-0.125, -0.07), (0.125, -0.07), (0.0, 0.145)].into_iter().enumerate() {
+        m.somar(graveto(feixe + vec3(x, sobe, -0.46), feixe + vec3(x, sobe, 0.46), 0.125, 81 + k as u64));
+    }
+    m.somar(enrolado(0.245, 2, 0.024, 12, cor::LINHO).girar_x(90.0).mover_v(feixe));
+    let porca = vec3(-braco, y - 0.50, 0.0);
+    m.somar(fio(&[vec3(-braco, y - 0.05, 0.0), porca + Vec3::Y * 0.12], 0.018, 3, 5, Mat::Corda, cor::LINHO));
+    m.somar(roda(0.20, 6, 0.13, 0.08, Mat::Metal, cor::hex(0x9AA09E), 6).mover_v(porca));
+    m.girar_y(-35.0).mover(1.72, -0.03, -0.72)
+}
+
+/// Terceiro nível: uma engrenagem de relógio virou serra de mesa, com um guindaste atrás. A parte `serra` gira em volta
+/// de Z.
 pub fn lenheiro_n3() -> Modelo {
     let eixo = vec3(2.10, 0.50, 1.06);
-    let mut m = Malha::nova();
+    let mut m = guindaste();
     // Dois cavaletes em A seguram o eixo, um de cada lado da tora.
     for z in [eixo.z - 0.27, eixo.z + 0.27] {
         for s in [-1.0f32, 1.0] {

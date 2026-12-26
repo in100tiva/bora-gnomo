@@ -210,6 +210,35 @@
         <section class="minutos peca" data-id="${j.minutosId}"><h3 class="sub">${abre(j.minutosId, 'Cinco minutos sem tutorial')}</h3>
           <ol>${j.passos.map(([s, t]) => `<li><b>${esc(s)}</b><span>${esc(t)}</span></li>`).join('')}</ol></section>${objeto('agulha')}`;
     },
+
+    nove: () => `<ul class="nove">${D.nove.cartas.map((c) => peca(c.id, { el: 'li', titulo: c.nome, img: nossa(P[c.id].foto, P[c.id].alt[0]), resto: `<p>${esc(P[c.id].l)}</p><p class="entrou">${figura('gorro')}${leitor('No nosso jogo:')}<span>${esc(c.nosso)}</span></p>` })).join('')}</ul>`,
+
+    vinte() {
+      const v = D.nove, DIZ = { sim: 'tem inteira', parte: 'tem em parte', nao: 'não tem' }, tem = (m) => `<i class="tem ${m}"></i>`, MAX = Math.max(...v.vozes.flatMap((x) => [x.bem, x.mal]));
+      const lado = (classe, n, diz) => `<span class="${classe}"><i style="--v:${n / MAX}"></i><b>${n}${leitor(diz)}</b></span>`;
+      return `
+        <table class="matriz"><thead><tr><th scope="col"><span class="so-leitor">Jogo</span><span class="legenda-tem" aria-hidden="true">${tem('sim')}inteira ${tem('parte')}em parte ${tem('nao')}não</span></th>${v.colunas.map((c) => `<th scope="col"><span>${esc(c)}</span></th>`).join('')}</tr></thead>
+          <tbody>${v.jogos.map((j) => `<tr class="peca" data-id="${j.id}"><th scope="row" class="nome">${abre(j.id, j.nome)}</th>${j.tem.map((m) => `<td>${tem(m)}${leitor(DIZ[m])}</td>`).join('')}</tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row">Têm inteira</th>${v.inteiras.map((n) => `<td>${n}</td>`).join('')}</tr></tfoot></table>
+        <div class="vozes"><h3 class="sub">Do que mais puxa ao que mais espanta</h3>
+          <p class="vozes__topo"><span>reclamam, das ${v.negativas} negativas</span><span>elogiam, das ${v.positivas} positivas</span></p>
+          <ol>${v.vozes.map((x) => `<li class="peca voz" data-id="${x.id}"><h4 class="nome">${abre(x.id, x.nome)}</h4>${lado('mal', x.mal, ' reclamam')}${lado('bem', x.bem, ' elogiam')}</li>`).join('')}</ol></div>
+        ${dito(v.leitura, { el: 'article', classe: 'leitura' })}
+        ${dito(v.decima, { el: 'article', classe: 'decima retalho' })}`;
+    },
+
+    mestres: () => `<ul class="mestres">${D.nove.mestres.map((m) => { const p = P[m.id]; return peca(m.id, { el: 'li', titulo: m.nome, junto: ` <span class="de">${esc(p.o)}</span>`, img: foto(p), resto: `<p class="truque">${ic('agulha')}${leitor('Deu certo:')}<span>${esc(m.certo)}</span></p><p class="corta">${ic('tesoura')}${leitor('Irritou:')}<span>${esc(m.irritou)}</span></p>` }); }).join('')}</ul>`,
+
+    mudou() {
+      const v = D.nove, grupo = (classe, sinal, titulo, ids) => `<section class="${classe}"><h3 class="sub">${sinal}${titulo}</h3><ul>${ids.map((id) => peca(id, { el: 'li', nivel: 4, resto: `<p>${esc(P[id].l)}</p>` })).join('')}</ul></section>`;
+      return `
+        <section class="trocas"><div class="troca topo so-mesa"><p></p><p>Como era na 1.2</p><p class="chave-gorro">${figura('gorro')}Como ficou na 1.3</p></div>
+          <ol>${v.mudou.map((x) => `<li class="peca troca" data-id="${x.id}"><h3 class="nome">${abre(x.id, P[x.id].t)}</h3><p class="era">${esc(x.antes)}</p><p class="ficou">${esc(P[x.id].l)}</p></li>`).join('')}</ol></section>
+        ${dito(v.humor, { el: 'article', classe: 'humor retalho' })}
+        ${grupo('caidas', ic('tesoura'), 'Cinco das que caíram, e por quê', v.caiu)}
+        ${grupo('guardadas', ic('alfinete'), 'Guardadas', v.guardado)}
+        ${grupo('ficam', figura('gorro'), 'Ficam assim', v.fica)}`;
+    },
   };
 
   /** As duas datas de um vizinho, o preço e a contagem, na mesma tabela. */
@@ -250,7 +279,7 @@
   const todos = Object.values(lugar), BORDA = { x0: Math.min(...todos.map((r) => r.x)) - 190, y0: Math.min(...todos.map((r) => r.y)) - 170, x1: Math.max(...todos.map((r) => r.x + r.w)) + 90, y1: Math.max(...todos.map((r) => r.y + r.h)) + 60 };
   lugar.tudo = { x: BORDA.x0, y: BORDA.y0, w: BORDA.x1 - BORDA.x0, h: BORDA.y1 - BORDA.y0, topo: 60 }; // de longe, os botões ficam acima da mesa
   // Seções de mais de um pano: a mesma tecla passa para a parte seguinte.
-  const PARTES = { veredito: ['veredito', 'aposta'], mercado: ['mercado', 'pequeno', 'vender'], quem: ['quem', 'quem2'], arte: ['arte', 'gnomos', 'preguica', 'luz', 'medida'], jogo: ['jogo', 'gente', 'noite'] };
+  const PARTES = { veredito: ['veredito', 'aposta'], mercado: ['mercado', 'pequeno', 'vender'], quem: ['quem', 'quem2'], arte: ['arte', 'gnomos', 'preguica', 'luz', 'medida'], jogo: ['jogo', 'gente', 'noite'], nove: ['nove', 'vinte', 'mestres', 'mudou'] };
   const mae = (id) => Object.keys(PARTES).find((k) => PARTES[k].includes(id)) || id;
 
   /** A linha que costura a mesa: sai de cada pano, entra no seguinte e, no fim da fileira, volta por baixo dela. */
@@ -417,7 +446,7 @@
   /** O que a etiqueta mostra é só o que a peça não mostra. */
   const textoDica = (id, el) => { const p = P[id], b = (r) => p.b?.find((x) => x[0] === r)?.[1], d = (r) => p.d?.find((x) => x[0] === r)?.[1], linhas = (...l) => l.filter(Boolean);
     const l = /^viz-/.test(id) ? linhas(`<b>${esc(p.t)}</b>`, esc(p.l), esc(linhas(d('Avaliações') && !/^ainda/.test(d('Avaliações')) ? `${d('Avaliações').replace(', ', ' avaliações, ')}` : 'Ainda sem avaliação', /^R/.test(d('Preço cheio') || '') && d('Preço cheio')).join('. ')), esc(`Lançamento: ${d('Lançamento')}${d('Demo') ? `; demo: ${d('Demo')}` : ''}`))
-      : /^genero-/.test(id) ? linhas(d('Lançados por ano') && `Lançados: ${esc(d('Lançados por ano'))}.`) : /^peq-/.test(id) ? linhas(esc(b('A nossa conta'))) : /^obj-/.test(id) ? linhas(esc(b('Na vila'))) : el.classList.contains('curta') ? linhas(esc(p.v), esc(`Não repetir: ${p.x}.`)) : [];
+      : /^genero-/.test(id) ? linhas(d('Lançados por ano') && `Lançados: ${esc(d('Lançados por ano'))}.`) : /^peq-/.test(id) ? linhas(esc(b('A nossa conta'))) : /^obj-/.test(id) ? linhas(esc(b('Na vila'))) : /^tem-/.test(id) ? linhas(esc(p.l)) : /^voz-./.test(id) && p.d ? linhas(`Falam dela: ${esc(d('Falam dela'))}.`, esc(b('Vira queixa'))) : el.classList.contains('curta') ? linhas(esc(p.v), esc(`Não repetir: ${p.x}.`)) : [];
     return l.map((x) => `<span>${x}</span>`).join(''); };
   /** Ao lado da peça, onde houver lugar; em cima se não houver. Nunca embaixo, para não cobrir a próxima. No mapa ela abre do lado de fora, para não tapar vizinho. */
   function mostraDica(el) {
@@ -485,7 +514,7 @@
   // o desenho da seta anda grudado na última palavra; decisão nossa não tem página para abrir
   const elo = ([titulo, url, quando]) => `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noreferrer noopener">${esc(titulo).replace(/\S+$/, (fim) => `<span class="junto">${fim}${ic('sai')}</span>`)}</a>` : esc(titulo)} <span class="quando">${esc(quando)}</span></li>`;
   const NIVEL = { alta: ['Confiança alta', 3], media: ['Confiança média', 2], baixa: ['Confiança baixa', 1] };
-  const ICONE = { Levamos: 'agulha', Truque: 'agulha', 'Como espantar': 'agulha', 'No nosso jogo': 'agulha', Evitamos: 'tesoura', 'Não copiar': 'tesoura' };
+  const ICONE = { Levamos: 'agulha', Truque: 'agulha', 'Como espantar': 'agulha', 'No nosso jogo': 'agulha', 'O que deu certo': 'agulha', Evitamos: 'tesoura', 'O que irritou': 'tesoura', 'Não copiar': 'tesoura' };
   const cabecaFolha = (titulo, extra = '') => `<header class="folha__topo"><h2 id="folha-titulo" class="folha__titulo">${esc(titulo)}</h2>${extra}<button type="button" class="botao so-icone fechar" aria-label="Fechar">${ic('fecha')}</button></header>`;
 
   let volta = null, lista = null; // quem abriu o cartão; a lista de onde ele saiu, para poder voltar a ela
@@ -527,8 +556,8 @@
       ${p.nosso ? `<p class="conf">${figura('gorro')}Decidido por nós, não medido</p>` : conf ? `<p class="conf" data-n="${pontos}"><i></i><i></i><i></i>${conf}</p>` : `<p class="conf">${esc(p.nivel)}</p>`}
       ${p.f.length ? `<section><h3>${p.f.length > 1 ? 'Fontes' : 'Fonte'}</h3><ul class="elos">${p.f.map(elo).join('')}</ul></section>` : ''}`, id, el);
   }
-  const abreFontes = (el) => abreFolha(`${cabecaFolha('Fontes')}<p>Tudo foi lido até ${esc(D.lido)}. A data ao lado é a da página: publicação, última edição ou consulta.</p>${D.fontes.map((g) => `<details><summary>${esc(g.nome)} <span class="quando">${g.itens.length}</span></summary><ul class="elos">${g.itens.map(elo).join('')}</ul></details>`).join('')}`, 'fontes', el);
-  const TECLAS = [['1 a 8', 'pulam de seção; repetir passa para a próxima parte'], ['0', 'mostra a mesa inteira'], ['+ e \u2212', 'aproximam e afastam'], ['Setas', 'andam pela mesa'], ['Tab', 'passa de peça em peça, a partir da seção aberta'], ['Enter', 'abre o cartão da peça'], ['M', 'marca a peça em foco ou embaixo do mouse'], ['Esc', 'fecha o cartão e sai das marcadas']];
+  const abreFontes = (el) => abreFolha(`${cabecaFolha('Fontes')}<p>Tudo foi lido até ${esc(D.lido)}, e as nove mecânicas, até ${esc(D.nove.lido)}. A data ao lado é a da página: publicação, última edição ou consulta.</p>${D.fontes.map((g) => `<details><summary>${esc(g.nome)} <span class="quando">${g.itens.length}</span></summary><ul class="elos">${g.itens.map(elo).join('')}</ul></details>`).join('')}`, 'fontes', el);
+  const TECLAS = [['1 a 9', 'pulam de seção; repetir passa para a próxima parte'], ['0', 'mostra a mesa inteira'], ['+ e \u2212', 'aproximam e afastam'], ['Setas', 'andam pela mesa'], ['Tab', 'passa de peça em peça, a partir da seção aberta'], ['Enter', 'abre o cartão da peça'], ['M', 'marca a peça em foco ou embaixo do mouse'], ['Esc', 'fecha o cartão e sai das marcadas']];
   const abreTeclas = (el) => abreFolha(`${cabecaFolha('Teclas')}<dl class="dados teclas">${TECLAS.map(([k, t]) => `<div><dt>${k}</dt><dd>${t}</dd></div>`).join('')}</dl><section><h3>Mouse e dedo</h3><p>Arraste para andar. A roda aproxima onde está o ponteiro. No trackpad, dois dedos deslizam e a pinça aproxima.</p></section>`, 'teclas', el);
   // Listas que não cabem na mesa: [título, uma linha, a tabela]
   const LISTAS = {
@@ -568,7 +597,7 @@
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (!folha.hidden) fecha(); else if (filtrando()) filtra(false); return; }
     if (e.ctrlKey || e.metaKey || e.altKey || !MESA.matches || e.target.closest?.('input, textarea')) return;
-    const n = '12345678'.indexOf(e.key), setas = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    const n = '123456789'.indexOf(e.key), setas = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
     if (e.key.length === 1 && n >= 0) escolhe(abas[n].hash.slice(1));
     else if (e.key === '0') pula('tudo');
     else if (e.key === '+' || e.key === '=') passoZoom(1.5); else if (e.key === '-') passoZoom(1 / 1.5);

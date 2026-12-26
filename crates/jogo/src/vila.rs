@@ -7,7 +7,7 @@ use crate::mao::{Mao, Objeto, Previa};
 use glam::{Vec2, Vec3, vec2, vec3, vec4};
 use motor::{Camera, Cena, Clima, Marca, Motor};
 use painel::{Alvo, Ferramenta};
-use simula::{Evento, Fazer, Mundo, Tipo, mapa::LADOS};
+use simula::{Coisa, Evento, Fazer, Mundo, Tipo, mapa::LADOS};
 
 pub struct Vila {
     pub mundo: Mundo,
@@ -102,6 +102,7 @@ impl Vila {
         self.cenario.conferir(mt, &self.mundo, a, dt);
         self.cenario.acesa = self.hora_de_teatro.is_some();
         self.cenario.levando = if let Some(Previa { o: Objeto::Muda(k), .. }) = mao.previa { Some(k) } else { None };
+        self.cenario.veste = if let (Some(Ferramenta::Vestir(cara)), Some(Coisa::Lugar(id))) = (mao.arruma, mao.aponta) { Some((id, cara)) } else { None };
         // Com o céu fechado a vila acende as janelas de dia.
         self.cenario.compor(&mut c, &self.mundo, a, self.noite.max(0.45 * cai.0.max(cai.1)), t12, mt.w as f32 / mt.h as f32);
         let ponte = atores::base_da_ponte(&self.mundo.mapa);
@@ -127,7 +128,7 @@ impl Vila {
         } else if let Some(f) = mao.arruma {
             // O que a mão pegaria, ou o tanto de chão que o pincel cobre.
             let alvo = match f {
-                Ferramenta::Mover => mao.aponta.and_then(|k| mundo.onde_esta(k)).map(|(p, _, raio)| (p, raio + 0.15)),
+                Ferramenta::Mover | Ferramenta::Vestir(_) => mao.aponta.and_then(|k| mundo.onde_esta(k)).map(|(p, _, raio)| (p, raio + 0.15)),
                 Ferramenta::Pincel(q) => mao.na_vila.then(|| (vec2(mao.chao.x, mao.chao.z), q.raio())),
             };
             c.marcas.extend(alvo.map(|(p, raio)| anel(p, raio)));

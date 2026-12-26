@@ -373,7 +373,6 @@ mod testes {
             let mut m = Mundo::novo(semente, Moldes::de_teste());
             let mut r = Robo::novo(1.4, false);
             jogar(&mut m, &mut r, 12);
-            assert!(m.desejo >= DESEJOS.len(), "semente {semente}: parou no desejo {} ({})", m.desejo, m.desejo_atual().0);
             assert_eq!(m.contas.despedidas, 1, "a fundadora se despede uma vez");
             assert!(m.gnomos.len() >= 9, "só {} moradores", m.gnomos.len());
             assert!(Jeito::TODOS.iter().all(|j| m.gnomos.iter().any(|g| g.jeito == *j)), "semente {semente}: falta mania na vila");
@@ -381,6 +380,9 @@ mod testes {
             assert!(m.lugares.iter().any(|l| l.tipo == Tipo::CogumeloLuz && l.de == "Vó Cumbuca"));
             let por_minuto = r.acoes as f32 / (m.t / 60.0);
             println!("semente {semente}: {por_minuto:.1} ações por minuto");
+            // A Noite das Quatro Meias só passa na frente: o que se devia volta depois dela, e a história fecha até o dia 15.
+            jogar(&mut m, &mut r, 15);
+            assert!(m.desejo >= DESEJOS.len(), "semente {semente}: parou no desejo {} ({})", m.desejo, m.desejo_atual().0);
         }
     }
 
@@ -431,6 +433,17 @@ mod testes {
         assert!(Mundo::abrir("{}", Moldes::de_teste()).is_err());
         assert!(Mundo::abrir(&texto.replacen("\"lado\":", "\"lado\":9", 1), Moldes::de_teste()).is_err());
         assert!(Mundo::abrir(&texto[..texto.len() / 2], Moldes::de_teste()).is_err());
+    }
+
+    /// Novecentas despedidas, um cogumelo de luz de cada uma, e a vila ainda abre.
+    #[test]
+    fn vila_de_anos_abre() {
+        let mut m = Mundo::novo(8, Moldes::de_teste());
+        for k in 0..900 {
+            m.lugares.push(crate::Lugar::novo(m.proximo + k, Tipo::CogumeloLuz, rumo(k as f32 * 137.5) * (6.0 + k as f32 / 70.0), 0.0));
+        }
+        m.proximo += 900;
+        assert_eq!(Mundo::abrir(&m.salvar(), Moldes::de_teste()).map(|n| n.lugares.len()), Ok(m.lugares.len()));
     }
 
     /// Uma partida gravada pela primeira versão, no meio da noite. Se este teste quebrar, a vila de quem já

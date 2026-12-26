@@ -33,7 +33,7 @@ impl Mao {
         let camera = Camera { olho: vec3(0.0, 20.0, 30.0), alvo: Vec3::ZERO, fov: 35.0, foco: None, desfoque: 0.0 };
         let ped = match m {
             Some(m) => {
-                let v = Vista { m, camera: &camera, topos: &[], sobre: None, escolhido: self.escolhido, seguindo: false, previa: None, arruma: None, aponta: None, teatro: false, foto: false };
+                let v = Vista { m, camera: &camera, topos: &[], sobre: None, escolhido: self.escolhido, seguindo: false, previa: None, arruma: None, aponta: None, quieto: false, teatro: false, foto: false };
                 self.p.jogo(&mut self.t, &v, &self.op)
             }
             None => self.p.titulo(&mut self.t, Some(Resumo { dia: 3, moradores: 4 }), &self.op),
@@ -271,11 +271,11 @@ fn setas_passam_por_todas_as_opcoes() {
     let mut a = Mao::nova();
     a.p.abrir(Aberto::Opcoes { da_pausa: false });
     a.espera(0.5, None);
-    // X de fechar, qualidade, as três chaves e Pronto.
-    (0..6).for_each(|_| a.seta(Vec2::Y, None));
+    // X de fechar, qualidade, as três chaves, os bichos e Pronto.
+    (0..7).for_each(|_| a.seta(Vec2::Y, None));
     assert!(a.t.em_foco(id("pronto")), "descendo, não chegou a Pronto");
-    let qualidade = [0, 1, 2].map(|k| ident("qualidade", k));
-    let direita: [&[u64]; 6] = [&[id("Câmera anda pela borda")], &[id("Tela cheia")], &[id("Movimento de massinha")], &qualidade, &[id("Desfoque de miniatura")], &[id("fecha as opcoes")]];
+    let [qualidade, bichos] = ["Qualidade da imagem", "Bichos do mato"].map(|n| [0, 1, 2].map(|k| ident(n, k)));
+    let direita: [&[u64]; 7] = [&bichos, &[id("Câmera anda pela borda")], &[id("Tela cheia")], &[id("Movimento de massinha")], &qualidade, &[id("Desfoque de miniatura")], &[id("fecha as opcoes")]];
     for (k, quais) in direita.into_iter().enumerate() {
         a.seta(Vec2::NEG_Y, None);
         assert!(quais.iter().any(|i| a.t.em_foco(*i)), "subindo pela direita, pulou a fileira {k}");
