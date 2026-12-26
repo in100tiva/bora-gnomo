@@ -3,7 +3,10 @@
 Eles só trabalham se você cutucar. Você é uma mão que desce do céu e tenta fazer uma vila de gnomos
 preguiçosos sobreviver à noite.
 
-![A vila de dia, com o jogo rodando](docs/pesquisa/fotos/jogo_dia.jpg)
+[![Cenas do jogo: predinho de caixinhas, casa enfeitada, neve, formigas, sopa na panela e ladrão na estaca](docs/amostra.webp)](../../raw/main/docs/filme.mp4)
+
+Estas cenas são do [filme da versão 1.2.0](../../raw/main/docs/filme.mp4), de 1 minuto e 49 segundos, com o som do jogo. O
+navegador baixa o arquivo.
 
 Feito em Rust, sem motor pronto. Modelos, texturas, animação, música e efeitos saem de código: não há
 nenhum arquivo de arte no projeto, só as duas fontes das letras.
@@ -33,6 +36,8 @@ Nos dois, o jogo pede placa de vídeo com Vulkan (no Windows, DirectX 12 também
 esculpe os modelos, em uns 20 segundos.
 
 ## Jogar
+
+![A vila de dia, com o jogo rodando](docs/pesquisa/fotos/jogo_dia.jpg)
 
 | Com a mão | Teclado |
 |---|---|
@@ -74,7 +79,7 @@ Linux, em `~/.local/share/bora-gnomo`. Desinstalar não apaga a partida.
 
 ## O que tem aqui
 
-- [docs/filme.mp4](docs/filme.mp4): 73 segundos da versão 1.0.0, gravados pelo robô, com as músicas do jogo.
+- [docs/filme.mp4](../../raw/main/docs/filme.mp4): o filme da versão 1.2.0, gravado pelo robô, com o som do jogo.
 - [docs/pesquisa](docs/pesquisa): o quadro de pesquisa e conceito. Abra o `index.html` no navegador.
 - [docs/01-analise-do-video.md](docs/01-analise-do-video.md): como o jogo do vídeo foi feito.
 - [docs/02-guia-da-forja.md](docs/02-guia-da-forja.md): como se esculpe uma peça por código.

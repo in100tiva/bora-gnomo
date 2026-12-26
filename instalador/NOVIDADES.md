@@ -1,5 +1,9 @@
 Agora a vila cresce do seu jeito. **Já joga? Feche o jogo e instale por cima:** a vila, as opções e as fotos continuam.
 
+![Nove fotos do jogo: casa que sobe de nível, predinho, casa enfeitada, caminho e morro, bônus do lugar, chuva, neve, insetos e sopa](https://raw.githubusercontent.com/in100tiva/bora-gnomo/v1.2.0/docs/novidades-1.2.0.jpg)
+
+**Veja o jogo rodando:** [filme de 1 minuto e 49 segundos](https://github.com/in100tiva/bora-gnomo/raw/v1.2.0/docs/filme.mp4), com som. O navegador baixa o arquivo.
+
 **Construir e arrumar**
 
 - **Níveis:** lenheiro, lata de cogumelos, Bota e casa-cogumelo sobem até o terceiro. Rendem ou abrigam mais, e mudam de cara.
