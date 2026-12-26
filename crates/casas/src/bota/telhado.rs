@@ -165,7 +165,7 @@ pub fn ponta(c: &Chapeu) -> Malha {
     let linha = pesponto(&volta, 0.23, 0.028, cor::LINHA, 31);
     let bico = c.em(0.0, c.total, 0.0, 0.0);
     let guizo = esfera(0.125, 4).com(rosca(0.125, 0.018, 12, 4)).mover(0.0, -0.17, 0.0).com(rosca(0.045, 0.014, 8, 4).girar_x(90.0)).pintar(Mat::Metal, cor::hex(0xC99A3E));
-    couro.com(linha).com(guizo.girar_z(8.0).mover_v(bico - Vec3::Y * 0.05))
+    couro.osso(1).com(linha).com(guizo.girar_z(8.0).mover_v(bico - Vec3::Y * 0.05))
 }
 
 /// Tábuas por baixo das telhas e forro de palha que fecha o beiral até entrar na gola.

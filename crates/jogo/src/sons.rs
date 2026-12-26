@@ -4,7 +4,7 @@ use gestos::Gesto;
 use glam::{Vec2, Vec3, vec3};
 use motor::Camera;
 use painel::{Alvo, Opcoes};
-use simula::{Evento, Fase, Fazer, Gnomo, Mundo, Parte, Tom, Trama};
+use simula::{Evento, Fase, Fazer, Gnomo, Mundo, Parte, Pincel, Praga, Tom, Trama, mapa::LADOS};
 use som::{Ambiente, Efeito, Humor, Musica, Som, Voz};
 
 pub struct Sons {
@@ -16,6 +16,9 @@ pub struct Sons {
     /// Muda a cada som para dois iguais nunca saírem com o mesmo tom.
     vez: u32,
     espera: f32,
+    /// Quanto falta para a próxima bolha da panela, e para o pincel do chão fazer barulho de novo.
+    ferve: f32,
+    risca: f32,
 }
 
 /// Voz de cada um: sai da semente, e não muda até a idade mudar.
@@ -31,7 +34,7 @@ fn voz(g: &Gnomo) -> Voz {
 
 impl Sons {
     pub fn abrir(ligado: bool) -> Sons {
-        Sons { som: if ligado { Som::abrir() } else { None }, olho: Vec3::ZERO, alvo: Vec3::ZERO, volumes: [-1.0; 4], musica: None, vez: 0, espera: 0.0 }
+        Sons { som: if ligado { Som::abrir() } else { None }, olho: Vec3::ZERO, alvo: Vec3::ZERO, volumes: [-1.0; 4], musica: None, vez: 0, espera: 0.0, ferve: 0.0, risca: 0.0 }
     }
 
     pub fn volumes(&mut self, o: &Opcoes) {
@@ -94,6 +97,14 @@ impl Sons {
         }
     }
 
+    /// O pincel andando no chão, com a mão em `p`.
+    pub fn riscar(&mut self, q: Pincel, p: Vec3) {
+        if self.risca <= 0.0 {
+            self.risca = 0.26;
+            self.em(if q == Pincel::Relva { Efeito::Moita } else { Efeito::Cavar }, 0.45, p);
+        }
+    }
+
     pub fn batida(&mut self, b: &Batida) {
         use Efeito::*;
         let (e, v) = match (b.gesto, b.lugar) {
@@ -109,6 +120,7 @@ impl Sons {
             (Gesto::Birra, _) => (Resmungo, 0.45),
             (Gesto::Surrar, _) => (Paulada, 0.8),
             (Gesto::Encharcar, _) => (Gasolina, 1.0),
+            (Gesto::Varrer, _) => (Vassoura, 0.6),
             (Gesto::Correr, _) => (Passo, 0.22),
             (Gesto::Andar | Gesto::Carregar, _) => (Passo, 0.10),
             _ => return,
@@ -124,6 +136,7 @@ impl Sons {
         let onde_g = |id: &u32| m.gnomo(*id).map_or(Vec3::ZERO, |g| chao(g.p));
         let onde_l = |id: &u32| m.ladroes.iter().find(|l| l.id == *id).map_or(self.alvo, |l| chao(l.p));
         let lugar = |id: &u32| m.lugar(*id).map_or(Vec3::ZERO, |l| chao(l.p));
+        let inseto = |id: &u32| m.insetos.iter().find(|i| i.id == *id).map_or(self.alvo, |i| chao(i.p));
         match e {
             Evento::Cutucou { g, .. } => self.em(Cutucar, 1.0, onde_g(g)),
             Evento::Achou { g } => {
@@ -174,6 +187,24 @@ impl Sons {
             Evento::Runa(_) => self.solto(FeGanha, 1.0),
             Evento::Achado(_) => self.solto(Achou, 0.8),
             Evento::Recusou(_) => self.solto(Erro, 0.6),
+            Evento::Enfeitou(id) | Evento::Arrumou(id) => self.em(if matches!(e, Evento::Arrumou(_)) { ObraPronta } else { Soltar }, 0.9, lugar(id)),
+            Evento::Mudou(p) => self.em(Soltar, 0.9, chao(*p)),
+            Evento::Varreu(id) => self.em(Moita, 0.7, lugar(id)),
+            // Chegam pela beira da mata, quase sempre fora da tela.
+            Evento::Praga { praga, lado } => self.em(if *praga == Praga::Besouro { Zumbido } else { Moita }, 1.6, chao(LADOS[*lado].1)),
+            Evento::CutucouInseto(id) => self.em(Acerto, 0.8, inseto(id)),
+            Evento::InsetoFugiu { i, p, .. } => {
+                let voa = m.insetos.iter().any(|x| x.id == *i && x.praga == Praga::Besouro);
+                self.em(if voa { Zumbido } else { LadraoFoge }, 0.8, chao(*p));
+            }
+            Evento::InsetoPegou { i, .. } => self.em(Colher, 0.9, inseto(i)),
+            Evento::InsetoLevou { .. } => self.solto(LadraoRouba, 0.6),
+            Evento::Roeu(id) => self.em(Roer, 0.8, lugar(id)),
+            Evento::Quebrou(id) => self.em(Quebra, 1.0, lugar(id)),
+            Evento::Espantou(id) => self.em(Tilintar, 1.0, lugar(id)),
+            Evento::Colheu { p, .. } => self.em(Colher, 0.9, chao(*p)),
+            Evento::PanelaNoFogo => self.em(Borbulha, 1.0, Vec3::ZERO),
+            Evento::Sopa(k) => self.em(if simula::sopa::da_sopa(*k).2 { SopaPronta } else { Resmungo }, 1.0, Vec3::ZERO),
             Evento::Aviso { tom: Tom::Perigo, .. } => self.solto(Alarme, 0.35),
             _ => {}
         }
@@ -189,23 +220,32 @@ impl Sons {
         let agua = m.mapa.dist_riacho(Vec2::new(self.alvo.x, self.alvo.z));
         let dormindo = m.gnomos.iter().filter(|g| matches!(g.fazer, Fazer::Dormir(_))).count() as f32;
         let hora = m.relogio();
+        let (chuva, neva) = m.queda();
+        // Com o céu caindo e com a neve no chão, a mata se cala.
+        let mata = (1.0 - chuva.max(neva)) * (1.0 - 0.7 * m.neve);
         if let Some(s) = &self.som {
             s.ambiente(Ambiente {
-                vento: 0.25 + 0.012 * zoom + 0.1 * noite,
-                passaros: (1.0 - noite) * if hora < 9.0 { 1.0 } else { 0.55 },
-                grilos: noite * 0.8,
+                vento: 0.25 + 0.012 * zoom + 0.1 * noite + 0.20 * chuva + 0.12 * neva,
+                passaros: mata * (1.0 - noite) * if hora < 9.0 { 1.0 } else { 0.55 },
+                grilos: mata * noite * 0.8,
                 riacho: (1.0 / (1.0 + (agua / 7.0).powi(2))) * 0.8,
                 fogo: perto(Vec2::ZERO) * (0.5 + 0.5 * noite),
                 ronco_da_colina: noite * (dormindo / 10.0).min(1.0) * 0.6,
-                chuva: 0.0,
+                chuva: chuva * 0.9,
             });
+        }
+        self.risca -= dt;
+        self.ferve -= dt;
+        if m.panela.fogo.is_some() && self.ferve < 0.0 {
+            self.ferve = 1.3 + 0.6 * self.tom(1.0);
+            self.em(Efeito::Borbulha, 0.7, Vec3::ZERO);
         }
         // De vez em quando um bicho da mata, sempre fora da tela.
         self.espera -= dt;
         if self.espera < 0.0 {
             self.espera = 14.0 + 16.0 * self.tom(1.0);
             let p = simula::rumo(self.vez as f32 * 137.5) * 24.0;
-            if noite > 0.7 {
+            if noite > 0.7 && mata > 0.5 {
                 self.em(if self.vez.is_multiple_of(2) { Efeito::Coruja } else { Efeito::Sapo }, 1.4, vec3(p.x, 3.0, p.y));
             }
         }

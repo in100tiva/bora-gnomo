@@ -12,9 +12,9 @@ use estudio::{Fundo, Mirada, a_vista, rosto};
 use forja::ruido::Dado;
 use glam::{Vec2, vec2};
 use motor::{Motor, Reserva, salvar_png};
-use painel::{Alvo, Folha, LUVA, Opcoes, Painel, Pedido, Resumo, Vista};
+use painel::{Alvo, Ferramenta, Folha, LUVA, Objeto, Opcoes, Painel, Pedido, Previa, Resumo, Vista};
 use simula::ladrao::{QUATRO_MEIAS, planejar};
-use simula::{DESEJOS, Evento, Fazer, Humor, Jeito, Meia, Moldes, Motivo, Mundo, Parte, Preso, Recurso, Tipo, Tom, Trama, robo::Robo};
+use simula::{Adorno, Coisa, DESEJOS, Evento, Fazer, Humor, Ingrediente, Jeito, Lugar, Meia, Moldes, Motivo, Mundo, Parte, Pincel, Preso, Recurso, Tempo, Tipo, Tom, Trama, robo::Robo};
 use std::collections::HashMap;
 use std::time::Instant;
 use tela::{CELULA, Rato, Ret, Tela, ret};
@@ -38,7 +38,9 @@ struct Estado {
     sobre: Option<Alvo>,
     escolhido: Option<Alvo>,
     seguindo: bool,
-    previa: Option<(Tipo, Result<(), &'static str>)>,
+    previa: Option<Previa>,
+    arruma: Option<Ferramenta>,
+    aponta: Option<Coisa>,
     teatro: bool,
     foto: bool,
 }
@@ -139,7 +141,7 @@ impl Prova {
 }
 
 fn vista<'a>(f: &'a Fundo, m: &'a Mundo, e: &Estado) -> Vista<'a> {
-    Vista { m, camera: &f.camera, topos: &f.topos, sobre: e.sobre, escolhido: e.escolhido, seguindo: e.seguindo, previa: e.previa, teatro: e.teatro, foto: e.foto }
+    Vista { m, camera: &f.camera, topos: &f.topos, sobre: e.sobre, escolhido: e.escolhido, seguindo: e.seguindo, previa: e.previa, arruma: e.arruma, aponta: e.aponta, teatro: e.teatro, foto: e.foto }
 }
 
 /// O jogador automático leva a vila até um dia e uma hora do relógio.
@@ -351,8 +353,89 @@ fn main() {
     p.jogo("rolo_abrindo", &cheia, &rico, FULL, 0.1, Mao::Longe, nada(), Painel::rolo);
     p.jogo("rolo_720", &dia, &dia.m, HD, 1.0, Mao::Sobre(420.0, 780.0), nada(), Painel::rolo);
     p.jogo("rolo_grande", &dia, &dia.m, GRANDE, 1.0, Mao::Sobre(300.0, 640.0), nada(), Painel::rolo);
-    p.jogo("previa", &dia, &dia.m, FULL, 1.0, Mao::Sobre(900.0, 640.0), Estado { previa: Some((Tipo::CasaCogumelo, Ok(()))), ..nada() }, |_| {});
-    p.jogo("previa_nao", &dia, &dia.m, FULL, 1.0, Mao::Sobre(900.0, 640.0), Estado { previa: Some((Tipo::Moinho, Err("Já tem coisa aqui"))), ..nada() }, |_| {});
+    // As abas ficam presas na borda de cima do rolo: a segunda é a dos enfeites.
+    p.jogo("rolo_enfeites", &cheia, &rico, FULL, 1.6, Mao::Clica(370.0, 616.0), nada(), Painel::rolo);
+
+    // Com alguma coisa na mão: o que a posição rende vai do lado dela.
+    let na_mao = |o: Objeto, p: Vec2, cabe| Estado { previa: Some(Previa { o, p, giro: 0.0, cabe }), ..nada() };
+    let mut povoada = dia.m.clone();
+    let mut por = |id: u32, t: Tipo, x: f32, z: f32| povoada.lugares.push(Lugar::novo(id, t, vec2(x, z), 0.0));
+    por(900, Tipo::CasaCogumelo, 6.0, 9.0);
+    por(901, Tipo::Flores, 3.4, 9.6);
+    por(902, Tipo::Predio, -4.0, 11.0);
+    por(903, Tipo::Bandeirinhas, 6.0, 12.6);
+    let casa = vec2(4.6, 11.4);
+    p.jogo("previa", &dia, &povoada, FULL, 1.0, Mao::Sobre(900.0, 640.0), na_mao(Objeto::Obra(Tipo::CasaCogumelo), casa, Ok(())), |_| {});
+    p.jogo("previa_estreito", &dia, &povoada, ESTREITO, 1.0, Mao::Sobre(500.0, 440.0), na_mao(Objeto::Obra(Tipo::CasaCogumelo), casa, Ok(())), |_| {});
+    p.jogo("previa_nao", &dia, &dia.m, FULL, 1.0, Mao::Sobre(900.0, 640.0), na_mao(Objeto::Obra(Tipo::Moinho), Vec2::ZERO, Err("Já tem coisa aqui")), |_| {});
+    p.jogo("previa_andar", &dia, &povoada, FULL, 1.0, Mao::Sobre(900.0, 640.0), na_mao(Objeto::Obra(Tipo::Predio), vec2(-4.0, 11.0), Ok(())), |_| {});
+    p.jogo("previa_enfeite", &dia, &povoada, FULL, 1.0, Mao::Sobre(900.0, 640.0), na_mao(Objeto::Obra(Tipo::Catavento), casa, Ok(())), |_| {});
+    let cerca = Coisa::Enfeite(dia.m.mapa.enfeites.iter().position(|e| e.nome.starts_with("cerca")).unwrap_or(0));
+    p.jogo("previa_muda", &dia, &povoada, FULL, 1.0, Mao::Sobre(900.0, 640.0), na_mao(Objeto::Muda(cerca), casa, Ok(())), |_| {});
+
+    // Arrumando a vila.
+    for (nome, tam, f, aponta) in [
+        ("arrumar", FULL, Ferramenta::Mover, Some(cerca)),
+        ("arrumar_caminho", FULL, Ferramenta::Pincel(Pincel::Caminho), None),
+        ("arrumar_estreito", ESTREITO, Ferramenta::Mover, None),
+        ("arrumar_grande", GRANDE, Ferramenta::Pincel(Pincel::Subir), None),
+    ] {
+        p.jogo(nome, if tam == ESTREITO { &dia } else { &tarde }, &dia.m, tam, 1.0, Mao::Sobre(700.0, 420.0), Estado { arruma: Some(f), aponta, ..nada() }, |_| {});
+    }
+
+    // Fichas do que melhora, quebra e se enfeita. O botão "Enfeitar" é o primeiro do pé da ficha.
+    let de_perto = |m: &Mundo, muda: &dyn Fn(&mut Lugar), id: u32| {
+        let mut m = m.clone();
+        (m.dia, m.estoque) = (9, [60, 40, 3, 5, 6]);
+        m.lugares.iter_mut().filter(|l| l.id == id).for_each(muda);
+        m
+    };
+    let canteiro = dia.m.lugares.iter().find(|l| l.tipo == Tipo::Canteiro).map_or(0, |l| l.id);
+    for (nome, id, muda, mao) in [
+        ("ficha_melhorar", canteiro, (&|_: &mut Lugar| {}) as &dyn Fn(&mut Lugar), Mao::Longe),
+        ("ficha_nivel", canteiro, &|l: &mut Lugar| l.nivel = 1, Mao::Longe),
+        ("ficha_reforma", canteiro, &|l: &mut Lugar| l.reforma = Some(0.4), Mao::Longe),
+        ("ficha_quebrada", 900, &|l: &mut Lugar| l.dano = 1.0, Mao::Longe),
+        ("ficha_neve", canteiro, &|l: &mut Lugar| l.neve = 1.0, Mao::Longe),
+        ("ficha_casa", 900, &|l: &mut Lugar| l.nivel = 1, Mao::Longe),
+        ("ficha_predio", 902, &|l: &mut Lugar| l.nivel = 2, Mao::Longe),
+        ("ficha_flores", 901, &|_: &mut Lugar| {}, Mao::Longe),
+        ("enfeitar", 900, &|l: &mut Lugar| (l.cara.cores, l.cara.adornos) = ([0, 7, 3], 1 << Adorno::Floreira as u8 | 1 << Adorno::Laco as u8), Mao::Clica(100.0, 930.0)),
+    ] {
+        let m = de_perto(&povoada, muda, id);
+        for (nome, tam) in [(nome.to_string(), FULL), (format!("{nome}_estreito"), ESTREITO)] {
+            // Na janela estreita o pé da ficha fica noutra altura.
+            let mao = if let (Mao::Clica(x, _), true) = (mao, tam == ESTREITO) { Mao::Clica(x, 803.6 - 150.0) } else { mao };
+            p.jogo(&nome, &dia, &m, tam, 1.6, mao, Estado { escolhido: Some(Alvo::Lugar(id)), ..nada() }, |_| {});
+        }
+    }
+
+    // A panela, vazia, com a mistura pronta e no fogo.
+    let fogueira = Estado { escolhido: Some(Alvo::Lugar(dia.m.lugares[0].id)), ..nada() };
+    let mut sopa = dia.m.clone();
+    p.jogo("panela_vazia", &dia, &sopa, FULL, 1.0, Mao::Longe, fogueira.clone(), |_| {});
+    (sopa.despensa, sopa.panela.dentro) = ([3, 0, 1, 12, 2, 0], vec![Ingrediente::Bolota, Ingrediente::Urtiga]);
+    p.jogo("panela", &dia, &sopa, FULL, 1.0, Mao::Sobre(136.0, 760.0), fogueira.clone(), |_| {});
+    p.jogo("panela_estreito", &dia, &sopa, ESTREITO, 1.0, Mao::Longe, fogueira.clone(), |_| {});
+    sopa.panela.dentro.push(Ingrediente::Mel);
+    sopa.panela.fogo = Some(0.4);
+    sopa.sopa = Some((3, 130.0));
+    p.jogo("panela_fogo", &dia, &sopa, FULL, 1.0, Mao::Longe, fogueira, |_| {});
+
+    // O tempo no bastidor, com o de amanhã pregado no aro, e as marcas do que pede conserto.
+    for (nome, tempo, amanha) in [("tempo_chuva", Tempo::Chuva, Tempo::Neve), ("tempo_neve", Tempo::Neve, Tempo::Chuva)] {
+        let mut m = tarde.m.clone();
+        (m.tempo, m.amanha, m.cai, m.sopa) = (tempo, amanha, 1.0, Some((8, 60.0)));
+        m.neve = if tempo == Tempo::Neve { 1.0 } else { 0.0 };
+        if let Some(l) = m.lugares.iter_mut().find(|l| l.tipo == Tipo::Lenheiro) {
+            l.dano = 1.0;
+        }
+        if let Some(l) = m.lugares.iter_mut().find(|l| l.tipo == Tipo::Canteiro) {
+            l.reforma = Some(0.6);
+        }
+        p.jogo(nome, &tarde, &m, FULL, 1.0, Mao::Sobre(1814.0, 100.0), nada(), |_| {});
+        p.jogo(&format!("{nome}_estreito"), &tarde, &m, ESTREITO, 1.0, Mao::Longe, nada(), |_| {});
+    }
 
     // Livro.
     let mut fim = cheia.m.clone();
@@ -368,6 +451,10 @@ fn main() {
         ("livro_runas", Folha::Runas, &cheia, FULL, Mao::Longe),
         ("livro_runas_teclado", Folha::Runas, &cheia, FULL, Mao::Setas(3)),
         ("livro_runas_grande", Folha::Runas, &cheia, GRANDE, Mao::Longe),
+        // Vira a folha das meias para a dos insetos.
+        ("livro_insetos", Folha::Bando, &cheia, FULL, Mao::Clica(1474.0, 917.0)),
+        ("livro_sopas", Folha::Panela, &cheia, FULL, Mao::Longe),
+        ("livro_sopas_grande", Folha::Panela, &cheia, GRANDE, Mao::Longe),
         ("livro_fim", Folha::Fim, &cheia, FULL, Mao::Longe),
         ("livro_fim_grande", Folha::Fim, &cheia, GRANDE, Mao::Longe),
     ] {
@@ -376,6 +463,7 @@ fn main() {
             Folha::Runas => (m.estoque[4], m.runas) = (13, [true, false, false, false, true, false]),
             // Mais dias do que cabem em duas páginas, para haver o que virar.
             Folha::Cronica => m.cronica.extend_from_within(..),
+            Folha::Panela => m.receitas = [true, false, true, false, false, true, false, false, true, false],
             _ => {}
         }
         p.jogo(nome, mundo, &m, tam, 1.0, mao, nada(), |q| q.livro(folha));

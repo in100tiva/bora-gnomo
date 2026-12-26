@@ -184,7 +184,7 @@
       const j = D.jogo, L = ['gnomo-dorme', 'mao', 'lampada', 'meia'];
       const tela = (id, classe, t) => `<figure class="peca tela ${classe}" data-id="${id}">${nossa([P[id].foto].flat()[0], P[id].alt[0])}<figcaption>${abre(id, t)}</figcaption></figure>`;
       return `
-        ${tela(j.telaDia, 'tela-grande', 'O jogo rodando: dia 12, hora do serviço.')}
+        ${tela(j.telaDia, 'tela-grande', 'O jogo rodando: dia 11, hora do serviço.')}
         ${tela(j.telaNoite, 'tela-noite', 'Dia 10: noite das Quatro Meias.')}
         ${tela(j.telaBalao, 'tela-balao', 'Eles respondem, em gnomês.')}
         <section class="peca laco" data-id="${j.lacoId}"><h3 class="sub">${abre(j.lacoId, 'Quatro passos, sem parar')}</h3>

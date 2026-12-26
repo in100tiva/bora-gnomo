@@ -1,9 +1,13 @@
 //! Jogador automático. Joga dias inteiros nos testes para medir o equilíbrio e, na janela,
 //! mostra se dá para jogar do começo ao fim.
+use crate::casa::{Adorno, Pintura};
 use crate::gente::{Fazer, Jeito, Motivo};
+use crate::inseto::{Bote, Praga};
 use crate::ladrao::{Meia, Trama};
 use crate::mundo::{Mundo, Parte, RUNAS};
 use crate::obra::{OBRAS, Tipo};
+use crate::sopa::{CUSTO, DA_MATA, Ingrediente, RECEITAS};
+use crate::terreno::{Coisa, Pincel};
 use crate::vida::{ADMIRA, REFAZ};
 use crate::{Fase, rumo};
 use glam::{Vec2, vec2};
@@ -35,7 +39,33 @@ impl Robo {
     }
 
     fn agir(&mut self, m: &mut Mundo) -> bool {
-        self.despedida(m) || (!self.ausente && (self.ladroes(m) || self.preguica(m))) || self.empregos(m) || self.obras(m) || self.miudezas(m)
+        self.despedida(m)
+            || (!self.ausente && (self.ladroes(m) || self.insetos(m) || self.preguica(m)))
+            || self.empregos(m)
+            || self.obras(m)
+            || self.miudezas(m)
+            || self.cozinha(m)
+            || self.capricho(m)
+    }
+
+    /// Peteleco na formiga; o besouro vai pelo ar.
+    fn insetos(&mut self, m: &mut Mundo) -> bool {
+        let perto = |b: Bote| matches!(b, Bote::Vir | Bote::Comer | Bote::Fugir);
+        let alvo = m.insetos.iter().filter(|i| i.coragem > 0.0 && perto(i.fazer) && i.p.length() < 19.0).max_by_key(|i| (i.fazer == Bote::Comer, i.leva, i.id));
+        let Some((id, praga, p)) = alvo.map(|i| (i.id, i.praga, i.p)) else { return false };
+        self.onde = p;
+        if praga == Praga::Besouro {
+            m.mover(p, 1.0);
+            if m.pegar_inseto(id) {
+                for k in 1..=8 {
+                    m.mover(p + p.normalize_or(Vec2::X) * k as f32 * 0.35, 0.02);
+                }
+                m.soltar();
+                return true;
+            }
+        }
+        m.cutucar_inseto(id);
+        true
     }
 
     /// Leva alguém devagar de onde está até `p` e solta.
@@ -87,7 +117,7 @@ impl Robo {
     }
 
     fn preguica(&mut self, m: &mut Mundo) -> bool {
-        let falta_luz = m.estoque[3] < m.prontos(Tipo::Lampiao) + m.prontos(Tipo::Bota) + m.prontos(Tipo::CasaCogumelo) + 1;
+        let falta_luz = m.estoque[3] < m.prontos(Tipo::Lampiao) + m.prontos(Tipo::Bota) + m.prontos(Tipo::CasaCogumelo) + m.prontos(Tipo::Predio) + 1;
         let noite = m.parte == Parte::Noite;
         let alvo = m.gnomos.iter().find(|g| match g.fazer {
             Fazer::Andar(Motivo::Fuga) => true,
@@ -150,28 +180,106 @@ impl Robo {
     }
 
     fn obras(&mut self, m: &mut Mundo) -> bool {
-        if m.parte == Parte::Noite || m.lugares.iter().any(|l| !l.pronto()) {
+        if let Some((id, p)) = m.lugares.iter().find(|l| l.quebrado() && l.conserto.is_none()).map(|l| (l.id, l.p)) {
+            self.onde = p;
+            return m.consertar(id);
+        }
+        if m.parte == Parte::Noite || m.lugares.iter().any(|l| l.em_obra().is_some()) {
             return false;
+        }
+        if m.contas.melhorias == 0 && self.melhoria(m, 1.0) {
+            return true;
         }
         let quer = |m: &Mundo, t: Tipo| match t {
             Tipo::Lampiao => m.prontos(t) < 1 + m.dia / 2,
             Tipo::CasaCogumelo => m.camas() <= m.gnomos.len(),
+            Tipo::Predio => m.camas() <= m.gnomos.len() + 1 && m.prontos(t) == 0,
             Tipo::Estilingue => m.prontos(t) < 1 + m.dia / 6,
             Tipo::Barril => false,
             Tipo::Canteiro => m.gnomos.len() > 6 && m.prontos(t) < 2,
             _ => m.prontos(t) == 0,
         };
-        let ordem = [Tipo::CasaCogumelo, Tipo::Lampiao, Tipo::Bola, Tipo::Caixinha, Tipo::Relogio, Tipo::Estilingue, Tipo::Sineta, Tipo::Banquinho, Tipo::Moinho, Tipo::Cama, Tipo::Canteiro, Tipo::Mirante, Tipo::Cesto, Tipo::Catapulta];
+        let ordem = [Tipo::Predio, Tipo::CasaCogumelo, Tipo::Lampiao, Tipo::Bola, Tipo::Caixinha, Tipo::Relogio, Tipo::Estilingue, Tipo::Sineta, Tipo::Banquinho, Tipo::Moinho, Tipo::Cama, Tipo::Canteiro, Tipo::Mirante, Tipo::Cesto, Tipo::Catapulta];
         debug_assert!(OBRAS.iter().all(|f| f.tipo == Tipo::Barril || ordem.contains(&f.tipo)));
         // O desejo manda: o que ele pede vem antes, e para isso o robô até junta material.
         let pedida = m.desejo_obra().filter(|t| *t == Tipo::Lampiao || m.prontos(*t) == 0);
-        let Some(t) = pedida.or_else(|| ordem.into_iter().find(|t| m.liberado(*t) && m.restam(*t) > 0 && quer(m, *t))) else { return false };
+        let Some(t) = pedida.or_else(|| ordem.into_iter().find(|t| m.liberado(*t) && m.restam(*t) > 0 && quer(m, *t))) else { return self.melhoria(m, 1.4) };
         if m.custo(t).iter().zip(m.estoque).any(|(c, e)| *c > e) {
-            return false;
+            return self.melhoria(m, 2.5);
         }
         let Some(p) = Self::lote(m, t) else { return false };
         self.onde = p;
         m.construir(t, p, crate::Mapa::para_o_centro(p)).is_ok()
+    }
+
+    /// Melhora o lugar mais atrasado, se o estoque tem `folga` vezes o preço.
+    fn melhoria(&mut self, m: &mut Mundo, folga: f32) -> bool {
+        let paga = |c: &[u32; 5]| c.iter().zip(m.estoque).all(|(c, e)| *c as f32 * folga <= e as f32);
+        let alvo = m.lugares.iter().filter(|l| l.pronto() && l.em_obra().is_none());
+        let alvo = alvo.filter_map(|l| Some((l, l.tipo.nivel(l.nivel + 1)?))).filter(|(_, n)| m.dia >= n.dia && paga(&n.custo)).min_by_key(|(l, _)| (l.nivel, l.tipo.casa(), l.id));
+        let Some((id, p)) = alvo.map(|(l, _)| (l.id, l.p)) else { return false };
+        self.onde = p;
+        m.melhorar(id).is_ok()
+    }
+
+    /// Manda buscar o que falta para uma receita ainda não provada e põe no fogo quando tem tudo.
+    fn cozinha(&mut self, m: &mut Mundo) -> bool {
+        if m.dia < 3 || m.parte != Parte::Servico || m.panela.fogo.is_some() || m.sopa.is_some() {
+            return false;
+        }
+        self.onde = Vec2::ZERO;
+        let falta = |q: Ingrediente| m.despensa[q as usize] == 0;
+        let receita = (0..RECEITAS.len()).filter(|k| RECEITAS[*k].boa).min_by_key(|k| {
+            let (a, b) = RECEITAS[*k].par;
+            (u32::from(falta(a)) + u32::from(falta(b)), m.receitas[*k], *k)
+        });
+        let Some((a, b)) = receita.map(|k| RECEITAS[k].par) else { return false };
+        let resto = |q: Ingrediente| m.despensa[q as usize].saturating_sub(u32::from(q == a || q == b));
+        let tempero = Ingrediente::TODOS.into_iter().find(|q| resto(*q) > 0).filter(|_| !falta(a) && !falta(b));
+        if let Some(c) = tempero {
+            return CUSTO.iter().zip(m.estoque).all(|(c, e)| c * 2 <= e) && [a, b, c].iter().all(|q| m.por_na_panela(*q)) && m.mexer().is_ok();
+        }
+        // Um de cada vez: quem está na mata não trabalha.
+        let fora = m.gnomos.iter().any(|g| !g.cesta.is_empty() || matches!(g.fazer, Fazer::Buscar(_) | Fazer::Andar(Motivo::Mata(_))));
+        let lado = DA_MATA.iter().position(|d| [a, b].iter().any(|q| falta(*q) && (d.0 == *q || d.1 == *q))).unwrap_or(m.dia as usize % DA_MATA.len());
+        !fora && m.hora < 110.0 && m.mandar_buscar(lado).is_ok()
+    }
+
+    /// Uma vez cada: pinta e enfeita a casa, planta flor, muda uma coisa de lugar e abre um caminho.
+    fn capricho(&mut self, m: &mut Mundo) -> bool {
+        if m.parte != Parte::Servico || m.dia < 2 {
+            return false;
+        }
+        let Some((id, casa)) = m.lugares.iter().rfind(|l| l.tipo.casa() && l.obra >= 1.0).map(|l| (l.id, l.p)) else { return false };
+        self.onde = casa;
+        if m.contas.caras == 0 {
+            return m.pintar(id, Pintura::Telhado, 6);
+        }
+        if m.contas.caras < 3 && m.estoque[2] > 3 {
+            return m.adornar(id, if m.contas.caras == 1 { Adorno::Bandeirinhas } else { Adorno::Laco }).is_ok();
+        }
+        let enfeite = [Tipo::Flores, Tipo::Dedal, Tipo::Cerca].into_iter().find(|t| m.copias(*t) == 0 && m.custo(*t).iter().zip(m.estoque).all(|(c, e)| c * 3 <= e));
+        if let Some(t) = enfeite {
+            let Some(p) = (0..60).map(|k| casa + rumo(k as f32 * 137.5) * (2.6 + 0.05 * k as f32)).find(|p| m.cabe(t, *p).is_ok()) else { return false };
+            self.onde = p;
+            return m.construir(t, p, 0.0).is_ok();
+        }
+        if m.contas.mudancas == 0
+            && let Some(banco) = m.mapa.enfeites.iter().position(|e| e.nome == "banco_lapis")
+        {
+            let c = Coisa::Enfeite(banco);
+            let Some(p) = (0..200).map(|k| rumo(k as f32 * 137.5) * (6.0 + 0.05 * k as f32)).find(|p| m.cabe_coisa(c, *p).is_ok()) else { return false };
+            self.onde = p;
+            return m.mudar_de_lugar(c, p, 40.0).is_ok();
+        }
+        if m.contas.caminhos < 12 {
+            let (fora, mut abriu) = (casa.normalize_or(Vec2::Y), false);
+            for k in 0..=24 {
+                abriu |= m.pincelar(Pincel::Caminho, casa + fora * (0.2 * k as f32 - 1.0), 0.02);
+            }
+            return abriu;
+        }
+        false
     }
 
     /// Primeiro lugar livre, do centro para fora.
@@ -216,15 +324,23 @@ mod testes {
                 antes = m.dia;
                 if std::env::var("VER").is_ok() {
                     println!(
-                        "dia {:2} | estoque {:?} | gente {:2} | desejo {:2} {} | cochilos {} espantou {} roubado {} | ações {}",
+                        "dia {:2} {:?} | estoque {:?} | gente {:2} de {:2} | desejo {:2} {} | cochilos {} espantou {} roubado {} | melhorou {} quebrou {} consertou {} | buscas {} {:?} sopas {} | ações {}",
                         m.dia,
+                        m.tempo,
                         m.estoque,
                         m.gnomos.len(),
+                        m.camas(),
                         m.desejo,
                         m.desejo_atual().0,
                         m.contas.cochilos,
                         m.contas.espantou,
                         m.contas.roubado,
+                        m.contas.melhorias,
+                        m.contas.quebrados,
+                        m.contas.consertos,
+                        m.contas.buscas,
+                        m.despensa,
+                        m.contas.sopas,
                         r.acoes
                     );
                 }

@@ -21,6 +21,7 @@ motor = { path = "../motor" }
 painel = { path = "../painel" }
 postos = { path = "../postos" }
 praca = { path = "../praca" }
+quintal = { path = "../quintal" }
 simula = { path = "../simula" }
 som = { path = "../som" }
 tela = { path = "../tela" }

@@ -1,11 +1,11 @@
 //! Etiqueta de linho com quem (ou o que) o jogador escolheu.
 use crate::pecas::*;
 use crate::{Alvo, Painel, Pedido, Vista, frases};
-use simula::{Gnomo, Lugar};
+use simula::{Coisa, Gnomo, Lugar, Tipo};
 use tela::*;
 
 /// Folga de dentro da etiqueta.
-const F: f32 = 24.0;
+pub(crate) const F: f32 = 24.0;
 /// Onde começa o texto ao lado da foto.
 const AO_LADO: f32 = 146.0;
 
@@ -13,23 +13,53 @@ fn miudo(rotulo: &str, corte: Corte) -> Botao<'_> {
     Botao { tam: 21.0, ..Botao::novo(rotulo, corte) }
 }
 
+/// O serviço de martelo que se pode mandar fazer num lugar.
+struct Servico {
+    frase: String,
+    custo: [u32; 5],
+    /// Nome do botão e se ele atende. Sem botão, a frase diz por quê.
+    botao: Option<(&'static str, bool)>,
+}
+
+/// Consertar o que quebrou ou passar para o próximo nível, se há um e a mão está livre para isso.
+fn servico(v: &Vista, l: &Lugar) -> Option<Servico> {
+    let m = v.m;
+    if l.quebrado() && l.conserto.is_none() {
+        let frase = if m.falta_do_conserto(l).is_empty() { "Com material novo fica bom logo." } else { "Falta material: vai no barbante, em dobro de tempo." };
+        return Some(Servico { frase: frase.into(), custo: m.custo_do_conserto(l), botao: Some(("Consertar", true)) });
+    }
+    let n = l.tipo.nivel(l.nivel + 1).filter(|_| l.pronto() && l.em_obra().is_none())?;
+    if m.dia < n.dia {
+        return Some(Servico { frase: format!("Dá para melhorar a partir do dia {}.", n.dia), custo: [0; 5], botao: None });
+    }
+    let pode = n.custo.iter().zip(&m.estoque).all(|(c, tem)| c <= tem);
+    Some(Servico { frase: frases::melhoria(l), custo: n.custo, botao: Some(("Melhorar", pode)) })
+}
+
 impl Painel {
     /// Pinta encostado na base de `onde` e devolve a altura usada.
     pub(crate) fn ficha(&mut self, t: &mut Tela, v: &Vista, onde: Ret, quem: Alvo, ped: &mut Vec<Pedido>) -> f32 {
+        self.enfeita = self.enfeita.filter(|id| quem == Alvo::Lugar(*id));
+        let bicho = |t: &mut Tela, figura: String, nome: &str, frase: &str| {
+            let lt = corpo(20.0, TINTA);
+            let frase = t.quebrar(&lt, frase, onde.w - AO_LADO - F);
+            let r = moldura(t, onde, (82.0 + frase.len() as f32 * 26.0).max(132.0));
+            presa(t, r, |t, q| foto(t, q, 0.04, &figura, ret(0.0, 0.0, 1.0, 1.0), ANIL, NADA));
+            t.texto(vec2(r.x + AO_LADO, r.y + 50.0), &titulo(30.0, TINTA), nome);
+            for (k, s) in frase.iter().enumerate() {
+                t.texto(vec2(r.x + AO_LADO, r.y + 80.0 + k as f32 * 26.0), &lt, s);
+            }
+            r
+        };
         let r = match quem {
             Alvo::Gnomo(id) => v.m.gnomo(id).map(|g| gnomo(t, v, onde, g, ped)),
-            Alvo::Lugar(id) => v.m.lugar(id).map(|l| self.lugar(t, v, onde, l, ped)),
-            Alvo::Ladrao(id) => v.m.ladroes.iter().find(|l| l.id == id).map(|l| {
-                let lt = corpo(20.0, TINTA);
-                let frase = t.quebrar(&lt, frases::ladrao(l), onde.w - AO_LADO - F);
-                let r = moldura(t, onde, (82.0 + frase.len() as f32 * 26.0).max(132.0));
-                presa(t, r, |t, q| foto(t, q, 0.04, &format!("meia_{:?}", l.meia), ret(0.0, 0.0, 1.0, 1.0), ANIL, NADA));
-                t.texto(vec2(r.x + AO_LADO, r.y + 50.0), &titulo(30.0, TINTA), l.meia.nome());
-                for (k, s) in frase.iter().enumerate() {
-                    t.texto(vec2(r.x + AO_LADO, r.y + 80.0 + k as f32 * 26.0), &lt, s);
-                }
-                r
+            Alvo::Lugar(id) => v.m.lugar(id).map(|l| match l.tipo {
+                Tipo::Fogueira => self.panela(t, v, onde, ped),
+                _ if self.enfeita == Some(id) => self.enfeitar(t, v, onde, l, ped),
+                _ => self.lugar(t, v, onde, l, ped),
             }),
+            Alvo::Ladrao(id) => v.m.ladroes.iter().find(|l| l.id == id).map(|l| bicho(t, format!("meia_{:?}", l.meia), l.meia.nome(), frases::ladrao(l))),
+            Alvo::Inseto(id) => v.m.insetos.iter().find(|i| i.id == id).map(|i| bicho(t, format!("praga_{:?}", i.praga), i.praga.nome(), frases::inseto(i))),
         };
         let Some(r) = r else { return 0.0 };
         if fechar(t, id("fecha a ficha"), vec2(r.dir() - 12.0, r.y + 12.0)) {
@@ -41,16 +71,26 @@ impl Painel {
     fn lugar(&mut self, t: &mut Tela, v: &Vista, onde: Ret, l: &Lugar, ped: &mut Vec<Pedido>) -> Ret {
         // O que já existia no começo não se desmonta.
         let meu = l.tipo.ficha().is_some() && l.id >= 100;
-        let (lt, la) = (corpo(20.0, TINTA), corpo(19.0, TINTA2));
+        let anda = v.m.se_muda(Coisa::Lugar(l.id)) && l.obra >= 1.0;
+        let veste = l.tipo.casa() && l.obra >= 1.0;
+        let (lt, la, lb) = (corpo(20.0, TINTA), corpo(19.0, TINTA2), forte(18.0, MUSGO));
         let figura = format!("obra_{:?}", l.tipo);
         let x = if t.tem_figura(&figura) { AO_LADO } else { F };
         let larg = onde.w - x - F;
         let (a, b) = (t.quebrar(&lt, &frases::estado(v.m, l), larg), t.quebrar(&la, frases::uso(v.m, l), larg));
-        let texto = 62.0 + a.len() as f32 * 26.0 + b.len() as f32 * 25.0;
+        // O que ele ganha e perde por estar onde está.
+        let ganha: Vec<(String, bool)> = v.m.bonus(l.tipo, l.p, Some(l.id)).iter().map(|b| (frases::bonus(l.tipo, b), b.quanto > 0.0)).collect();
+        let texto = (62.0 + a.len() as f32 * 26.0 + b.len() as f32 * 25.0 + ganha.len() as f32 * 24.0).max(if x > F { 116.0 } else { 0.0 });
         let pergunta = meu && self.pergunta == Some(l.id);
-        let r = moldura(t, onde, (texto + if meu { 74.0 } else { 18.0 } + if pergunta { 28.0 } else { 0.0 }).max(if x > F { 132.0 } else { 0.0 }));
+        let servico = servico(v, l);
+        let do_servico = servico.as_ref().map_or(0.0, |s| if s.botao.is_some() { 94.0 } else { 34.0 });
+        let r = moldura(t, onde, texto + do_servico + if meu || anda || veste { 74.0 } else { 18.0 } + if pergunta { 28.0 } else { 0.0 });
         if x > F {
             presa(t, r, |t, q| foto(t, q, 0.03, &figura, ret(0.0, 0.0, 1.0, 1.0), cor(0x8C9AB0, 1.0), NADA));
+            let nivel = frases::nivel(l);
+            if !nivel.is_empty() {
+                selo(t, vec2(r.x + 26.0, r.y + 82.0), &nivel, MUSGO);
+            }
         }
         let ln = cabe(t, titulo(30.0, TINTA), l.tipo.nome(), larg - 34.0);
         t.texto(vec2(r.x + x, r.y + 46.0), &ln, l.tipo.nome());
@@ -61,9 +101,27 @@ impl Painel {
                 y += passo;
             }
         }
+        for (s, bom) in &ganha {
+            let letra = cabe(t, if *bom { lb } else { lb.com_cor(BRASA_NO_CLARO) }, s, larg);
+            t.texto(vec2(r.x + x, y), &letra, s);
+            y += 24.0;
+        }
+        if let Some(s) = servico {
+            let (y, quebrou) = (r.y + texto, l.quebrado());
+            t.fio(ret(r.x + F, y + 2.0, r.w - 2.0 * F, 3.0), 0.0, NADA, alfa(TINTA2, 0.45));
+            let letra = cabe(t, lt, &s.frase, r.w - 2.0 * F);
+            t.texto(vec2(r.x + F, y + 28.0), &letra, &s.frase);
+            if let Some((rotulo, pode)) = s.botao {
+                let b = ret(r.dir() - F - 146.0, y + 40.0, 146.0, 48.0);
+                Preco::novo(t, s.custo, 23.0, b.x - r.x - F - 12.0).pintar(t, vec2(r.x + F, b.meio().y), &v.m.estoque, [TINTA, BRASA_NO_CLARO]);
+                if botao(t, id("mandar fazer"), b, &Botao { ligado: pode, ..miudo(rotulo, Corte::Principal) }) {
+                    ped.push(if quebrou { Pedido::Consertar(l.id) } else { Pedido::Melhorar(l.id) });
+                }
+            }
+        }
         let y = r.baixo() - 66.0;
         if pergunta {
-            t.texto(vec2(r.dir() - F, y - 14.0), &corpo(20.0, TINTA).dir(), "Devolve metade do material.");
+            t.texto(vec2(r.dir() - F, y - 14.0), &corpo(20.0, TINTA).dir(), if l.tipo.enfeite() { "Devolve todo o material." } else { "Devolve metade do material." });
             if botao(t, id("nao desmontar"), ret(r.dir() - F - 110.0, y, 110.0, 48.0), &miudo("Voltar", Corte::Feltro)) {
                 self.pergunta = None;
             }
@@ -71,14 +129,31 @@ impl Painel {
                 self.pergunta = None;
                 ped.push(Pedido::Desmontar(l.id));
             }
-        } else if meu && botao(t, id("quer desmontar"), ret(r.dir() - F - 146.0, y, 146.0, 48.0), &miudo("Desmontar", Corte::Feltro)) {
-            self.pergunta = Some(l.id);
+        } else {
+            let mut x = r.dir() - F;
+            if meu {
+                x -= 146.0;
+                if botao(t, id("quer desmontar"), ret(x, y, 146.0, 48.0), &miudo("Desmontar", Corte::Feltro)) {
+                    self.pergunta = Some(l.id);
+                }
+                x -= 9.0;
+            }
+            if anda {
+                x -= 112.0;
+                if botao(t, id("mudar de lugar"), ret(x, y, 112.0, 48.0), &miudo("Mudar", Corte::Linho)) {
+                    ped.push(Pedido::Mudar(l.id));
+                }
+                x -= 9.0;
+            }
+            if veste && botao(t, id("enfeitar"), ret(x - 116.0, y, 116.0, 48.0), &miudo("Enfeitar", Corte::Linho)) {
+                self.enfeita = Some(l.id);
+            }
         }
         r
     }
 }
 
-fn moldura(t: &mut Tela, onde: Ret, h: f32) -> Ret {
+pub(crate) fn moldura(t: &mut Tela, onde: Ret, h: f32) -> Ret {
     let r = ret(onde.x, onde.baixo() - h, onde.w, h);
     t.tapar(r);
     t.pano(r, &etiqueta());

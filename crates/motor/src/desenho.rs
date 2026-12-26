@@ -54,6 +54,7 @@ struct Quadro {
     tom2: Vec4,
     tom3: Vec4,
     tremor: Vec4,
+    tempo: Vec4,
     empurra: [Vec4; 16],
 }
 
@@ -67,7 +68,7 @@ struct Inst {
     osso: [u32; 4],
 }
 const INST_ATR: [wgpu::VertexAttribute; 9] =
-    wgpu::vertex_attr_array![6 => Float32x4, 7 => Float32x4, 8 => Float32x4, 9 => Float32x4, 10 => Float32x4, 11 => Float32x4, 12 => Float32x4, 13 => Float32x4, 14 => Uint32x2];
+    wgpu::vertex_attr_array![6 => Float32x4, 7 => Float32x4, 8 => Float32x4, 9 => Float32x4, 10 => Float32x4, 11 => Float32x4, 12 => Float32x4, 13 => Float32x4, 14 => Uint32x4];
 const PLANTA_ATR: [wgpu::VertexAttribute; 2] = wgpu::vertex_attr_array![6 => Float32x4, 7 => Float32x4];
 const AGUA_ATR: [wgpu::VertexAttribute; 2] = wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x4];
 const MARCA_ATR: [wgpu::VertexAttribute; 3] = wgpu::vertex_attr_array![0 => Float32x4, 1 => Float32x4, 2 => Float32x4];
@@ -471,15 +472,31 @@ impl Motor {
                         }
                     }
                 }
-                let ponto = |x: u32, z: u32| Vec3::new((x as f32 / c as f32 - 0.5) * t.lado, t.altura[(z * t.n + x) as usize], (z as f32 / c as f32 - 0.5) * t.lado);
-                let meio = ponto((lx + fx) / 2, (lz + fz) / 2);
-                let raio = (lz..=fz).flat_map(|z| (lx..=fx).map(move |x| (x, z))).map(|(x, z)| ponto(x, z).distance(meio)).fold(0.0, f32::max);
-                self.lajes.push((meio, raio, ini..i.len() as u32));
+                self.lajes.push((Vec3::ZERO, 0.0, ini..i.len() as u32));
             }
         }
         self.b_chao_i = self.gpu.buffer_com("chao", cast_slice(&i), Uso::INDEX);
+        self.medir_lajes(t.n, &t.altura);
         self.agua = (!t.agua_i.is_empty()).then(|| (self.gpu.buffer_com("agua", cast_slice(&t.agua), Uso::VERTEX), self.gpu.buffer_com("agua_i", cast_slice(&t.agua_i), Uso::INDEX), t.agua_i.len() as u32));
         self.refazer_g0();
+    }
+
+    /// Meio e raio de cada laje, para saber se ela aparece na tela.
+    fn medir_lajes(&mut self, n: u32, altura: &[f32]) {
+        let (c, lado) = (n - 1, self.lado);
+        let ponto = |x: u32, z: u32| Vec3::new((x as f32 / c as f32 - 0.5) * lado, altura[(z * n + x) as usize], (z as f32 / c as f32 - 0.5) * lado);
+        let cantos = (0..c).step_by(32).flat_map(|lz| (0..c).step_by(32).map(move |lx| (lx, lz)));
+        for (l, (lx, lz)) in self.lajes.iter_mut().zip(cantos) {
+            let (fx, fz) = ((lx + 32).min(c), (lz + 32).min(c));
+            l.0 = ponto((lx + fx) / 2, (lz + fz) / 2);
+            l.1 = (lz..=fz).flat_map(|z| (lx..=fx).map(move |x| (x, z))).map(|(x, z)| ponto(x, z).distance(l.0)).fold(0.0, f32::max);
+        }
+    }
+
+    /// Troca o relevo do chão (mesmo tamanho): morro que sobe, vala que desce.
+    pub fn relevo(&mut self, altura: &[f32]) {
+        self.gpu.escrever(&self.altura, cast_slice(altura));
+        self.medir_lajes(self.altura.w, altura);
     }
 
     /// Troca a máscara do chão (mesmo tamanho).
@@ -594,6 +611,7 @@ impl Motor {
             tom2: v4(cl.sombra_cor, cl.sombra_forca),
             tom3: v4(cl.luz_cor, cl.estouro),
             tremor: Vec4::new(tremor.x, tremor.y, c.camera.olho.distance(c.camera.alvo), 0.0),
+            tempo: Vec4::new(cl.molhado, cl.neve, cl.chuva, 0.0),
             empurra,
         };
         let fila = &self.gpu.fila;
@@ -672,7 +690,7 @@ impl Motor {
                 let f = self.reserva.info[m as usize].lods[nivel as usize];
                 let i = inst.len() as u32;
                 let (o, n) = b.ossos.unwrap_or((0, 0));
-                inst.push(Inst { m: linhas(&b.m), ant: linhas(&antes[k as usize]), tinta: b.tinta.extend(b.opacidade), k: Vec4::new(b.aceso, b.erguido, b.realce, f32::from(u8::from(b.muda))), osso: [o, n, 0, 0] });
+                inst.push(Inst { m: linhas(&b.m), ant: linhas(&antes[k as usize]), tinta: b.tinta.extend(b.opacidade), k: Vec4::new(b.aceso, b.erguido, b.realce, f32::from(u8::from(b.muda))), osso: [o, n, u32::from(b.seco), 0] });
                 *tri += f.n / 3;
                 if chave == (m, nivel) {
                     s.last_mut().unwrap().copias.end = i + 1;

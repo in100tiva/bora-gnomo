@@ -107,6 +107,96 @@ pub fn escurecer_frestas(tabuas: Malha) -> Malha {
     })
 }
 
+/// Marca com `osso(k)` a face pintada das tábuas e deixa de fora a fresta: é a parte que o jogador pinta.
+pub fn so_a_tinta(tabuas: Malha, k: u8) -> Malha {
+    let Malha { v, i } = tabuas;
+    // O triângulo inteiro vai para um lado só: basta um canto sem tinta para ele ser fresta.
+    let com_tinta = |t: &[u32; 3]| t.iter().all(|q| v[*q as usize].mat == Mat::MadeiraPintada);
+    let parte = |pintada: bool| Malha { v: v.clone(), i: i.as_chunks::<3>().0.iter().filter(|t| com_tinta(t) == pintada).flatten().copied().collect() }.compactar();
+    parte(true).osso(k).com(parte(false).osso(0))
+}
+
+// ---------- o que se pendura numa casa ----------
+
+/// Barbante preso de prego em prego, com uma barriga em cada vão. `pende` devolve o que vai pendurado, com a origem no barbante, de frente
+/// para fora de quem anda da direita para a esquerda.
+pub fn varal_de(pregos: &[Vec3], folga: f32, por_vao: usize, mut pende: impl FnMut(usize) -> Malha) -> Malha {
+    const N: usize = 14;
+    let mut m = Malha::nova();
+    for (k, w) in pregos.windows(2).enumerate() {
+        let p = pendurada(w[0], w[1], folga, N);
+        m.somar(tubo(&p, |_| 0.015, 4, Ponta::Aberta).pintar(Mat::Corda, cor::LINHO * 0.8));
+        let d = w[1] - w[0];
+        let fora = (-d.z).atan2(-d.x).to_degrees();
+        for j in 0..por_vao {
+            let x = (j as f32 + 0.5) / por_vao as f32 * (p.len() - 1) as f32;
+            let i = (x as usize).min(p.len() - 2);
+            m.somar(pende(k * por_vao + j).girar_y(-fora).mover_v(p[i].lerp(p[i + 1], x - i as f32)));
+        }
+    }
+    m
+}
+
+/// Lanterninha de vaga-lume: casca de avelã em cima, vidro aceso embaixo, um arame de alça. Pende da origem.
+pub fn lanterninha(semente: u64) -> Malha {
+    let mut d = Dado::novo(semente + 300);
+    let p = |l: &[(f32, f32)]| l.iter().map(|&(x, y)| vec2(x, y)).collect::<Vec<_>>();
+    let vidro = torno(&p(&[(0.0, -0.335), (0.060, -0.325), (0.098, -0.27), (0.102, -0.20), (0.080, -0.135)]), 12, 70.0).pintar(Mat::Cera, cor::hex(0xE9F56A)).brilhar(1.0);
+    let tampa = torno(&p(&[(0.070, -0.150), (0.112, -0.145), (0.108, -0.105), (0.060, -0.060), (0.0, -0.045)]), 12, 60.0).pintar(Mat::Casca, cor::hex(0x8A6A48));
+    let alca = tubo(&[vec3(0.0, 0.015, 0.0), vec3(0.0, -0.055, 0.0)], |_| 0.012, 4, Ponta::Aberta).pintar(Mat::Metal, cor::FERRO);
+    juntar([vidro, tampa, alca]).girar_z(d.mm(7.0)).vento(|p| -p.y * 0.5)
+}
+
+/// Uma luz a cada duas lanternas: a placa aguenta poucas lâmpadas por canto, e de longe o olho junta as vizinhas.
+pub fn luzes_do_varal(mut m: Modelo, pregos: &[Vec3]) -> Modelo {
+    for w in pregos.windows(2).step_by(2) {
+        m = m.luz((w[0] + w[1]) * 0.5 - Vec3::Y * 0.42, cor::hex(0xE9F56A), 3.4, 1.3, 0.2);
+    }
+    m
+}
+
+/// Bandeirola de pano, triângulo de ponta para baixo. Pende da origem.
+pub fn bandeirola(k: usize) -> Malha {
+    const TONS: [u32; 6] = [0xB5342B, 0xE3D3AE, 0x3F6E74, 0xC98F2B, 0x6A3F5B, 0x5D7A45];
+    let pano = superficie(2, 4, |u, v| vec3((u - 0.5) * 0.23 * (1.0 - v * 0.97), 0.012 - 0.29 * v, 0.03 * (v * 2.6).sin()));
+    pano.dois_lados().pintar(if k.is_multiple_of(2) { Mat::Feltro } else { Mat::Linho }, cor::hex(TONS[k % 6])).vento(|p| -p.y * 1.4)
+}
+
+/// Folha leve: o mesmo corte da `folha` da forja com um terço dos triângulos. Cabo na origem, ponta em +X.
+fn folhinha(comp: f32, larg: f32, queda: f32) -> Malha {
+    superficie(3, 2, |u, v| {
+        let (w, lado) = (larg * 0.5 * (PI * u.powf(0.75)).sin().max(0.0).powf(0.8), 1.0 - v * 2.0);
+        vec3(u * comp, lado.abs() * w * 0.24 - queda * u * u, lado * w)
+    })
+    .cada(|v| v.uv = vec2(v.p.x / comp, 0.5 - v.p.z / larg))
+    .dois_lados()
+}
+
+/// Trepadeira que segue uma linha pousada na parede, com folha dos dois lados e flor de vez em quando.
+pub fn cipo(t: &[(Vec3, Vec3)], flor: Vec3, semente: u64) -> Malha {
+    let mut d = Dado::novo(semente);
+    let l: f32 = t.windows(2).map(|w| w[0].0.distance(w[1].0)).sum();
+    let eixo: Vec<Vec3> = (0..=(l / 0.12) as usize).map(|k| no_trilho(t, k as f32 * 0.12)).map(|(p, n)| p + n * 0.022).collect();
+    let mut m = tubo(&eixo, |t| 0.030 - 0.018 * t, 5, Ponta::Aberta).pintar(Mat::Casca, cor::hex(0x6A5A3C));
+    let n = (l / 0.112) as usize;
+    for k in 0..n {
+        let (p, nn) = no_trilho(t, l * (k as f32 + 0.5) / n as f32);
+        let ao_longo = (no_trilho(t, l * (k as f32 + 0.9) / n as f32).0 - p).normalize_or(Vec3::Y);
+        let lado = nn.cross(ao_longo).normalize_or(Vec3::X) * if k.is_multiple_of(2) { 1.0 } else { -1.0 };
+        let para = (lado + ao_longo * d.entre(-0.2, 0.6) + nn * d.entre(0.15, 0.45)).normalize();
+        // A folha nasce no cipó e deita com a face para fora da parede.
+        let q = Quat::from_mat3(&glam::Mat3::from_cols(para, (nn - para * nn.dot(para)).normalize_or(Vec3::Y), para.cross((nn - para * nn.dot(para)).normalize_or(Vec3::Y))));
+        let verde = cor::variar(cor::hex(0x55803A), &mut d, 0.20);
+        m.somar(folhinha(d.entre(0.18, 0.26), d.entre(0.15, 0.20), 0.06).pintar(Mat::Folha, verde).girar(q).mover_v(p + nn * 0.03));
+        if k % 5 == 2 {
+            let petalas = juntar((0..5).map(|j| folhinha(0.085, 0.075, -0.02).girar_y(72.0 * j as f32))).pintar(Mat::Folha, cor::variar(flor, &mut d, 0.08));
+            let miolo = esfera(0.022, 2).pintar(Mat::Barro, cor::hex(0xE3B33C));
+            m.somar(petalas.com(miolo).apontar_y((nn + Vec3::Y * 0.3).normalize()).mover_v(p + nn * 0.09 + lado * 0.05));
+        }
+    }
+    m
+}
+
 /// Disco chato de poucos triângulos no plano XY, de frente para +Z, com o meio um fio mais alto.
 pub fn rodela(r: f32, lados: usize) -> Malha {
     let mut m = Malha::nova();

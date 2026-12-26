@@ -7,7 +7,7 @@ use motor::{Camera, Cena, Clima, Corpo, Id, Motor, Planta, Reserva, Terreno};
 use gente::Aparencia;
 use painel::{Alvo, ICONES, Olhar, figura};
 use simula::mapa::{AGUA, LADO, MARGEM};
-use simula::{Fazer, Gnomo, Meia, Mundo, OBRAS, Tipo, rumo};
+use simula::{Adorno, ENFEITES, Fazer, Gnomo, Meia, Mundo, OBRAS, Praga, Tipo, rumo};
 use std::collections::{BTreeMap, HashMap};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Mutex;
@@ -47,7 +47,7 @@ fn aparencia(g: &Gnomo) -> Aparencia {
 fn esculpir(gente: &BTreeMap<String, Aparencia>) -> (Acervo, Reserva) {
     type Fonte<'a> = (String, Box<dyn Fn() -> Modelo + Sync + 'a>);
     let t = Instant::now();
-    let mut prontos = [casas::CATALOGO, postos::CATALOGO, praca::CATALOGO, mata::CATALOGO, engenhocas::CATALOGO, gente::CATALOGO].concat();
+    let mut prontos = [casas::CATALOGO, postos::CATALOGO, praca::CATALOGO, mata::CATALOGO, engenhocas::CATALOGO, gente::CATALOGO, quintal::CATALOGO].concat();
     prontos.retain(|(n, _)| ICONES.iter().all(|(novo, _)| novo != n));
     prontos.extend(ICONES);
     let mut fontes: Vec<Fonte> = prontos.into_iter().map(|(n, f)| (n.to_string(), Box::new(f) as _)).collect();
@@ -219,8 +219,9 @@ fn arquivo(nome: &str) -> std::path::PathBuf {
 pub fn preparar(fundos: &[(&Fundo, u32, u32)], refazer: bool) -> HashMap<String, Vec<u8>> {
     let nome = |f: &Fundo, w: u32, h: u32| format!("fundo_{}_{w}x{h}", f.nome);
     let gente: BTreeMap<String, Aparencia> = fundos.iter().flat_map(|f| &f.0.m.gnomos).map(|g| (rosto(g), aparencia(g))).collect();
-    let icones = engenhocas::CATALOGO.iter().filter(|c| c.0.starts_with("ico_")).map(|c| c.0.to_string());
-    let retratos = OBRAS.iter().map(|f| format!("obra_{:?}", f.tipo)).chain(Meia::TODAS.iter().map(|q| format!("meia_{q:?}")));
+    let icones = desenhos().map(String::from);
+    let retratos = OBRAS.iter().chain(&ENFEITES).map(|f| format!("obra_{:?}", f.tipo)).chain(Meia::TODAS.iter().map(|q| format!("meia_{q:?}")));
+    let retratos = retratos.chain(Praga::TODAS.iter().map(|q| format!("praga_{q:?}"))).chain(adornos().map(String::from));
     let mut nomes: BTreeMap<String, Vec<u8>> = icones.chain(retratos).chain(LUVAS.map(String::from)).map(|n| (n, vec![])).collect();
     nomes.extend(fundos.iter().map(|f| (nome(f.0, f.1, f.2), marca(&f.0.topos))));
     nomes.extend(gente.iter().map(|(n, a)| (n.clone(), marca(a))));
@@ -250,22 +251,37 @@ pub fn preparar(fundos: &[(&Fundo, u32, u32)], refazer: bool) -> HashMap<String,
     nomes.into_keys().map(|n| (n.clone(), std::fs::read(arquivo(&n)).unwrap())).collect()
 }
 
+/// Todo modelo que é um desenho da interface.
+fn desenhos() -> impl Iterator<Item = &'static str> {
+    engenhocas::CATALOGO.iter().chain(quintal::CATALOGO).chain(ICONES).map(|c| c.0).filter(|n| n.starts_with("ico_"))
+}
+/// Os enfeites de casa que têm um modelo só. Os feitos sob medida aparecem como ícone.
+fn adornos() -> impl Iterator<Item = &'static str> {
+    Adorno::TODOS.into_iter().map(Adorno::modelo).filter(|n| quintal::CATALOGO.iter().any(|c| c.0 == *n))
+}
+
 /// As mesmas fotos que o jogo tira, com os mesmos olhares.
 fn figuras(mt: &mut Motor, a: &Acervo, falta: &[&String], gente: &BTreeMap<String, Aparencia>, por: &dyn Fn(&str, &[u8])) {
     let mut custo = vec![];
     let mut tirar = |nome: String, modelo: &str, caixa: Option<(Vec3, Vec3)>, giro: f32, inclina: f32, fov: f32| {
         let Some(p) = a.0.get(modelo).filter(|_| falta.contains(&&nome)) else { return };
-        let corpos: Vec<Corpo> = std::iter::once(Corpo::novo(p.ids[0], Affine3A::IDENTITY)).chain(p.m.partes.iter().zip(&p.ids[1..]).map(|(x, id)| Corpo::novo(*id, Affine3A::from_translation(x.pivo)))).map(|c| Corpo { aceso: 0.7, ..c }).collect();
+        let corpos: Vec<Corpo> = std::iter::once(Corpo::novo(p.ids[0], Affine3A::IDENTITY)).chain(p.m.partes.iter().zip(&p.ids[1..]).filter(|(x, _)| !x.nome.starts_with("asa_")).map(|(x, id)| Corpo::novo(*id, Affine3A::from_translation(x.pivo)))).map(|c| Corpo { aceso: 0.7, ..c }).collect();
         let t = Instant::now();
         let px = figura(mt, &corpos, &[], caixa.unwrap_or(p.limites), Olhar { giro, inclina, fov });
         custo.push(t.elapsed().as_secs_f32() * 1000.0);
         por(&nome, &px);
     };
-    for (n, _) in engenhocas::CATALOGO.iter().filter(|c| c.0.starts_with("ico_")) {
+    for n in desenhos() {
         tirar(n.to_string(), n, None, 14.0, 10.0, 16.0);
     }
-    for f in &OBRAS {
+    for f in OBRAS.iter().chain(&ENFEITES) {
         tirar(format!("obra_{:?}", f.tipo), f.tipo.modelo(), None, 32.0, 24.0, 20.0);
+    }
+    for q in Praga::TODAS {
+        tirar(format!("praga_{q:?}"), &format!("{q:?}").to_lowercase(), None, 38.0, 26.0, 20.0);
+    }
+    for n in adornos() {
+        tirar(n.to_string(), n, None, 24.0, 14.0, 18.0);
     }
     for q in Meia::TODAS {
         let n = ladrao(q);

@@ -5,6 +5,7 @@
 //   node fotos.mjs tudo         tira todas de novo, em uns 3 minutos
 //
 // Cada receita é largura, altura e o que pedir ao jogo; as opções estão em crates/jogo/src/prova.rs.
+// Na história chove nos dias 3 e 6 e neva no 8 e no 9; depois do 10 depende da semente. As fotos saem em dia de sol.
 // Grava fotos/*.jpg e fotos/lista.json (nome, largura, altura), que montar.mjs põe dentro do index.html.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,26 +27,27 @@ const pose = (w, h, dia, gnomo, gesto, resto) => `${w} ${h} --dia ${dia} --hora 
 /** Um ladrão à luz da fogueira. */
 const ladrao = (meia, resto) => `648 720 --dia 2 --hora 22 --ladrao ${meia} --x 1.8 --z 4.4 --vira 20 --giro 14 --tomba -6 --segundos 1.2 ${resto}`;
 /** O mesmo canto da vila, na hora pedida. */
-const canto = (hora) => `1248 546 --dia 3 --hora ${hora} --x -1.4 --z -1.4 --dist 18 --giro 12`;
+const canto = (hora) => `1248 546 --dia 4 --hora ${hora} --x -1.4 --z -1.4 --dist 18 --giro 12`;
 
 const RECEITAS = {
   // a capa: o gnomo apagado, por baixo da mão
   heroi: '1440 732 --dia 2 --hora 12.4 --gnomo 101 --posa Cochilar --x -3.2 --z 3.6 --vira 70 --dist 2.6 --sobe -0.3 --giro 8 --tomba 6 --segundos 6',
-  // a vila inteira, sem interface, e as cinco horas do dia
-  vila_dia: '1920 1080 --dia 12 --hora 11.6',
-  vila_noite: '1920 1080 --dia 12 --hora 22',
+  // a vila inteira, sem interface, e as cinco horas do dia; a da neve é só do README
+  vila_dia: '1920 1080 --dia 11 --hora 11.6',
+  vila_noite: '1920 1080 --dia 10 --hora 22',
+  vila_neve: '1920 1080 --dia 12 --hora 11.6',
   hora_amanhecer: canto(5.75),
-  hora_manha: canto(6.6),
+  hora_manha: canto(7.5),
   hora_servico: canto(11.6),
   hora_tarde: canto(18.3),
   hora_noite: canto(22),
   // parede da preguiça
-  sono_rede: '912 600 --dia 3 --hora 10 --acha soneca_rede --dist 3 --sobe -0.25 --giro 50 --tomba 14 --segundos 4',
-  sono_barril: '780 600 --semente 4 --dia 3 --hora 10 --acha deitado --dist 3.4 --tomba -4 --giro -62 --segundos 3',
-  sono_chao: '920 600 --dia 3 --hora 12.4 --gnomo 104 --posa Cochilar --vira 60 --dist 3 --sobe -0.1 --giro 20 --segundos 6',
+  sono_rede: '912 600 --dia 5 --hora 10 --acha soneca_rede --dist 3 --sobe -0.25 --giro 50 --tomba 14 --segundos 4',
+  sono_barril: '780 600 --semente 11 --dia 2 --hora 9 --acha deitado --dist 3.4 --tomba -4 --giro 40 --segundos 3',
+  sono_chao: '920 600 --dia 2 --hora 12.4 --gnomo 104 --posa Cochilar --vira 100 --dist 3 --sobe -0.5 --giro 20 --segundos 6',
   sono_enxada: pose(720, 792, 7, 104, 'Cochilar', '--vira 30 --dist 3.2 --sobe -0.1 --giro 20 --segundos 6'),
-  sono_fingir: pose(936, 594, 12, 102, 'Fingir', '--vira 330 --dist 3.2 --sobe -0.1 --giro 10 --tomba -6 --segundos 2.2'),
-  sono_birra: pose(760, 760, 9, 126, 'Empacar', '--vira 340 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
+  sono_fingir: pose(936, 594, 11, 102, 'Fingir', '--vira 330 --dist 3.2 --sobe -0.1 --giro 10 --tomba -6 --segundos 2.2'),
+  sono_birra: pose(760, 760, 11, 134, 'Empacar', '--vira 340 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
   // a vila de perto
   bota: '940 660 --dia 1 --hora 11 --x -6.4 --z -6.8 --dist 17 --sobe 2.5 --giro 22 --segundos 1',
   toca_tralha: '800 600 --dia 2 --hora 12 --x 12 --z 0.8 --dist 9.5 --sobe 0.6 --giro -66 --segundos 1',
@@ -57,13 +59,14 @@ const RECEITAS = {
   ponte_regua: '800 600 --dia 2 --hora 12 --x 17.2 --z -4.4 --dist 9 --sobe 0.2 --giro 24 --segundos 1',
   pedra_runa: '816 765 --dia 2 --hora 20 --x 0.4 --z -14.8 --dist 9 --sobe 1 --giro 12 --segundos 1',
   moita: '868 700 --dia 2 --hora 12 --x 11.2 --z 12.4 --dist 7 --sobe 0.5 --giro -128 --segundos 1',
-  cogumelo_luz: '880 660 --dia 12 --hora 22 --x -3 --z 9 --dist 6 --sobe 0.5 --giro -14 --segundos 1',
+  cogumelo_luz: '880 660 --dia 11 --hora 22 --x -3 --z 9 --dist 6 --sobe 0.5 --giro -14 --segundos 1',
   // o que o jogador ergue
   lampiao: '856 720 --dia 1 --hora 22 --poe Lampiao --z 9.6 --dist 6 --sobe 0.5 --giro 24 --segundos 1',
   casa_cogumelo: obra(750, 800, 'CasaCogumelo', '--dist 13 --sobe 1.3 --giro 20'),
   sineta: obra(810, 780, 'Sineta', '--dist 6.2 --sobe 0.3 --giro 22'),
   banquinho_velho: obra(760, 760, 'Banquinho', '--dist 6.4 --sobe 0.2 --giro 24'),
   moinho: obra(810, 720, 'Moinho', '--dist 12 --sobe 1.2 --giro 22'),
+  predinho: obra(756, 882, 'Predio:3', '--dist 13.6 --sobe 2 --giro 42'),
   catapulta: obra(880, 700, 'Catapulta', '--dist 8.4 --sobe 0.3 --giro 38'),
   estilingue: obra(806, 780, 'Estilingue', '--dist 6.4 --sobe 0.3 --giro 24'),
   cesto_roldana: obra(828, 756, 'Cesto', '--dist 10 --sobe 1.3 --giro 24'),
@@ -74,17 +77,17 @@ const RECEITAS = {
   relogio_bolso: obra(780, 620, 'Relogio', '--dist 6 --sobe 0.6 --giro 18'),
   // um morador por mania, no gesto que o texto descreve
   mania_dorminhoco: '760 760 --dia 2 --hora 12.4 --gnomo 101 --posa Cochilar --vira 60 --dist 3 --sobe -0.3 --giro 20 --tomba 0 --segundos 6',
-  mania_teimoso: pose(760, 760, 9, 107, 'Empacar', '--vira 20 --dist 3.3 --sobe -0.1 --giro 24 --tomba -6 --segundos 3'),
-  mania_fingido: pose(760, 760, 9, 102, 'Fingir', '--vira 60 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
+  mania_teimoso: pose(760, 760, 11, 107, 'Empacar', '--vira 20 --dist 3.3 --sobe -0.1 --giro 24 --tomba -6 --segundos 3'),
+  mania_fingido: pose(760, 760, 11, 102, 'Fingir', '--vira 60 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
   mania_fujao: '760 760 --dia 2 --hora 12.4 --gnomo 104 --posa Parado --vira 160 --dist 3.3 --sobe -0.1 --giro 10 --tomba -6 --segundos 3',
-  mania_tagarela: pose(760, 760, 12, 145, 'Conversar', '--vira 30 --dist 3.4 --sobe -0.1 --giro 10 --tomba -6 --segundos 3'),
-  mania_caprichoso: pose(760, 760, 9, 116, 'Admirar', '--vira 30 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
-  mania_docontra: pose(760, 760, 9, 126, 'Parado', '--vira 40 --dist 3.3 --sobe -0.1 --giro 10 --tomba -6 --segundos 3'),
-  mania_medroso: '760 760 --semente 15 --dia 3 --hora 10 --acha barril --dist 3.8 --sobe 0.5 --tomba -4 --giro -60 --segundos 3',
+  mania_tagarela: pose(760, 760, 11, 142, 'Conversar', '--vira 30 --dist 3.4 --sobe -0.1 --giro 10 --tomba -6 --segundos 3'),
+  mania_caprichoso: pose(760, 760, 11, 119, 'Admirar', '--vira 30 --dist 3.4 --giro 10 --tomba -6 --segundos 3'),
+  mania_docontra: pose(760, 760, 11, 134, 'Parado', '--vira 40 --dist 3.3 --sobe -0.1 --giro 10 --tomba -6 --segundos 3'),
+  mania_medroso: '760 760 --dia 2 --hora 10 --acha barril --dist 3.8 --sobe 0.5 --tomba -4 --giro -60 --segundos 3',
   // mesma câmera nos dois, para a diferença de tamanho aparecer
   vo_cumbuca: pose(648, 720, 2, 100, 'Conversar', '--vira 25 --dist 3 --giro 8 --tomba -16 --sobe -0.1 --segundos 1.2'),
-  herdeiro: pose(648, 720, 9, 138, 'Conversar', '--vira 30 --dist 3 --giro 8 --tomba -16 --sobe -0.1 --segundos 1.2'),
-  herdeiro_perto: pose(860, 790, 9, 138, 'Conversar', '--vira 30 --dist 2.5 --giro 8 --tomba -16 --sobe -0.1 --segundos 1.2'),
+  herdeiro: pose(648, 720, 10, 146, 'Conversar', '--vira 30 --dist 3 --giro 8 --tomba -16 --sobe -0.1 --segundos 1.2'),
+  herdeiro_perto: pose(860, 790, 10, 146, 'Conversar', '--vira 30 --dist 2.5 --giro 8 --tomba -16 --sobe -0.1 --segundos 1.2'),
   // o bando
   ladrao_meia_fina: ladrao('fina', '--dist 3.6 --sobe 0.05'),
   ladrao_meiao: ladrao('meiao', '--dist 4.2 --sobe -0.1'),
@@ -93,7 +96,7 @@ const RECEITAS = {
 };
 // Telas com a interface: quem joga é o robô de teste. Nome da tela dele e, se for o caso, o recorte.
 const TELAS = {
-  jogo_dia: ['dia12_vila'],
+  jogo_dia: ['dia11_vila'],
   jogo_noite: ['dia10_quatro_meias'],
   jogo_balao: ['resposta', 0, 330, 1240, 700],
   jogo_mao: ['mao_perto', 800, 0, 534, 700],
@@ -129,7 +132,7 @@ if (telas.length) {
   for (const nome of telas) encolher(path.join(RASCUNHO, doRobo().find((f) => f.slice(3) === `${TELAS[nome][0]}.png`)), nome, TELAS[nome].slice(1));
 }
 
-// foto que saiu da lista sai da pasta: o que está em fotos/ é só o que o quadro usa
+// foto que saiu da lista sai da pasta: o que está em fotos/ é só o que o quadro e o README usam
 for (const f of fs.readdirSync(DESTINO)) if (/\.jpg$/.test(f) && !TODAS.includes(f.slice(0, -4))) fs.unlinkSync(path.join(DESTINO, f));
 const lista = {};
 for (const nome of TODAS) lista[nome] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries',

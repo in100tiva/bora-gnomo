@@ -8,6 +8,7 @@ use crate::comum::*;
 use forja::prelude::*;
 use gosto::{AMEIXA, Botao, Gosto, MEL, TERRACOTA};
 
+pub mod andares;
 mod gosto;
 
 /// Nomes das três irmãs no catálogo. Planta, luzes e pontos são iguais: dá para pôr uma no lugar da outra.
@@ -27,9 +28,13 @@ pub fn casa_cogumelo_c() -> Modelo {
 const PORTA: Vec3 = vec3(0.12, 0.98, 0.97);
 const R_PORTA: f32 = 0.54;
 
+/// As três têm o mesmo pé: quem precisa encostar nele esculpe outro igual.
+fn parede_do_pe() -> Parede {
+    Parede::nova(&pe())
+}
+
 fn erguer(gosto: &Gosto) -> Modelo {
-    let tombo = Quat::from_rotation_x(gosto.tombo.0) * Quat::from_rotation_z(gosto.tombo.1);
-    let chapeu = Aba { centro: vec3(0.02, 2.36, 0.0), giro: tombo, r: 1.80, alt: gosto.alt, bico: gosto.bico, sorte: gosto.sorte, botoes: gosto.botoes };
+    let chapeu = gosto.chapeu();
     let anexo = Aba { centro: vec3(1.60, 1.30, 0.66), giro: Quat::from_rotation_z(-0.13) * Quat::from_rotation_x(0.08), r: 0.80, alt: 0.62, bico: 0.0, sorte: 4.0, botoes: &[] };
     let pe = pe();
     let parede = Parede::nova(&pe);
@@ -49,9 +54,10 @@ fn erguer(gosto: &Gosto) -> Modelo {
     let (p, n) = chapeu.em(*g, *v);
     let remendo = remendo.em(&Parede::nova(&pele), p + n * 2.0, -n, Vec3::Y);
 
+    // Os números de `osso` separam o que o jogador pinta: 1 = telhado, 2 = parede, 3 = porta.
     let m = juntar([
-        pe,
-        pele,
+        pe.osso(2),
+        pele.osso(1),
         chapeu.lamelas(70, 0.70, cor::hex(0xE6CDA2)),
         saia(),
         juntar(gosto.botoes.iter().enumerate().map(|(k, b)| {
@@ -66,7 +72,7 @@ fn erguer(gosto: &Gosto) -> Modelo {
         janela_pe,
         degraus(),
         capacho(gosto.letra).girar_y(7.0).mover(0.20, 0.0, 2.18),
-        anexo.pele(30, 12, gosto.tons_anexo),
+        anexo.pele(30, 12, gosto.tons_anexo).osso(1),
         anexo.lamelas(34, 0.30, cor::hex(0xE0CCA6)),
         porta_do_deposito(),
         filhotes(gosto.filhotes),
@@ -75,6 +81,11 @@ fn erguer(gosto: &Gosto) -> Modelo {
     let m = Modelo::novo(gosto.nome, m)
         .ponto("porta", vec3(PORTA.x, 0.0, 2.75), 180.0)
         .ponto("fumaca", fumaca, 0.0)
+        .ponto("adorno_floreira", vec3(-1.12, 0.0, 1.42), -24.0)
+        .ponto("adorno_catavento", chapeu.em(42.0, 0.24).0, 20.0)
+        .ponto("adorno_guirlanda", PORTA + vec3(0.0, 0.06, 0.13), 0.0)
+        .ponto("adorno_correio", vec3(1.12, 0.0, 2.22), 8.0)
+        .ponto("adorno_laco", chapeu.em(88.0, 0.87).0, 0.0)
         .luz(chama, cor::hex(0xFFB45A), 5.0, 2.2, 0.4)
         .luz(pj + nj * 0.3, cor::JANELA_ACESA, 3.0, 1.2, 0.0)
         .luz(po + no * 0.35, cor::JANELA_ACESA, 3.0, 1.2, 0.0)
@@ -82,7 +93,7 @@ fn erguer(gosto: &Gosto) -> Modelo {
         .ocupa(1.60, 0.64, 0.52)
         .ocupa(0.12, 1.35, 0.50)
         .acabar(0.32, 1.0);
-    clarear_vidros(m)
+    clarear_vidros(m).repartir(&["telhado", "parede", "porta"])
 }
 
 // ---------- pé ----------
@@ -278,7 +289,7 @@ fn porta_redonda(tinta: Vec3) -> Malha {
         let p: Vec<Vec2> = xs.iter().map(|&x| vec2(x, -arco(x))).chain(xs.iter().rev().map(|&x| vec2(x, arco(x)))).collect();
         m.somar(chapa(&p, &[], 0.09, 0.0118).trocar_uv().escala_uv(2.2, 2.2).deslocar_uv(d.f() * 9.0, d.f() * 9.0).mover(0.0, 0.0, d.mm(0.012)).pintar(Mat::MadeiraPintada, cor::variar(tinta, &mut d, 0.14)));
     }
-    let mut m = escurecer_frestas(m);
+    let mut m = so_a_tinta(escurecer_frestas(m), 3);
     // Dobradiças de ferro com a ponta batida em folha.
     for y in [-0.24, 0.24] {
         let tira = [vec2(-0.50, -0.04), vec2(-0.02, -0.03), vec2(0.06, -0.06), vec2(0.15, 0.0), vec2(0.06, 0.06), vec2(-0.02, 0.03), vec2(-0.50, 0.04)];

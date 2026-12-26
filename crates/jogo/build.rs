@@ -25,6 +25,12 @@ fn main() {
         somar(&raiz.join(c).join("src"), &mut h);
         println!("cargo:rustc-env=CHAVE_{}={h:016x}", c.to_uppercase());
     }
+    // O quintal esculpe com as ferramentas de outros dois.
+    let mut h = base;
+    for c in ["quintal", "casas", "engenhocas"] {
+        somar(&raiz.join(c).join("src"), &mut h);
+    }
+    println!("cargo:rustc-env=CHAVE_QUINTAL={h:016x}");
     let mut h = 0xcbf2_9ce4_8422_2325;
     for f in ["texturas.rs", "material.rs", "ruido.rs"] {
         somar(&raiz.join("forja/src").join(f), &mut h);

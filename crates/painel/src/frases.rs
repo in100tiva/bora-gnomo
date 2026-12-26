@@ -4,7 +4,8 @@ use forja::ruido::Dado;
 pub use simula::falas::{conta, falta, juntar, porcao};
 use simula::ladrao::{QUATRO_MEIAS, planejar};
 use simula::mapa::LADOS;
-use simula::{Ato, Fazer, Gnomo, Ladrao, Lugar, Meia, Motivo, Mundo, Parte, Recurso, Tipo, Trama};
+use glam::Vec2;
+use simula::{Ato, Bonus, Bote, Fazer, Gnomo, Inseto, Ladrao, Lugar, Meia, Motivo, Mundo, Parte, Praga, Recurso, Tempo, Tipo, Trama};
 
 /// Segundos para ler uma frase sem pressa.
 pub fn leitura(s: &str) -> f32 {
@@ -18,7 +19,15 @@ pub fn no(t: Tipo) -> String {
 fn o(t: Tipo) -> String {
     format!("{} {}", if t.dela() { "a" } else { "o" }, t.nome().to_lowercase())
 }
-fn segundos(s: f32) -> String {
+/// O que a turma faz na obra: erguer do zero, consertar o que quebrou ou melhorar o que está de pé.
+fn verbo(l: &Lugar) -> (&'static str, &'static str) {
+    match (l.obra < 1.0, l.quebrado()) {
+        (true, _) => ("erguer", "Erguendo"),
+        (_, true) => ("consertar", "Consertando"),
+        _ => ("melhorar", "Melhorando"),
+    }
+}
+pub fn segundos(s: f32) -> String {
     let s = s.ceil() as u32;
     if s > 90 { format!("{} min", (s + 30) / 60) } else { format!("{s} s") }
 }
@@ -38,6 +47,7 @@ fn servico(m: &Mundo, g: &Gnomo) -> String {
 pub fn fazendo(m: &Mundo, g: &Gnomo) -> String {
     let lugar = |id: u32| m.lugar(id).map(|l| l.tipo);
     match g.fazer {
+        Fazer::Andar(Motivo::Entrega(_)) if !g.cesta.is_empty() => "Voltando da mata de cesta cheia".into(),
         Fazer::Parado if m.costurando(g) => "Remendando um gorro".into(),
         Fazer::Parado => "À toa".into(),
         Fazer::Andar(q) => match q {
@@ -50,7 +60,11 @@ pub fn fazendo(m: &Mundo, g: &Gnomo) -> String {
             Motivo::Conversa(_) => "Procurando conversa".into(),
             Motivo::Mesa => "Indo comer".into(),
             Motivo::Fogueira => "Indo para a fogueira".into(),
-            Motivo::Obra(id) => lugar(id).map_or("A caminho da obra".into(), |t| format!("Indo erguer {}", o(t))),
+            Motivo::Obra(id) => m.lugar(id).map_or("A caminho da obra".into(), |l| format!("Indo {} {}", verbo(l).0, o(l.tipo))),
+            Motivo::Mata(k) => format!("Indo catar tempero, pelo {}", LADOS[k.min(3)].0),
+            Motivo::Abrigo => "Correndo da chuva".into(),
+            Motivo::Neve(_) => "Indo buscar a vassoura".into(),
+            Motivo::Panela => "Indo mexer a sopa".into(),
             Motivo::Esconder(_) | Motivo::Passeio => "Andando por aí".into(),
             Motivo::Fuga => "De saída para a mata".into(),
             Motivo::Chegada => "Chegando de mudança".into(),
@@ -63,7 +77,10 @@ pub fn fazendo(m: &Mundo, g: &Gnomo) -> String {
         Fazer::Fingir => servico(m, g),
         Fazer::Vigiar => "De vigia".into(),
         Fazer::Descarregar(_) => "Descarregando no galpão".into(),
-        Fazer::Construir(id) => lugar(id).map_or("Na obra".into(), |t| format!("Erguendo {}", o(t))),
+        Fazer::Construir(id) => m.lugar(id).map_or("Na obra".into(), |l| format!("{} {}", verbo(l).1, o(l.tipo))),
+        Fazer::Buscar(_) => "Na mata, catando tempero".into(),
+        Fazer::Varrer(id) => lugar(id).map_or("Varrendo a neve".into(), |t| format!("Varrendo a neve {}", no(t))),
+        Fazer::Mexer => "Mexendo a sopa".into(),
         Fazer::Bocejar => "Bocejando. Vai parar já, já".into(),
         Fazer::Cochilar => "Cochilando".into(),
         Fazer::Espreguicar => "Se espreguiçando".into(),
@@ -117,10 +134,22 @@ fn deitado<'a>(m: &'a Mundo, l: &Lugar) -> Option<&'a Gnomo> {
 
 /// Como o lugar está agora.
 pub fn estado(m: &Mundo, l: &Lugar) -> String {
-    if !l.pronto() {
+    let genero = |o: &'static str, a: &'static str| if l.tipo.dela() { a } else { o };
+    if let Some(f) = l.em_obra() {
         let n = m.gnomos.iter().filter(|g| g.fazer == Fazer::Construir(l.id)).count() as u32;
-        let quanto = (l.obra * 100.0) as u32;
-        return if n == 0 { format!("{quanto}% pronto. Obra quase parada, falta gente.") } else { format!("{quanto}% pronto, {} na obra.", conta(n, "gnomo", "gnomos")) };
+        let quanto = (f * 100.0) as u32;
+        let que = match verbo(l).0 {
+            "erguer" => format!("{quanto}% pront{}", genero("o", "a")),
+            "consertar" => format!("Conserto {quanto}% feito"),
+            _ => format!("Melhoria {quanto}% feita"),
+        };
+        return if n == 0 { format!("{que}. Obra quase parada, falta gente.") } else { format!("{que}, {} na obra.", conta(n, "gnomo", "gnomos")) };
+    }
+    if l.quebrado() {
+        return format!("Quebrad{}. Para de funcionar até alguém consertar.", genero("o", "a"));
+    }
+    if l.neve > 0.5 {
+        return format!("Atolad{} na neve. Alguém precisa varrer.", genero("o", "a"));
     }
     if l.tipo.vagas() > 0 {
         let quem = turma(m, l);
@@ -133,7 +162,7 @@ pub fn estado(m: &Mundo, l: &Lugar) -> String {
     }
     match l.tipo {
         Tipo::Fogueira => "Aqui a vila come, conversa e enrola.".into(),
-        Tipo::Bota | Tipo::CasaCogumelo => format!("{}{}.", conta(l.tipo.camas() as u32, "cama", "camas"), if l.aceso { ", com a luz acesa" } else { "" }),
+        t if t.casa() => format!("{}{}.", conta(l.camas() as u32, "cama", "camas"), if l.aceso { ", com a luz acesa" } else { "" }),
         Tipo::Galpao => "Guarda tudo que a vila junta. É para cá que o bando vem.".into(),
         Tipo::Rede | Tipo::Cama => deitado(m, l).map_or("Cochilo aqui rende metade a mais.".into(), |g| format!("{} cochila aqui.", g.nome)),
         Tipo::Ponte => "Régua velha por cima do riacho.".into(),
@@ -148,16 +177,23 @@ pub fn estado(m: &Mundo, l: &Lugar) -> String {
         Tipo::Moinho if l.conta > 0.0 => format!("Com corda para {}.", segundos(l.conta)),
         Tipo::Moinho => "Sem corda.".into(),
         Tipo::CogumeloLuz => format!("Nasceu onde {} deu o último cochilo.", l.de),
+        Tipo::Espantalho if l.conta <= 0.0 => "Todo torto. Assim não assusta ninguém.".into(),
+        Tipo::Espantalho => format!("Ainda assusta {}.", conta(l.conta as u32, "inseto", "insetos")),
         t => t.ficha().map_or(String::new(), |f| f.linha.into()),
     }
 }
 
 /// O que dá para fazer com este lugar, em poucas palavras. Vazio quando não há nada.
 pub fn uso(m: &Mundo, l: &Lugar) -> &'static str {
-    if !l.pronto() {
+    if l.em_obra().is_some() {
         return "Solte alguém aqui para ajudar.";
     }
+    if l.quebrado() {
+        return "Clique para mandar consertar.";
+    }
     match l.tipo {
+        Tipo::Fogueira => "Clique abre a panela.",
+        Tipo::Espantalho if l.conta <= 0.0 => "Clique arruma o espantalho.",
         t if t.esconde() => "Clique para espiar dentro.",
         Tipo::Sineta if l.conta <= 0.0 => "Clique toca e acorda quem está em volta.",
         Tipo::Moinho => "Clique dá corda.",
@@ -172,9 +208,18 @@ pub fn soltar(m: &Mundo, g: &Gnomo, l: Option<&Lugar>) -> String {
     if m.partida == Some(g.id) && m.parte == Parte::Tarde {
         return "O último cochilo pode ser aqui.".into();
     }
-    let Some(l) = l else { return if g.dormindo { "Continua dormindo no chão." } else { "Fica por aqui mesmo." }.into() };
-    if !l.pronto() {
-        return format!("Ajuda a erguer {}.", o(l.tipo));
+    let Some(l) = l else {
+        return match m.beira_da_mata(g.p) {
+            Some(k) if m.parte != Parte::Noite => format!("Entra na mata pelo {} e volta com tempero para a sopa.", LADOS[k].0),
+            _ if g.dormindo => "Continua dormindo no chão.".into(),
+            _ => "Fica por aqui mesmo.".into(),
+        };
+    };
+    if l.em_obra().is_some() {
+        return format!("Ajuda a {} {}.", verbo(l).0, o(l.tipo));
+    }
+    if l.quebrado() {
+        return "Está quebrado. Mande consertar primeiro.".into();
     }
     if l.tipo.macio() {
         return if deitado(m, l).is_some() { "Já tem alguém deitado.".into() } else { format!("Cochila {}.", no(l.tipo)) };
@@ -275,7 +320,115 @@ pub fn conhecida(m: &Mundo, q: Meia) -> bool {
 
 /// Quantos vaga-lumes a vila pede ao escurecer: um por lampião, um por casa.
 pub fn pede_luz(m: &Mundo) -> u32 {
-    [Tipo::Lampiao, Tipo::Bota, Tipo::CasaCogumelo].iter().map(|t| m.prontos(*t)).sum()
+    [Tipo::Lampiao, Tipo::Bota, Tipo::CasaCogumelo, Tipo::Predio].iter().map(|t| m.prontos(*t)).sum()
+}
+
+/// Número com sinal e vírgula: "+0,5".
+fn com_sinal(q: f32) -> String {
+    let s = format!("{q:+.2}");
+    s.trim_end_matches('0').trim_end_matches('.').replace('.', ",").replace('-', "−")
+}
+/// Um ganho ou uma perda de lugar, em palavras: "+25% Beira do riacho".
+pub fn bonus(t: Tipo, b: &Bonus) -> String {
+    if t.casa() { format!("{} de humor  {}", com_sinal(b.quanto), b.nome) } else { format!("{}%  {}", com_sinal((b.quanto * 100.0).round()), b.nome) }
+}
+/// O que os vizinhos ganham ou perdem com uma coisa do tipo `t` posta em `p`: a frase e se é bom. Quem muda igual vai junto.
+pub fn em_volta(m: &Mundo, t: Tipo, p: Vec2, menos: Option<u32>) -> Vec<(String, bool)> {
+    let mut v: Vec<(Tipo, f32, u32)> = vec![];
+    for (id, quanto) in m.quem_ganha(t, p, menos) {
+        let Some(tipo) = m.lugar(id).map(|l| l.tipo) else { continue };
+        match v.iter_mut().find(|x| x.0 == tipo && (x.1 - quanto).abs() < 0.01) {
+            Some(x) => x.2 += 1,
+            None => v.push((tipo, quanto, 1)),
+        }
+    }
+    let diz = |(t, quanto, n): (Tipo, f32, u32)| (bonus(t, &Bonus { nome: t.nome(), quanto }) + &if n > 1 { format!(" ({n})") } else { String::new() }, quanto > 0.0);
+    v.into_iter().map(diz).collect()
+}
+/// O que a próxima melhoria traz.
+pub fn melhoria(l: &Lugar) -> String {
+    let n = Lugar { nivel: l.nivel + 1, ..l.clone() };
+    match (l.rende(), n.rende()) {
+        (Some(a), Some(b)) => format!("{:.0}% mais ligeiro, {} por viagem.", (a.tempo / b.tempo - 1.0) * 100.0, b.lote),
+        _ => format!("Mais {}.", conta((n.camas() - l.camas()) as u32, "cama", "camas")),
+    }
+}
+/// "Nível 2", "3 andares". Vazio para quem ainda está como nasceu.
+pub fn nivel(l: &Lugar) -> String {
+    match (l.tipo, l.nivel) {
+        (_, 0) => String::new(),
+        (Tipo::Predio, n) => format!("{} andares", n + 1),
+        (_, n) => format!("Nível {}", n + 1),
+    }
+}
+pub fn inseto(i: &Inseto) -> &'static str {
+    match i.fazer {
+        Bote::Fugir if i.leva > 0 => "Leva cogumelo nas costas. Um peteleco e ela larga.",
+        Bote::Fugir => "Está indo embora.",
+        Bote::Tonto => "De pernas para o ar.",
+        _ => i.praga.truque(),
+    }
+}
+/// Dia em que a praga aparece pela primeira vez, igual em toda vila.
+pub fn estreia_da_praga(q: Praga) -> u32 {
+    (1..=10).find(|d| Praga::do_dia(0, *d).is_some_and(|x| x.0 == q)).unwrap_or(10)
+}
+/// Onde este tipo de coisa vale mais, para quem está escolhendo o lugar. Vazio quando tanto faz.
+pub fn gosta(t: Tipo) -> &'static str {
+    match t {
+        Tipo::Canteiro => "Rende mais na beira do riacho e na sombra, longe do fogo.",
+        Tipo::Lenheiro => "Rende mais na beira da mata. Quem mora perto não gosta do barulho.",
+        Tipo::Toca => "Rende mais no barranco do riacho.",
+        Tipo::Pedra => "Rende mais longe do barulho.",
+        Tipo::Estilingue | Tipo::Catapulta => "No alto de um morro alcança mais longe.",
+        Tipo::Moinho => "No alto de um morro pega mais vento.",
+        Tipo::Sombrinha => "Faz sombra: cogumelo debaixo dela rende mais e não pega neve.",
+        Tipo::Pires => "Longe do riacho, molha a lata de cogumelos.",
+        Tipo::Espantalho => "Assusta inseto em volta. Guarde com ele o que é de madeira.",
+        t if t.casa() => "Quem mora perto de enfeite acorda de bom humor.",
+        t if t.enfeite() => "Perto de uma casa, melhora o humor de quem mora nela.",
+        _ => "",
+    }
+}
+/// Nome do que a mata deixou na vila.
+pub fn da_mata(nome: &str) -> &'static str {
+    match nome.split('_').next().unwrap_or(nome) {
+        "cerca" => "Cerca de fósforo",
+        "banco" => "Banquinho",
+        "bolotas" => "Bolotas",
+        "casca" => "Casca de ovo",
+        "galho" => "Galho caído",
+        "mesa" => "Mesa de costura",
+        "moita" => "Moita",
+        "pedra" => "Pedra",
+        "pedras" => "Pedras do rio",
+        "pena" => "Pena",
+        "pinha" => "Pinha",
+        "placa" => "Placa",
+        "poste" => "Poste de vela",
+        "raiz" => "Raiz em arco",
+        "samambaia" => "Samambaia",
+        "toco" => "Toco velho",
+        "tronco" => "Tronco oco",
+        "varal" => "Varal",
+        _ => "Coisa da mata",
+    }
+}
+/// O tempo de hoje e o que esperar do de amanhã.
+pub fn ceu(m: &Mundo) -> String {
+    let hoje = match m.tempo {
+        Tempo::Sol => "Dia de sol.",
+        Tempo::Chuva => "Chove: o cogumelo cresce mais, a lenha rende menos e ninguém cochila no chão.",
+        Tempo::Neve => "Neva: lata descoberta rende menos, posto atolado para até alguém varrer e a fogueira come lenha.",
+    };
+    // O de amanhã só se sabe de tarde.
+    let amanha = match m.amanha {
+        _ if m.parte < Parte::Tarde => "",
+        Tempo::Sol => " Amanhã, sol.",
+        Tempo::Chuva => " Amanhã, chuva.",
+        Tempo::Neve => " Amanhã, neve.",
+    };
+    format!("{hoje}{amanha}")
 }
 /// O que dizer ao lado dos vaga-lumes guardados: a conta desta noite ou, já no escuro, para que servem.
 pub fn luz(tem: u32, pede: u32, p: Parte) -> String {
@@ -291,6 +444,7 @@ pub fn luz(tem: u32, pede: u32, p: Parte) -> String {
 /// De onde vem e para onde vai cada recurso.
 pub fn sobre(m: &Mundo, r: Recurso) -> String {
     match r {
+        Recurso::Lenha if m.tempo == Tempo::Neve || (m.amanha == Tempo::Neve && m.parte >= Parte::Tarde) => format!("Vem do lenheiro. Noite de neve come {} na fogueira.", m.estoque_da_neve().0),
         Recurso::Lenha => "Vem do lenheiro. Quase toda obra pede.".into(),
         Recurso::Cogumelo => format!("Cada boca come um no café e outro na janta: {} por dia.", 2 * m.gnomos.len()),
         Recurso::Tralha => "Sai da toca. Prende uma coisa na outra.".into(),

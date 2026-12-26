@@ -1,6 +1,7 @@
 //! Moradores e ladrões: do que a simulação diz que eles fazem para o corpo que se mexe na cena.
 use crate::acervo::Acervo;
 use crate::cenario::{espia, onde};
+use crate::insetos::{self, Insetos};
 use forja::esqueleto::{Medidas, N, Osso, Pose, Repouso};
 use gestos::{Ator, Ferramenta, Gesto, Molas, SOLTA, SUBIDA, batida, duracao, ferramenta, passo, pose, repete, seguir};
 use glam::{Affine3A, Mat3, Quat, Vec2, Vec3, vec2, vec3, vec4};
@@ -305,6 +306,7 @@ pub struct Atores {
     pub capsulas: Vec<Capsula>,
     /// Quem fugiu há pouco: a estaca vazia ainda está afundando, com a corda, a poça e a luz.
     pub vazias: Vec<Ladrao>,
+    insetos: Insetos,
     /// Segundos que a simulação andou neste quadro: é por eles que os pés se movem.
     pub passo: f32,
     tique: f32,
@@ -337,7 +339,7 @@ fn sorte(semente: u64, k: u64) -> f32 {
 
 impl Atores {
     pub fn novo() -> Atores {
-        Atores { gnomos: HashMap::new(), ladroes: HashMap::new(), prontas: HashMap::new(), pedidas: HashSet::new(), canal: channel(), batidas: vec![], capsulas: vec![], vazias: vec![], passo: 0.0, tique: 0.0 }
+        Atores { gnomos: HashMap::new(), ladroes: HashMap::new(), prontas: HashMap::new(), pedidas: HashSet::new(), canal: channel(), batidas: vec![], capsulas: vec![], vazias: vec![], insetos: Insetos::default(), passo: 0.0, tique: 0.0 }
     }
 
     /// Partida nova: esquece onde cada um estava. O corpo de quem não mora nela sai na próxima vez que vestir.
@@ -345,6 +347,7 @@ impl Atores {
         self.gnomos.clear();
         self.ladroes.clear();
         self.vazias.clear();
+        self.insetos.esquecer();
     }
 
     /// Pede a outro fio a malha de quem ainda não tem corpo e recebe as que ficaram prontas. Devolve quanto da
@@ -420,6 +423,7 @@ impl Atores {
         match quem {
             Alvo::Gnomo(id) => self.gnomos.get(&id),
             Alvo::Ladrao(id) => self.ladroes.get(&id),
+            Alvo::Inseto(_) => return insetos::ALTO,
             Alvo::Lugar(_) => None,
         }
         .map_or(1.3, |b| b.alto)
@@ -428,6 +432,7 @@ impl Atores {
         let b = match quem {
             Alvo::Gnomo(id) => self.gnomos.get(&id)?,
             Alvo::Ladrao(id) => self.ladroes.get(&id)?,
+            Alvo::Inseto(id) => return self.insetos.topos.get(&id).copied(),
             Alvo::Lugar(_) => return None,
         };
         Some(Vec3::from(b.osso(Osso::Gorro1).translation) + Vec3::Y * 0.42)
@@ -577,6 +582,7 @@ impl Atores {
             }
             cena.empurra.push(vec4(l.p.x, l.p.y, 0.55, 1.0));
         }
+        self.insetos.compor(cena, mundo, a, self.passo, quadros(false) > 0.0, realce, chao, &mut self.capsulas);
     }
 }
 
@@ -625,14 +631,14 @@ fn na_estaca(cena: &mut Cena, a: &Acervo, l: &Ladrao, chao: &dyn Fn(Vec2) -> f32
 
 /// Existe na cena agora? Quem dorme em casa, passeia na mata ou foi levado, não.
 fn aparece(g: &Gnomo) -> bool {
-    !matches!(g.fazer, Fazer::Dormir(Some(_)) | Fazer::Fora | Fazer::Levado(_))
+    !matches!(g.fazer, Fazer::Dormir(Some(_)) | Fazer::Fora | Fazer::Levado(_) | Fazer::Buscar(_))
 }
 
 /// Lugar onde o gnomo está ocupado agora.
 fn lugar_do<'a>(g: &Gnomo, m: &'a Mundo) -> Option<&'a Lugar> {
     match g.fazer {
         Fazer::Trabalhar | Fazer::Vigiar | Fazer::Fingir | Fazer::Admirar | Fazer::Empacar | Fazer::Bocejar => g.posto.and_then(|p| m.lugar(p.lugar)),
-        Fazer::Esconder(id) | Fazer::Construir(id) | Fazer::Descarregar(id) => m.lugar(id),
+        Fazer::Esconder(id) | Fazer::Construir(id) | Fazer::Descarregar(id) | Fazer::Varrer(id) => m.lugar(id),
         _ => None,
     }
 }
@@ -659,7 +665,7 @@ fn gesto_do(g: &Gnomo, m: &Mundo, andado: f32, l: Option<&Lugar>) -> (Gesto, f32
     let vaga = g.posto.map_or(0, |p| p.vaga);
     match g.fazer {
         Fazer::Andar(_) if g.vel < 0.05 => (Gesto::Parado, t),
-        Fazer::Andar(_) if g.carga.is_some() => anda(Gesto::Carregar),
+        Fazer::Andar(_) if g.carga.is_some() || !g.cesta.is_empty() => anda(Gesto::Carregar),
         Fazer::Andar(_) => anda(if g.vel > 2.1 { Gesto::Correr } else { Gesto::Andar }),
         Fazer::Trabalhar => (servico(l, vaga), t),
         Fazer::Vigiar if l.is_some_and(|l| l.tipo == Tipo::Banquinho) => (Gesto::Sentar, t),
@@ -667,6 +673,8 @@ fn gesto_do(g: &Gnomo, m: &Mundo, andado: f32, l: Option<&Lugar>) -> (Gesto, f32
         Fazer::Descarregar(_) if g.carga.is_some() => (Gesto::Descarregar, t),
         Fazer::Descarregar(_) => (Gesto::Parado, t),
         Fazer::Construir(_) => (Gesto::Construir, t + sorte(g.semente, 3)),
+        Fazer::Varrer(_) => (Gesto::Varrer, t + sorte(g.semente, 3)),
+        Fazer::Mexer => (Gesto::Mexer, t),
         // O aviso dura mais que um bocejo: boceja, para, boceja de novo.
         Fazer::Bocejar => {
             let c = t % 2.4;
@@ -722,7 +730,7 @@ fn gesto_do(g: &Gnomo, m: &Mundo, andado: f32, l: Option<&Lugar>) -> (Gesto, f32
             }
         }
         Fazer::Parado if m.costurando(g) => (Gesto::Costurar, t),
-        Fazer::Parado | Fazer::Fora | Fazer::Levado(_) => (Gesto::Parado, t + sorte(g.semente, 6) * 8.0),
+        Fazer::Parado | Fazer::Fora | Fazer::Levado(_) | Fazer::Buscar(_) => (Gesto::Parado, t + sorte(g.semente, 6) * 8.0),
     }
 }
 
@@ -765,6 +773,8 @@ fn segurar(cena: &mut Cena, a: &Acervo, b: &Boneco, g: &Gnomo, lugar: Option<&Lu
             Some(Recurso::Lenha) => "feixe_lenha",
             Some(Recurso::Cogumelo) => "cesto_cogumelo",
             Some(_) => "saco_tralha",
+            // O que ele achou na mata.
+            None if !g.cesta.is_empty() => "cesto_cogumelo",
             None => return,
         },
         Ferramenta::Nenhuma => return,
@@ -855,6 +865,7 @@ pub fn alvo_de(p: &Preso) -> Alvo {
     match p {
         Preso::Gnomo(id) => Alvo::Gnomo(*id),
         Preso::Ladrao(id) => Alvo::Ladrao(*id),
+        Preso::Inseto(id) => Alvo::Inseto(*id),
     }
 }
 

@@ -1,0 +1,15 @@
+[package]
+name = "quintal"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+casas = { path = "../casas" }
+engenhocas = { path = "../engenhocas" }
+forja = { path = "../forja" }
+glam.workspace = true
+
+[dev-dependencies]
+postos = { path = "../postos" }
+vitrine = { path = "../vitrine" }

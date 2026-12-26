@@ -33,7 +33,7 @@ impl Mao {
         let camera = Camera { olho: vec3(0.0, 20.0, 30.0), alvo: Vec3::ZERO, fov: 35.0, foco: None, desfoque: 0.0 };
         let ped = match m {
             Some(m) => {
-                let v = Vista { m, camera: &camera, topos: &[], sobre: None, escolhido: self.escolhido, seguindo: false, previa: None, teatro: false, foto: false };
+                let v = Vista { m, camera: &camera, topos: &[], sobre: None, escolhido: self.escolhido, seguindo: false, previa: None, arruma: None, aponta: None, teatro: false, foto: false };
                 self.p.jogo(&mut self.t, &v, &self.op)
             }
             None => self.p.titulo(&mut self.t, Some(Resumo { dia: 3, moradores: 4 }), &self.op),
@@ -261,8 +261,8 @@ fn da_ultima_fita_a_seta_chega_ao_x_do_livro() {
     let (mut a, m) = (Mao::nova(), vila());
     a.p.livro(Folha::Moradores);
     a.espera(0.5, Some(&m));
-    // A primeira seta acende "Moradores"; mais três chegam a "Runas".
-    (0..5).for_each(|_| a.seta(Vec2::X, Some(&m)));
+    // A primeira seta acende "Moradores"; mais quatro chegam a "Sopas".
+    (0..6).for_each(|_| a.seta(Vec2::X, Some(&m)));
     assert!(a.t.em_foco(id("fecha o livro")));
 }
 

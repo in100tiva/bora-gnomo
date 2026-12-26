@@ -5,13 +5,15 @@
 use glam::{Affine3A, Vec2, Vec3};
 use motor::{Camera, Corpo, Motor};
 use serde::{Deserialize, Serialize};
-use simula::{Evento, Mundo, Tipo};
+use simula::{Adorno, Coisa, Evento, Ingrediente, Mundo, Pincel, Pintura, Tipo};
 use som::Efeito;
 use std::collections::VecDeque;
 use std::f32::consts::FRAC_PI_2;
 use tela::{Ouve, Ret, Tela};
 
+mod arruma;
 mod costura;
+mod enfeita;
 mod ficha;
 mod figura;
 mod frases;
@@ -19,6 +21,7 @@ mod hud;
 mod icones;
 mod livro;
 mod mundo;
+mod panela;
 mod pausa;
 mod pecas;
 mod rolo;
@@ -26,7 +29,9 @@ mod titulo;
 #[cfg(test)]
 mod mao;
 
+pub use arruma::FERRAMENTAS;
 pub use icones::ICONES;
+pub use pecas::ident;
 
 /// Escolhas do jogador, gravadas fora da partida.
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
@@ -65,21 +70,50 @@ pub enum Alvo {
     Gnomo(u32),
     Ladrao(u32),
     Lugar(u32),
+    Inseto(u32),
+}
+
+/// O que a mão faz enquanto se arruma a vila.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Ferramenta {
+    /// Levar uma coisa de um lugar para outro.
+    Mover,
+    Pincel(Pincel),
+}
+
+/// O que a mão está pondo no chão: obra nova ou coisa que mudou de lugar.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Objeto {
+    Obra(Tipo),
+    Muda(Coisa),
+}
+
+/// O que está na mão, onde, virado para onde, e se cabe ali.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Previa {
+    pub o: Objeto,
+    pub p: Vec2,
+    pub giro: f32,
+    pub cabe: Result<(), &'static str>,
 }
 
 /// O que o painel vê neste quadro.
 pub struct Vista<'a> {
     pub m: &'a Mundo,
     pub camera: &'a Camera,
-    /// Ponto mais alto de cada gnomo, ladrão e lugar que aparece na cena, em u.
+    /// Ponto mais alto de cada gnomo, ladrão, inseto e lugar que aparece na cena, em u.
     pub topos: &'a [(Alvo, Vec3)],
     /// O que está debaixo da mão.
     pub sobre: Option<Alvo>,
     pub escolhido: Option<Alvo>,
     /// A câmera acompanha o gnomo escolhido.
     pub seguindo: bool,
-    /// Obra que está na mão e se cabe onde ela está.
-    pub previa: Option<(Tipo, Result<(), &'static str>)>,
+    /// O que está na mão para ser posto no chão.
+    pub previa: Option<Previa>,
+    /// Ferramenta de arrumar a vila que está na mão.
+    pub arruma: Option<Ferramenta>,
+    /// O que ela pegaria agora.
+    pub aponta: Option<Coisa>,
     /// Cena de teatro (abertura, último cochilo): só falas e faixa.
     pub teatro: bool,
     /// Modo foto: a tela fica limpa.
@@ -97,6 +131,21 @@ pub enum Pedido {
     IrPara(Vec2),
     Runa(usize),
     Desmontar(u32),
+    Melhorar(u32),
+    Consertar(u32),
+    Pintar(u32, Pintura, u8),
+    Adornar(u32, Adorno),
+    /// Pegar uma ferramenta de arrumar a vila, ou largar a que está na mão.
+    Arrumar(Option<Ferramenta>),
+    /// Levar este lugar na mão.
+    Mudar(u32),
+    /// Tirar da vila o enfeite que está na mão.
+    Tirar,
+    /// Mandar alguém à mata deste lado.
+    Buscar(usize),
+    PorNaPanela(Ingrediente),
+    TirarDaPanela(usize),
+    Mexer,
     PularNoite,
     Opcoes(Opcoes),
     /// Do título: abrir a vila gravada.
@@ -113,9 +162,11 @@ pub enum Pedido {
 pub enum Folha {
     Moradores,
     Cronica,
-    /// As quatro meias e o que cada uma faz.
+    /// As quatro meias, os insetos e o que cada um faz.
     Bando,
     Runas,
+    /// As sopas que a vila já inventou.
+    Panela,
     /// Balanço da história, na manhã depois da Noite das Quatro Meias.
     Fim,
 }
@@ -187,6 +238,10 @@ pub struct Painel {
     cronica: livro::Cronica,
     /// Obra que o jogador quer desmontar e ainda não confirmou.
     pergunta: Option<u32>,
+    /// Casa que está sendo enfeitada: a ficha dela vira caixa de costura.
+    enfeita: Option<u32>,
+    /// Aba do rolo: falso = obras, verdadeiro = enfeites.
+    enfeites: bool,
     /// Vila nova pedida no título e ainda não confirmada.
     nova: bool,
     /// O que a mão tem embaixo e há quantos segundos.
@@ -222,6 +277,7 @@ impl Painel {
             Evento::Aviso { texto, tom } => self.avisar(texto, *tom),
             Evento::Recusou(texto) => self.avisar(texto, simula::Tom::Calmo),
             Evento::Desejo(_) => self.sons.push(Efeito::DesejoAtendido),
+            Evento::Colheu { q, .. } => self.colheu(*q),
             _ => {}
         }
     }
@@ -237,6 +293,8 @@ impl Painel {
             return ped;
         }
         self.foto = 0.0;
+        self.rolo &= v.arruma.is_none();
+        self.enfeita = self.enfeita.filter(|id| v.escolhido == Some(Alvo::Lugar(*id)));
         // Atrás de um painel aberto nada reage; na partida as setas são da câmera.
         t.ouve = if self.parado() || v.teatro { Ouve::Nada } else { Ouve::Mouse };
         // Atrás do véu a beira da tela só atrapalha: o livro cortaria o bastidor e a fita ao meio.
@@ -248,11 +306,13 @@ impl Painel {
         self.hud(t, v, &mut ped, fora);
         self.pintar_rolo(t, v, &mut ped);
         let a = hud::arranjo(t.w, t.h);
-        if let Some((tipo, cabe)) = v.previa {
-            self.previa(t, v, tipo, cabe);
+        if let Some(p) = &v.previa {
+            self.previa(t, v, p, &mut ped);
+        } else if let Some(f) = v.arruma {
+            self.arrumar(t, v, f, &mut ped);
         } else if v.m.dia == 1 && v.m.t < LEMBRA && !self.rolo {
             let f = (v.m.t.min(LEMBRA - v.m.t) / 0.4).clamp(0.0, 1.0).min(1.0 - fora);
-            pecas::recado(t, "Arraste o chão para andar. A roda aproxima.", f, [a.ferramentas[1].dir() + 16.0, a.remendos[1].x - 44.0]);
+            pecas::recado(t, "Arraste o chão para andar. A roda aproxima.", f, [a.ferramentas[1].dir() + 16.0, a.remendos[2].x - 44.0]);
         }
         self.faixa(t, &a);
         self.voar(t, v, &a, v.teatro || self.parado());
@@ -307,7 +367,7 @@ impl Painel {
         match self.aberto {
             Aberto::Opcoes { da_pausa: true } | Aberto::Controles => self.abrir(Aberto::Pausa),
             Aberto::Nada if self.rolo => self.rolo(),
-            Aberto::Nada => return std::mem::take(&mut self.nova) || self.pergunta.take().is_some(),
+            Aberto::Nada => return std::mem::take(&mut self.nova) || self.pergunta.take().is_some() || self.enfeita.take().is_some(),
             _ => self.abrir(Aberto::Nada),
         }
         true

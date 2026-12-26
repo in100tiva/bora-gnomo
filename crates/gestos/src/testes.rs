@@ -4,24 +4,24 @@ use forja::esqueleto::{Medidas, Osso::*};
 use glam::{Affine3A, Quat, Vec3, vec3};
 
 #[rustfmt::skip]
-const TODOS: [Gesto; 50] = {
+const TODOS: [Gesto; 51] = {
     use Gesto::*;
     [
         Parado, Andar, Correr, Carregar, Descarregar, Furtivo, Escalar, Cortar, Serrar, Regar, Cavucar, Colher, Mexer, Rezar, Costurar, Construir,
         Vigiar, Atirar, Puxar, Bocejar, Deitar, Dormir, DormirSentado, DormirEmPe, Espreguicar, Acordar, Fingir, Espiar,
         Conversar, Admirar, Birra, Pendurado, Voar, Tombo, Levantar, Comemorar, Assustado, Tremer, Esconder, Comer, Sentar,
-        Dancar, Acenar, Despedir, Tchau, Amarrar, Surrar, Encharcar, Amarrado, Apanhar,
+        Dancar, Acenar, Despedir, Tchau, Amarrar, Surrar, Encharcar, Amarrado, Apanhar, Varrer,
     ]
 };
 const ANDANTES: [Gesto; 4] = [Gesto::Andar, Gesto::Correr, Gesto::Carregar, Gesto::Furtivo];
 /// Nestes, sempre há um pé no chão.
 #[rustfmt::skip]
-const EM_PE: [Gesto; 31] = {
+const EM_PE: [Gesto; 32] = {
     use Gesto::*;
     [
         Parado, Andar, Carregar, Descarregar, Furtivo, Cortar, Serrar, Regar, Cavucar, Mexer, Costurar, Construir, Vigiar, Atirar, Bocejar,
         DormirEmPe, Espreguicar, Fingir, Espiar, Conversar, Admirar, Birra, Tremer, Esconder, Acenar, Rezar, Tchau,
-        Amarrar, Surrar, Encharcar, Amarrado,
+        Amarrar, Surrar, Encharcar, Amarrado, Varrer,
     ]
 };
 
@@ -217,7 +217,7 @@ fn duas_maos_no_cabo() {
     // Nas voltas de mania (cuspir na mão, provar o caldo) a esquerda larga o cabo de propósito.
     for (n, rep) in GNOMOS.map(corpo).iter().enumerate() {
         for a in atores() {
-            for (g, mania) in [(Gesto::Cortar, 3), (Gesto::Serrar, 0), (Gesto::Regar, 0), (Gesto::Mexer, 4), (Gesto::DormirEmPe, 0)] {
+            for (g, mania) in [(Gesto::Cortar, 3), (Gesto::Serrar, 0), (Gesto::Regar, 0), (Gesto::Mexer, 4), (Gesto::DormirEmPe, 0), (Gesto::Varrer, 4)] {
                 for t in quadros(g, 4) {
                     let volta = (t / duracao(g)) as u32 + (a.fase * mania as f32) as u32;
                     if mania > 0 && volta % mania == mania - 1 {

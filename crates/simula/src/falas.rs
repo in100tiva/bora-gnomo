@@ -56,6 +56,7 @@ pub fn da_obra(t: Tipo, quem: &str) -> String {
         Tipo::Relogio => format!("O relógio está de pé. {quem} acertou os ponteiros para mais tarde."),
         Tipo::Bola => format!("A bola acendeu sozinha. {quem} não sabe explicar e não pretende tentar."),
         Tipo::Barril => format!("O barril novo ficou pronto e {quem} sumiu. Ninguém ligou uma coisa à outra."),
+        Tipo::Predio => format!("O predinho está de pé. {quem} já bateu no teto do vizinho por causa do ronco."),
         _ => format!("{quem} terminou {} {}.", if t.dela() { "a" } else { "o" }, t.nome().to_lowercase()),
     }
 }
@@ -100,6 +101,17 @@ pub enum Vez {
     Gasolina,
     /// Rindo do ladrão que já vai embora.
     Solto,
+    /// Correndo da chuva.
+    Chuva,
+    /// Com a vassoura na mão.
+    Neve,
+    /// Viu os insetos chegando.
+    Inseto,
+    /// De saída para a mata, e de volta com a cesta.
+    Mata,
+    Cesta,
+    SopaBoa,
+    SopaRuim,
 }
 
 type Lista = &'static [&'static str];
@@ -195,6 +207,13 @@ fn da_vez(v: Vez) -> (Lista, Humor) {
         Vez::Castigo => (&["Essa é pela minha lenha!", "Quem mandou mexer na vila?", "Bate que sai poeira!", "Meia se lava é assim!", "Me acordou, agora aguenta!", "Isso sim é serviço bom."], Humor::Bravo),
         Vez::Gasolina => (&["Comum ou aditivada?", "Completa o tanque dele!", "Banho de gasolina, por conta da casa!", "Ninguém risca fósforo, hein?"], Humor::Feliz),
         Vez::Solto => (&["Volta sempre, freguês!", "Vai secar lá no varal!", "Conta pro bando como foi!", "Tá limpinho. Pode ir."], Humor::Feliz),
+        Vez::Chuva => (&["Choveu. Que pena. Vou deitar.", "Meu gorro encolhe na chuva!", "Trabalho molhado não conta."], Humor::Feliz),
+        Vez::Neve => (&["Quem derrubou o céu?", "Varro hoje, amanhã tem de novo.", "Se eu parar, viro boneco."], Humor::Bravo),
+        Vez::Inseto => (&["Bicho! Bicho de seis patas!", "Dedo, tem visita sem convite!", "Eles trouxeram a família!"], Humor::Assustado),
+        Vez::Mata => (&["Se eu não voltar, a rede é minha.", "Vou. Mas vou cheirando tudo.", "Fico com o que cair no bolso."], Humor::Neutro),
+        Vez::Cesta => (&["Olha o que eu achei! Provei um.", "Tá fresco. Mordi só pra conferir.", "Trouxe dois. Eram três."], Humor::Feliz),
+        Vez::SopaBoa => (&["Repete!", "Essa a gente anota.", "Desceu até o dedão do pé."], Humor::Feliz),
+        Vez::SopaRuim => (&["Quem cozinhou? Eu? Mentira.", "Meu nariz foi embora.", "Isso é sopa ou é castigo?"], Humor::Triste),
     }
 }
 
@@ -231,7 +250,8 @@ mod testes {
             }
         }
         let mut d = Dado::novo(1);
-        for f in [Vez::Castigo, Vez::Gasolina, Vez::Solto].iter().flat_map(|v| da_vez(*v).0) {
+        let novas = [Vez::Chuva, Vez::Neve, Vez::Inseto, Vez::Mata, Vez::Cesta, Vez::SopaBoa, Vez::SopaRuim];
+        for f in [Vez::Castigo, Vez::Gasolina, Vez::Solto].iter().chain(&novas).flat_map(|v| da_vez(*v).0) {
             assert!(f.chars().count() <= 48, "comprida demais: {f}");
         }
         for v in [Vez::Acordado, Vez::Injusto, Vez::Birra, Vez::Pego, Vez::Conversa, Vez::Mole, Vez::Vespera] {

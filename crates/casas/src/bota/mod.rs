@@ -4,13 +4,14 @@
 //! Contam história: o telhado é um gorro de gnomo caindo para o lado, com guizo de coleira de gato; o
 //! degrau é um dominó 6 e 3 (seis moradores, três janelas); o bico virou cama de retalhos com
 //! travesseiro de rolha, e a escada até ela tem um degrau quebrado que ninguém consertou.
+pub mod andares;
 mod costuras;
 mod couro;
 mod enfeites;
 mod entrada;
 mod telhado;
 
-use crate::comum::{Parede, clarear_vidros, janelinha};
+use crate::comum::{Parede, clarear_vidros, janelinha, so_a_tinta};
 use couro::{Assento, encostar};
 use forja::prelude::*;
 use std::sync::Arc;
@@ -35,7 +36,7 @@ pub fn bota() -> Modelo {
     let [px, _, _, pz] = PORTA;
     let beira = sola.iter().filter(|q| q.y > 0.0 && (q.x - px).abs() < 0.4).map(|q| q.y).fold(0.0, f32::max);
 
-    let porta = entrada::porta(0.92, 1.50, 2).com(entrada::moldura(0.92, 1.50).mover(0.0, 0.0, 0.03)).mover(px, SOLEIRA, pz);
+    let porta = so_a_tinta(entrada::porta(0.92, 1.50, 2), 3).com(entrada::moldura(0.92, 1.50).mover(0.0, 0.0, 0.03)).mover(px, SOLEIRA, pz);
     let (lampiao, chama) = entrada::lampiao(&parede, 140.0, 2.38);
     let (furtada, luz_furtada) = telhado::agua_furtada(&chapeu);
     let (chamine, fumaca) = telhado::chamine(&chapeu);
@@ -44,8 +45,9 @@ pub fn bota() -> Modelo {
     let vidros = [(0.25, Mat::Metal, cor::LATAO), (0.28, Mat::Madeira, cor::MADEIRA_CLARA)];
     let janelinhas = juntar(janelas.iter().zip(vidros).enumerate().map(|(k, (j, (r, m, c)))| janelinha(r, m, c, 3 + k as u64).girar(olhar(j.n, Vec3::Y)).mover_v(j.p + j.n * 0.10)));
 
+    // Os números de `osso` separam o que o jogador pinta: 1 = telhado, 2 = parede, 3 = porta.
     let partes = [
-        couro,
+        couro.osso(2),
         couro::solado(&sola),
         costuras::pespontos(&parede, &sola),
         costuras::ilhoses(&parede),
@@ -53,7 +55,7 @@ pub fn bota() -> Modelo {
         costuras::gola(&parede),
         alca,
         costuras::remendos(&parede),
-        telhado::telhas(&chapeu),
+        telhado::telhas(&chapeu).osso(1),
         telhado::ponta(&chapeu),
         telhado::forro(&chapeu),
         telhado::musgo(&chapeu),
@@ -74,6 +76,11 @@ pub fn bota() -> Modelo {
         .ponto("porta", vec3(px, 0.0, 2.6), 180.0)
         .ponto("cama1", cochilo, -90.0)
         .ponto("fumaca", fumaca, 0.0)
+        .ponto("adorno_floreira", vec3(-0.22, 0.0, 1.72), 6.0)
+        .ponto("adorno_catavento", encostar(&forma, vec3(2.86, 6.0, 0.42), -Vec3::Y).0, 14.0)
+        .ponto("adorno_guirlanda", vec3(px, SOLEIRA + 0.94, pz + 0.12), 0.0)
+        .ponto("adorno_correio", vec3(-3.12, 0.0, 1.62), -14.0)
+        .ponto("adorno_laco", chapeu.em(102.0, 0.10, 0.0, 0.12), 0.0)
         .luz(chama, cor::hex(0xFFB45A), 6.0, 2.6, 0.4)
         .luz(luz_furtada, cor::JANELA_ACESA, 3.0, 1.2, 0.0);
     for j in &janelas {
@@ -83,5 +90,5 @@ pub fn bota() -> Modelo {
     for (x, z, r) in [(-1.9, 0.0, 1.35), (-0.4, 0.0, 1.1), (0.9, 0.0, 1.3), (2.1, 0.0, 1.2), (px, 1.75, 0.6), (1.03, 1.65, 0.38), (-4.36, 0.62, 0.2)] {
         m = m.ocupa(x, z, r);
     }
-    clarear_vidros(m.acabar(0.4, 0.9))
+    clarear_vidros(m.acabar(0.4, 0.9)).repartir(&["telhado", "parede", "porta"])
 }

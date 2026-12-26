@@ -383,6 +383,51 @@ pub fn mexer(c: &Instante) -> Jeito {
     j
 }
 
+/// Vassoura na neve: a palha raspa o chão num puxão só, com o quadril indo junto, e volta pelo alto. Uma vez a cada
+/// quatro, para e sopra as mãos frias, com o cabo encostado no ombro.
+pub fn varrer(c: &Instante) -> Jeito {
+    // `lado` de -1 (direita dele) a 1; `alto` é quanto a palha está do chão.
+    let em_que = |lado: f32, alto: f32| {
+        let pega = vec3(-0.05 + 0.11 * lado, 0.47 + 0.35 * alto, 0.33);
+        let palha = vec3(-0.02 + 0.33 * lado, 0.05 + alto, 0.74 - 0.05 * lado.abs());
+        Jeito {
+            quadril: vec3(0.050 * lado, -0.035, -0.05),
+            quadril_g: vec3(12.0, 12.0 * lado, -3.0 * lado),
+            barriga: vec3(6.0, 5.0 * lado, 0.0),
+            peito: vec3(12.0, 10.0 * lado, 0.0),
+            cabeca: vec3(24.0, 16.0 * lado, 3.0 * lado),
+            mao: [no_cabo(-0.20).cotovelo(0.9, -0.3, 0.3), em(Raiz, -pega.x, pega.y, pega.z).cotovelo(0.9, -0.5, 0.1)],
+            pe: [pe(0.05, 0.0, 0.03), pe(0.05, 0.0, -0.10).abre(24.0)],
+            cabo: palha - pega,
+            ponta: vec3(10.0, 0.0, -14.0 * lado),
+            boca: vec2(0.7, 0.10),
+            testa: vec2(0.0, 8.0),
+            ..base()
+        }
+    };
+    let (sai, chega) = (em_que(-1.0, 0.0), Jeito { boca: vec2(0.5, 0.3), ar: 0.4, ..em_que(1.0, 0.0) });
+    let volta = Jeito { cabeca: vec3(18.0, 0.0, 0.0), ..em_que(0.1, 0.13) };
+    if !c.vez(4) {
+        return filme(c.q, &[(0.0, Reto, sai), (3.0, Arranca, chega), (5.0, Reto, chega), (9.0, Macio, volta), (c.fim, Macio, sai)]);
+    }
+    let sopra = Jeito {
+        quadril: vec3(0.0, -0.015, -0.02),
+        quadril_g: vec3(2.0, 0.0, 0.0),
+        barriga: vec3(-3.0, 0.0, 0.0),
+        peito: vec3(6.0, 0.0, 0.0),
+        cabeca: vec3(14.0, -10.0, 4.0),
+        mao: [em(Cabeca, 0.02, 0.02, 0.26).cotovelo(0.8, -0.8, 0.2), em(Raiz, 0.21, 0.52, 0.22).cotovelo(0.8, -0.6, -0.2)],
+        cabo: vec3(-0.04, -0.62, 0.05),
+        boca: vec2(0.45, 0.45),
+        ar: 0.8,
+        ombros: 0.03,
+        ..em_que(0.0, 0.0)
+    };
+    let mut j = filme(c.q, &[(0.0, Reto, sai), (3.5, Macio, sopra), (9.0, Reto, sopra), (c.fim, Macio, sai)]);
+    j.mao[0] = j.mao[0].mais(0.02 * onda(c.q, 3.0) * lombada(c.q, 3.5, 9.0), 0.0, 0.0);
+    j
+}
+
 /// De joelhos: mãos postas, braços para a mão do céu e testa no chão. No meio da reverência, espia para
 /// ver se deu certo.
 pub fn rezar(c: &Instante) -> Jeito {

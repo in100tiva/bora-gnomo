@@ -46,7 +46,7 @@ export const APOSTA = {
   ],
   entra: ['Mão que cutuca, pega e solta', 'Oito manias, cada uma com truque', 'Noite com quatro ladrões', 'Casa feita de coisa perdida', 'Velhice que deixa herdeiro'],
   fora: ['Combate direto', 'Fome que mata', 'Árvore de tecnologia', 'Multijogador', 'Vila no canto da tela, por enquanto'],
-  risco: { id: 'risco', titulo: 'O risco é crescer demais', t: 'Os acertos rápidos levaram de 4 a 10 meses, com 2 pessoas. O nosso teto é de 26 tipos de lugar, 8 manias e 4 ladrões.',
+  risco: { id: 'risco', titulo: 'O risco é crescer demais', t: 'Os acertos rápidos levaram de 4 a 10 meses, com 2 pessoas. O nosso teto é de 27 tipos de lugar, 8 manias e 4 ladrões.',
     de: ['mercado.avisos.4', 'mercado.avisos.3', 'mercado.veredito', 'jogo'],
     prova: 'Super Fantasy Kingdom levou 4 anos de 1 pessoa. Jogo de construir e administrar é chamado de caro, complexo e demorado.',
     levamos: 'Uma ideia manda nas outras: a preguiça. Corte até caber em um ano.', evitamos: 'Somar colônia, deus, idle, gerações e defesa com o mesmo peso.' },
@@ -292,12 +292,12 @@ export const ARTE = {
 
 // A parede da preguiça: poses do nosso jogo. O cartão de cada uma é o da mania ou do lugar que ela mostra.
 export const PREGUICA = [
-  { foto: 'sono_rede', alt: 'Gnoma de gorro amarelo dormindo numa rede feita de calça jeans', titulo: 'Rede de calça', t: 'Quem deita aqui só sai no colo.', vai: 'lugar-7' },
-  { foto: 'sono_barril', alt: 'Gnoma de gorro rosa deitada dentro de um barril, com as mãos atrás da cabeça', titulo: 'Achou um barril', t: 'Largou o posto e sumiu.', vai: 'lugar-8' },
-  { foto: 'sono_chao', alt: 'Gnoma de gorro laranja dormindo sentada na grama', titulo: 'Cinco minutinhos', t: '“Dos compridos.”', vai: 'mania-0' },
+  { foto: 'sono_rede', alt: 'Gnoma de gorro azul dormindo numa rede feita de calça jeans', titulo: 'Rede de calça', t: 'Quem deita aqui só sai no colo.', vai: 'lugar-7' },
+  { foto: 'sono_barril', alt: 'Gnoma de gorro azul deitada na palha, dentro de um barril tombado', titulo: 'Achou um barril', t: 'Largou o posto e sumiu.', vai: 'lugar-8' },
+  { foto: 'sono_chao', alt: 'Gnoma de gorro laranja dormindo de barriga para cima na grama', titulo: 'Cinco minutinhos', t: '“Dos compridos.”', vai: 'mania-0' },
   { foto: 'sono_enxada', alt: 'Gnoma dormindo em pé, apoiada na enxada', titulo: 'Dorme em pé', t: 'De longe, parece trabalho.', vai: 'mania-0' },
   { foto: 'sono_fingir', alt: 'Gnoma de gorro vermelho com o martelo parado no ar e a outra mão na cintura', titulo: 'Martelo de enfeite', t: 'Não sai poeira nenhuma.', vai: 'mania-2' },
-  { foto: 'sono_birra', alt: 'Gnoma de gorro rosa, de cara virada e braços cruzados', titulo: 'Fez birra', t: 'Três cutucões, 15 s parado.', vai: 'mania-1' },
+  { foto: 'sono_birra', alt: 'Gnomo de barba e gorro rosa, de cara virada e braços cruzados', titulo: 'Fez birra', t: 'Três cutucões, 15 s parado.', vai: 'mania-1' },
 ];
 
 export const JOGO = {

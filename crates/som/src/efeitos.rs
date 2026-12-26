@@ -24,7 +24,7 @@ pub fn variantes(e: Efeito) -> u32 {
 pub fn afinado(e: Efeito) -> bool {
     matches!(
         e,
-        AbrirPainel | FecharPainel | DesejoNovo | DesejoAtendido | FeGanha | Amanhece | Anoitece | Assobio | ObraPronta | GanhaLenha | GanhaCogumelo | GanhaTralha | GanhaLume | LadraoRouba | Alarme | Nascimento | Despedida | Aniversario | Achou
+        AbrirPainel | FecharPainel | DesejoNovo | DesejoAtendido | FeGanha | Amanhece | Anoitece | Assobio | ObraPronta | GanhaLenha | GanhaCogumelo | GanhaTralha | GanhaLume | LadraoRouba | Alarme | Nascimento | Despedida | Aniversario | Achou | SopaPronta
     )
 }
 
@@ -33,12 +33,13 @@ fn volume(e: Efeito) -> f32 {
     match e {
         Passar => -36.0,
         Passo => -33.0,
-        Clicar | AbrirPainel | FecharPainel | VirarPagina | Moita | Tilintar => -28.0,
-        Fogueira | Coruja | Sapo | Moinho | Colher | PortaAbre => -27.0,
+        Vassoura => -30.0,
+        Clicar | AbrirPainel | FecharPainel | VirarPagina | Moita | Tilintar | Roer | Borbulha => -28.0,
+        Fogueira | Coruja | Sapo | Moinho | Colher | PortaAbre | Pincelada => -27.0,
         Serra | Cavar | Erro | PortaFecha => -26.0,
         Ronco | Assobio | Largar | Barril | Estilingue | Resmungo | Paulada | Gasolina => -24.5,
         DesejoNovo | FeGanha | GanhaLenha | GanhaCogumelo | GanhaTralha | GanhaLume | Bocejo => -24.0,
-        Aniversario | ObraPronta | Alarme | Nascimento | Susto => -20.5,
+        Aniversario | ObraPronta | Alarme | Nascimento | Susto | Quebra => -20.5,
         _ => -22.5,
     }
 }
@@ -665,6 +666,82 @@ fn desenhar(e: Efeito, v: usize, t: &mut Tela) {
                 let (x, f) = (0.80 + 0.12 * i as f32 + t.d.f() * 0.05, t.d.entre(820.0, 1150.0) * k);
                 t.rolha(x, f, f * 1.8, 0.03, 0.12);
             }
+        }
+        Roer => {
+            // Mandíbula na madeira: mordidas secas, cada vez mais depressa, e o farelo caindo.
+            let mut x = 0.0;
+            for i in 0..4 + v % 3 {
+                let f = t.d.entre(620.0, 980.0) * k;
+                t.range(x, 0.05, |_| 150.0, &[(f, 0.30, 0.012), (f * 2.1, 0.20, 0.008), (f * 4.3, 0.08, 0.005)]);
+                t.sopra(x, 0.035, |y| (2600.0 * k, 0.9, 0.35 * (-y / 0.008).exp()));
+                x += t.d.entre(0.075, 0.12) * (1.0 - 0.06 * i as f32);
+            }
+            t.graos(0.05, x, 6, (2400.0, 6400.0), 0.12);
+        }
+        Zumbido => {
+            // As asas pegam giro, o besouro sobe e leva o zumbido embora.
+            let (f, dur) = (96.0 * k, t.d.entre(1.1, 1.4));
+            let volta = |x: f32| f * curva(&[(0.0, 0.55), (0.12, 1.0), (dur * 0.5, 1.12), (dur, 1.5)], x) * (1.0 + 0.03 * (TAU * 9.0 * x).sin());
+            let some = |x: f32| degrau(0.0, 0.08, x) * degrau(dur, dur * 0.35, x);
+            for (h, g) in [(1.0, 0.20), (2.0, 0.17), (3.0, 0.11), (4.0, 0.065), (6.0, 0.03)] {
+                t.canta(0.0, dur, |x| (volta(x) * h, g * some(x)));
+            }
+            t.sopra(0.0, dur, |x| (volta(x) * 9.0, 1.2, 0.10 * some(x)));
+        }
+        Vassoura => {
+            // Palha na neve: vai comprido, volta curto.
+            for (x, dur, g) in [(0.0, 0.24, 1.0), (0.30, 0.15, 0.55)] {
+                t.sopra(x, dur, |y| (mistura(2100.0, 4300.0, y / dur) * k, 0.7, 0.4 * g * sino((y / dur).powf(0.7))));
+                t.graos(x, dur, 14, (2600.0, 7200.0), 0.35 * g);
+            }
+        }
+        Borbulha => {
+            // Caldo grosso: bolhas que estufam e arrebentam, sem pressa.
+            for i in 0..3 + v % 3 {
+                let (x, f, sobe, g) = (0.17 * i as f32 + t.d.f() * 0.10, t.d.entre(170.0, 330.0) * k, t.d.entre(1.7, 2.3), t.d.entre(0.2, 0.5));
+                t.rolha(x, f, f * sobe, 0.06, g);
+            }
+            t.sopra(0.0, 0.8, |x| (520.0 * k, 0.7, 0.10 * sino(x / 0.8)));
+        }
+        SopaPronta => {
+            // A colher bate na beira da panela, e quem provou faz "hmmm".
+            for x in [0.0, 0.15] {
+                t.bate(x, 0.5, &[(880.0 * k, 0.26, 0.26), (2370.0 * k, 0.12, 0.17), (4150.0 * k, 0.05, 0.09)]);
+            }
+            let sobe: [f32; 3] = [[67.0, 74.0, 79.0], [71.0, 74.0, 83.0], [67.0, 71.0, 76.0]][v % 3];
+            for (i, n) in sobe.into_iter().enumerate() {
+                t.nota(0.32 + 0.09 * i as f32, Inst::Kalimba, n, 0.3, 0.8);
+            }
+            let f = 210.0 * k;
+            t.boca(0.62, 0.62, 1.2, |x| Boca {
+                f0: f * curva(&[(0.0, 1.0), (0.22, 1.42), (0.62, 0.92)], x),
+                voz: 0.75 * sino((x / 0.62).powf(0.7)).powf(0.7),
+                f: [310.0, 1050.0, 2300.0],
+                nariz: 0.9,
+                aspereza: 0.06,
+                ..Default::default()
+            });
+        }
+        Quebra => {
+            // Estala, racha e desaba em tocos.
+            t.sopra(0.0, 0.12, |x| (1900.0 * k, 0.6, 0.9 * (-x / 0.022).exp()));
+            t.bate(0.0, 1.0, &[(150.0 * k, 0.8, 0.12), (290.0 * k, 0.6, 0.08), (710.0 * k, 0.35, 0.04)]);
+            t.range(0.05, 0.22, |x| mistura(160.0, 60.0, x / 0.22), &[(520.0 * k, 0.30, 0.02), (1180.0 * k, 0.20, 0.014)]);
+            let mut x = 0.16;
+            for i in 0..5 + v % 3 {
+                let f = t.d.entre(150.0, 420.0);
+                t.toco(x, f, 0.9 / (1.0 + 0.25 * i as f32));
+                x += t.d.entre(0.05, 0.13);
+            }
+            t.graos(0.1, 0.7, 18, (600.0, 3600.0), 0.3);
+        }
+        Pincelada => {
+            // Cerda molhada na madeira, ida e volta.
+            for (x, dur, de, ate) in [(0.0, 0.19, 900.0, 2300.0), (0.23, 0.16, 2100.0, 1000.0)] {
+                t.sopra(x, dur, |y| (mistura(de, ate, y / dur) * k, 0.9, 0.5 * sino((y / dur).powf(0.8))));
+                t.graos(x, dur, 6, (1400.0, 3800.0), 0.2);
+            }
+            t.rolha(0.40, 520.0 * k, 900.0 * k, 0.03, 0.14);
         }
     }
 }

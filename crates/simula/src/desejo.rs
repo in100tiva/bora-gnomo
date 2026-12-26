@@ -37,8 +37,14 @@ fn manias(m: &Mundo) -> u32 {
 fn runas(m: &Mundo) -> u32 {
     m.runas.iter().filter(|r| **r).count() as u32
 }
+fn enfeites(m: &Mundo) -> u32 {
+    m.lugares.iter().filter(|l| l.tipo.enfeite()).count() as u32
+}
 
-pub const DESEJOS: [Desejo; 29] = [
+/// Desejos que a versão 1.2 trouxe, na posição que ocupam na lista. Partida mais velha volta e passa por eles.
+const DA_1_2: [usize; 9] = [11, 12, 16, 17, 19, 22, 23, 26, 29];
+
+pub const DESEJOS: [Desejo; 38] = [
     quero("Acabe com esse ronco", "Clique em quem dorme no chão.", 1, 1, |m| m.contas.acordou),
     quero("Arrume trabalho na lata de cogumelos", "Segure um gnomo, leve até a lata e solte.", 1, 1, |m| empregados(m, Tipo::Canteiro)),
     quero("Tem alguém tremendo num barril", "Clique no barril que treme.", 1, 1, |m| m.contas.achou),
@@ -50,16 +56,25 @@ pub const DESEJOS: [Desejo; 29] = [
     quero("Passe a primeira noite", "Cada lampião acende um vaga-lume. Ladrão detesta luz.", 1, 2, |m| m.contas.noites),
     quero("Dê um posto a quem chegou", "Leve o novato até a lenha, a lata ou a toca.", 1, 1, |m| u32::from(m.gnomos.iter().any(|g| g.id >= 105 && g.posto.is_some()))),
     quero("Erga uma casa-cogumelo", "São duas camas. Cama vazia chama gente nova.", 1, 2, |m| m.prontos(Tipo::CasaCogumelo)).com(Tipo::CasaCogumelo),
+    quero("Deixe uma casa com a sua cara", "Clique numa casa e em Enfeitar. A tinta é de graça.", 2, 1, |m| m.contas.caras),
+    quero("Espalhe três enfeites pela vila", "Aperte B e abra Enfeites. Perto de casa, dá bom humor.", 3, 1, enfeites),
     quero("Grave uma runa na pedra", "Clique na pedra das runas. Quem paga é a fé.", 1, 1, runas),
     quero("Pegue uma meia ladra", "À noite, procure dois olhos no escuro e clique neles.", 1, 2, |m| m.contas.espantou),
     quero("Passe uma noite sem perder nada", "Luz nos lampiões, alguém de vigia e a sua mão.", 1, 2, |m| m.contas.noites_limpas),
+    quero("Mude alguma coisa de lugar", "Aperte T, arraste a coisa e solte onde quiser.", 1, 1, |m| m.contas.mudancas),
+    quero("Abra um caminho de terra", "No T, escolha a terra e risque o chão. Nele se corre.", 12, 1, |m| m.contas.caminhos),
     quero("Descubra a mania de três gnomos", "Clique neles e repare no corpo. A ficha dá a pista.", 3, 2, manias),
+    quero("Melhore um lugar da vila", "Clique nele e em Melhorar. Rende mais e muda de cara.", 1, 2, |m| m.contas.melhorias),
     quero("Ponha um vigia no estilingue", "Erga o estilingue e solte um gnomo nele.", 1, 1, |m| empregados(m, Tipo::Estilingue)).com(Tipo::Estilingue),
     quero("Erga e toque uma sineta", "Depois de pronta, clique nela.", 1, 2, |m| m.contas.sinos).com(Tipo::Sineta),
+    quero("Mande buscar ingrediente na mata", "Clique na panela da fogueira e escolha um lado.", 2, 1, |m| m.contas.buscas),
+    quero("Cozinhe a primeira sopa", "Três ingredientes na panela. O efeito dura um dia.", 1, 2, |m| m.contas.sopas),
     quero("Sente alguém no banquinho", "De lá ele cutuca por você quem dormir por perto.", 1, 2, |m| empregados(m, Tipo::Banquinho)).com(Tipo::Banquinho),
     quero("Descubra cinco manias", "O livro guarda o truque de cada uma.", 5, 2, |m| Jeito::TODOS.iter().filter(|j| m.conhece(**j)).count() as u32),
+    quero("Ponha os insetos para correr", "Peteleco na formiga. Besouro pede três, ou arremesse.", 3, 2, |m| m.contas.insetos + m.contas.pragas),
     quero("Grave três runas", "Quem trabalha na pedra também junta fé.", 3, 2, runas),
     quero("Dê corda num moinho", "Clique nele uma vez por dia.", 1, 2, |m| m.contas.cordas).com(Tipo::Moinho),
+    quero("Erga um predinho de caixinhas", "São três camas em pouco chão. Dá para empilhar outra.", 1, 2, |m| m.prontos(Tipo::Predio)).com(Tipo::Predio),
     quero("Pegue seis do bando", "Meia-Fina cai com um clique. Meião, só arremessado.", 6, 2, |m| m.contas.espantou),
     quero("Tenha oito moradores", "Faça camas: dia sim, dia não, chega alguém.", 8, 2, |m| m.gnomos.len() as u32 + m.contas.despedidas),
     quero("Erga cinco lampiões", "Espalhe bem: no claro o ladrão anda devagar.", 5, 2, |m| m.prontos(Tipo::Lampiao)).com(Tipo::Lampiao),
@@ -103,6 +118,20 @@ impl Mundo {
         self.desejando().obra.filter(|t| self.liberado(*t) && self.restam(*t) > 0)
     }
 
+    /// Uma partida de antes da 1.2 parou no desejo `velho` da lista antiga: marca o que ela já cumpriu e põe os
+    /// pedidos novos na frente.
+    pub(crate) fn trazer_desejos(&mut self, velho: usize) {
+        let antigos = (0..DESEJOS.len()).filter(|k| !DA_1_2.contains(k));
+        self.feitos = antigos.take(velho).fold(0, |f, k| f | 1 << k);
+        self.desejo = 0;
+        self.pular_feitos();
+    }
+    fn pular_feitos(&mut self) {
+        while self.desejo < DESEJOS.len() && self.feitos >> self.desejo & 1 == 1 {
+            self.desejo += 1;
+        }
+    }
+
     pub(crate) fn conferir_desejo(&mut self, dt: f32) {
         self.desejo_t += dt;
         // Fica um pouco na tela mesmo quando já estava feito, para dar tempo de ler.
@@ -119,6 +148,7 @@ impl Mundo {
             self.eventos.push(Evento::Desejo(self.desejo));
             (quantos, total) = (quantos + 1, total + fe);
             self.desejo += 1;
+            self.pular_feitos();
             self.desejo_base = if self.desejo < DESEJOS.len() { 0 } else { (self.desejando().conta)(self) };
         }
         if quantos == 0 {
@@ -139,6 +169,27 @@ impl Mundo {
 #[cfg(test)]
 mod testes {
     use super::*;
+    use crate::Moldes;
+
+    /// Quem já jogava vê primeiro os pedidos novos, e depois volta para onde estava.
+    #[test]
+    fn partida_de_antes_ganha_os_desejos_novos() {
+        let titulo = |k: usize| DESEJOS[k].texto;
+        assert_eq!(DA_1_2.map(titulo)[..3], ["Deixe uma casa com a sua cara", "Espalhe três enfeites pela vila", "Mude alguma coisa de lugar"]);
+        assert_eq!(DA_1_2.map(titulo)[7..], ["Ponha os insetos para correr", "Erga um predinho de caixinhas"]);
+        for velho in [0, 5, 18, 29, 33] {
+            let mut m = Mundo::novo(1, Moldes::de_teste());
+            m.trazer_desejos(velho);
+            let mut vistos = vec![];
+            while m.desejo < DESEJOS.len() {
+                vistos.push(m.desejo);
+                m.desejo += 1;
+                m.pular_feitos();
+            }
+            assert_eq!(vistos.len(), 9 + 29usize.saturating_sub(velho), "veio do {velho}");
+            assert!(DA_1_2.iter().all(|k| vistos.contains(k)));
+        }
+    }
 
     #[test]
     fn todo_desejo_diz_o_que_fazer_e_cabe_na_etiqueta() {

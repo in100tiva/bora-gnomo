@@ -26,6 +26,7 @@ struct Quadro {
   tom2: vec4f,          // cor das sombras; w = força
   tom3: vec4f,          // cor das luzes; w = brilho estourado (bloom)
   tremor: vec4f,        // deslocamento de subpixel em pixels internos; z = da câmera ao que ela olha
+  tempo: vec4f,         // chão molhado, neve acumulada, chuva caindo
   empurra: array<vec4f, 16>,  // x, z, raio, força
 }
 struct Luz { p: vec3f, raio: f32, cor: vec3f, resv: f32 }
@@ -254,6 +255,46 @@ const RELVA = vec3f(0.056, 0.106, 0.023);
 fn tom_relva(nuvem: vec2f) -> vec3f {
   let t = saturate(0.5 + (nuvem.x - 0.5) * 1.7 + (nuvem.y - 0.5) * 0.6);
   return mix(mix(vec3f(0.031, 0.070, 0.021), RELVA, smoothstep(0.0, 0.5, t)), vec3f(0.092, 0.133, 0.028), smoothstep(0.5, 1.0, t));
+}
+
+// ---------- chuva e neve ----------
+
+const NEVE = vec3f(0.74, 0.80, 0.90);
+// Perto da fogueira, que arde no meio da vila, a neve não para.
+fn frio(xz: vec2f) -> f32 {
+  if (q.tempo.y <= 0.0) { return 0.0; }
+  let r = length(xz);
+  if (r > 5.0) { return q.tempo.y; }
+  return q.tempo.y * smoothstep(1.9, 3.3, r + (textureSampleLevel(tex_ruido, smp_rep, xz * 0.13, 0.0).r - 0.5) * 2.2);
+}
+// Molha e cobre de neve uma superfície. `ceu` = quanto dela está a descoberto; `nu` = ruído que quebra a beira da neve.
+fn ao_tempo(s: ptr<function, Sup>, ceu: f32, sobe: f32, nu: f32) {
+  let agua = q.tempo.x * ceu * smoothstep(-0.4, 0.6, sobe);
+  if (agua > 0.0) {
+    (*s).cor *= 1.0 - 0.26 * agua;
+    (*s).rug = mix((*s).rug, (*s).rug * 0.42, agua);
+    (*s).penugem *= 1.0 - 0.6 * agua;
+  }
+  if (q.tempo.y > 0.0) {
+    let cobre = smoothstep(0.30, 0.62, sobe * 0.75 + nu * 0.45 - (1.0 - frio((*s).p.xz) * ceu) * 1.1);
+    (*s).cor = mix((*s).cor, NEVE, cobre);
+    (*s).rug = mix((*s).rug, 0.78, cobre);
+    (*s).penugem = mix((*s).penugem, 0.22, cobre);
+    (*s).trans = mix((*s).trans, 0.25, cobre);
+    (*s).metal *= 1.0 - cobre;
+  }
+}
+fn sorte(p: vec2f) -> f32 { return fract(sin(dot(p, vec2f(12.9898, 78.233))) * 43758.547); }
+// Anéis de pingo na água parada: cada quadrado do chão tem um, que nasce num ponto sorteado, abre e some.
+fn pingos(xz: vec2f, lado: f32) -> vec2f {
+  let g = floor(xz / lado);
+  let t = q.olho.w * 1.7 + sorte(g) * 9.0;
+  let k = floor(t);
+  let c = (g + 0.3 + 0.4 * vec2f(sorte(g + k), sorte(g.yx - k))) * lado;
+  let d = (xz - c) / lado;
+  let r = length(d) + 1e-4;
+  let f = fract(t);
+  return d / r * sin((r - f * 0.36) * 70.0) * (1.0 - smoothstep(0.0, 0.09, abs(r - f * 0.36))) * (1.0 - f);
 }
 
 // Onde o pixel cai na tela, em UV, descontado o tremor deste quadro.

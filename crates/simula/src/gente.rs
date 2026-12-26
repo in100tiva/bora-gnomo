@@ -1,6 +1,7 @@
 //! Quem mora na vila: manias, fases da vida e o que cada um está fazendo.
 use crate::Recurso;
 use crate::obra::Posto;
+use crate::sopa::Ingrediente;
 use forja::ruido::Dado;
 use glam::{Vec2, Vec3};
 use serde::{Deserialize, Serialize};
@@ -82,6 +83,14 @@ pub enum Motivo {
     Despedida,
     /// Vai bater no ladrão deste número.
     Castigo(u32),
+    /// Vai buscar ingrediente na mata deste lado.
+    Mata(usize),
+    /// Foge da chuva para debaixo de um teto.
+    Abrigo,
+    /// Vai varrer a neve deste posto.
+    Neve(u32),
+    /// Vai mexer a sopa.
+    Panela,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug, Default, Serialize, Deserialize)]
@@ -124,6 +133,12 @@ pub enum Fazer {
     Despedir,
     /// Em volta da estaca, com o ladrão deste número.
     Castigar(u32),
+    /// Sumido na mata deste lado, atrás de ingrediente.
+    Buscar(usize),
+    /// Varrendo a neve deste posto.
+    Varrer(u32),
+    /// Com a colher na panela.
+    Mexer,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -163,6 +178,9 @@ pub struct Gnomo {
     pub vel: f32,
     pub v: Vec3,
     pub carga: Option<(Recurso, u32)>,
+    /// Ingredientes que traz da mata.
+    #[serde(default)]
+    pub cesta: Vec<Ingrediente>,
     /// Quanto falta da peça da vez, 0 a 1.
     pub monte: f32,
     /// Segundos de trabalho até bater a preguiça.
@@ -217,6 +235,7 @@ impl Gnomo {
             vel: 0.0,
             v: Vec3::ZERO,
             carga: None,
+            cesta: vec![],
             monte: 0.0,
             folego: 40.0,
             animo: 0.0,
@@ -265,7 +284,7 @@ impl Gnomo {
     }
     /// Dá para a mão alcançar agora?
     pub fn visivel(&self) -> bool {
-        !matches!(self.fazer, Fazer::Dormir(Some(_)) | Fazer::Fora | Fazer::Levado(_) | Fazer::Esconder(_))
+        !matches!(self.fazer, Fazer::Dormir(Some(_)) | Fazer::Fora | Fazer::Levado(_) | Fazer::Esconder(_) | Fazer::Buscar(_))
     }
 }
 

@@ -3,9 +3,8 @@
 use crate::hud::Arranjo;
 use crate::pecas::*;
 use crate::{Alvo, Painel, Vista, frases};
-use forja::material::Mat;
 use glam::{Vec3, vec3};
-use simula::{Fazer, Mundo, Preso, Recurso, Tipo, Tom};
+use simula::{Fazer, Mundo, Parte, Preso, Recurso, Tom};
 use som::Efeito;
 use tela::*;
 
@@ -84,13 +83,23 @@ impl Painel {
         self.faixas.push_back(Faixa { titulo: titulo.into(), sub: sub.into(), tom, t: 0.0 });
     }
 
-    /// Remendos com anel, presos por um fio a quem cochila (linha amarela, a cor da luz) e ao que está em obra
-    /// (linha crua). Balão desvia deles, e eles não passam por cima da interface nem saem pela metade da janela.
+    /// Remendos com anel, presos por um fio a quem cochila (linha amarela, a cor da luz), ao que está em obra (linha
+    /// crua), ao que quebrou (anel fechado na cor de atenção) e à panela que tem o que fazer. Balão desvia deles, e
+    /// eles não passam por cima da interface nem saem pela metade da janela.
     pub(crate) fn marcas(&mut self, t: &mut Tela, v: &Vista) {
         let sono = v.m.gnomos.iter().filter(|g| g.fazer == Fazer::Cochilar).map(|g| (Alvo::Gnomo(g.id), g.sono, "ico_vagalume".to_string(), FITA));
-        let obra = v.m.lugares.iter().filter(|l| !l.pronto()).map(|l| (Alvo::Lugar(l.id), l.obra, format!("obra_{:?}", l.tipo), LINHA));
+        let obra = v.m.lugares.iter().filter_map(|l| match l.em_obra() {
+            Some(f) if l.obra < 1.0 => Some((Alvo::Lugar(l.id), f, format!("obra_{:?}", l.tipo), LINHA)),
+            Some(f) => Some((Alvo::Lugar(l.id), f, if l.quebrado() { "ico_consertar" } else { "ico_melhorar" }.to_string(), LINHA)),
+            None if l.quebrado() => Some((Alvo::Lugar(l.id), 1.0, "ico_consertar".to_string(), BRASA_NO_ESCURO)),
+            None => None,
+        });
+        // A panela chama quando está no fogo e quando há três ingredientes para ela.
+        let tem = v.m.despensa.iter().sum::<u32>() as usize + v.m.panela.dentro.len() >= 3;
+        let chama = v.m.panela.fogo.or((tem && v.m.sopa.is_none() && v.m.parte != Parte::Noite).then_some(0.0));
+        let panela = v.m.lugares.first().zip(chama).map(|(l, f)| (Alvo::Lugar(l.id), f, "ico_panela".to_string(), LINHA));
         let hud = self.ocupados.len();
-        for (quem, f, nome, linha) in sono.chain(obra) {
+        for (quem, f, nome, linha) in sono.chain(obra).chain(panela) {
             let Some(p) = topo(t, v, quem) else { continue };
             let r = Ret::em_volta(p - vec2(0.0, 46.0), 62.0, 62.0);
             let cortado = r.x < 6.0 || r.y < 6.0 || r.dir() > t.w - 6.0 || r.baixo() > t.h - 6.0;
@@ -190,28 +199,9 @@ impl Painel {
         }
     }
 
-    /// Com a obra na mão: o que cada botão faz e quanto custa. O motivo de não caber vai junto da mão.
-    pub(crate) fn previa(&mut self, t: &mut Tela, v: &Vista, tipo: Tipo, cabe_ali: Result<(), &'static str>) {
-        let (ln, lt) = (titulo(28.0, GIZ), corpo(20.0, GIZ));
-        let frase = format!("{} Q e E giram. Botão direito desiste.", if cabe_ali.is_ok() { "Clique ergue." } else { "Aqui não dá." });
-        let (wn, custo) = (t.largura(&ln, tipo.nome()), Preco::novo(t, v.m.custo(tipo), 24.0, 400.0));
-        // Largura redonda, para a tira não tremer quando a frase troca.
-        let w = 112.0 + (wn + 28.0 + custo.larg).max((t.largura(&lt, &frase) / 24.0).ceil() * 24.0) + 28.0;
-        let r = ret((t.w - w) * 0.5, t.h - 20.0 - 92.0, w, 92.0);
-        t.pano(r, &Pano { sombra: 16.0, ..feltro(PINHO).com(Forma::Caixa, 12.0).costurado(LINHA, 8.0, 10.0, 2.0) });
-        icone(t, ret(r.x + 16.0, r.y + 6.0, 80.0, 80.0), &format!("obra_{tipo:?}"));
-        t.texto(vec2(r.x + 112.0, r.y + 41.0), &ln, tipo.nome());
-        custo.pintar(t, vec2(r.x + 112.0 + wn + 28.0, r.y + 31.0), &v.m.estoque, [GIZ, BRASA_NO_ESCURO]);
-        t.texto(vec2(r.x + 112.0, r.y + 71.0), &lt, &frase);
-        t.tapar(r);
-        if let (Err(motivo), false) = (cabe_ali, t.ocupada) {
-            aviso_na_mao(t, motivo);
-        }
-    }
-
     /// Dica do que está debaixo da mão, ou do que acontece ao soltar quem ela segura.
     pub(crate) fn dica_da_mao(&mut self, t: &mut Tela, v: &Vista) {
-        if t.ocupada || v.previa.is_some() {
+        if t.ocupada || v.previa.is_some() || v.arruma.is_some() {
             return;
         }
         self.mirado = (v.sobre, if self.mirado.0 == v.sobre { self.mirado.1 + t.dt } else { 0.0 });
@@ -230,6 +220,7 @@ impl Painel {
                 let ja_apanhou = m.ladroes.iter().any(|l| l.id == *id && l.coragem <= 0.0);
                 dica(t, "Arremesse", if ja_apanhou { "Já apanhou. Quando cair, só foge." } else { "Solte com a mão em movimento. Caiu, vai para a estaca." });
             }
+            Some(Preso::Inseto(_)) => dica(t, "Arremesse", "Solte com a mão em movimento. Caiu de longe, ele desiste."),
             // De passagem a dica não pisca, e a ficha aberta já diz o que ela diria.
             None => match v.sobre.filter(|a| self.mirado.1 > DEMORA && v.escolhido != Some(*a)) {
                 Some(Alvo::Gnomo(id)) => {
@@ -242,6 +233,11 @@ impl Painel {
                         dica(t, l.meia.nome(), frases::ladrao(l));
                     }
                 }
+                Some(Alvo::Inseto(id)) => {
+                    if let Some(i) = m.insetos.iter().find(|i| i.id == id) {
+                        dica(t, i.praga.nome(), frases::inseto(i));
+                    }
+                }
                 Some(Alvo::Lugar(_)) => {
                     if let Some(l) = lugar {
                         dica(t, l.tipo.nome(), format!("{} {}", frases::estado(m, l), frases::uso(m, l)).trim());
@@ -251,20 +247,6 @@ impl Painel {
             },
         }
     }
-}
-
-/// Motivo de não caber, colado na mão: feltro na cor de atenção e um X costurado.
-fn aviso_na_mao(t: &mut Tela, motivo: &str) {
-    let l = forte(20.0, GIZ);
-    let r = junto_da_mao(t.rato.p, vec2(t.w, t.h), vec2(t.largura(&l, motivo) + 66.0, 44.0));
-    t.no_topo(|t| {
-        t.pano(r, &Pano { bisel: 3.0, ..Pano::novo(BRASA, Some(Mat::Feltro)).com(Forma::Picote(3.0, 7.0), 4.0) });
-        let c = vec2(r.x + 27.0, r.meio().y);
-        for d in [vec2(7.0, 7.0), vec2(7.0, -7.0)] {
-            t.cordao(c - d, c, c + d, 4.0, GIZ);
-        }
-        t.texto_em(ret(r.x + 48.0, r.y, 0.0, r.h), &l, motivo);
-    });
 }
 
 #[cfg(test)]

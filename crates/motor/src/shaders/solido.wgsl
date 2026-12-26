@@ -10,7 +10,7 @@ struct Ent {
   @location(9) b0: vec4f, @location(10) b1: vec4f, @location(11) b2: vec4f,
   @location(12) tinta: vec4f,       // a = opacidade
   @location(13) k: vec4f,           // aceso, altura já erguida da obra em u, realce, troca de forma inteira
-  @location(14) osso: vec2u,        // base, quantidade (0 = sem ossos)
+  @location(14) osso: vec4u,        // base, quantidade (0 = sem ossos), debaixo de um teto
 }
 struct Sai {
   @builtin(position) pos: vec4f,
@@ -23,7 +23,7 @@ struct Sai {
   @location(6) no: vec3f,
   @location(7) antes: vec4f,
   @location(8) k: vec4f,
-  @location(9) brilho: f32,
+  @location(9) brilho: vec2f,       // luz própria; quanto a chuva e a neve pegam
 }
 
 fn afim(m0: vec4f, m1: vec4f, m2: vec4f, p: vec3f) -> vec3f {
@@ -69,7 +69,8 @@ fn pele(e: Ent, base: u32, p: vec3f) -> vec3f {
   s.pos = q.vp * vec4f(s.p, 1.0);
   s.antes = q.vp_ant * vec4f(ant, 1.0);
   s.k = e.k;
-  s.brilho = f32(e.a.w) / 255.0;
+  // Quem anda sacode a neve: fica só um pouco no chapéu.
+  s.brilho = vec2f(f32(e.a.w) / 255.0, select(select(1.0, 0.56, e.osso.y > 0u), 0.0, e.osso.z > 0u));
   return s;
 }
 
@@ -140,7 +141,12 @@ fn projeta(ac: ptr<function, Tres>, w: f32, uv: vec2f, ux: vec2f, uy: vec2f, kx:
   s.trans = f.trans;
   s.metal = f.metal;
   // Janela, brasa, cogumelo de luz.
-  var acende = v.brilho * v.k.x * 3.2;
+  var acende = v.brilho.x * v.k.x * 3.2;
+  if (q.tempo.x + q.tempo.y > 0.0) {
+    // O ruído anda com a peça. Fresta e lado de dentro, que a luz assada já conhece, ficam no seco.
+    let nu = textureSampleLevel(tex_ruido, smp_rep, v.po.xz * 0.19 + v.po.y * 0.07, 0.0).r;
+    ao_tempo(&s, v.brilho.y * smoothstep(0.30, 0.62, v.cor.a) * (1.0 - saturate(acende)), mix(normalize(v.n).y, s.n.y, 0.4), nu);
+  }
   // Realce do que está sob a mão: a própria cor mais clara e um fio de luz no contorno.
   if (v.k.z > 0.0) {
     let beira = pow(1.0 - saturate(dot(normalize(v.n), normalize(q.olho.xyz - v.p))), 4.0);

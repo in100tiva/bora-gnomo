@@ -1,12 +1,20 @@
-O gramado da vila foi refeito. **Já joga? Feche o jogo e instale por cima:** a vila, as opções e as fotos continuam.
+Agora a vila cresce do seu jeito. **Já joga? Feche o jogo e instale por cima:** a vila, as opções e as fotos continuam.
 
-**A grama nova**
+**Construir e arrumar**
 
-- O verde ficou mais vivo: fundo na sombra, dourado onde o sol bate.
-- As folhas são finas e cheias, e cobrem o chão no lugar dos tufos soltos.
-- Quando o vento passa, uma onda de luz corre pelo gramado.
+- **Níveis:** lenheiro, lata de cogumelos, Bota e casa-cogumelo sobem até o terceiro. Rendem ou abrigam mais, e mudam de cara.
+- **Predinho:** solte uma caixinha em cima da outra. São até quatro andares e doze camas no chão de uma casa.
+- **A sua cara:** clique numa casa e em Enfeitar. Cor de telhado, parede e porta, lanternas de vaga-lume e mais sete enfeites.
+- **Tecla T:** mude cerca, banco e casa de lugar, abra caminho de terra, levante morro. R gira o que está na mão.
+- **Lugar certo rende mais:** lata perto do riacho, casa com enfeite em volta. A conta aparece antes de você soltar.
 
-**Ainda está na 1.0.0?** Esta versão também tem tudo o que a [1.1.0](https://github.com/in100tiva/bora-gnomo/releases/tag/v1.1.0) trouxe: o ladrão na estaca e os consertos que protegem a sua vila. Se ela tinha sumido do título, abra esta versão antes. Se não voltar sozinha, siga o passo a passo daquela página, sem baixar nada de lá.
+**O que vem da mata**
+
+- **Chuva e neve:** a chuva enche a lata de cogumelos. A neve pede lenha e comida guardadas, e a véspera avisa.
+- **Insetos:** formiga leva cogumelo, besouro rói construção. Dê um peteleco, ou conserte depois.
+- **Sopa:** clique na panela da fogueira, mande buscar ingredientes e descubra dez receitas. Nem todas ajudam.
+
+**Ainda está na 1.0.0?** Esta versão também tem tudo o que a [1.1.0](https://github.com/in100tiva/bora-gnomo/releases/tag/v1.1.0) trouxe: o ladrão na estaca e os consertos que protegem a sua vila. Se ela tinha sumido do título, abra esta versão antes. Se não voltar sozinha, siga o passo a passo daquela página, sem baixar nada de lá. Quem vem da 1.1.0 leva também o gramado novo da 1.1.1.
 
 **Windows 10 ou 11:** baixe o arquivo que termina em `-windows.exe` e abra. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**: o aviso sai porque o instalador não tem assinatura paga.
 

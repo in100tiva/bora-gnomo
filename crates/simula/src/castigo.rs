@@ -116,11 +116,13 @@ impl Mundo {
         let livre = |g: &Gnomo| {
             g.fase() != Fase::Crianca
                 && g.carga.is_none()
+                && g.cesta.is_empty()
                 && self.partida != Some(g.id)
                 && !matches!(
                     g.fazer,
                     Fazer::Mao | Fazer::Voar | Fazer::Tombo | Fazer::Fora | Fazer::Levado(_) | Fazer::Esconder(_) | Fazer::Empacar | Fazer::Birra | Fazer::Despedir | Fazer::Castigar(_)
-                        | Fazer::Andar(Motivo::Castigo(_) | Motivo::Fuga | Motivo::Chegada | Motivo::Despedida)
+                        | Fazer::Buscar(_) | Fazer::Mexer
+                        | Fazer::Andar(Motivo::Castigo(_) | Motivo::Fuga | Motivo::Chegada | Motivo::Despedida | Motivo::Mata(_) | Motivo::Panela)
                 )
         };
         let mut quem: Vec<(bool, f32, usize)> = (0..self.gnomos.len()).filter(|i| livre(&self.gnomos[*i])).map(|i| (self.hora_do_posto(i), self.gnomos[i].p.distance(estaca.0), i)).collect();

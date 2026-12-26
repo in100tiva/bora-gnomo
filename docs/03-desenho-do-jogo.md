@@ -21,7 +21,7 @@ vila de gnomos preguiçosos sobreviver à noite.
 | Simulação de colônia tem a melhor taxa entre os gêneros olhados | Trabalho, estoque, obras e moradores com nome |
 | "Aconchegante + construção" sobe para 23,4% | Sem derrota, sem fome mortal, sem pressa. A noite aperta, mas leva no máximo um quinto |
 | Companheiro de mesa lotou: 144 lançamentos em novembro de 2026 | Fica para depois do lançamento, como modo extra |
-| O maior risco dos parecidos é crescer demais | 26 lugares, 8 manias, 4 ladrões, 6 runas. E só |
+| O maior risco dos parecidos é crescer demais | 27 lugares, 8 manias, 4 ladrões, 6 runas. A 1.2 abriu a vila: o que entrou está em "A vila que cresce", e nada além |
 
 ## O laço
 
@@ -123,6 +123,7 @@ Todo ladrão pego larga o que levava e cai no chão, vendo estrela. Até quatro 
 | Cama de estojo | 3 | 10 + 9 | Cochilo rende metade a mais |
 | Outra lata | 4 | 16 + 8 | Mais dois postos de comida |
 | Moinho de corda | 4 | 24 + 16 | Um clique dá corda para o dia todo: uma lenha a cada 24 s |
+| Predinho de caixinhas | 4 | 12 + 9 e 10 cogumelos | Três camas por andar, até quatro andares |
 | Cesto na roldana | 5 | 22 + 18 | Entrega perto de quem trabalha |
 | Catapulta de colher | 5 | 30 + 22 | De dia manda gnomo ao posto; à noite, pedra |
 | Mirante de carretel | 6 | 28 + 20 | Avisa cedo e mostra o ladrão no escuro |
@@ -132,6 +133,111 @@ Cada cópia custa 15% a mais. Desmontar devolve metade. Casa, lata e lampião t�
 nova vem sempre com a cara menos repetida, para a vila não parecer carimbada.
 
 **Runas** (fé): Galo 6, Assobio 10, Sonho 12, Fôlego 14, Mão grande 16, Lua 20.
+
+## A vila que cresce (1.2)
+
+Nove coisas novas, e uma regra para todas: **nada trava a partida.** Falta de material atrasa, nunca impede.
+
+### Níveis
+
+Lenheiro, lata de cogumelos, Bota, casa-cogumelo e predinho têm nível. Melhora-se na ficha do lugar, com
+material e com gnomo martelando em volta. O lugar segue funcionando durante a reforma.
+
+| Lugar | Nível 2 (dia 3) | Nível 3 (dia 5) | O que muda na vista |
+|---|---|---|---|
+| Lenheiro | uma peça 25% mais ligeira, leva 4 | 56% mais ligeira, leva 5 | sótão de lenha; depois a serra de engrenagem |
+| Lata | igual | igual | segunda lata em cima; depois a sombrinha de papel, que cobre |
+| Casa-cogumelo | 3 camas | 4 camas | um cogumelo nasce no chapéu; depois outro, com bandeirinha |
+| Bota | 8 camas | 10 camas | barraca no peito do pé; depois a torre no cano |
+
+### Predinho de caixinhas
+
+Caixas de fósforo empilhadas. Cada andar abriga três e ocupa o chão de uma: são até quatro andares, doze camas, em
+um raio de 1,7 u. Solte uma caixinha em cima da outra, ou use o botão da ficha. Com cama sobrando chega gente todo
+dia, e não só nos pares. A vila para em 28 moradores.
+
+Numa ponta de cada caixa a gaveta puxada mostra a cama. Na outra há uma sacada, e ela conta quem mora ali: um cuida de
+vaso, um estende roupa, um pesca na cama do vizinho de baixo e um olha a lua.
+
+### Cada casa com a sua cara
+
+Na ficha de toda casa há **Enfeitar**: cor do telhado, da parede e da porta, de graça, e oito enfeites que custam
+pouco: lanternas de vaga-lume, bandeirinhas, floreira, trepadeira, cata-vento, guirlanda, caixa de correio e laço.
+As lanternas acendem sozinhas toda noite. Cada enfeite faz quem dorme ali acordar mais disposto.
+
+### Arrumar a vila (tecla T)
+
+- **Mudar de lugar:** pega construção, cerca, banco, pedra, moita. Só a fogueira, a ponte e as árvores não saem. É de graça.
+- **Caminho e relva:** abre caminho de terra ou planta por cima. Em caminho anda-se 20% mais ligeiro, e o gnomo prefere ir por ele.
+- **Subir, cavar e aplainar:** morro de até 1,4 u e vala rasa. Vigia e moinho no alto rendem mais.
+- **Tirar:** guarda o enfeite que não se quer.
+
+### Rotação
+
+Q e E giram 15° e R gira 90°, para obra, enfeite e o que se muda de lugar. A seta no chão mostra para onde fica a frente.
+
+### Lugar certo rende mais
+
+A conta aparece ao posicionar, linha por linha, e depois na ficha.
+
+| Quem | Onde | Quanto |
+|---|---|---|
+| Lata | a menos de 6,5 u do riacho | +25% |
+| Lata | pires d'água ao lado (não soma com o riacho) | +15% |
+| Lata | na sombra: a mais de 15 u da fogueira, debaixo da sombrinha, ou encostada na Bota ou num predinho de dois andares | +20% |
+| Lata | a menos de 7,5 u da fogueira | −15% |
+| Lenheiro | na beira da mata, a mais de 15 u da fogueira | +25% |
+| Toca | a menos de 6,5 u do riacho | +20% |
+| Casa | enfeites a menos de 3 u da parede: conta cada tipo uma vez, até quatro | +0,25 de ânimo por noite cada um |
+| Casa | lenheiro, sineta ou moinho a menos de 2,5 u da parede | −0,5 de ânimo por noite |
+| Pedra das runas | sem lenheiro, sineta nem moinho a menos de 5 u | +20% |
+| Estilingue, catapulta e moinho | no alto (0,5 u ou mais) | +20% |
+
+### Tempo
+
+Cada dia tem sol, chuva ou neve, e a véspera avisa. Nos dez primeiros, chove no 3 e no 6 e neva no 8 e no 9: a
+despedida da Vó é na neve. Depois do dia 10, um em quatro chove e um em cinco neva.
+
+- **Chuva:** lata +40%, lenheiro −20%. Ninguém dorme no chão: quem está à toa corre para casa. Meia molhada pesa: o bando anda 20% mais devagar.
+- **Neve:** a lata rende a metade se não estiver coberta. De noite a fogueira come lenha (4, mais uma para cada três
+  gnomos) e a janta gasta metade a mais. Sem lenha, todos acordam moles. Anda-se 20% mais devagar fora do caminho. A
+  neve junta nos postos e alguém larga tudo para varrer. O ladrão deixa pegada e não se esconde no escuro.
+
+### Insetos
+
+De dia: a formiga estreia no dia 4 e o besouro, no 7. Depois do dia 10, dois dias em cada cinco trazem um deles.
+Na neve não vem nenhum.
+
+| Inseto | O que quer | Como espantar |
+|---|---|---|
+| Formigas, em fila | Cada uma leva dois cogumelos do galpão | Um peteleco em cada, ou um gnomo solto em cima da fila |
+| Besouro-serrote | Rói uma construção até quebrar, em 24 s | Três petelecos, ou pegue e arremesse para a mata |
+
+O que quebrou para de funcionar até ser **consertado**: um terço do material e alguém martelando. Sem material eles
+remendam com barbante, e demora o dobro. O espantalho afasta inseto num raio de 6 u. Depois de seis sustos ele
+desmancha, e um clique arruma de graça.
+
+### Sopa na panela
+
+Clique na panela da fogueira. Dali se manda alguém buscar ingrediente numa das quatro bandas da mata; soltar um gnomo na
+beira da mata faz o mesmo. São seis ingredientes: bolota, urtiga, mel, amora, pimenta e cogumelo-azul. Três
+deles, mais quatro cogumelos e duas lenhas, dão uma sopa que vale um dia inteiro.
+
+Dez misturas têm nome e entram no Livro quando descobertas. Dois ingredientes fazem a sopa e o terceiro é tempero. O
+resto é gororoba: enche a barriga e estraga o humor.
+
+| Sopa | O que faz por um dia |
+|---|---|
+| Fogo no bucho | neve e chuva não atrapalham ninguém |
+| Sonho azul | cochilo rende metade a mais de luz |
+| Sopa de peito aberto | vigia acerta mais forte e ninguém se esconde |
+| Caldo claro | toda luz da vila alcança mais longe |
+| Caldo grosso | todos trabalham 25% mais ligeiro |
+| Canja de pé leve | todos andam 25% mais ligeiro |
+| Rancho da Vó | ninguém gasta cogumelo para comer |
+| Chá de abraço | bom humor geral, ninguém faz birra |
+| Pé de meia (ruim) | trabalham menos, mas inseto não chega perto |
+| Melado pesado (ruim) | a preguiça vem mais cedo |
 
 ## Gerações
 
@@ -154,7 +260,7 @@ costura feita de carretel e remenda os gorros da vila. Depois do dia 8, qualquer
 5. O lenheiro martela sem fazer barulho. **Pegue no flagra.**
 6. Cai a tarde: erga um lampião e deixe alguém cochilar para acendê-lo.
 
-São 29 desejos assim, um por vez, sem janela de tutorial. Cada um diz o que fazer com a mão, e os que o
+São 38 desejos assim, um por vez, sem janela de tutorial. Cada um diz o que fazer com a mão, e os que o
 jogador já cumpriu sem saber somem no mesmo pacote. Depois da história, cinco se repetem
 para sempre, cada vez maiores.
 
@@ -173,4 +279,5 @@ para sempre, cada vez maiores.
 ## O que ficou de fora de propósito
 
 Árvore de tecnologia, combate direto, fome que mata, dinheiro, multijogador, mapa gerado do zero e modo
-janelinha de mesa. O último entra na lista de depois do lançamento.
+janelinha de mesa. O último entra na lista de depois do lançamento. Na 1.2 também ficaram de fora: cavar lago,
+mudar o riacho, mudar árvore de lugar e trocar a mobília de dentro das casas, que ninguém vê.

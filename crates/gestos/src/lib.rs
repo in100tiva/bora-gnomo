@@ -83,6 +83,8 @@ pub enum Gesto {
     Amarrado,
     /// Uma pancada por cima de `Amarrado`. O lado para onde a cabeça vai depende só da `fase`.
     Apanhar,
+    /// A palha raspa o chão da direita para a esquerda, uns 0,75 u à frente, e volta pelo alto.
+    Varrer,
 }
 
 /// Quem faz o gesto.
@@ -212,6 +214,7 @@ const fn ficha(g: Gesto) -> Ficha {
         Gesto::Encharcar => volta(22.0, castigo::encharcar).bate(10.0).com(Galao),
         Gesto::Amarrado => volta(36.0, castigo::amarrado),
         Gesto::Apanhar => uma_vez(7.0, castigo::apanhar),
+        Gesto::Varrer => volta(13.0, servico::varrer).bate(2.0).com(Vassoura),
     }
 }
 

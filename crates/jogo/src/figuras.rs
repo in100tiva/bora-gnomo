@@ -2,21 +2,25 @@
 //! São os mesmos modelos da vila, fotografados sozinhos.
 use crate::acervo::{Acervo, Peca};
 use crate::atores::{Atores, ladrao_para_retrato};
+use crate::insetos;
 use gente::Dedos;
 use glam::{Affine3A, Quat, Vec2, Vec3, vec3};
 use motor::{Camera, Cena, Clima, Corpo, Motor};
 use painel::{Olhar, figura};
-use simula::{Gnomo, Meia, Mundo, OBRAS};
+use simula::{Adorno, ENFEITES, Gnomo, Meia, Mundo, OBRAS, Praga};
 use std::collections::HashMap;
 use tela::{CELULA, Tela};
 
 const DE_FRENTE: Olhar = Olhar { giro: 14.0, inclina: 10.0, fov: 16.0 };
 const OBRA: Olhar = Olhar { giro: 32.0, inclina: 24.0, fov: 20.0 };
 const RETRATO: Olhar = Olhar { giro: 16.0, inclina: 5.0, fov: 18.0 };
+const PRAGA: Olhar = Olhar { giro: 38.0, inclina: 26.0, fov: 20.0 };
+const ADORNO: Olhar = Olhar { giro: 24.0, inclina: 14.0, fov: 18.0 };
 
 fn corpos(p: &Peca) -> Vec<Corpo> {
     std::iter::once(Corpo::novo(p.id, Affine3A::IDENTITY))
-        .chain(p.partes.iter().map(|x| Corpo::novo(x.id, Affine3A::from_translation(x.pivo))))
+        // As asas do besouro só saem de baixo da casca no voo.
+        .chain(p.partes.iter().filter(|x| !x.nome.starts_with("asa_")).map(|x| Corpo::novo(x.id, Affine3A::from_translation(x.pivo))))
         .map(|c| Corpo { aceso: 0.7, ..c })
         .collect()
 }
@@ -31,9 +35,12 @@ pub enum Fixa {
 
 pub fn fixas(a: &Acervo) -> Vec<Fixa> {
     let icones = a.pecas().filter(|p| p.nome.starts_with("ico_")).map(|p| Fixa::Modelo(p.nome.clone(), p.nome.clone(), DE_FRENTE));
-    let obras = OBRAS.iter().map(|f| Fixa::Modelo(format!("obra_{:?}", f.tipo), f.tipo.modelo().into(), OBRA));
+    let obras = OBRAS.iter().chain(&ENFEITES).map(|f| Fixa::Modelo(format!("obra_{:?}", f.tipo), f.tipo.modelo().into(), OBRA));
+    let pragas = Praga::TODAS.map(|q| Fixa::Modelo(format!("praga_{q:?}"), insetos::modelo(q).into(), PRAGA));
+    // Os que mudam de forma com a casa têm ícone próprio e não estão no acervo com este nome.
+    let adornos = Adorno::TODOS.map(|q| Fixa::Modelo(q.modelo().into(), q.modelo().into(), ADORNO));
     let luvas = [Dedos::Aponta, Dedos::Cutuca, Dedos::Aberta, Dedos::Pinca, Dedos::Punho].map(Fixa::Luva);
-    icones.chain(obras).chain(Meia::TODAS.map(Fixa::Ladrao)).chain(luvas).collect()
+    icones.chain(obras).chain(pragas).chain(adornos).chain(Meia::TODAS.map(Fixa::Ladrao)).chain(luvas).collect()
 }
 
 /// Fotografa uma e entrega à interface. Da luva devolve onde ela toca o mundo, de 0 a 1 dentro da figura.

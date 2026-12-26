@@ -1,7 +1,7 @@
-//! Rolo de costura com um bolso para cada coisa que dá para erguer.
+//! Rolo de costura com um bolso para cada coisa que dá para erguer, em duas abas: as obras e o que só enfeita.
 use crate::pecas::*;
 use crate::{Painel, Pedido, Vista, frases};
-use simula::{Ficha, Mundo, OBRAS, Tipo};
+use simula::{ENFEITES, Ficha, Mundo, OBRAS, Tipo};
 use som::Efeito;
 use tela::*;
 
@@ -22,7 +22,11 @@ enum Bolso {
 
 fn bolso(m: &Mundo, f: &Ficha) -> Bolso {
     if !m.liberado(f.tipo) {
-        return Bolso::Trancado(if f.dia == 0 { "Vem da mata".into() } else { format!("Dia {}", f.dia) });
+        return Bolso::Trancado(match f.dia {
+            _ if f.tipo == Tipo::Boneco => "Quando nevar".into(),
+            0 => "Vem da mata".into(),
+            dia => format!("Dia {dia}"),
+        });
     }
     if m.restam(f.tipo) == 0 {
         return Bolso::Completo;
@@ -37,8 +41,8 @@ pub fn livres(m: &Mundo) -> u64 {
 }
 
 /// Os bolsos seguem o dia em que cada coisa aparece; o que só vem da mata fica no fim.
-fn em_ordem() -> [Ficha; OBRAS.len()] {
-    let mut v = OBRAS;
+fn em_ordem(fichas: &[Ficha]) -> Vec<Ficha> {
+    let mut v = fichas.to_vec();
     v.sort_by_key(|f| (f.dia == 0, f.dia));
     v
 }
@@ -49,7 +53,7 @@ fn abertura(m: &Mundo, fichas: &[Ficha]) -> (Option<Tipo>, (String, String)) {
     let falta = |f: &Ficha| m.custo(f.tipo).iter().zip(&m.estoque).map(|(c, tem)| c.saturating_sub(*tem)).sum::<u32>();
     let caro = fichas.iter().filter_map(|f| if let Bolso::Caro(s) = bolso(m, f) { Some((falta(f), f, s)) } else { None }).min_by_key(|c| c.0);
     match caro {
-        Some((_, f, s)) if livres(m) == 0 => (Some(f.tipo), (f.tipo.nome().into(), format!("É o mais perto de sair do bolso. {s}."))),
+        Some((_, f, s)) if !fichas.iter().any(|f| matches!(bolso(m, f), Bolso::Livre)) => (Some(f.tipo), (f.tipo.nome().into(), format!("É o mais perto de sair do bolso. {s}."))),
         _ => (None, ("O que vai ser?".into(), "Escolha um bolso e depois clique no chão.".into())),
     }
 }
@@ -74,8 +78,9 @@ impl Painel {
         // Só aparece o que já desenrolou.
         let aberto = r.w * f;
         t.recortado(ret(r.x - 40.0, r.y - 60.0, aberto + 40.0, h + 120.0), |t| {
+            self.abas(t, v, r);
             t.pano(r, &Pano { sombra: 20.0, ladrilho: 260.0, ..feltro(PINHO).com(Forma::Caixa, 12.0).costurado(LINHA, 9.0, 11.0, 2.4) });
-            let fichas = em_ordem();
+            let fichas = em_ordem(if self.enfeites { &ENFEITES } else { &OBRAS });
             let onde = |k: usize| ret(r.x + BORDA + (k % COL) as f32 * (larg + VAO), r.y + BORDA + (k / COL) as f32 * (alto + VAO), larg, alto);
             let (perto, mut fala) = abertura(v.m, &fichas);
             let escolheu = (0..fichas.len()).any(|k| t.em_cima(onde(k)));
@@ -97,6 +102,31 @@ impl Painel {
         espiral(t, vec2(c.meio().x, c.y + 3.0), vec2(c.w * 0.5, 13.0));
         for y in [0.28, 0.76] {
             t.pano(ret(c.x - 2.0, c.y + c.h * y - 9.0, c.w + 4.0, 18.0), &Pano { bisel: 6.0, sombra: 4.0, raio: 4.0, ..linho().costurado(BARRA, 4.0, 5.0, 1.2) });
+        }
+    }
+
+    /// As duas abas, costuradas atrás da borda de cima. A que guarda o que a vila pediu avisa, se não for a aberta.
+    fn abas(&mut self, t: &mut Tela, v: &Vista, r: Ret) {
+        let mut x = r.x + 30.0;
+        for (enfeites, nome, fichas) in [(false, "Obras", &OBRAS[..]), (true, "Enfeites", &ENFEITES[..])] {
+            let larg = t.largura(&titulo(23.0, GIZ), nome) + 46.0;
+            let aqui = enfeites == self.enfeites;
+            let i = ident("aba do rolo", u32::from(enfeites));
+            let q = t.toque(i, ret(x, r.y - 46.0, larg, 46.0), self.rolo);
+            let sobe = if aqui { 50.0 } else { 40.0 + 4.0 * q.calor };
+            t.tapar(ret(x, r.y - sobe, larg, sobe));
+            foco(t, i, ret(x, r.y - sobe, larg, sobe), 4.0);
+            let (p, tinta) = if aqui { (linho().costurado(BARRA, 6.0, 7.0, 1.6), TINTA) } else { (acende(feltro(ROLO).costurado(LINHA, 6.0, 7.0, 1.5), q.calor), GIZ) };
+            t.pano(ret(x, r.y - sobe, larg, sobe + 20.0), &Pano { raio: 4.0, sombra: 8.0, ..p });
+            t.texto_em(ret(x, r.y - sobe, larg, sobe - 2.0), &titulo(23.0, tinta).meio(), nome);
+            if !aqui && v.m.desejo_obra().is_some_and(|q| fichas.iter().any(|f| f.tipo == q)) {
+                papelao(t, vec2(x + larg - 22.0, r.y - sobe - 6.0), "A vila pede");
+            }
+            if q.clicou && !aqui {
+                self.enfeites = enfeites;
+                self.sons.push(Efeito::VirarPagina);
+            }
+            x += larg + 8.0;
         }
     }
 
@@ -168,6 +198,7 @@ impl Painel {
             let um = if f.tipo.dela() { "uma" } else { "um" };
             let mais = if resta < f.max { "mais " } else { "" };
             let fim = match &como {
+                Bolso::Trancado(_) if f.tipo == Tipo::Boneco => "Espere nevar.".into(),
                 Bolso::Trancado(_) if f.dia == 0 => "Um andarilho ainda há de trazer.".into(),
                 Bolso::Trancado(_) => format!("Só a partir do dia {}.", f.dia),
                 Bolso::Completo => format!("Não cabe mais nenh{um} na vila."),
@@ -212,9 +243,9 @@ mod testes {
 
     #[test]
     fn rolo_abre_no_que_da_ou_no_que_falta_menos() {
-        let v = em_ordem();
-        let dias = v.each_ref().map(|f| if f.dia == 0 { 99 } else { f.dia });
-        assert!(dias.is_sorted() && dias[14] == 99, "{dias:?}");
+        let v = em_ordem(&OBRAS);
+        let dias: Vec<u32> = v.iter().map(|f| if f.dia == 0 { 99 } else { f.dia }).collect();
+        assert!(dias.is_sorted() && dias.last() == Some(&99), "{dias:?}");
         let mut m = Mundo::novo(1, Moldes::de_teste());
         m.estoque = [0; 5];
         assert_eq!(abertura(&m, &v), (Some(Tipo::Lampiao), ("Lampião".into(), "É o mais perto de sair do bolso. Faltam 5 de lenha e 2 de tralha.".into())));
@@ -223,5 +254,15 @@ mod testes {
         let (perto, fala) = abertura(&m, &v);
         assert!(perto.is_none() && fala.0 == "O que vai ser?");
         assert_eq!(livres(&m), 1 << Tipo::Lampiao as u32);
+        // Cada aba fala do que está nela: com obra ao alcance e nada para enfeitar, a dos enfeites diz o que falta.
+        m.estoque = [0, 0, 0, 0, 0];
+        assert!(abertura(&m, &em_ordem(&ENFEITES)).0.is_some());
+    }
+
+    /// Tudo o que se ergue cabe nos bolsos, e nenhum enfeite ficou na aba das obras.
+    #[test]
+    fn cada_coisa_no_seu_bolso() {
+        assert!(OBRAS.len() <= 2 * COL && ENFEITES.len() <= 2 * COL);
+        assert!(OBRAS.iter().all(|f| !f.tipo.enfeite()) && ENFEITES.iter().all(|f| f.tipo.enfeite()));
     }
 }

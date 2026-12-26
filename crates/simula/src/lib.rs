@@ -3,11 +3,14 @@
 //! Não sabe nada de janela, desenho ou som. O jogo chama `Mundo::passar(dt)` e as ações da mão
 //! (`cutucar`, `pegar`, `soltar`, `construir`…) e lê de volta o estado e a lista de `Evento`.
 //! Com a mesma semente e as mesmas ações, o resultado é sempre o mesmo.
+pub mod bonus;
 pub mod caminho;
+pub mod casa;
 pub mod castigo;
 pub mod desejo;
 pub mod falas;
 pub mod gente;
+pub mod inseto;
 pub mod ladrao;
 pub mod mao;
 pub mod mapa;
@@ -15,15 +18,24 @@ pub mod mundo;
 pub mod noite;
 pub mod obra;
 pub mod robo;
+pub mod sopa;
+pub mod tempo;
+pub mod terreno;
 pub mod vida;
 
+pub use bonus::Bonus;
+pub use casa::{Adorno, Cara, Pintura, TINTAS};
 pub use castigo::Ato;
 pub use desejo::{DESEJOS, Desejo};
 pub use gente::{Fase, Fazer, Gnomo, Jeito, Motivo};
+pub use inseto::{Bote, Inseto, Praga};
 pub use ladrao::{Ladrao, Meia, Noite, Trama};
 pub use mapa::{Enfeite, Mapa};
 pub use mundo::{Mundo, Parte, Preso, RUNAS, Runa};
-pub use obra::{Ficha, Lugar, Molde, Moldes, OBRAS, Posto, Tipo};
+pub use obra::{ENFEITES, Ficha, Lugar, Molde, Moldes, OBRAS, Posto, Tipo};
+pub use sopa::{Efeito, Ingrediente, RECEITAS};
+pub use tempo::Tempo;
+pub use terreno::{Coisa, Pincel};
 
 use glam::Vec2;
 use serde::{Deserialize, Serialize};
@@ -60,8 +72,15 @@ pub enum Evento {
     Faixa { titulo: String, sub: String, tom: Tom },
     Aviso { texto: String, tom: Tom },
     Parte(mundo::Parte),
+    /// Pegaram no martelo: obra nova, melhoria ou conserto.
     ObraNova(u32),
     ObraPronta(u32),
+    /// Enfeite novo na vila.
+    Enfeitou(u32),
+    /// Uma coisa mudou para este ponto.
+    Mudou(Vec2),
+    /// Varreram a neve deste posto.
+    Varreu(u32),
     Desejo(usize),
     Chegou(u32),
     Revelou(u32),
@@ -84,6 +103,24 @@ pub enum Evento {
     Runa(usize),
     Achado(Tipo),
     Recusou(String),
+    Praga { praga: Praga, lado: usize },
+    CutucouInseto(u32),
+    /// Perdeu a coragem e foge, largando o que levava.
+    InsetoFugiu { i: u32, p: Vec2, largou: u32 },
+    InsetoPegou { i: u32, n: u32 },
+    InsetoLevou { i: u32, n: u32 },
+    /// Mais uma mordida nesta construção.
+    Roeu(u32),
+    Quebrou(u32),
+    /// O espantalho deste número deu um susto.
+    Espantou(u32),
+    /// O toque arrumou o espantalho.
+    Arrumou(u32),
+    /// Um ingrediente chegou à despensa.
+    Colheu { q: Ingrediente, p: Vec2 },
+    PanelaNoFogo,
+    /// A sopa desta receita está servida.
+    Sopa(u8),
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]

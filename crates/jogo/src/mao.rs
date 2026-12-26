@@ -1,13 +1,13 @@
-//! A mão do jogador: aponta, cutuca, pega, arrasta o chão, gira a câmera e segura a obra da vez.
-use crate::acervo::Acervo;
+//! A mão do jogador: aponta, cutuca, pega, arrasta o chão, gira a câmera, segura a obra da vez e arruma a vila.
 use crate::atores::{self, Atores};
 use crate::camera::{INICIO, Orbita};
 use crate::cenario::Cenario;
 use gente::Dedos;
 use glam::{Quat, Vec2, Vec3, Vec3Swizzles, vec3};
 use motor::Camera;
-use painel::Alvo;
-use simula::{Mundo, Tipo, mao::PENDURA, mundo::MAO_GRANDE};
+use painel::{Alvo, Ferramenta};
+pub use painel::{Objeto, Previa};
+use simula::{Coisa, Mundo, Pincel, Tipo, mao::PENDURA, mundo::MAO_GRANDE};
 
 #[derive(Clone, Copy, Default, Debug)]
 pub struct Botao {
@@ -31,6 +31,8 @@ pub struct Entrada {
     pub gira_ja: f32,
     /// Shift: põe várias obras iguais em seguida.
     pub varias: bool,
+    /// X: tira da vila o enfeite que está na mão.
+    pub tira: bool,
     /// Modo foto: a mão só mexe na câmera.
     pub so_olha: bool,
 }
@@ -43,14 +45,6 @@ enum Aperto {
     /// O ponto do chão que está preso na mão.
     Arrasta(Vec3),
     Segura,
-}
-
-#[derive(Clone, Copy, Debug)]
-pub struct Previa {
-    pub tipo: Tipo,
-    pub p: Vec2,
-    pub giro: f32,
-    pub cabe: Result<(), &'static str>,
 }
 
 /// Quanto a luva cresce com a câmera a `dist`.
@@ -68,6 +62,9 @@ pub struct Mao {
     pub sobre: Option<Alvo>,
     pub escolhido: Option<Alvo>,
     pub previa: Option<Previa>,
+    /// Ferramenta de arrumar a vila que está em uso, e o que a de mudar pegaria agora.
+    pub arruma: Option<Ferramenta>,
+    pub aponta: Option<Coisa>,
     pub gesto: Dedos,
     /// A mão está em cima da vila, e não de um botão.
     pub na_vila: bool,
@@ -78,6 +75,10 @@ pub struct Mao {
     cutucou: f32,
     /// Quanto quem está pendurado vem para perto da câmera para não entrar numa obra.
     recuo: f32,
+    /// Do dedo ao meio do que se está mudando, e onde o botão desceu para pegar.
+    pega: (Vec2, Vec2),
+    /// Por onde o pincel passou no quadro anterior.
+    risco: Option<Vec2>,
 }
 
 /// O que a mão fez e o resto do jogo precisa saber.
@@ -88,6 +89,12 @@ pub enum Feito {
     NaoCoube,
     Vagalume,
     TocouPedra,
+    /// Uma coisa da vila saiu do lugar e veio para a mão.
+    Pegou,
+    /// O enfeite que estava na mão saiu da vila.
+    Tirou,
+    /// O pincel mexeu no chão neste quadro.
+    Pincelou(Pincel),
 }
 
 /// Distância entre um raio e um segmento, e a que distância da câmera isso acontece.
@@ -115,10 +122,10 @@ pub fn na_caixa(o: Vec3, d: Vec3, min: Vec3, max: Vec3) -> Option<f32> {
 
 /// Distância, pelo raio da mão, até onde quem está pendurado encostaria numa obra. `corpo` é o que
 /// pende para baixo do dedo.
-fn ate_encostar(o: Vec3, d: Vec3, corpo: f32, m: &Mundo, a: &Acervo) -> f32 {
+fn ate_encostar(o: Vec3, d: Vec3, corpo: f32, m: &Mundo, cenario: &Cenario) -> f32 {
     const BARRIGA: f32 = 0.45;
     let encosta = |l: &simula::Lugar| {
-        let (min, max) = a.acha(l.modelo())?.limites;
+        let (min, max) = cenario.tamanho(l.id)?;
         let gira = Quat::from_rotation_y(-l.giro.to_radians());
         let base = vec3(l.p.x, m.mapa.altura(l.p), l.p.y);
         na_caixa(gira * (o - base), gira * d, min - vec3(BARRIGA, 0.0, BARRIGA), max + vec3(BARRIGA, corpo + 0.1, BARRIGA))
@@ -126,15 +133,90 @@ fn ate_encostar(o: Vec3, d: Vec3, corpo: f32, m: &Mundo, a: &Acervo) -> f32 {
     m.lugares.iter().filter_map(encosta).fold(f32::MAX, f32::min)
 }
 
+/// A coisa que a ferramenta de mudar pegaria: a que o raio acerta mais em cheio.
+fn achar_coisa(o: Vec3, d: Vec3, m: &Mundo, cenario: &Cenario) -> Option<Coisa> {
+    let nota = |c: Coisa, alto: f32| {
+        let (p, _, raio) = m.onde_esta(c)?;
+        let (base, r) = (vec3(p.x, m.mapa.altura(p), p.y), (raio * 0.8).clamp(0.4, 2.2));
+        let (dist, t) = raio_ate(o, d, base + Vec3::Y * 0.1, base + Vec3::Y * (alto - r * 0.5).max(0.3));
+        (dist < r && m.se_muda(c)).then_some((dist / r + t * 0.02, c))
+    };
+    let lugares = m.lugares.iter().filter_map(|l| nota(Coisa::Lugar(l.id), cenario.tamanho(l.id)?.1.y));
+    let enfeites = (0..m.mapa.enfeites.len()).filter_map(|k| nota(Coisa::Enfeite(k), 0.8));
+    lugares.chain(enfeites).min_by(|a, b| a.0.total_cmp(&b.0)).map(|x| x.1)
+}
+
 impl Mao {
     pub fn nova() -> Mao {
-        Mao { chao: Vec3::ZERO, sobre: None, escolhido: None, previa: None, gesto: Dedos::Aponta, na_vila: false, aperto: Aperto::Nada, dir: None, px: Vec2::ZERO, cutucou: 9.0, recuo: 0.0 }
+        Mao {
+            chao: Vec3::ZERO,
+            sobre: None,
+            escolhido: None,
+            previa: None,
+            arruma: None,
+            aponta: None,
+            gesto: Dedos::Aponta,
+            na_vila: false,
+            aperto: Aperto::Nada,
+            dir: None,
+            px: Vec2::ZERO,
+            cutucou: 9.0,
+            recuo: 0.0,
+            pega: (Vec2::ZERO, Vec2::ZERO),
+            risco: None,
+        }
     }
     pub fn por_na_mao(&mut self, t: Option<Tipo>) {
-        self.previa = t.map(|tipo| Previa { tipo, p: self.chao.xz(), giro: 0.0, cabe: Ok(()) });
+        (self.arruma, self.aponta, self.pega) = (None, None, (Vec2::ZERO, self.px));
+        self.previa = t.map(|t| Previa { o: Objeto::Obra(t), p: self.chao.xz(), giro: 0.0, cabe: Ok(()) });
+    }
+    /// Pega uma ferramenta de arrumar a vila, ou larga a que está na mão.
+    pub fn arrumar(&mut self, f: Option<Ferramenta>) {
+        (self.arruma, self.previa, self.escolhido, self.aponta, self.risco) = (f, None, None, None, None);
+    }
+    /// Leva na mão uma coisa que já está na vila. `do_chao` = pega por onde a mão está, e não pelo meio dela.
+    pub fn mudar(&mut self, c: Coisa, m: &Mundo, do_chao: bool) -> bool {
+        let Some((p, giro, _)) = m.onde_esta(c).filter(|_| m.se_muda(c)) else { return false };
+        self.pega = (if do_chao { p - self.chao.xz() } else { Vec2::ZERO }, self.px);
+        (self.previa, self.escolhido, self.aponta) = (Some(Previa { o: Objeto::Muda(c), p, giro, cabe: Ok(()) }), None, None);
+        true
     }
 
-    fn achar(&self, o: Vec3, d: Vec3, m: &Mundo, a: &Acervo, atores: &Atores, cenario: &Cenario) -> Option<Alvo> {
+    /// Leva o que está na mão até `chao` e, no clique, põe. O que já era da vila também se larga soltando o botão.
+    fn por(&mut self, e: &Entrada, livre: bool, chao: Vec2, m: &mut Mundo) -> Option<Feito> {
+        let mut p = self.previa?;
+        let muda = if let Objeto::Muda(k) = p.o { Some(k) } else { None };
+        let cerca = match p.o {
+            Objeto::Obra(t) => t == Tipo::Cerca,
+            Objeto::Muda(Coisa::Lugar(id)) => m.lugar(id).is_some_and(|l| l.tipo == Tipo::Cerca),
+            Objeto::Muda(Coisa::Enfeite(k)) => m.mapa.enfeites.get(k).is_some_and(|x| x.nome == "cerca_fosforo"),
+        };
+        p.p = m.encaixar(cerca, chao + self.pega.0, p.giro, muda);
+        p.cabe = match p.o {
+            Objeto::Obra(t) => m.cabe(t, p.p),
+            Objeto::Muda(k) => m.cabe_coisa(k, p.p),
+        };
+        self.previa = Some(p);
+        if e.tira && muda.is_some_and(|k| m.tirar(k)) {
+            self.previa = None;
+            return Some(Feito::Tirou);
+        }
+        let arrastou = muda.is_some() && e.esq.soltou && e.px.distance(self.pega.1) > FOLGA;
+        if !livre || !(e.esq.apertou || arrastou) {
+            return None;
+        }
+        let (pos, fica) = match p.o {
+            // Falta material: a simulação avisa por conta dela, com som e recado.
+            Objeto::Obra(t) => (m.construir(t, p.p, p.giro).is_ok(), (e.varias || cerca) && m.restam(t) > 0),
+            Objeto::Muda(k) => (m.mudar_de_lugar(k, p.p, p.giro).is_ok(), false),
+        };
+        if pos && !fica {
+            self.previa = None;
+        }
+        if pos { Some(Feito::Construiu) } else { p.cabe.is_err().then_some(Feito::NaoCoube) }
+    }
+
+    fn achar(&self, o: Vec3, d: Vec3, m: &Mundo, atores: &Atores, cenario: &Cenario) -> Option<Alvo> {
         let mut melhor: Option<(f32, Alvo)> = None;
         let mut ver = |nota: f32, quem: Alvo| {
             if melhor.is_none_or(|x| nota < x.0) {
@@ -151,10 +233,10 @@ impl Mao {
             }
         }
         for l in m.lugares.iter().filter(|l| !cenario.sumiu(l.id)) {
-            let Some(p) = a.acha(l.modelo()) else { continue };
+            let Some((_, max)) = cenario.tamanho(l.id) else { continue };
             let base = vec3(l.p.x, m.mapa.altura(l.p), l.p.y);
             let r = (l.tipo.raio() * 0.8).min(2.2);
-            let (dist, t) = raio_ate(o, d, base + Vec3::Y * 0.2, base + Vec3::Y * (p.limites.1.y - r * 0.5).max(0.25));
+            let (dist, t) = raio_ate(o, d, base + Vec3::Y * 0.2, base + Vec3::Y * (max.y - r * 0.5).max(0.25));
             if dist < r {
                 ver(dist / r + t * 0.02, Alvo::Lugar(l.id));
             }
@@ -164,7 +246,7 @@ impl Mao {
 
     /// `livre` = o mouse não está em cima da interface.
     #[allow(clippy::too_many_arguments)]
-    pub fn passar(&mut self, e: &Entrada, livre: bool, orb: &mut Orbita, cam: &Camera, m: &mut Mundo, atores: &Atores, cenario: &Cenario, a: &Acervo, dt: f32) -> Vec<Feito> {
+    pub fn passar(&mut self, e: &Entrada, livre: bool, orb: &mut Orbita, cam: &Camera, m: &mut Mundo, atores: &Atores, cenario: &Cenario, dt: f32) -> Vec<Feito> {
         let mut feito = vec![];
         let (o, d) = cam.raio(e.px / e.tela, e.tela.x / e.tela.y);
         // O relevo é suave: três idas ao plano da altura achada bastam.
@@ -176,7 +258,10 @@ impl Mao {
         let anda = e.px - self.px;
         self.px = e.px;
         self.cutucou += dt;
-        self.sobre = if livre && self.previa.is_none() { self.achar(o, d, m, a, atores, cenario) } else { None };
+        let de_maos_livres = self.previa.is_none() && self.arruma.is_none();
+        self.sobre = if livre && de_maos_livres { self.achar(o, d, m, atores, cenario) } else { None };
+        let procura = livre && self.previa.is_none() && self.arruma == Some(Ferramenta::Mover) && !matches!(self.aperto, Aperto::Arrasta(_));
+        self.aponta = if procura { achar_coisa(o, d, m, cenario) } else { None };
 
         if livre && e.roda != 0.0 {
             orb.zoom(e.roda, c.xz());
@@ -203,30 +288,30 @@ impl Mao {
                 // Perder a janela tira o botão sem soltar, e largar assim não é clicar.
                 let toque = e.dir.soltou && !*mexeu;
                 self.dir = None;
-                if toque && !e.so_olha && self.previa.take().is_none() && m.largar_vagalume(c.xz()) {
+                if toque && !e.so_olha && self.previa.take().is_none() && self.arruma.take().is_none() && m.largar_vagalume(c.xz()) {
                     feito.push(Feito::Vagalume);
                 }
             }
         }
 
-        if let Some(p) = &mut self.previa {
-            p.p = c.xz();
-            p.cabe = m.cabe(p.tipo, p.p);
-            if e.esq.apertou && livre {
-                match m.construir(p.tipo, p.p, p.giro) {
-                    Ok(_) => {
-                        if !(e.varias && m.restam(p.tipo) > 0) {
-                            self.previa = None;
-                        }
-                        feito.push(Feito::Construiu);
-                    }
-                    Err(_) if p.cabe.is_err() => feito.push(Feito::NaoCoube),
-                    // Falta material: a simulação avisa por conta dela, com som e recado.
-                    Err(_) => {}
-                }
+        // Com uma coisa na mão, ou uma ferramenta, o clique é dela: ninguém é cutucado sem querer.
+        if e.esq.apertou && livre && self.aponta.is_some_and(|k| self.mudar(k, m, true)) {
+            (self.aperto, self.gesto) = (Aperto::Nada, Dedos::Pinca);
+            feito.push(Feito::Pegou);
+            return feito;
+        }
+        if self.previa.is_some() {
+            feito.extend(self.por(e, livre, c.xz(), m));
+            (self.aperto, self.gesto) = (Aperto::Nada, Dedos::Pinca);
+            return feito;
+        }
+        if let Some(Ferramenta::Pincel(q)) = self.arruma {
+            let (p, risca) = (c.xz(), livre && !e.so_olha && (e.esq.segura || e.esq.apertou));
+            if risca && m.riscar(q, self.risco.unwrap_or(p), p, dt) {
+                feito.push(Feito::Pincelou(q));
             }
-            self.aperto = Aperto::Nada;
-            self.gesto = Dedos::Pinca;
+            self.risco = risca.then_some(p);
+            (self.aperto, self.gesto) = (Aperto::Nada, if risca { Dedos::Punho } else { Dedos::Aponta });
             return feito;
         }
 
@@ -245,10 +330,11 @@ impl Mao {
                 } else if e.esq.soltou {
                     self.aperto = Aperto::Nada;
                     self.cutucou = 0.0;
-                    self.escolhido = quem.filter(|q| !matches!(q, Alvo::Ladrao(_)));
+                    self.escolhido = quem.filter(|q| !matches!(q, Alvo::Ladrao(_) | Alvo::Inseto(_)));
                     match quem {
                         Some(Alvo::Gnomo(id)) => m.cutucar(id),
                         Some(Alvo::Ladrao(id)) => m.cutucar_ladrao(id),
+                        Some(Alvo::Inseto(id)) => m.cutucar_inseto(id),
                         Some(Alvo::Lugar(id)) => {
                             m.tocar(id);
                             if m.lugar(id).is_some_and(|l| l.tipo == Tipo::Pedra) {
@@ -261,6 +347,7 @@ impl Mao {
                     let pegou = match quem {
                         Some(Alvo::Gnomo(id)) => m.pegar(id),
                         Some(Alvo::Ladrao(id)) => m.pegar_ladrao(id),
+                        Some(Alvo::Inseto(id)) => m.pegar_inseto(id),
                         _ => false,
                     };
                     if pegou {
@@ -291,13 +378,13 @@ impl Mao {
                 }
             }
         }
-        self.levar(o, d, m, atores, a, dt);
+        self.levar(o, d, m, atores, cenario, dt);
 
         self.gesto = match self.aperto {
             Aperto::Segura => Dedos::Pinca,
             Aperto::Arrasta(_) => Dedos::Punho,
             // Já vai fechando os dedos antes de pegar.
-            Aperto::Talvez { quem: Some(Alvo::Gnomo(_) | Alvo::Ladrao(_)), t, .. } if t > 0.07 => Dedos::Pinca,
+            Aperto::Talvez { quem: Some(Alvo::Gnomo(_) | Alvo::Ladrao(_) | Alvo::Inseto(_)), t, .. } if t > 0.07 => Dedos::Pinca,
             _ if self.cutucou < 0.16 => Dedos::Cutuca,
             _ if self.dir.is_some_and(|d| d.1) => Dedos::Aberta,
             _ => Dedos::Aponta,
@@ -306,12 +393,12 @@ impl Mao {
     }
 
     /// Leva quem está pendurado: a ponta do gorro fica debaixo do dedo e o corpo, na frente das obras.
-    fn levar(&mut self, o: Vec3, d: Vec3, m: &mut Mundo, atores: &Atores, a: &Acervo, dt: f32) {
+    fn levar(&mut self, o: Vec3, d: Vec3, m: &mut Mundo, atores: &Atores, cenario: &Cenario, dt: f32) {
         let preso = m.mao.first().map(atores::alvo_de);
         let corpo = preso.map_or(0.0, |q| atores.altura(q));
         let p = no_plano(o, d, self.chao.y + if preso.is_some() { PENDURA + corpo } else { 0.0 });
         let longe = p.distance(o);
-        let falta = if preso.is_some() { longe - ate_encostar(o, d, corpo, m, a).clamp(longe * 0.5, longe) } else { 0.0 };
+        let falta = if preso.is_some() { longe - ate_encostar(o, d, corpo, m, cenario).clamp(longe * 0.5, longe) } else { 0.0 };
         // Sai da frente na hora e volta sem pressa.
         self.recuo = if preso.is_none() { 0.0 } else { falta.max(self.recuo + (falta - self.recuo) * (1.0 - (-9.0 * dt).exp())) };
         m.mao_fora = -d * self.recuo;

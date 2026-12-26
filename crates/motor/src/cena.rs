@@ -63,11 +63,13 @@ pub struct Corpo {
     pub sombra: bool,
     /// Troca de forma inteira, como a chama: a imagem do quadro anterior não serve de base para esta.
     pub muda: bool,
+    /// Debaixo de um teto: nem chuva nem neve pegam nele.
+    pub seco: bool,
 }
 
 impl Corpo {
     pub fn novo(malha: Id, m: Affine3A) -> Self {
-        Corpo { malha, m, ant: m, tinta: Vec3::ONE, opacidade: 1.0, aceso: 0.0, erguido: f32::MAX, realce: 0.0, ossos: None, sombra: true, muda: false }
+        Corpo { malha, m, ant: m, tinta: Vec3::ONE, opacidade: 1.0, aceso: 0.0, erguido: f32::MAX, realce: 0.0, ossos: None, sombra: true, muda: false, seco: false }
     }
 }
 

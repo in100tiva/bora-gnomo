@@ -1,10 +1,13 @@
 //! O Dedo: cutucar, pegar, soltar, arremessar, abanar, tocar nas coisas e construir.
 use crate::falas::{self, Vez};
 use crate::gente::{Fazer, Gnomo, Jeito, Motivo};
+use crate::inseto::{Bote, SUSTOS};
 use crate::ladrao::{Meia, Trama};
 use crate::mapa::{CLAREIRA, COMECO, MARGEM};
 use crate::mundo::{ASSOBIO, LUA, MAO_GRANDE, Mundo, Parte, Preso, RUNAS};
 use crate::obra::{Lugar, Posto, Tipo};
+use crate::sopa::Efeito;
+use crate::tempo::BONECO;
 use crate::vida::{ADMIRA, REFAZ, TOMBO};
 use crate::{Evento, Recurso, Tom, rumo};
 use glam::{Vec2, Vec3, Vec3Swizzles, vec3};
@@ -36,7 +39,7 @@ impl Mundo {
 
     /// Devolve se o cutucão foi bem dado.
     fn cutucar_um(&mut self, i: usize) -> bool {
-        let agora = self.t;
+        let (agora, doce) = (self.t, self.sob(Efeito::Doce));
         let g = &mut self.gnomos[i];
         let (f, j) = (g.fazer, g.jeito);
         if matches!(f, Fazer::Mao | Fazer::Voar | Fazer::Tombo | Fazer::Despedir | Fazer::Birra | Fazer::Acordar) || !g.visivel() {
@@ -49,7 +52,7 @@ impl Mundo {
         }
         let terceiro = agora - g.toques[0] < 30.0;
         g.toques = [g.toques[1], agora];
-        if terceiro && j != Jeito::Teimoso {
+        if terceiro && j != Jeito::Teimoso && !doce {
             g.toques = [-99.0; 2];
             self.animar(i, -1.0);
             self.sair_do_canto(i);
@@ -82,7 +85,7 @@ impl Mundo {
                 false
             }
             Fazer::Admirar => {
-                let rende = self.gnomos[i].posto.and_then(|p| self.lugar(p.lugar)).and_then(|l| l.tipo.rende());
+                let rende = self.gnomos[i].posto.and_then(|p| self.lugar(p.lugar)).and_then(Lugar::rende);
                 self.flagrar(i);
                 if let Some(r) = rende.filter(|r| r.r != Recurso::Fe) {
                     let n = self.gnomos[i].carga.map_or(0, |c| c.1) + 3;
@@ -117,7 +120,13 @@ impl Mundo {
                 self.decidir(i);
                 true
             }
-            Fazer::Trabalhar | Fazer::Vigiar | Fazer::Construir(_) | Fazer::Descarregar(_) | Fazer::Andar(Motivo::Posto | Motivo::Entrega(_) | Motivo::Obra(_)) => {
+            Fazer::Trabalhar
+            | Fazer::Vigiar
+            | Fazer::Construir(_)
+            | Fazer::Descarregar(_)
+            | Fazer::Varrer(_)
+            | Fazer::Mexer
+            | Fazer::Andar(Motivo::Posto | Motivo::Entrega(_) | Motivo::Obra(_) | Motivo::Neve(_) | Motivo::Panela | Motivo::Mata(_)) => {
                 let g = &mut self.gnomos[i];
                 g.monte = (g.monte - 0.25).max(0.0);
                 self.animar(i, -0.5);
@@ -199,6 +208,11 @@ impl Mundo {
                 self.contas.cordas += 1;
                 self.eventos.push(Evento::Corda(id));
             }
+            // Espantalho desfeito não assusta: um toque arruma.
+            Tipo::Espantalho => {
+                l.conta = SUSTOS;
+                self.eventos.push(Evento::Arrumou(id));
+            }
             _ => {}
         }
     }
@@ -207,7 +221,7 @@ impl Mundo {
         let cabe = if self.runas[MAO_GRANDE] { 3 } else { 1 };
         let Some(i) = self.indice(id) else { return false };
         let g = &self.gnomos[i];
-        if self.mao.len() >= cabe || self.mao.iter().any(|p| matches!(p, Preso::Ladrao(_))) || !g.visivel() || matches!(g.fazer, Fazer::Despedir | Fazer::Voar | Fazer::Mao) {
+        if self.mao.len() >= cabe || self.mao.iter().any(|p| !matches!(p, Preso::Gnomo(_))) || !g.visivel() || matches!(g.fazer, Fazer::Despedir | Fazer::Voar | Fazer::Mao) {
             return false;
         }
         let dormia = matches!(g.fazer, Fazer::Cochilar | Fazer::Dormir(_));
@@ -275,6 +289,11 @@ impl Mundo {
                         (l.p, l.alto) = (q, alto);
                     }
                 }
+                Preso::Inseto(id) => {
+                    if let Some(b) = self.insetos.iter_mut().find(|b| b.id == id) {
+                        (b.p, b.alto) = (q, alto);
+                    }
+                }
             }
         }
         if self.mao.is_empty() {
@@ -309,6 +328,12 @@ impl Mundo {
                     let l = &mut self.ladroes[k];
                     (l.fazer, l.t, l.v) = (Trama::Voar, 0.0, v);
                 }
+                Preso::Inseto(id) => {
+                    let Some(k) = self.insetos.iter().position(|b| b.id == id) else { continue };
+                    let v = self.impulso(joga, self.insetos[k].p, self.insetos[k].alto);
+                    let b = &mut self.insetos[k];
+                    (b.fazer, b.t, b.v) = (Bote::Voar, 0.0, v);
+                }
             }
         }
     }
@@ -328,7 +353,7 @@ impl Mundo {
 
     /// Lugar que fica com quem cair em `p`. O que o dedo aponta vale mais que o mais perto.
     pub fn recebe(&self, p: Vec2, mira: Option<u32>) -> Option<&Lugar> {
-        let serve = |l: &&Lugar| !l.pronto() || l.tipo.vagas() > 0 || l.tipo.macio();
+        let serve = |l: &&Lugar| l.em_obra().is_some() || (l.pronto() && (l.tipo.vagas() > 0 || l.tipo.macio()));
         let nota = |l: &Lugar| l.p.distance(p) / l.tipo.raio();
         let perto = || self.lugares.iter().filter(|l| l.p.distance(p) < l.tipo.raio() + 0.7).filter(serve).min_by(|a, b| nota(a).total_cmp(&nota(b)));
         mira.and_then(|id| self.lugar(id)).filter(serve).or_else(perto)
@@ -370,7 +395,22 @@ impl Mundo {
             self.gnomos[i].p = self.grade.perto(p);
             return self.despedir(i);
         }
+        // Em cima da fila de formiga ou do besouro: susto para os dois lados.
+        for k in 0..self.insetos.len() {
+            if self.insetos[k].p.distance(p) < 1.6 && self.insetos[k].alto < 0.5 && !matches!(self.insetos[k].fazer, Bote::Mao | Bote::Voar) {
+                self.assustar_inseto(k, 1.5);
+            }
+        }
         let alvo = self.recebe(p, mira).cloned();
+        if alvo.is_none()
+            && self.parte < Parte::Noite
+            && self.partida != Some(id)
+            && let Some(lado) = self.beira_da_mata(p)
+        {
+            self.eventos.push(Evento::Soltou { g: id, posto: true });
+            self.gnomos[i].p = self.grade.perto(p);
+            return self.ir_a_mata(i, lado);
+        }
         self.eventos.push(Evento::Soltou { g: id, posto: alvo.as_ref().is_some_and(|l| l.tipo.vagas() > 0) });
         let Some(l) = alvo else {
             if dormia {
@@ -379,7 +419,10 @@ impl Mundo {
             }
             return self.mudar(i, if rapido { Fazer::Tombo } else { Fazer::Parado }, if rapido { TOMBO } else { 1.0 });
         };
-        if !l.pronto() {
+        let ocupada = |v: u8| self.gnomos.iter().any(|g| g.id != id && g.posto == Some(Posto { lugar: l.id, vaga: v }));
+        let livre = (0..l.tipo.vagas()).find(|v| !ocupada(*v));
+        // Durante a reforma o posto segue valendo; com ele cheio, quem chega pega no martelo.
+        if !l.pronto() || (l.em_obra().is_some() && livre.is_none()) {
             self.gnomos[i].chamado = Some(l.id);
             return cai(self);
         }
@@ -401,8 +444,7 @@ impl Mundo {
         if l.tipo == Tipo::Catapulta && self.parte < Parte::Noite && l.conta <= 0.0 && self.lancar(i, &l) {
             return;
         }
-        let ocupada = |v: u8| self.gnomos.iter().any(|g| g.id != id && g.posto == Some(Posto { lugar: l.id, vaga: v }));
-        let Some(vaga) = (0..l.tipo.vagas()).find(|v| !ocupada(*v)) else {
+        let Some(vaga) = livre else {
             self.falar(i, Vez::SemVaga, true);
             self.avisar(format!("{}: sem vaga", l.tipo.nome()), Tom::Calmo);
             return self.mudar(i, Fazer::Parado, 1.0);
@@ -452,17 +494,21 @@ impl Mundo {
         pode
     }
 
-    fn copias(&self, t: Tipo) -> u32 {
+    pub(crate) fn copias(&self, t: Tipo) -> u32 {
         (self.lugares.iter().filter(|l| l.tipo == t).count() - COMECO.iter().filter(|c| c.0 == t).count()) as u32
     }
-    /// Cada cópia custa 15% a mais que a anterior.
+    /// Cada cópia custa 15% a mais que a anterior. Enfeite custa sempre o mesmo.
     pub fn custo(&self, t: Tipo) -> [u32; 5] {
-        let vezes = 1.15f32.powi(self.copias(t) as i32);
+        let vezes = if t.enfeite() { 1.0 } else { 1.15f32.powi(self.copias(t) as i32) };
         t.ficha().map_or([0; 5], |f| f.custo.map(|c| (c as f32 * vezes).ceil() as u32))
     }
     /// Já aparece no menu? E ainda cabe mais um?
     pub fn liberado(&self, t: Tipo) -> bool {
-        t.ficha().is_some_and(|f| if f.dia == 0 { self.achados.contains(&t) } else { self.dia >= f.dia })
+        t.ficha().is_some_and(|f| match f.dia {
+            0 if t == Tipo::Boneco => self.neve > BONECO,
+            0 => self.achados.contains(&t),
+            dia => self.dia >= dia,
+        })
     }
     pub fn restam(&self, t: Tipo) -> u32 {
         t.ficha().map_or(0, |f| f.max.saturating_sub(self.copias(t)))
@@ -471,7 +517,17 @@ impl Mundo {
     pub fn feitio(&self, t: Tipo) -> u8 {
         (0..3).min_by_key(|n| self.lugares.iter().filter(|l| l.tipo == t && l.feitio == *n).count()).unwrap_or(0)
     }
+    /// O predinho em cima do qual a caixinha solta em `p` vira mais um andar.
+    pub fn empilha(&self, t: Tipo, p: Vec2) -> Option<u32> {
+        let alto = |l: &&Lugar| l.pronto() && l.em_obra().is_none() && l.tipo.nivel(l.nivel + 1).is_some();
+        self.lugares.iter().filter(|l| t == Tipo::Predio && l.tipo == t && l.p.distance(p) < 1.3).find(alto).map(|l| l.id)
+    }
+
     pub fn cabe(&self, t: Tipo, p: Vec2) -> Result<(), &'static str> {
+        if self.empilha(t, p).is_some() { Ok(()) } else { self.cabe_sem(t, p, None) }
+    }
+    /// Cabe em `p`, sem contar o lugar `menos`? É ele que está saindo dali.
+    pub(crate) fn cabe_sem(&self, t: Tipo, p: Vec2, menos: Option<u32>) -> Result<(), &'static str> {
         let r = t.raio();
         if p.length() + r * 0.6 > CLAREIRA - 0.5 {
             return Err("Fora da clareira");
@@ -481,8 +537,10 @@ impl Mundo {
         if self.mapa.dist_riacho(p) < MARGEM + alcance {
             return Err("Perto demais do riacho");
         }
-        let lugar = self.lugares.iter().any(|l| l.p.distance(p) < r + l.tipo.raio() * 0.85);
-        let pilha = self.mapa.enfeites.iter().any(|e| (e.nome.starts_with("estoque") || matches!(e.nome, "varal" | "mesa_costura")) && e.p.distance(p) < r + 0.9);
+        let lugar = self.lugares.iter().any(|l| Some(l.id) != menos && l.p.distance(p) < r + l.tipo.raio() * 0.85);
+        // A pilha anda com o galpão: quando é ele que se muda, ela não atrapalha.
+        let fixo = |nome: &str| if nome.starts_with("estoque") { t != Tipo::Galpao } else { matches!(nome, "varal" | "mesa_costura") };
+        let pilha = self.mapa.enfeites.iter().any(|e| fixo(e.nome) && e.p.distance(p) < r + 0.9);
         let estaca = self.ladroes.iter().filter(|l| l.preso()).any(|l| l.estaca.is_some_and(|e| e.0.distance(p) < r + 1.0));
         if lugar || pilha || estaca { Err("Já tem coisa aqui") } else { Ok(()) }
     }
@@ -490,6 +548,9 @@ impl Mundo {
     pub fn construir(&mut self, t: Tipo, p: Vec2, giro: f32) -> Result<u32, String> {
         if !self.liberado(t) || self.restam(t) == 0 {
             return Err(format!("{}: não dá para fazer mais", t.nome()));
+        }
+        if let Some(id) = self.empilha(t, p) {
+            return self.melhorar(id).map(|()| id);
         }
         self.cabe(t, p)?;
         let custo = self.custo(t);
@@ -502,6 +563,11 @@ impl Mundo {
         self.proximo += 1;
         let mut l = Lugar::novo(id, t, p, giro);
         (l.obra, l.feitio) = (0.0, self.feitio(t));
+        // Enfeite fica pronto na hora.
+        if t.enfeite() {
+            (l.obra, l.conta) = (1.0, if t == Tipo::Espantalho { SUSTOS } else { 0.0 });
+            l.aceso = t == Tipo::PosteVela && self.parte == Parte::Noite;
+        }
         self.lugares.push(l);
         self.refazer_grade();
         for i in 0..self.gnomos.len() {
@@ -510,8 +576,29 @@ impl Mundo {
                 self.gnomos[i].p = self.grade.perto(g.p);
             }
         }
-        self.eventos.push(Evento::ObraNova(id));
+        self.eventos.push(if t.enfeite() { Evento::Enfeitou(id) } else { Evento::ObraNova(id) });
         Ok(id)
+    }
+
+    /// Começa a melhoria do lugar `id`. Ele segue funcionando enquanto a turma martela.
+    pub fn melhorar(&mut self, id: u32) -> Result<(), String> {
+        let Some((l, n)) = self.lugar(id).and_then(|l| Some((l, l.tipo.nivel(l.nivel + 1)?))) else { return Err("Daqui não passa".into()) };
+        if !l.pronto() || l.em_obra().is_some() {
+            return Err("Espere a obra acabar".into());
+        }
+        if self.dia < n.dia {
+            return Err(format!("Só a partir do dia {}", n.dia));
+        }
+        if !self.gastar(n.custo) {
+            let aviso = format!("{}.", falas::falta(&n.custo, &self.estoque));
+            self.eventos.push(Evento::Recusou(aviso.clone()));
+            return Err(aviso);
+        }
+        if let Some(l) = self.lugar_mut(id) {
+            l.reforma = Some(0.0);
+        }
+        self.eventos.push(Evento::ObraNova(id));
+        Ok(())
     }
 
     /// Obra sem ninguém chama dois: primeiro quem está à toa por perto, depois quem trabalha.
@@ -537,13 +624,16 @@ impl Mundo {
         }
     }
 
-    /// Desmonta o que o jogador ergueu e devolve metade do material.
+    /// Desmonta o que o jogador ergueu e devolve metade do material, com o das melhorias. Enfeite devolve tudo.
     pub fn desmontar(&mut self, id: u32) -> bool {
         let Some(k) = self.lugares.iter().position(|l| l.id == id && l.tipo.ficha().is_some()).filter(|k| *k >= COMECO.len()) else { return false };
         let l = self.lugares.remove(k);
-        let custo = self.custo(l.tipo);
+        let mut custo = self.custo(l.tipo);
+        for n in (1..=l.nivel).filter_map(|n| l.tipo.nivel(n)) {
+            custo.iter_mut().zip(n.custo).for_each(|(c, n)| *c += n);
+        }
         for (e, c) in self.estoque.iter_mut().zip(custo) {
-            *e += c / 2;
+            *e += if l.tipo.enfeite() { c } else { c / 2 };
         }
         for i in 0..self.gnomos.len() {
             let g = &self.gnomos[i];
@@ -578,17 +668,35 @@ impl Mundo {
     pub(crate) fn cuidar_dos_lugares(&mut self, dt: f32) {
         for k in 0..self.lugares.len() {
             let id = self.lugares[k].id;
-            if !self.lugares[k].pronto() {
+            if let Some(feito) = self.lugares[k].em_obra() {
                 self.mutirao(id, self.lugares[k].p);
                 let gente: Vec<usize> = (0..self.gnomos.len()).filter(|i| self.gnomos[*i].fazer == Fazer::Construir(id)).collect();
                 let forca: f32 = gente.iter().map(|i| self.ritmo(*i)).sum();
                 let l = &mut self.lugares[k];
+                let nova = l.obra < 1.0;
                 // Sem ninguém a obra anda a passo de lesma, mas anda.
-                l.obra += dt * (0.1 + forca) / l.tipo.ficha().map_or(10.0, |f| f.obra);
-                if l.obra >= 1.0 {
-                    l.obra = 1.0;
+                let feito = (feito + dt * (0.1 + forca) / l.demora()).min(1.0);
+                if nova {
+                    l.obra = feito;
+                } else if l.conserto.is_some() {
+                    l.conserto = Some(feito);
+                } else {
+                    l.reforma = Some(feito);
+                }
+                if feito >= 1.0 {
                     let tipo = l.tipo;
-                    self.contas.obras += 1;
+                    if nova {
+                        self.contas.obras += 1;
+                    } else if l.conserto.take().is_some() {
+                        (l.dano, l.improviso) = (0.0, false);
+                        self.contas.consertos += 1;
+                    } else {
+                        (l.reforma, l.nivel) = (None, l.nivel + 1);
+                        self.contas.melhorias += 1;
+                        let (nivel, camas) = (l.nivel, l.camas());
+                        self.festejar_o_nivel(tipo, nivel, camas);
+                    }
+                    self.refazer_bonus();
                     self.eventos.push(Evento::ObraPronta(id));
                     for i in &gente {
                         self.animar(*i, 0.5);
@@ -598,7 +706,7 @@ impl Mundo {
                         self.falar(*i, Vez::Obra, true);
                     }
                     // Só a primeira de cada tipo vira história.
-                    if self.prontos(tipo) == 1 + COMECO.iter().filter(|c| c.0 == tipo).count() as u32 {
+                    if nova && self.prontos(tipo) == 1 + COMECO.iter().filter(|c| c.0 == tipo).count() as u32 {
                         self.anotar(match gente.get(self.contas.obras as usize % gente.len().max(1)) {
                             Some(i) => falas::da_obra(tipo, &self.gnomos[*i].nome),
                             None => {
@@ -608,6 +716,8 @@ impl Mundo {
                         });
                     }
                 }
+            }
+            if !self.lugares[k].pronto() {
                 continue;
             }
             let dia = matches!(self.parte, Parte::Servico | Parte::Tarde);
@@ -616,7 +726,7 @@ impl Mundo {
                 Tipo::Sineta | Tipo::Catapulta => l.conta = (l.conta - dt).max(0.0),
                 Tipo::Moinho if dia && l.conta > 0.0 => {
                     l.conta -= dt;
-                    l.monte += dt / 24.0;
+                    l.monte += dt * (1.0 + l.bonus) / 24.0;
                     if l.monte >= 1.0 {
                         l.monte -= 1.0;
                         let p = self.moldes.ponto(&self.lugares[k], "saida").0;
@@ -630,5 +740,136 @@ impl Mundo {
             self.partir(i);
         }
         self.tagarelar();
+    }
+
+    /// Subiu de nível: avisa o que mudou e, na primeira vez de cada um, conta na crônica.
+    fn festejar_o_nivel(&mut self, t: Tipo, nivel: u8, camas: usize) {
+        let (a, nome) = (if t.dela() { "A" } else { "O" }, t.nome().to_lowercase());
+        let texto = match t {
+            Tipo::Predio => format!("O predinho ganhou mais um andar. Agora são {camas} camas."),
+            _ if t.casa() => format!("{a} {nome} cresceu: agora são {camas} camas."),
+            _ => format!("{a} {nome} chegou ao nível {}. Rende mais e carrega mais.", nivel + 1),
+        };
+        self.avisar(texto.clone(), Tom::Bom);
+        if self.lugares.iter().filter(|l| l.tipo == t && l.nivel >= nivel).count() == 1 {
+            self.anotar(texto);
+        }
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use crate::Moldes;
+    use glam::vec2;
+
+    const DT: f32 = 1.0 / 30.0;
+
+    fn vila() -> Mundo {
+        let mut m = Mundo::novo(5, Moldes::de_teste());
+        (m.dia, m.parte, m.hora, m.estoque) = (5, Parte::Servico, 0.0, [99, 99, 99, 0, 0]);
+        m.olhar_o_ceu();
+        m.praga = None;
+        m
+    }
+    fn de(m: &Mundo, t: Tipo) -> u32 {
+        m.lugares.iter().find(|l| l.tipo == t).map_or(0, |l| l.id)
+    }
+    fn esperar(m: &mut Mundo, id: u32) {
+        for _ in 0..3000 {
+            m.passar(DT);
+            if m.lugar(id).is_some_and(|l| l.em_obra().is_none()) {
+                return;
+            }
+        }
+        panic!("a obra não acaba");
+    }
+
+    /// Paga, continua rendendo durante a reforma, sobe de nível e para no último.
+    #[test]
+    fn melhoria_custa_dura_e_vale() {
+        for (t, ultimo) in [(Tipo::Lenheiro, 2), (Tipo::Canteiro, 2), (Tipo::Bota, 2)] {
+            let mut m = vila();
+            let id = de(&m, t);
+            let antes = (m.camas(), m.lugar(id).and_then(Lugar::rende).map(|r| (r.tempo, r.lote)));
+            for n in 1..=ultimo {
+                let (tem, preco) = (m.estoque, t.nivel(n).expect("tem nível").custo);
+                m.melhorar(id).expect("paga");
+                assert_eq!(m.estoque[0], tem[0] - preco[0]);
+                assert!(m.lugar(id).is_some_and(|l| l.pronto() && l.em_obra() == Some(0.0)), "{t:?} parou na reforma");
+                assert!(m.melhorar(id).is_err(), "duas reformas de uma vez");
+                esperar(&mut m, id);
+                assert_eq!(m.lugar(id).map(|l| l.nivel), Some(n));
+                m.estoque = [99, 99, 99, 0, 0];
+            }
+            assert_eq!(m.melhorar(id), Err("Daqui não passa".into()));
+            let depois = (m.camas(), m.lugar(id).and_then(Lugar::rende).map(|r| (r.tempo, r.lote)));
+            assert!(depois.0 > antes.0 || depois.1.zip(antes.1).is_some_and(|(d, a)| d.0 < a.0 && d.1 > a.1), "{t:?}: {antes:?} para {depois:?}");
+            assert_eq!(m.contas.melhorias, u32::from(ultimo));
+        }
+        let mut m = vila();
+        m.dia = 2;
+        assert!(m.melhorar(de(&m, Tipo::Lenheiro)).is_err_and(|e| e.contains("dia 3")));
+        (m.dia, m.estoque) = (3, [3, 0, 0, 0, 0]);
+        assert!(m.melhorar(de(&m, Tipo::Lenheiro)).is_err_and(|e| e.starts_with("Faltam")));
+    }
+
+    /// Caixinha em cima de caixinha: até quatro andares no mesmo chão, e chega gente para morar.
+    #[test]
+    fn caixinha_empilha_ate_quatro_andares() {
+        let mut m = vila();
+        let p = vec2(-3.0, 9.0);
+        let id = m.construir(Tipo::Predio, p, 30.0).expect("cabe");
+        assert_eq!(m.empilha(Tipo::Predio, p), None, "empilhou em obra");
+        esperar(&mut m, id);
+        let camas = m.camas();
+        for andar in 2..=4 {
+            m.estoque = [99, 99, 99, 0, 0];
+            assert_eq!(m.cabe(Tipo::Predio, p + vec2(0.4, 0.2)), Ok(()));
+            assert_eq!(m.construir(Tipo::Predio, p + vec2(0.4, 0.2), 0.0), Ok(id));
+            esperar(&mut m, id);
+            assert_eq!(m.camas(), camas + 3 * (andar - 1));
+        }
+        assert_eq!(m.cabe(Tipo::Predio, p), Err("Já tem coisa aqui"), "o quinto andar não existe");
+        assert_eq!(m.lugares.iter().filter(|l| l.tipo == Tipo::Predio).count(), 1);
+        // Com cama sobrando chega um por dia, também nos dias ímpares, até lotar.
+        let mut chegaram = vec![];
+        while m.dia < 12 {
+            m.trama.fila.clear();
+            m.estoque[1] = 99;
+            let (dia, n) = (m.dia, m.contas.chegadas);
+            while m.dia == dia {
+                m.passar(DT);
+            }
+            chegaram.push(m.contas.chegadas - n);
+        }
+        assert!(chegaram.iter().take(5).all(|n| *n == 1), "{chegaram:?}");
+        // Desmontar devolve metade de tudo, andar por andar.
+        m.estoque = [0; 5];
+        let gastou = Tipo::Predio.ficha().map_or(0, |f| f.custo[0]) + 3 * Tipo::Predio.nivel(1).map_or(0, |n| n.custo[0]);
+        assert!(m.desmontar(id));
+        assert_eq!(m.estoque[0], gastou / 2);
+    }
+
+    #[test]
+    fn enfeite_fica_pronto_na_hora_custa_sempre_o_mesmo_e_devolve_tudo() {
+        let mut m = vila();
+        let (tem, preco) = (m.estoque, m.custo(Tipo::Bandeirinhas));
+        let mut feitos = vec![];
+        for k in 0..3 {
+            let p = (0..400).map(|j| rumo(j as f32 * 137.5) * (6.0 + 0.03 * j as f32)).find(|p| m.cabe(Tipo::Bandeirinhas, *p).is_ok()).expect("cabe");
+            feitos.push(m.construir(Tipo::Bandeirinhas, p, 15.0 * k as f32).expect("paga"));
+            assert!(m.lugar(feitos[k]).is_some_and(|l| l.pronto() && l.giro == 15.0 * k as f32));
+            assert_eq!(m.custo(Tipo::Bandeirinhas), preco);
+        }
+        assert!(feitos.into_iter().all(|id| m.tirar(crate::terreno::Coisa::Lugar(id))));
+        assert_eq!(m.estoque, tem);
+        // Boneco só na neve, e some com o sol.
+        assert!(!m.liberado(Tipo::Boneco));
+        m.neve = 1.0;
+        assert!(m.liberado(Tipo::Boneco) && m.construir(Tipo::Boneco, vec2(-3.0, 9.0), 0.0).is_ok());
+        m.tempo = crate::Tempo::Sol;
+        m.derreter();
+        assert!(!m.lugares.iter().any(|l| l.tipo == Tipo::Boneco));
     }
 }

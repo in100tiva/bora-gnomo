@@ -336,6 +336,13 @@ pub fn palito(comp: f32, larg: f32, esp: f32, c: Vec3, semente: u64) -> Malha {
     chapa(&borda, &[], esp, 0.0115).girar_x(-90.0).pintar(Mat::Madeira, c).cada(|v| v.uv += o)
 }
 
+/// Tabuinha em pé no plano XY, de frente para +Z: comprimento, altura e grossura.
+pub fn prancheta(comp: f32, alt: f32, esp: f32, c: Vec3, semente: u64) -> Malha {
+    let mut d = Dado::novo(semente);
+    let (c, o) = (cor::variar(c, &mut d, 0.10), d.vec3(9.0).truncate());
+    caixa(comp, alt, esp, 0.0115).pintar(Mat::Madeira, c).cada(|v| v.uv += o)
+}
+
 /// Palito de fósforo quadrado de `a` até `b`, com a cabeça vermelha em `b`. `r` é a meia largura.
 pub fn fosforo(a: Vec3, b: Vec3, r: f32, semente: u64) -> Malha {
     let mut d = Dado::novo(semente);

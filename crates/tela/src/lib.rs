@@ -230,6 +230,8 @@ pub struct Tela {
     foco: Option<u64>,
     quente: Option<u64>,
     focaveis: Vec<(u64, Ret)>,
+    /// Todos os botões ligados deste quadro, também os que só atendem o mouse.
+    ligados: Vec<(u64, Ret)>,
     tapado: Vec<Ret>,
     /// Onde o mouse estava, em pixels, na última vez em que o teclado mandou.
     parado: Vec2,
@@ -311,6 +313,7 @@ impl Tela {
             foco: None,
             quente: None,
             focaveis: vec![],
+            ligados: vec![],
             tapado: vec![],
             parado: Vec2::ZERO,
             clique: (0, -1.0, Vec2::ZERO),
@@ -375,6 +378,7 @@ impl Tela {
             self.ativo = None;
         }
         self.focaveis.clear();
+        self.ligados.clear();
         self.pecas.clear();
         self.topo.clear();
         (self.opaco, self.desloca, self.corte) = (1.0, Vec2::ZERO, SEM_CORTE);
@@ -614,8 +618,11 @@ impl Tela {
         self.tapar(r);
         let ligado = ligado && self.ouve != Ouve::Nada;
         let em_cima = self.em_cima(r);
-        if ligado && self.ouve == Ouve::Tudo && self.opaco > 0.5 {
-            self.focaveis.push((i, r.mais(self.desloca)));
+        if ligado && self.opaco > 0.5 {
+            self.ligados.push((i, r.mais(self.desloca)));
+            if self.ouve == Ouve::Tudo {
+                self.focaveis.push((i, r.mais(self.desloca)));
+            }
         }
         // Um só aceso por vez: o do teclado ou o que está debaixo do mouse.
         let sobre = ligado && self.foco.map_or(em_cima, |f| f == i);
@@ -648,9 +655,9 @@ impl Tela {
     pub fn em_foco(&self, i: u64) -> bool {
         self.foco == Some(i)
     }
-    /// Onde está um botão que as setas alcançam, para as provas apontarem para ele.
+    /// Onde está um botão, para as provas apontarem para ele.
     pub fn onde(&self, i: u64) -> Option<Ret> {
-        self.focaveis.iter().find(|x| x.0 == i).map(|x| x.1)
+        self.ligados.iter().find(|x| x.0 == i).map(|x| x.1)
     }
 
     /// Pinta por cima de tudo que já foi e ainda será pintado neste quadro (dica, mão).

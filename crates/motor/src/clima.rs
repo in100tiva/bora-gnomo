@@ -32,6 +32,10 @@ pub struct Clima {
     pub sombra_forca: f32,
     pub luz_cor: Vec3,
     pub estouro: f32,
+    /// Chuva caindo, chão molhado e neve acumulada, de 0 a 1.
+    pub chuva: f32,
+    pub molhado: f32,
+    pub neve: f32,
 }
 
 const fn v(x: f32, y: f32, z: f32) -> Vec3 {
@@ -63,6 +67,9 @@ const BASE: Clima = Clima {
     sombra_forca: 0.13,
     luz_cor: v(0.60, 0.52, 0.40),
     estouro: 0.07,
+    chuva: 0.0,
+    molhado: 0.0,
+    neve: 0.0,
 };
 
 /// (hora, clima). Entre duas chaves o clima é interpolado; antes da primeira vale a última.
@@ -184,6 +191,37 @@ impl Clima {
             sombra_forca: f(self.sombra_forca, o.sombra_forca),
             luz_cor: c(self.luz_cor, o.luz_cor),
             estouro: f(self.estouro, o.estouro),
+            chuva: f(self.chuva, o.chuva),
+            molhado: f(self.molhado, o.molhado),
+            neve: f(self.neve, o.neve),
+        }
+    }
+
+    /// Chuva e neve por cima da luz da hora. `cai` é quanto cai agora de cada uma; `molhado` e `neve`, como está o chão.
+    pub fn com_tempo(self, cai: (f32, f32), molhado: f32, neve: f32) -> Clima {
+        let nuvem = cai.0.max(cai.1);
+        let dia = 1.0 - self.noite;
+        let cinza = |c: Vec3, k: f32| c.lerp(Vec3::splat(c.dot(v(0.30, 0.45, 0.25))), k * nuvem);
+        // O céu fechado espalha a luz: o sol perde força, a sombra amolece, e de cima vem mais claridade. Neve devolve a luz por baixo.
+        let ceu = cinza(self.ceu, 0.30) * (1.0 + (0.45 * cai.0 + 0.55 * cai.1) * dia);
+        Clima {
+            sol_cor: cinza(self.sol_cor, 0.65) * (1.0 - (0.74 * cai.0).max(0.55 * cai.1) * dia - 0.35 * nuvem * self.noite),
+            maciez: self.maciez + 1.6 * nuvem,
+            folhagem: self.folhagem * (1.0 - 0.8 * nuvem),
+            ceu,
+            chao: self.chao.lerp(ceu * 0.62, 0.75 * neve),
+            neblina: cinza(self.neblina, 0.85) * Vec3::ONE.lerp(v(0.84, 0.98, 1.16), nuvem * dia) * (1.0 - (0.66 * cai.0).max(0.36 * cai.1) * dia),
+            neblina_dist: self.neblina_dist + 0.0008 * nuvem,
+            neblina_de: self.neblina_de - 2.0 * nuvem,
+            halo: cinza(self.halo, 0.70) * (1.0 - 0.60 * nuvem),
+            raios: self.raios * (1.0 - 0.9 * nuvem),
+            exposicao: self.exposicao * (1.0 + 0.10 * cai.0 * dia - 0.10 * neve * dia),
+            contraste: self.contraste + 0.06 * nuvem,
+            saturacao: self.saturacao - 0.06 * nuvem,
+            chuva: cai.0,
+            molhado,
+            neve,
+            ..self
         }
     }
 
@@ -252,6 +290,21 @@ mod testes {
             assert!(salto < 0.45, "salto de luz às {h}: {salto}");
             assert!((c.ceu - ant.ceu).length() < 0.04 && (c.sol_cor - ant.sol_cor).length() < 0.35, "cor pulou às {h}");
             ant = c;
+        }
+    }
+
+    #[test]
+    fn nuvem_apaga_o_sol_e_nao_a_vila() {
+        // Quanto de luz chega num chão de frente para o céu.
+        let chega = |c: &Clima| c.sol_cor.element_sum() * c.sol.y + c.ceu.element_sum();
+        for h in [7.0, 12.0, 17.0, 23.0] {
+            let limpo = Clima::da_hora(h);
+            assert_eq!(format!("{limpo:?}"), format!("{:?}", limpo.com_tempo((0.0, 0.0), 0.0, 0.0)), "céu limpo mudou às {h}");
+            for (cai, neve) in [((1.0, 0.0), 0.0), ((0.0, 1.0), 1.0)] {
+                let c = limpo.com_tempo(cai, 1.0 - neve, neve);
+                assert!(c.sol_cor.length() < limpo.sol_cor.length() * 0.75, "sol forte às {h}");
+                assert!(chega(&c) > chega(&limpo) * 0.3, "vila no escuro às {h}: {} de {}", chega(&c), chega(&limpo));
+            }
         }
     }
 }

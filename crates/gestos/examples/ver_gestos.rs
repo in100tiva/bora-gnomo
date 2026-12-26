@@ -14,13 +14,13 @@ use gestos::{Ator, Ferramenta, Gesto, Molas};
 use glam::Affine3A;
 
 #[rustfmt::skip]
-const TODOS: [Gesto; 50] = {
+const TODOS: [Gesto; 51] = {
     use Gesto::*;
     [
         Parado, Andar, Correr, Carregar, Descarregar, Furtivo, Escalar, Cortar, Serrar, Regar, Cavucar, Colher, Mexer, Rezar, Costurar, Construir,
         Vigiar, Atirar, Puxar, Bocejar, Deitar, Dormir, DormirSentado, DormirEmPe, Espreguicar, Acordar, Fingir, Espiar,
         Conversar, Admirar, Birra, Pendurado, Voar, Tombo, Levantar, Comemorar, Assustado, Tremer, Esconder, Comer, Sentar,
-        Dancar, Acenar, Despedir, Tchau, Amarrar, Surrar, Encharcar, Amarrado, Apanhar,
+        Dancar, Acenar, Despedir, Tchau, Amarrar, Surrar, Encharcar, Amarrado, Apanhar, Varrer,
     ]
 };
 

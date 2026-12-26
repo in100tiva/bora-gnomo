@@ -19,5 +19,6 @@ gente = { path = "../gente" }
 mata = { path = "../mata" }
 postos = { path = "../postos" }
 praca = { path = "../praca" }
+quintal = { path = "../quintal" }
 vitrine = { path = "../vitrine" }
 wgpu.workspace = true

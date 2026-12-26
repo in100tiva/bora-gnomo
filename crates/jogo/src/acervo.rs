@@ -65,6 +65,8 @@ pub struct Parte {
     pub id: Id,
     pub pivo: Vec3,
     pub eixo: Vec3,
+    /// Cor média, para pintar por cima.
+    pub tom: Vec3,
 }
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 pub struct Luz {
@@ -136,9 +138,15 @@ fn fontes() -> Vec<Fonte> {
         Fonte { nome: "praca", chave: env!("CHAVE_PRACA"), receitas: praca },
         Fonte { nome: "mata", chave: env!("CHAVE_MATA"), receitas: mata },
         Fonte { nome: "engenhocas", chave: env!("CHAVE_ENGENHOCAS"), receitas: catalogo(engenhocas::CATALOGO) },
+        Fonte { nome: "quintal", chave: env!("CHAVE_QUINTAL"), receitas: catalogo(quintal::CATALOGO) },
         Fonte { nome: "icones", chave: env!("CHAVE_PAINEL"), receitas: catalogo(painel::ICONES) },
         Fonte { nome: "letreiro", chave: env!("CHAVE_LETREIRO"), receitas: catalogo(letreiro::CATALOGO) },
     ]
+}
+
+/// Cor média de uma malha; branco se ela é vazia.
+fn tom(m: &Malha) -> Vec3 {
+    if m.v.is_empty() { Vec3::ONE } else { m.v.iter().map(|v| v.cor).sum::<Vec3>() / m.v.len() as f32 }
 }
 
 /// Constrói um modelo e devolve a ficha e as malhas (a principal e as partes).
@@ -148,7 +156,7 @@ fn fabricar(nome: &str, f: &(dyn Fn() -> Modelo + Send + Sync)) -> (Peca, Vec<Pr
     let p = Peca {
         nome: nome.to_string(),
         id: sem_id(),
-        partes: m.partes.iter().map(|p| Parte { nome: p.nome.to_string(), id: sem_id(), pivo: p.pivo, eixo: p.eixo.normalize_or(Vec3::Y) }).collect(),
+        partes: m.partes.iter().map(|p| Parte { nome: p.nome.to_string(), id: sem_id(), pivo: p.pivo, eixo: p.eixo.normalize_or(Vec3::Y), tom: tom(&p.malha) }).collect(),
         luzes: m.luzes.iter().map(|l| Luz { p: l.p, cor: l.cor * l.forca, raio: l.raio, tremula: l.tremula }).collect(),
         pontos: m.pontos.iter().map(|p| (p.nome.to_string(), p.p, p.giro)).collect(),
         limites: m.montada(0.0).limites(),

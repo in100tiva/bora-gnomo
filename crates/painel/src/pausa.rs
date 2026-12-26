@@ -7,16 +7,19 @@ use tela::*;
 type Gesto = (&'static [&'static str], &'static str);
 const NA_MAO: [Gesto; 5] = [
     (&["Clique"], "Cutuca, acorda e toca. Serve para quase tudo."),
-    (&["Segure"], "Pega gnomo e ladrão. Solte no embalo e ele voa."),
+    (&["Segure"], "Pega gnomo, ladrão e besouro. Solte no embalo e ele voa."),
     (&["Arraste o chão"], "Anda pela vila."),
     (&["Roda"], "Aproxima do que está debaixo da mão."),
     (&["Botão direito"], "Arrastado, gira a vista. De noite, um clique solta um vaga-lume."),
 ];
-const NO_TECLADO: [Gesto; 9] = [
+const NO_TECLADO: [Gesto; 12] = [
     (&["W", "A", "S", "D"], "Andar pela vila"),
-    (&["Q", "E"], "Girar a vista ou a obra na mão"),
+    (&["Q", "E"], "Girar a vista ou o que está na mão"),
+    (&["R"], "Virar de lado o que está na mão"),
     (&["Shift"], "Segure e erga várias obras iguais"),
     (&["B"], "Construir"),
+    (&["T"], "Arrumar a vila. De 1 a 6, a ferramenta"),
+    (&["P"], "Panela de sopa"),
     (&["L"], "Livro da vila"),
     (&["N"], "Dormir até de manhã"),
     (&["Espaço", "Esc"], "Pausa"),
@@ -45,12 +48,12 @@ impl Painel {
     }
 
     pub(crate) fn pintar_controles(&mut self, t: &mut Tela) {
-        let r = Ret::em_volta(vec2(t.w, t.h) * 0.5, (t.w - 80.0).min(1120.0), 600.0);
+        let r = Ret::em_volta(vec2(t.w, t.h) * 0.5, (t.w - 80.0).min(1120.0), 680.0);
         t.pano(r, &Pano { sombra: 44.0, bisel: 6.0, ..etiqueta() });
         t.texto(vec2(r.x + 44.0, r.y + 72.0), &titulo(44.0, TINTA), "Controles");
         let fecha = fechar(t, id("fecha os controles"), vec2(r.dir() - 12.0, r.y + 12.0));
         let meia = (r.w - 88.0 - 56.0) * 0.5;
-        for (coluna, (nome, gestos, alto)) in [("Com a mão", &NA_MAO[..], 62.0), ("No teclado", &NO_TECLADO[..], 38.0)].into_iter().enumerate() {
+        for (coluna, (nome, gestos, alto)) in [("Com a mão", &NA_MAO[..], 62.0), ("No teclado", &NO_TECLADO[..], 36.0)].into_iter().enumerate() {
             let x = r.x + 44.0 + coluna as f32 * (meia + 56.0);
             let mut y = r.y + 124.0;
             t.texto(vec2(x, y), &titulo(27.0, TINTA), nome);

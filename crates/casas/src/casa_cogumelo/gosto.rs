@@ -29,6 +29,13 @@ pub struct Gosto {
     pub musgo: [(f32, f32, f32, usize); 4],
 }
 
+impl Gosto {
+    pub fn chapeu(&self) -> Aba {
+        let giro = Quat::from_rotation_x(self.tombo.0) * Quat::from_rotation_z(self.tombo.1);
+        Aba { centro: vec3(0.02, 2.36, 0.0), giro, r: 1.80, alt: self.alt, bico: self.bico, sorte: self.sorte, botoes: self.botoes }
+    }
+}
+
 /// Botão costurado no chapéu: ângulo (0 = +X, 90 = frente), descida (0 = topo, 1 = beira) e raio.
 pub struct Botao {
     pub g: f32,

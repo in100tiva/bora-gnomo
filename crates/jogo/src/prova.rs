@@ -5,19 +5,21 @@ use crate::camera::{INICIO, Olhar, Orbita};
 use crate::{figuras, guarda, icone, sistema};
 use crate::janela::{self, Passeio};
 use crate::jogo::{Fase, Jogo, montar, texturas};
-use crate::mao::{Botao, Mao};
+use crate::mao::{Botao, Mao, Objeto, Previa};
 use crate::titulo::ABERTURA;
 use crate::vila::Vila;
 use glam::{Vec2, Vec3, vec2, vec3};
 use motor::gpu::Alvo as Quadro;
 use motor::{Cena, Gpu, Id, Motor, Reserva, salvar_png};
 use painel::{Alvo, Folha, Opcoes, Pedido};
-use simula::{Ato, Evento, Fazer, Gnomo, Meia, Motivo, Mundo, Parte, Tipo, Trama, robo::Robo};
+use simula::{Ato, Evento, Fazer, Gnomo, Meia, Motivo, Mundo, Parte, Praga, Tempo, Tipo, Trama, robo::Robo};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering::Relaxed;
 use std::time::{Duration, Instant};
 use winit::keyboard::KeyCode;
+
+mod novas;
 
 /// Lê `--nome valor`.
 struct Args<'a>(&'a [String]);
@@ -159,13 +161,40 @@ fn foto(a: &Args) -> Result<(), String> {
     if let Some(feito) = a.texto("--obra").and_then(|t| t.parse().ok()) {
         mundo.lugares.iter_mut().skip(simula::mapa::COMECO.len()).for_each(|l| l.obra = feito);
     }
-    // Uma obra pronta e acesa no pasto limpo, para retrato: `--poe Moinho`.
-    if let Some(nome) = a.texto("--poe") {
-        let t = simula::obra::OBRAS.iter().map(|f| f.tipo).find(|t| format!("{t:?}") == nome).ok_or("não conheço essa obra")?;
+    let obra = |nome: &str| serde_json::from_str::<Tipo>(&format!("\"{nome}\"")).map_err(|_| format!("não conheço a obra {nome}"));
+    // Obras prontas e acesas no pasto limpo, em fila, para retrato: `--poe Moinho` ou, com o nível e a tinta, `--poe CasaCogumelo:3:5,Predio:2`.
+    let fila: Vec<&str> = a.texto("--poe").into_iter().flat_map(|t| t.split(',')).collect();
+    for (k, q) in fila.iter().enumerate() {
+        let v: Vec<&str> = q.split(':').collect();
+        let (t, n) = (obra(v[0])?, |k: usize, padrao: u8| v.get(k).and_then(|t| t.parse().ok()).unwrap_or(padrao));
         mundo.estoque = [99; 5];
         // Ergue um lampião, que já está liberado no primeiro dia, e troca pelo que foi pedido.
-        let id = mundo.construir(Tipo::Lampiao, vec2(a.num("--x", 0.0), a.num("--z", 9.6)), a.num("--vira", 0.0))?;
-        mundo.lugares.iter_mut().filter(|l| l.id == id).for_each(|l| (l.tipo, l.obra, l.aceso) = (t, 1.0, true));
+        let p = vec2(a.num("--x", 0.0) + a.num("--passo", 4.2) * (k as f32 - (fila.len() - 1) as f32 * 0.5), a.num("--z", 9.6));
+        if fila.len() > 1 {
+            // Em fila, nada do que nasceu no pasto fica na frente.
+            mundo.mapa.enfeites.retain(|e| (e.p.x - p.x).abs() > 3.5 || e.p.y < p.y - 2.5);
+        }
+        let id = mundo.construir(Tipo::Lampiao, p, a.num("--vira", 0.0))?;
+        mundo.lugares.iter_mut().filter(|l| l.id == id).for_each(|l| {
+            (l.tipo, l.obra, l.aceso, l.nivel, l.dano) = (t, 1.0, true, n(1, 1).max(1) - 1, a.num("--dano", 0.0));
+            l.cara.cores = [n(2, 0), n(3, n(2, 0)), n(4, n(2, 0))];
+            l.cara.adornos = if a.tem("--enfeita") { u8::MAX } else { 0 };
+        });
+    }
+    // O céu do dia no lugar do que a semente mandou: `--tempo chuva` ou `--tempo neve`, já com o chão molhado ou branco.
+    if let Some(t) = a.texto("--tempo") {
+        let neva = t == "neve";
+        (mundo.tempo, mundo.cai) = (if neva { Tempo::Neve } else { Tempo::Chuva }, 1.0);
+        (mundo.molhado, mundo.neve) = if neva { (0.0, 1.0) } else { (1.0, 0.0) };
+        mundo.lugares.iter_mut().for_each(|l| l.neve = mundo.neve);
+    }
+    // Insetos em fila perto de `--x --z`: `--praga formiga`.
+    if let Some(nome) = a.texto("--praga") {
+        let q = Praga::TODAS.into_iter().find(|q| format!("{q:?}").eq_ignore_ascii_case(nome)).ok_or("não conheço essa praga")?;
+        mundo.soltar_praga(q, 2);
+        for (k, i) in mundo.insetos.iter_mut().enumerate() {
+            i.p = vec2(a.num("--x", 0.0) - 1.3 * k as f32, a.num("--z", 9.6));
+        }
     }
     // Um morador no pasto, já na pose: `--gnomo 107 --posa Empacar`.
     if let Some(pose) = a.texto("--posa") {
@@ -244,6 +273,11 @@ fn foto(a: &Args) -> Result<(), String> {
     let mut orb = Orbita::nova(o);
     let mut mao = Mao::nova();
     mao.escolhido = a.texto("--escolhe").and_then(|t| t.parse().ok()).map(Alvo::Gnomo);
+    // O que se vê antes do clique: `--previa Predio --x 3 --z 9 --vira 45`.
+    if let Some(nome) = a.texto("--previa") {
+        let (t, p) = (obra(nome)?, vec2(a.num("--x", 0.0), a.num("--z", 9.6)));
+        mao.previa = Some(Previa { o: Objeto::Obra(t), p, giro: a.num("--vira", 0.0), cabe: vila.mundo.cabe(t, p) });
+    }
     // Uns segundos de verdade para mola, fumaça e poeira assentarem.
     let n = (a.num("--segundos", 2.5) / DT) as u32;
     let t = Instant::now();
@@ -385,6 +419,18 @@ impl Jogador {
             }
         }
     }
+    /// Quanto custa um quadro inteiro, esperando a placa terminar cada um. `mexe` leva a mão antes de cada quadro, de 0 a 1.
+    fn medir(&mut self, nome: &str, mexe: impl Fn(&mut Self, f32)) {
+        let mut v = vec![];
+        for k in 0..240 {
+            mexe(self, k as f32 / 239.0);
+            let t = Instant::now();
+            self.anda(DT);
+            v.push(t.elapsed().as_secs_f32() * 1000.0);
+        }
+        v.sort_by(f32::total_cmp);
+        println!("{nome} em {}x{}: meio {:.1} ms, 95% até {:.1} ms, pior {:.1} ms", self.alvo.w, self.alvo.h, v[120], v[228], v[239]);
+    }
     /// Começa a filmar em 30 quadros por segundo. Precisa do ffmpeg no caminho do sistema.
     fn filmar(&mut self, arq: &str) -> Result<(), String> {
         let tam = format!("{}x{}", self.alvo.w, self.alvo.h);
@@ -492,7 +538,7 @@ fn robo(a: &Args) -> Result<(), String> {
         r.filmar(arq)?;
     }
     // Cada cena roda sozinha, para poder olhar uma sem esperar as outras.
-    let cenas = a.texto("--cenas").unwrap_or("titulo,mao,dias,estaca,livro").to_string();
+    let cenas = a.texto("--cenas").unwrap_or("titulo,mao,dias,estaca,livro,vila,tempo,insetos,sopa").to_string();
     if cenas.contains("titulo") {
         r.anda(2.0);
         r.foto("titulo");
@@ -531,6 +577,19 @@ fn robo(a: &Args) -> Result<(), String> {
     if cenas.contains("vida") {
         r.cena_vida()?;
     }
+    // Estas começam cada uma na sua vila.
+    if cenas.contains("vila") {
+        r.cena_vila()?;
+    }
+    if cenas.contains("tempo") {
+        r.cena_tempo()?;
+    }
+    if cenas.contains("insetos") {
+        r.cena_insetos()?;
+    }
+    if cenas.contains("sopa") {
+        r.cena_sopa()?;
+    }
     // Só com `--grava`, porque joga na pasta `dados` de verdade.
     if a.tem("--grava") {
         r.cena_disco().map_err(|e| e.to_string())?;
@@ -543,18 +602,17 @@ fn robo(a: &Args) -> Result<(), String> {
         let _ = ff.wait();
     }
 
-    // Quanto custa um quadro inteiro, esperando a placa terminar cada um.
     if a.tem("--medir") {
         r.olhar(INICIO);
-        let mut v = vec![];
-        for _ in 0..240 {
-            let t = Instant::now();
-            r.anda(DT);
-            v.push(t.elapsed().as_secs_f32() * 1000.0);
-        }
-        v.sort_by(f32::total_cmp);
-        println!("quadro em {w}x{h}: meio {:.1} ms, 95% até {:.1} ms, pior {:.1} ms", v[120], v[228], v[239]);
+        r.medir("quadro", |_, _| {});
         println!("passes (ms): {:?}", r.j.mt.relogio.ms);
+        // O pincel refaz o chão, o mato e a sombra de contato por onde passa.
+        r.tecla(KeyCode::KeyT, 0.3);
+        r.tecla(KeyCode::Digit4, 0.2);
+        r.leva(|r| r.chao(-6.0, 6.0), 0.2);
+        r.botao(true);
+        r.medir("com o pincel", |r, k| r.j.e.px = r.pixel(r.chao(-6.0 + 12.0 * k, 6.0)));
+        r.botao(false);
     }
     println!("robô terminou em {:.1?}", t0.elapsed());
     if r.falhas.is_empty() { Ok(()) } else { Err(format!("{} falhas: {}", r.falhas.len(), r.falhas.join("; "))) }
@@ -974,7 +1032,8 @@ impl Jogador {
             (7, 22.5, "dia7_noite", Olhar::novo(0.0, -3.0, 30.0, 0.0, 0.0)),
             (8, 17.4, "dia8_despedida", Olhar::novo(-3.0, 9.0, 12.0, 10.0, -6.0)),
             (10, 23.0, "dia10_quatro_meias", Olhar::novo(0.0, 0.0, 30.0, 14.0, 0.0)),
-            (12, 13.0, "dia12_vila", Olhar::novo(0.0, 0.0, 36.0, 14.0, 0.0)),
+            (11, 13.0, "dia11_vila", Olhar::novo(0.0, 0.0, 36.0, 14.0, 0.0)),
+            (12, 13.0, "dia12_neve", Olhar::novo(0.0, 0.0, 36.0, 14.0, 0.0)),
         ] {
             if dia < de || dia > ate {
                 continue;

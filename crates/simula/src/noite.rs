@@ -6,6 +6,7 @@ use crate::mao::G;
 use crate::mapa::LADOS;
 use crate::mundo::{Mundo, Parte, Preso, TRANCA};
 use crate::obra::Tipo;
+use crate::sopa::Efeito;
 use crate::vida::virar;
 use crate::{Evento, Recurso, Tom, graus, rumo};
 use glam::{Vec2, Vec3, Vec3Swizzles};
@@ -16,9 +17,11 @@ pub const CLARAO: f32 = 4.0;
 impl Mundo {
     /// Quanta luz chega num ponto à noite, de 0 a 1.
     pub fn luz_em(&self, p: Vec2) -> f32 {
-        let fixas = self.lugares.iter().filter(|l| l.aceso && l.pronto() && l.tipo.luz() > 0.0).map(|l| 1.0 - p.distance(l.p) / l.tipo.luz());
-        let soltas = self.soltos.iter().map(|s| 1.0 - p.distance(s.xy()) / CLARAO);
-        (fixas.chain(soltas).fold(0.0, f32::max) * 2.2).min(1.0)
+        let brilho = if self.sob(Efeito::Brilho) { 1.25 } else { 1.0 };
+        let fixas = self.lugares.iter().filter(|l| l.aceso && l.pronto() && l.luz() > 0.0).map(|l| (l.p, l.luz()));
+        let soltas = self.soltos.iter().map(|s| (s.xy(), CLARAO));
+        let velas = self.mapa.velas().filter(|_| self.parte == Parte::Noite).map(|p| (p, Tipo::PosteVela.luz()));
+        (fixas.chain(soltas).chain(velas).map(|(q, r)| 1.0 - p.distance(q) / (r * brilho)).fold(0.0, f32::max) * 2.2).min(1.0)
     }
 
     /// Alguém acordado no mirante?
@@ -36,7 +39,9 @@ impl Mundo {
         // Aqui `monte` conta o tempo desde a última pedrada ou o último cutucão do velho.
         g.monte += dt;
         let (p, espera, cansou) = (g.p, g.monte, g.folego <= 0.0);
-        let Some(tipo) = g.posto.and_then(|q| self.lugar(q.lugar)).map(|l| l.tipo) else { return self.decidir(i) };
+        // Do alto se enxerga mais longe, e com a sopa certa a pedra vai mais forte.
+        let Some((tipo, longe)) = g.posto.and_then(|q| self.lugar(q.lugar)).map(|l| (l.tipo, 1.0 + l.bonus)) else { return self.decidir(i) };
+        let forte = if self.sob(Efeito::Coragem) { 1.5 } else { 1.0 };
         match tipo {
             Tipo::Banquinho if espera > 8.0 => {
                 let k = (0..self.gnomos.len()).find(|k| {
@@ -50,14 +55,14 @@ impl Mundo {
                 }
             }
             Tipo::Estilingue if noite && espera > 3.4 => {
-                if let Some(k) = self.alvo(p, 10.0) {
-                    self.atirar(i, k, 1.6, false);
+                if let Some(k) = self.alvo(p, 10.0 * longe) {
+                    self.atirar(i, k, 1.6 * forte, false);
                 }
             }
             Tipo::Catapulta if noite && espera > 6.5 => {
-                if let Some(k) = self.alvo(p, 17.0) {
+                if let Some(k) = self.alvo(p, 17.0 * longe) {
                     let onde = self.ladroes[k].p;
-                    self.atirar(i, k, 3.0, true);
+                    self.atirar(i, k, 3.0 * forte, true);
                     for o in 0..self.ladroes.len() {
                         if o != k && self.ladroes[o].p.distance(onde) < 2.6 {
                             self.assustar_ladrao(o, 2.0);
@@ -242,10 +247,11 @@ impl Mundo {
         let l = &self.ladroes[k];
         let (id, p, meia) = (l.id, l.p, l.meia);
         let luz = self.luz_em(p);
-        let mao = self.mao_p.distance(p) < 2.6;
+        // Na neve a pegada entrega qualquer um.
+        let visto = mirante || self.neve > 0.5 || self.mao_p.distance(p) < 2.6;
         let l = &mut self.ladroes[k];
         l.t += dt;
-        let quer: f32 = if mirante || mao || l.preso() { 1.0 } else { luz };
+        let quer: f32 = if visto || l.preso() { 1.0 } else { luz };
         l.visto += (quer - l.visto).clamp(-dt * 1.5, dt * 3.0);
         let no_claro = self.soltos.iter().any(|s| s.xy().distance(p) < CLARAO);
         if meia == Meia::PeFrio && no_claro {
@@ -358,6 +364,8 @@ impl Mundo {
     }
 
     fn andar_ladrao(&mut self, k: usize, dt: f32, fator: f32) -> bool {
+        // Meia molhada pesa.
+        let fator = fator * (1.0 - 0.2 * self.queda().0);
         let l = &mut self.ladroes[k];
         let Some(&q) = l.rota.first() else { return true };
         let vel = l.meia.vel() * fator * if l.saque.is_some() { 0.8 } else { 1.0 };

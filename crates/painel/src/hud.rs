@@ -1,9 +1,9 @@
 //! Beira da tela durante a partida: fita métrica, bastidor com a etiqueta do desejo amarrada nele, meia
 //! listrada, avisos e as ferramentas de baixo.
 use crate::pecas::*;
-use crate::{Aberto, Folha, Painel, Pedido, Vista, frases, rolo};
+use crate::{Aberto, Ferramenta, Folha, Painel, Pedido, Vista, frases, rolo};
 use forja::material::Mat;
-use simula::{Parte, Recurso, Tom};
+use simula::{Parte, Recurso, Tempo, Tom};
 use som::Efeito;
 use std::f32::consts::{FRAC_1_SQRT_2, FRAC_PI_2, FRAC_PI_4, PI, TAU};
 use tela::*;
@@ -33,7 +33,8 @@ pub struct Arranjo {
     /// Rolo de obras e livro.
     pub ferramentas: [Ret; 2],
     pub dormir: Ret,
-    pub remendos: [Vec2; 2],
+    /// Opções, pausa e arrumar a vila, da direita para a esquerda.
+    pub remendos: [Vec2; 3],
     pub ficha: Ret,
 }
 
@@ -61,7 +62,7 @@ pub fn arranjo(w: f32, h: f32) -> Arranjo {
         coluna: (vec2(w - 20.0 - 392.0, 206.0), 392.0),
         ferramentas: [ret(20.0, h - 92.0, 262.0, 72.0), ret(300.0, h - 92.0, 160.0, 72.0)],
         dormir: ret((w * 0.5 - 180.0).max(480.0), h - 80.0, 360.0, 60.0),
-        remendos: [vec2(w - 48.0, h - 50.0), vec2(w - 116.0, h - 50.0)],
+        remendos: [48.0, 116.0, 184.0].map(|x| vec2(w - x, h - 50.0)),
         ficha: ret(20.0, h - 108.0 - 330.0, 440.0, 330.0),
     }
 }
@@ -123,8 +124,8 @@ impl Painel {
         let y = t.mola(id("coluna"), a.coluna.0.y.max(pe + 14.0), 12.0);
         t.grupo(1.0, vec2(430.0 * fora, 0.0), |t| self.coluna(t, v, vec2(a.coluna.0.x, y), a.coluna.1));
 
-        // O rolo de obras e a obra na mão tomam o lugar das ferramentas e da ficha.
-        let ocupado = self.rolo || v.previa.is_some();
+        // O rolo de obras e o que está na mão tomam o lugar das ferramentas e da ficha.
+        let ocupado = self.rolo || v.previa.is_some() || v.arruma.is_some();
         let f = abre(t, "ferramentas", !ocupado).min(1.0 - fora);
         if f > 0.01 {
             t.grupo(f, vec2(0.0, 60.0 * (1.0 - f)), |t| self.ferramentas(t, v, &a, ped));
@@ -219,6 +220,12 @@ impl Painel {
             self.ocupados.push(ret(canto.x, y, w, h));
             y += (h + 12.0) * f;
         }
+        let f = abre(t, "sopa", v.m.sopa.is_some());
+        if let Some(q) = v.m.sopa {
+            let h = t.grupo(f, vec2(80.0 * (1.0 - f), 0.0), |t| self.sopa_da_vez(t, vec2(canto.x + 20.0, y), w - 20.0, q));
+            self.ocupados.push(ret(canto.x + 20.0, y, w - 20.0, h));
+            y += (h + 10.0) * f;
+        }
 
         let dt = if self.parado() { 0.0 } else { t.dt };
         for (k, q) in self.avisos.iter_mut().take(AVISOS).enumerate() {
@@ -257,7 +264,13 @@ impl Painel {
             }
             match k {
                 _ if !q.clicou => {}
-                0 => self.rolo(),
+                0 => {
+                    self.rolo();
+                    // Quem abre o rolo larga a ferramenta: a tira dela fica no mesmo canto.
+                    if v.arruma.is_some() || v.previa.is_some() {
+                        ped.push(Pedido::Arrumar(None));
+                    }
+                }
                 _ => self.livro(Folha::Moradores),
             }
         }
@@ -269,15 +282,18 @@ impl Painel {
             }
         }
         for (c, nome, qual, frase, abre) in [
-            (a.remendos[0], "ico_engrenagem", "Opções", "Som, imagem e tamanho da interface.", Aberto::Opcoes { da_pausa: false }),
-            (a.remendos[1], "ico_pausa", "Pausa", "A barra de espaço também pausa.", Aberto::Pausa),
+            (a.remendos[0], "ico_engrenagem", "Opções", "Som, imagem e tamanho da interface.", Some(Aberto::Opcoes { da_pausa: false })),
+            (a.remendos[1], "ico_pausa", "Pausa", "A barra de espaço também pausa.", Some(Aberto::Pausa)),
+            (a.remendos[2], "ico_mover", "Arrumar a vila", "Muda as coisas de lugar, abre caminho e levanta morro. Tecla T.", None),
         ] {
             let q = remendo(t, id(nome), c, 28.0, nome);
             if q.sobre {
                 dica_de(t, Ret::em_volta(c, 56.0, 56.0), qual, frase);
             }
-            if q.clicou {
-                self.abrir(abre);
+            match abre {
+                _ if !q.clicou => {}
+                Some(a) => self.abrir(a),
+                None => ped.push(Pedido::Arrumar(Some(Ferramenta::Mover))),
             }
         }
     }
@@ -301,15 +317,24 @@ fn bastidor(t: &mut Tela, v: &Vista, a: &Arranjo) {
     const CEU: f32 = 51.0;
     let dia = (5.4..19.2).contains(&h);
     let noite = ((h - 12.0).abs() - 6.6).clamp(0.0, 1.0);
-    t.pano(roda(CEU), &Pano { sombra: 4.0, bisel: 3.0, ..feltro(ceu(h)).com(Forma::Redondo, 0.0) });
+    let (chuva, neve) = v.m.queda();
+    let cai = chuva.max(neve);
+    let nublado = misto(cor(0x8A949B, 1.0), cor(0x303845, 1.0), noite);
+    t.pano(roda(CEU), &Pano { sombra: 4.0, bisel: 3.0, ..feltro(misto(ceu(h), nublado, 0.8 * cai)).com(Forma::Redondo, 0.0) });
     for (x, y) in [(-31.0, -20.0), (-12.0, -36.0), (9.0, -18.0), (24.0, -33.0), (36.0, -9.0), (-22.0, -2.0)] {
-        t.liso(Ret::em_volta(c + vec2(x, y), 3.0, 3.0), 1.5, alfa(GIZ, 0.9 * noite));
+        t.liso(Ret::em_volta(c + vec2(x, y), 3.0, 3.0), 1.5, alfa(GIZ, 0.9 * noite * (1.0 - cai)));
     }
     let f = if dia { (h - 5.4) / 13.8 } else { (h - 19.2).rem_euclid(24.0) / 10.2 };
     let astro = c + vec2((f * 2.0 - 1.0) * 31.0, 17.0 - (f * PI).sin() * 40.0);
     icone(t, Ret::em_volta(astro, 42.0, 42.0), if dia { "ico_sol" } else { "ico_lua" });
     for (x, y, dia, escuro) in [(-24.0, 14.0, 0x6F8C4E, 0x3A5340), (22.0, 23.0, 0x55733C, 0x2A4032)] {
-        t.pano(roda(CEU), &Pano { sombra: 3.0, bisel: 3.0, ..feltro(misto(cor(dia, 1.0), cor(escuro, 1.0), noite)).com(Forma::Colina(x, y), 0.0) });
+        // Com neve no chão a colina embranquece.
+        let campo = misto(misto(cor(dia, 1.0), cor(0xE4E8EA, 1.0), v.m.neve), cor(escuro, 1.0), noite * (1.0 - 0.6 * v.m.neve));
+        t.pano(roda(CEU), &Pano { sombra: 3.0, bisel: 3.0, ..feltro(campo).com(Forma::Colina(x, y), 0.0) });
+    }
+    if cai > 0.02 {
+        let nuvem = if chuva > neve { "ico_chuva" } else { "ico_neve" };
+        t.grupo(cai, vec2(0.0, -10.0 * (1.0 - cai)), |t| icone(t, Ret::em_volta(c - vec2(0.0, 10.0), 66.0, 66.0), nuvem));
     }
     t.pano(roda(ARO), &Pano { sombra: 14.0, bisel: 5.0, ladrilho: 130.0, ..Pano::novo(MADEIRA, Some(Mat::Madeira)).com(Forma::Argola(ARO - 11.0), 0.0) });
     let latao = Pano { bisel: 3.0, sombra: 4.0, raio: 2.0, ladrilho: 120.0, giro: -FRAC_PI_4, ..Pano::novo(LATAO, Some(Mat::Metal)) };
@@ -321,6 +346,16 @@ fn bastidor(t: &mut Tela, v: &Vista, a: &Arranjo) {
     t.anel(c, ARO - 17.0, 2.6, f, VERMELHA, alfa(TINTA2, 0.55));
     let (seno, cosseno) = (f * TAU).sin_cos();
     t.pano(Ret::em_volta(c + vec2(seno, -cosseno) * (ARO - 17.0), 12.0, 12.0), &Pano { bisel: 5.0, sombra: 5.0, relevo: 0.0, ..Pano::novo(VERMELHA, Some(Mat::Cera)).com(Forma::Redondo, 0.0) });
+    // De tarde já se sabe o tempo de amanhã: se vem chuva ou neve, um remendo pregado no aro avisa.
+    let vem = (v.m.parte >= Parte::Tarde && v.m.amanha != Tempo::Sol).then_some(if v.m.amanha == Tempo::Chuva { "ico_chuva" } else { "ico_neve" });
+    let f = abre(t, "amanha", vem.is_some());
+    if let Some(nome) = vem {
+        let p = c + vec2(ARO, -ARO) * FRAC_1_SQRT_2;
+        t.grupo(f, Vec2::ZERO, |t| {
+            t.pano(Ret::em_volta(p, 46.0, 46.0), &Pano { sombra: 6.0, bisel: 3.0, ..feltro(cor(0x35506F, 1.0)).com(Forma::Redondo, 0.0).costurado(LINHA, 4.0, 6.0, 1.4) });
+            icone(t, Ret::em_volta(p, 36.0, 36.0), nome);
+        });
+    }
 
     t.pano(a.dia, &Pano { sombra: 10.0, ..linho().com(Forma::Caixa, 4.0).costurado(BARRA, 6.0, 7.0, 1.6) });
     let (s1, s2) = (format!("Dia {}", v.m.dia), v.m.parte.nome());
@@ -333,7 +368,7 @@ fn bastidor(t: &mut Tela, v: &Vista, a: &Arranjo) {
     if t.em_cima(tudo) || t.em_cima(a.dia) {
         let resta = (v.m.dura() - v.m.hora).max(0.0) as u32;
         let resta = if resta >= 60 { format!("{} min {} s", resta / 60, resta % 60) } else { format!("{resta} s") };
-        dica_de(t, ret(a.dia.x, 0.0, a.dia.w, a.dia.baixo()), &format!("{s2}, por mais {resta}"), frases::parte(v.m));
+        dica_de(t, ret(a.dia.x, 0.0, a.dia.w, a.dia.baixo()), &format!("{s2}, por mais {resta}"), &format!("{} {}", frases::parte(v.m), frases::ceu(v.m)));
     }
 }
 
@@ -514,7 +549,8 @@ mod testes {
                 let etiqueta = ret(a.desejo.0.x, a.desejo.0.y, a.desejo.1, 204.0);
                 let y = a.coluna.0.y.max(etiqueta.baixo() + 14.0);
                 let coluna = ret(a.coluna.0.x, y, a.coluna.1, h - 90.0 - y);
-                let pecas = [a.fita, etiqueta, ret(a.bastidor.x - ARO, 8.0, 2.0 * ARO, 2.0 * ARO - 14.0), a.dia, coluna, a.ficha, a.ferramentas[0], a.ferramentas[1], a.dormir, Ret::em_volta(a.remendos[0], 56.0, 56.0), Ret::em_volta(a.remendos[1], 56.0, 56.0)];
+                let [r0, r1, r2] = a.remendos.map(|c| Ret::em_volta(c, 56.0, 56.0));
+                let pecas = [a.fita, etiqueta, ret(a.bastidor.x - ARO, 8.0, 2.0 * ARO, 2.0 * ARO - 14.0), a.dia, coluna, a.ficha, a.ferramentas[0], a.ferramentas[1], a.dormir, r0, r1, r2];
                 for (i, p) in pecas.iter().enumerate() {
                     assert!(p.y >= 8.0 && p.dir() <= w - 8.0 && p.baixo() <= h - 8.0, "peça {i} sai da janela em {w:.0}x{h:.0}: {p:?}");
                     for (j, q) in pecas.iter().enumerate().skip(i + 1).filter(|(j, _)| (i, *j) != (2, 3)) {

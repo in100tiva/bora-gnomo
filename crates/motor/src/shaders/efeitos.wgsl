@@ -69,7 +69,9 @@ fn espelho(p: vec3f, r: vec3f, ruido: f32) -> vec4f {
   // De longe a onda miúda é menor que um pixel: some antes de virar chuvisco.
   let miudo = saturate(1.35 - d * 0.022);
   let m = inclina(sw, vec2f(0.040, 0.17), longo.r) * 0.20 + inclina(sw + 7.0, vec2f(0.15, 0.40), curto.r) * 0.085 * miudo;
-  let n = normalize(vec3f(-v.corre.x, 0.0, -v.corre.y) * m.x + vec3f(v.corre.y, 0.0, -v.corre.x) * m.y + vec3f(0.0, 1.0, 0.0));
+  var pg = vec2f(0.0);
+  if (q.tempo.z > 0.0) { pg = (pingos(v.p.xz, 0.62) + pingos(v.p.zx + 5.3, 0.47)) * 0.75 * q.tempo.z * miudo; }
+  let n = normalize(vec3f(-v.corre.x, 0.0, -v.corre.y) * m.x + vec3f(v.corre.y, 0.0, -v.corre.x) * m.y + vec3f(pg.x, 1.0, pg.y));
   let sol = sombra_sol(v.p, vec3f(0.0, 1.0, 0.0), v.pos.xy);
   let luz = sol * folhagem(v.p);
   // Corpo: âmbar no raso, verde-garrafa no fundo. A luz das folhas fica só no brilho: dentro da água
@@ -97,7 +99,7 @@ fn espelho(p: vec3f, r: vec3f, ruido: f32) -> vec4f {
   let fio = smoothstep(0.70, 1.0, 1.0 - abs(longo.r - 0.58) * 7.0) * smoothstep(0.38, 0.62, curto.r);
   let encosta = smoothstep(0.015, 0.05, fina) * (1.0 - smoothstep(0.05, 0.19, fina));
   let neb = quanto_neblina(v.p, d);
-  let espuma = 0.55 * (1.0 - neb) * saturate(smoothstep(0.50, 0.70, renda) * encosta + fio * mix(0.35, 0.75, miudo)) * smoothstep(0.0, 0.03, fina);
+  let espuma = 0.55 * (1.0 - neb) * saturate(smoothstep(0.50, 0.70, renda) * encosta + fio * mix(0.35, 0.75, miudo)) * smoothstep(0.0, 0.03, fina) + min(length(pg) * 0.34, 0.4) * (1.0 - neb);
   c = mix(c, vec3f(0.50, 0.53, 0.46) * (q.sol_cor.rgb * luz * 0.7 + q.ceu.rgb * 0.8), espuma);
   let a = 1.0 - (1.0 - turvo) * (1.0 - fres) * (1.0 - espuma);
   c = mix(c, cor_neblina(-vista) * a, neb) + q.halo.rgb * da_tela(v.pos.xy).g * q.halo.w * a;

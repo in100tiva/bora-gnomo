@@ -99,5 +99,40 @@ fn camada(ac: ptr<function, Soma>, i: i32, w: f32, tom: vec3f, p: vec2f, mip: f3
   s.penugem = ac.pen / ac.k;
   s.trans = ac.tr / ac.k;
   s.metal = 0.0;
+  // Terra batida encharca e guarda poça nas partes baixas; a relva bebe a água.
+  let terra = saturate(w.x * 1.3 - w.z);
+  if (q.tempo.x > 0.0) {
+    let agua = q.tempo.x * seco;
+    s.cor *= 1.0 - agua * mix(0.16, 0.42, terra);
+    s.rug = mix(s.rug, s.rug * 0.62, agua);
+    let baixo = textureSampleLevel(tex_ruido, smp_rep, v.p.xz * 0.085 + 0.6, 0.0).r;
+    let poca = agua * smoothstep(0.35, 0.75, terra) * smoothstep(0.52, 0.60, baixo + (0.5 - r.a) * 0.16) * smoothstep(0.980, 0.996, nv.y);
+    if (poca > 0.0) {
+      var nivel = nv;
+      var anel = 0.0;
+      if (q.tempo.z > 0.0) {
+        let o = pingos(v.p.xz, 0.55) + pingos(v.p.zx + 3.7, 0.41);
+        nivel = normalize(nv + vec3f(o.x, 0.0, o.y) * 0.55 * q.tempo.z);
+        anel = min(length(o) * 0.5, 0.6) * q.tempo.z;
+      }
+      s.n = normalize(mix(s.n, nivel, poca));
+      // Vista de cima a água quase não espelha: a poça ganha na cor o céu que ela mostraria.
+      s.cor = mix(s.cor * (1.0 - 0.35 * poca), vec3f(0.15, 0.19, 0.24) + anel * 0.28, poca * 0.72);
+      s.rug = mix(s.rug, 0.10, poca);
+      s.ao = mix(s.ao, 1.0, poca * 0.6);
+    }
+  }
+  if (q.tempo.y > 0.0) {
+    // A neve enche primeiro os baixos. Onde se pisa ela derrete e mostra a terra.
+    let cobre = frio(v.p.xz) * seco;
+    let c0 = smoothstep(0.0, 0.34, cobre * 1.30 - 0.34 - r.a * 0.20 + (media - 0.5) * 0.5 - terra * 0.70);
+    let fofo = textureSampleLevel(tex_ruido, smp_rep, v.p.xz * 0.23, 1.0).r - textureSampleLevel(tex_ruido, smp_rep, v.p.xz * 0.23 + vec2f(0.02, 0.013), 1.0).r;
+    s.cor = mix(s.cor * (1.0 - 0.25 * cobre), NEVE * mix(0.80, 1.0, m.a) * (0.94 + 0.12 * media), c0);
+    s.n = normalize(mix(s.n, normalize(nv + vec3f(fofo, 0.0, -fofo) * 1.6), c0));
+    s.rug = mix(s.rug, 0.80, c0);
+    s.ao = mix(s.ao, m.a, c0);
+    s.penugem = mix(s.penugem, 0.12, c0);
+    s.trans = mix(s.trans, 0.12, c0);
+  }
   return guardar(s, 0.0, v.pos.xy, v.antes);
 }

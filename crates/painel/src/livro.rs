@@ -1,11 +1,11 @@
-//! Caderno da vila: moradores, crônica, bando, runas e o balanço do fim da história.
+//! Caderno da vila: moradores, crônica, bando, runas, sopas e o balanço do fim da história.
 use crate::pecas::*;
-use crate::{Aberto, Alvo, Folha, Painel, Pedido, Vista, frases};
-use simula::{Gnomo, Jeito, Meia, Mundo, RUNAS};
+use crate::{Aberto, Alvo, Folha, Painel, Pedido, Vista, frases, panela};
+use simula::{Gnomo, Jeito, Meia, Mundo, Praga, RUNAS};
 use som::Efeito;
 use tela::*;
 
-const FITAS: [(Folha, &str); 4] = [(Folha::Moradores, "Moradores"), (Folha::Cronica, "Crônica"), (Folha::Bando, "Bando"), (Folha::Runas, "Runas")];
+const FITAS: [(Folha, &str); 5] = [(Folha::Moradores, "Moradores"), (Folha::Cronica, "Crônica"), (Folha::Bando, "Bando"), (Folha::Runas, "Runas"), (Folha::Panela, "Sopas")];
 /// Distância entre as pautas da crônica, entre os moradores da lista e entre as manias.
 const PAUTA: f32 = 30.0;
 const MORADOR: f32 = 86.0;
@@ -85,8 +85,12 @@ impl Painel {
         let quantas = match folha {
             Folha::Moradores => self.moradores(t, v, paginas, ped),
             Folha::Cronica => self.cronica(t, v.m, paginas),
-            Folha::Bando => bando(t, v.m, paginas),
+            Folha::Bando => {
+                self.pagina = self.pagina.min(1);
+                bando(t, v.m, paginas, self.pagina)
+            }
             Folha::Runas => self.runas(t, v.m, paginas, ped),
+            Folha::Panela => panela::receitas(t, v.m, paginas),
             Folha::Fim => self.fim(t, v.m, paginas),
         };
         if quantas > 1 {
@@ -246,6 +250,8 @@ impl Painel {
             ("Ladrões pegos", c.espantou),
             ("Noites sem perder nada", c.noites_limpas),
             ("Coisas que o bando levou", c.roubado),
+            ("Insetos espantados", c.insetos),
+            ("Sopas na mesa", c.sopas),
             ("Obras erguidas", c.obras),
             ("Gnomos que chegaram", c.chegadas),
             ("Últimos cochilos", c.despedidas),
@@ -328,19 +334,27 @@ fn morador(t: &mut Tela, m: &Mundo, g: &Gnomo, r: Ret) -> bool {
     q.clicou
 }
 
-/// As quatro meias, duas por página. Quem ainda não veio é só sombra.
-fn bando(t: &mut Tela, m: &Mundo, paginas: [Ret; 2]) -> usize {
-    for (k, q) in Meia::TODAS.into_iter().enumerate() {
-        let c = paginas[k / 2];
-        let alto = c.h * 0.5;
-        let r = ret(c.x, c.y + (k % 2) as f32 * alto, c.w, alto - 10.0);
-        let sabe = frases::conhecida(m, q);
+/// As quatro meias, duas por página, e virando a folha os insetos. Quem ainda não veio é só sombra.
+fn bando(t: &mut Tela, m: &Mundo, paginas: [Ret; 2], pagina: usize) -> usize {
+    // Figura, nome, truque, se já veio e em que dia vem.
+    type Bicho = (String, &'static str, &'static str, bool, u32);
+    let meias = Meia::TODAS.map(|q| (format!("meia_{q:?}"), q.nome(), q.truque(), frases::conhecida(m, q), frases::estreia(q)));
+    let pragas = Praga::TODAS.map(|q| {
+        let dia = frases::estreia_da_praga(q);
+        (format!("praga_{q:?}"), q.nome(), q.truque(), m.dia > dia || m.insetos.iter().any(|i| i.praga == q), dia)
+    });
+    // Os dois insetos ficam um em cada página; as meias, duas.
+    let (quais, na_pagina): (&[Bicho], usize) = if pagina == 0 { (&meias, 2) } else { (&pragas, 1) };
+    for (k, (figura, nome, truque, sabe, dia)) in quais.iter().enumerate() {
+        let c = paginas[k / na_pagina];
+        let alto = c.h / na_pagina as f32;
+        let r = ret(c.x, c.y + (k % na_pagina) as f32 * alto, c.w, alto - 10.0);
         let lado = (r.h - 30.0).min(r.w * 0.44).min(230.0);
         let q_foto = ret(r.x, r.y + (r.h - lado) * 0.5, lado, lado);
-        let (fundo, tinta) = if sabe { (ANIL, NADA) } else { (cor(0x9FA59C, 1.0), cor(0x39403C, 1.0)) };
-        foto(t, q_foto.dentro(-4.0), TORTO[k] * 0.5, &format!("meia_{q:?}"), ret(0.0, 0.0, 1.0, 1.0), fundo, tinta);
+        let (fundo, tinta) = if *sabe { (ANIL, NADA) } else { (cor(0x9FA59C, 1.0), cor(0x39403C, 1.0)) };
+        foto(t, q_foto.dentro(-4.0), TORTO[k] * 0.5, figura, ret(0.0, 0.0, 1.0, 1.0), fundo, tinta);
         let (x, larg) = (q_foto.dir() + 28.0, r.dir() - q_foto.dir() - 28.0);
-        let (nome, frase, tinta) = if sabe { (q.nome(), q.truque().to_string(), TINTA) } else { ("Quem será?", format!("Aparece lá pelo dia {}.", frases::estreia(q)), TINTA2) };
+        let (nome, frase, tinta) = if *sabe { (*nome, truque.to_string(), TINTA) } else { ("Quem será?", format!("Aparece lá pelo dia {dia}."), TINTA2) };
         let ln = cabe(t, titulo(34.0, tinta), nome, larg);
         let l = corpo(21.0, tinta);
         let alto = 44.0 + t.quebrar(&l, &frase, larg).len() as f32 * 29.0;
@@ -348,5 +362,5 @@ fn bando(t: &mut Tela, m: &Mundo, paginas: [Ret; 2]) -> usize {
         t.texto(vec2(x, y + 28.0), &ln, nome);
         t.paragrafo(vec2(x, y + 44.0), &l, &frase, larg, 29.0);
     }
-    1
+    2
 }

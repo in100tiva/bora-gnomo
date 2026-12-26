@@ -2,6 +2,7 @@
 use crate::acervo::Acervo;
 use crate::atores::{Atores, Batida, QPS};
 use crate::cenario::{Cenario, vagalume};
+use crate::montagem::montar;
 use forja::cor;
 use forja::ruido::Dado;
 use gestos::Gesto;
@@ -9,6 +10,7 @@ use glam::{Affine3A, EulerRot, Quat, Vec2, Vec3, Vec4, vec2, vec3, vec4};
 use motor::cena::Tipo as Forma;
 use motor::{Cena, Corpo, Lampada, Marca, Particula};
 use painel::Alvo;
+use simula::inseto::{Bote, ESPANTA};
 use simula::{Ato, Evento, Fazer, Mundo, Recurso, Tipo, Trama, rumo};
 use std::collections::HashMap;
 use std::f32::consts::{PI, TAU};
@@ -64,8 +66,51 @@ pub struct Efeitos {
 
 const ALGODAO: Vec3 = vec3(0.86, 0.80, 0.70);
 const GASOLINA: Vec3 = cor::hex(0xEDA42C);
+const TERRA: Vec3 = vec3(0.50, 0.38, 0.26);
+const NEVE: Vec3 = vec3(0.90, 0.93, 0.97);
+const LASCA: [Vec3; 3] = [cor::hex(0xD9B583), cor::hex(0xC49A66), cor::hex(0xEBD0A2)];
 fn luz_de_vagalume() -> Vec3 {
     cor::hex(0xC9F26B)
+}
+
+/// Chuva e neve num bloco de céu em volta de onde se olha. Cada pingo cai num lugar do mundo: a câmera anda e ele fica.
+fn do_ceu(cena: &mut Cena, m: &Mundo, (chuva, neve): (f32, f32)) {
+    const LADO: f32 = 24.0;
+    let (t, c, olho, vento) = (cena.t, cena.camera.alvo, cena.camera.olho, cena.vento);
+    // A volta `n` do pingo `k`: onde ele cai e o quanto da volta já foi.
+    let sorteia = |k: u32, voltas: f32| {
+        let s = k as f32;
+        let u = t * voltas + (s * 0.549_7).fract();
+        let em = |a: f32, b: f32, perto: f32| perto + ((s * a + u.floor() * b).fract() * LADO - perto).rem_euclid(LADO) - LADO * 0.5;
+        (vec2(em(0.819_17, 0.3773, c.x), em(0.671_04, 0.2914, c.z)), u.fract())
+    };
+    // Rente à câmera um pingo viraria um borrão.
+    let some = |p: Vec3| ((p.distance(olho) - 2.0) / 3.0).clamp(0.0, 1.0);
+    let mut por = |p: Vec3, tam: f32, cor: Vec4, giro: f32, estica: f32| {
+        cena.particulas.push(Particula { p, tam, cor: cor.truncate().extend(cor.w * some(p)), tipo: Forma::Cisco, semente: 0.0, luz: 0.0, giro, estica });
+    };
+    // A gota vem inclinada pelo vento, e o traço dela também.
+    let lado = Vec3::Y.cross(olho - c).normalize_or(Vec3::X);
+    let deita = vec3(vento.x, 0.0, vento.y) * 0.16;
+    for k in 0..(620.0 * chuva) as u32 {
+        const ALTO: f32 = 11.0;
+        let (q, f) = sorteia(k, 14.0 / ALTO);
+        let sobra = (1.0 - f) * ALTO;
+        let p = vec3(q.x, m.mapa.altura(q) + sobra, q.y) - deita * sobra;
+        por(p, 0.014, vec4(0.86, 0.94, 1.0, 0.62), deita.dot(lado).atan(), 24.0);
+    }
+    for k in 0..(110.0 * chuva) as u32 {
+        let (q, f) = sorteia(k + 1000, 3.4);
+        por(vec3(q.x, m.mapa.altura(q).max(simula::mapa::AGUA) + 0.03 + 0.10 * f * (1.0 - f), q.y), 0.022 + 0.06 * f, vec4(0.90, 0.96, 1.0, 0.75 * (1.0 - f)), 0.0, 0.7);
+    }
+    for k in 0..(420.0 * neve) as u32 {
+        const ALTO: f32 = 9.0;
+        let s = k as f32;
+        let (q, f) = sorteia(k + 2000, (0.9 + 0.5 * (s * 0.37).fract()) / ALTO);
+        let sobra = (1.0 - f) * ALTO;
+        let p = vec3(q.x + (t * 0.9 + s * 1.7).sin() * 0.35, m.mapa.altura(q) + sobra, q.y + (t * 0.7 + s * 2.3).cos() * 0.30) - deita * sobra * 1.4;
+        por(p, 0.020 + 0.022 * (s * 0.618).fract(), vec4(0.94, 0.97, 1.0, 0.95 * (f * 12.0).min(1.0)), 0.0, 1.0);
+    }
 }
 
 impl Efeitos {
@@ -130,6 +175,9 @@ impl Efeitos {
         let gnomo = |id: &u32| m.gnomo(*id).map(|g| chao(g.p) + Vec3::Y * g.alto);
         let ladrao = |id: &u32| m.ladroes.iter().find(|l| l.id == *id).map(|l| chao(l.p) + Vec3::Y * l.alto);
         let lugar = |id: &u32| m.lugar(*id).map(|l| (chao(l.p), l.tipo.raio()));
+        let inseto = |id: &u32| m.insetos.iter().find(|i| i.id == *id).map(|i| chao(i.p) + Vec3::Y * i.alto);
+        // Boca da panela, no meio da vila.
+        let panela = chao(Vec2::ZERO) + Vec3::Y * 1.1;
         let ouro = cor::hex(0xFFC46B);
         let confete = [cor::FELTRO_VERMELHO, cor::FELTRO_MOSTARDA, cor::FELTRO_AZUL, cor::hex(0xE8DDC4)];
         match e {
@@ -238,6 +286,66 @@ impl Efeitos {
             Evento::Ganhou { r: Recurso::Vagalume, p, alto, .. } => {
                 self.faiscas(chao(*p) + Vec3::Y * *alto, 6, 0.7, luz_de_vagalume(), 3.0);
             }
+            Evento::Mudou(p) => {
+                self.algodao(chao(*p) + Vec3::Y * 0.1, 9, 2.2, 0.16, TERRA);
+                self.onda(*p, 1.5, 0.4, vec4(0.9, 0.8, 0.65, 0.5));
+            }
+            Evento::Enfeitou(id) | Evento::Arrumou(id) => {
+                if let Some((p, r)) = lugar(id) {
+                    self.ciscos(p + Vec3::Y * 0.8, 16, 2.2, &confete, 0.06);
+                    self.onda(vec2(p.x, p.z), r + 0.7, 0.45, vec4(1.0, 0.86, 0.55, 0.7));
+                }
+            }
+            Evento::Varreu(id) => {
+                if let Some((p, r)) = lugar(id) {
+                    self.algodao(p + Vec3::Y * 0.2, 12, 1.6 + r, 0.18, NEVE);
+                }
+            }
+            Evento::CutucouInseto(id) => {
+                if let Some(p) = inseto(id) {
+                    self.algodao(p + Vec3::Y * 0.4, 5, 1.8, 0.11, ALGODAO);
+                    self.onda(vec2(p.x, p.z), 0.8, 0.3, vec4(1.0, 0.45, 0.30, 0.9));
+                }
+            }
+            Evento::InsetoFugiu { i, p, largou } => {
+                self.selo(Alvo::Inseto(*i), "ico_exclama");
+                if *largou > 0 {
+                    self.ciscos(chao(*p) + Vec3::Y * 0.7, 10, 1.8, &[cor::FELTRO_VERMELHO, cor::hex(0xF1E4CF)], 0.07);
+                }
+            }
+            // Cada dentada solta serragem no pé da parede em que ele rói.
+            Evento::Roeu(id) => {
+                let boca = m.insetos.iter().find(|i| i.alvo == Some(*id) && i.fazer == Bote::Comer);
+                if let Some(p) = boca.map(|i| chao(i.p + rumo(i.giro) * 0.8)) {
+                    self.ciscos(p + Vec3::Y * 0.35, 7, 1.7, &LASCA, 0.05);
+                }
+            }
+            Evento::Quebrou(id) => {
+                if let Some((p, r)) = lugar(id) {
+                    self.algodao(p + Vec3::Y * 0.4, 18, 2.4 + r, 0.26, TERRA);
+                    self.ciscos(p + Vec3::Y * 1.2, 34, 3.6, &LASCA, 0.10);
+                    self.onda(vec2(p.x, p.z), r + 1.4, 0.5, vec4(1.0, 0.50, 0.32, 0.9));
+                }
+            }
+            Evento::Espantou(id) => {
+                if let Some((p, _)) = lugar(id) {
+                    self.onda(vec2(p.x, p.z), ESPANTA, 0.7, vec4(1.0, 0.80, 0.42, 0.7));
+                }
+            }
+            Evento::Colheu { p, .. } => self.faiscas(chao(*p) + Vec3::Y * 0.8, 7, 1.0, ouro, 2.2),
+            Evento::PanelaNoFogo => {
+                self.faiscas(panela - Vec3::Y * 0.6, 40, 1.6, cor::hex(0xFF9A3C), 3.5);
+                self.algodao(panela, 8, 1.2, 0.14, vec3(0.72, 0.70, 0.66));
+            }
+            Evento::Sopa(k) => {
+                let boa = simula::sopa::da_sopa(*k).2;
+                self.algodao(panela, 16, 2.2, 0.20, if boa { ALGODAO } else { vec3(0.42, 0.50, 0.20) });
+                if boa {
+                    self.ciscos(panela + Vec3::Y * 0.4, 30, 3.2, &confete, 0.07);
+                    self.faiscas(panela, 30, 2.0, ouro, 3.0);
+                }
+                self.onda(Vec2::ZERO, 5.0, 0.9, if boa { vec4(1.0, 0.86, 0.55, 0.8) } else { vec4(0.60, 0.70, 0.30, 0.7) });
+            }
             _ => {}
         }
     }
@@ -245,14 +353,15 @@ impl Efeitos {
     /// Poeira, lasca e terra no instante em que o gesto bate.
     pub fn batida(&mut self, b: &Batida) {
         let terra = [cor::hex(0x6B4A30), cor::hex(0x8A6542), cor::hex(0x4C3524)];
-        let lasca = [cor::hex(0xD9B583), cor::hex(0xC49A66), cor::hex(0xEBD0A2)];
         match b.gesto {
-            Gesto::Cortar => self.ciscos(b.p + Vec3::Y * 0.5, 5, 2.2, &lasca, 0.06),
-            Gesto::Serrar => self.ciscos(b.p + Vec3::Y * 0.5, 2, 0.9, &lasca, 0.035),
+            Gesto::Cortar => self.ciscos(b.p + Vec3::Y * 0.5, 5, 2.2, &LASCA, 0.06),
+            Gesto::Serrar => self.ciscos(b.p + Vec3::Y * 0.5, 2, 0.9, &LASCA, 0.035),
+            // Só se varre neve.
+            Gesto::Varrer => self.algodao(b.p + Vec3::Y * 0.05, 2, 1.1, 0.10, NEVE),
             Gesto::Cavucar | Gesto::Colher => self.ciscos(b.p, 4, 1.8, &terra, 0.055),
             Gesto::Descarregar => self.algodao(b.p, 2, 0.7, 0.10, vec3(0.62, 0.50, 0.36)),
             Gesto::Construir => {
-                self.ciscos(b.p + Vec3::Y * 0.5, 2, 1.6, &lasca, 0.045);
+                self.ciscos(b.p + Vec3::Y * 0.5, 2, 1.6, &LASCA, 0.045);
                 self.algodao(b.p + Vec3::Y * 0.4, 1, 0.8, 0.10, ALGODAO);
             }
             Gesto::Correr => self.algodao(b.p - Vec3::Y * 0.05, 1, 0.5, 0.075, vec3(0.50, 0.38, 0.26)),
@@ -280,12 +389,13 @@ impl Efeitos {
     #[allow(clippy::too_many_arguments)]
     pub fn passar(&mut self, dt: f32, m: &Mundo, a: &Acervo, atores: &Atores, cenario: &Cenario, noite: f32, vento: Vec2) {
         for l in m.lugares.iter().filter(|l| l.pronto() && !cenario.sumiu(l.id)) {
-            let Some(q) = a.acha(l.modelo()).and_then(|p| p.ponto("fumaca")) else { continue };
-            // Chaminé só solta fumaça com gente em casa, de noite ou de manhã cedo.
+            // Chaminé só solta fumaça com gente em casa: de noite, de manhã cedo e no frio. A quebrada não solta.
             let forte = l.tipo == Tipo::Fogueira;
-            if !forte && !(noite > 0.3 || m.relogio() < 7.5) {
+            if !forte && !(l.tipo.casa() && !l.quebrado() && (noite > 0.3 || m.relogio() < 7.5 || m.neve > 0.3)) {
                 continue;
             }
+            // A do prédio fica no telhado, que sobe com os andares.
+            let Some(q) = montar(a, l).iter().find_map(|x| Some(x.m.transform_point3(x.peca.ponto("fumaca")?))) else { continue };
             let casa = crate::cenario::onde(vec3(l.p.x, m.mapa.altura(l.p), l.p.y), l.giro, 1.0);
             let p = casa.transform_point3(q);
             // Os tufos nascem encostados um no outro: separados pareciam um colar de pérolas.
@@ -397,8 +507,9 @@ impl Efeitos {
     }
 
     #[allow(clippy::too_many_arguments)]
-    pub fn compor(&self, cena: &mut Cena, m: &Mundo, a: &Acervo, atores: &Atores, noite: f32, t12: f32, giro_cam: f32) {
+    pub fn compor(&self, cena: &mut Cena, m: &Mundo, a: &Acervo, atores: &Atores, noite: f32, cai: (f32, f32), t12: f32, giro_cam: f32) {
         let t = cena.t;
+        do_ceu(cena, m, cai);
         cena.particulas.extend(self.graos.iter().map(|g| {
             let (p, tam, giro) = g.visto;
             let some = if g.forma == Forma::Algodao { 1.0 } else { (1.0 - g.t / g.dura).powf(0.6) };
@@ -421,7 +532,7 @@ impl Efeitos {
         }
         // De dia, pó dourado parado na luz em volta de onde se olha.
         let c = cena.camera.alvo;
-        let dia = 1.0 - noite;
+        let dia = (1.0 - noite) * (1.0 - cai.0.max(cai.1));
         for k in 0..(34.0 * dia) as u32 {
             let s = k as f32;
             let q = c + vec3(((s * 0.618).fract() - 0.5) * 17.0 + (t * 0.11 + s).sin(), 0.5 + (s * 0.381 + t * 0.013).fract() * 3.6, ((s * 0.754).fract() - 0.5) * 15.0 + (t * 0.09 + s * 1.3).cos());

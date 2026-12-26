@@ -17,6 +17,7 @@ struct Sai {
   @location(4) @interpolate(flat) mat: f32,
   @location(5) antes: vec4f,
   @location(6) brilho: f32,
+  @location(7) neve: f32,
 }
 
 // Lugar de `Folha` em `Mat`. O que é folha e é verde acompanha o tom do gramado; flor e folha seca ficam com a cor delas.
@@ -25,7 +26,8 @@ const FOLHA: u32 = 26u;
 // Lugar no mundo e, em w, quanto a rajada deita este ponto.
 fn no_mundo(e: Ent) -> vec4f {
   let cs = vec2f(cos(e.i1.w), sin(e.i1.w));
-  let l = e.p * e.i0.w;
+  // A neve pesa: o mato abaixa.
+  let l = e.p * e.i0.w * vec3f(1.0, 1.0 - 0.42 * frio(e.i0.xz), 1.0);
   var p = e.i0.xyz + vec3f(l.x * cs.x + l.z * cs.y, l.y, l.z * cs.x - l.x * cs.y);
   let bal = f32(e.a.z) / 255.0;
   var f = 0.0;
@@ -70,6 +72,8 @@ fn no_mundo(e: Ent) -> vec4f {
   s.cor = vec4f(e.cor.rgb * e.cor.rgb * tom, e.cor.a);
   s.mat = f32(e.a.x & 127u);
   s.brilho = f32(e.a.w) / 255.0;
+  // Mais branco em cima, onde o floco para.
+  s.neve = frio(e.i0.xz) * saturate(0.30 + 2.2 * e.p.y * e.i0.w);
   s.pos = q.vp * vec4f(s.p, 1.0);
   s.antes = q.vp_ant * vec4f(s.p, 1.0);
   return s;
@@ -95,11 +99,17 @@ fn no_mundo(e: Ent) -> vec4f {
   s.n = entortar(n, dpdx(v.p), dpdy(v.p), -vec2f(dot(i, dpdx(v.uv)), dot(i, dpdy(v.uv))));
   let base = t.rgb * 2.0;
   s.cor = mix(base, base * v.cor.rgb, t.a);
-  // Folha fina não espelha: contra o sol a relva acende por dentro, não fica branca.
-  s.rug = clamp(r.b, 0.62, 1.0);
+  // Folha fina não espelha: contra o sol a relva acende por dentro, não fica branca. Molhada, brilha um pouco.
+  s.rug = clamp(r.b, 0.62, 1.0) * (1.0 - 0.30 * q.tempo.x);
+  s.cor *= 1.0 - 0.14 * q.tempo.x;
   s.ao = v.cor.a * r.a;
   s.penugem = f.penugem;
   s.trans = f.trans;
   s.metal = 0.0;
+  if (v.neve > 0.0) {
+    let cobre = smoothstep(0.30, 0.62, v.neve * 0.85 + (r.a - 0.5) * 0.4) * 0.92;
+    s.cor = mix(s.cor, NEVE, cobre);
+    s.trans = mix(s.trans, 0.25, cobre);
+  }
   return guardar(s, v.brilho * (0.15 + 2.6 * q.ceu.w), v.pos.xy, v.antes);
 }

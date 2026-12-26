@@ -77,6 +77,20 @@ impl Modelo {
         }
         self
     }
+    /// Depois de `acabar`: o que foi marcado com `osso(k + 1)` sai da malha e vira a parte `nomes[k]`, já com a sombra assada no conjunto.
+    /// É assim que o jogo pinta o telhado de uma casa sem pintar a parede.
+    pub fn repartir(mut self, nomes: &[&'static str]) -> Self {
+        let cheia = std::mem::take(&mut self.malha);
+        let tira = |o: usize| {
+            let i = cheia.i.as_chunks::<3>().0.iter().filter(|t| cheia.v[t[0] as usize].ossos[0] as usize == o).flatten().copied().collect();
+            Malha { v: cheia.v.clone(), i }.compactar().osso(0)
+        };
+        self.malha = tira(0);
+        for (k, nome) in nomes.iter().enumerate() {
+            self.partes.push(Parte { nome, malha: tira(k + 1), pivo: Vec3::ZERO, eixo: Vec3::Y });
+        }
+        self
+    }
     pub fn triangulos(&self) -> usize {
         self.malha.triangulos() + self.partes.iter().map(|p| p.malha.triangulos()).sum::<usize>()
     }

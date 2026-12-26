@@ -3,10 +3,10 @@ use crate::acervo::Acervo;
 use crate::atores::{self, Atores, QPS};
 use crate::cenario::Cenario;
 use crate::efeitos::Efeitos;
-use crate::mao::Mao;
+use crate::mao::{Mao, Objeto, Previa};
 use glam::{Vec2, Vec3, vec2, vec3, vec4};
 use motor::{Camera, Cena, Clima, Marca, Motor};
-use painel::Alvo;
+use painel::{Alvo, Ferramenta};
 use simula::{Evento, Fazer, Mundo, Tipo, mapa::LADOS};
 
 pub struct Vila {
@@ -30,7 +30,7 @@ impl Vila {
         let cenario = Cenario::novo(&mundo.mapa, a);
         mt.terreno(&cenario.terreno(&mundo.mapa));
         let mut v = Vila { mundo, cenario, atores: Atores::novo(), efeitos: Efeitos::novo(), topos: vec![], t: 0.0, noite: 0.0, hora_de_teatro: None, costurando: true, vento: vec2(0.8, 0.6) };
-        v.cenario.conferir_lugares(mt, &v.mundo, a);
+        v.cenario.conferir(mt, &v.mundo, a, 1.0);
         v
     }
     /// Troca a partida. Se é a mesma vila, a mata fica; e fica o corpo de quem mora nas duas.
@@ -41,7 +41,7 @@ impl Vila {
         }
         (self.mundo, self.efeitos, self.costurando) = (mundo, Efeitos::novo(), true);
         self.atores.esquecer();
-        self.cenario.conferir_lugares(mt, &self.mundo, a);
+        self.cenario.conferir(mt, &self.mundo, a, 1.0);
     }
     /// Veste quem ainda não tem corpo. Devolve quanto já foi, de 0 a 1, até o último ficar pronto.
     pub fn costurar(&mut self, mt: &mut Motor) -> Option<f32> {
@@ -89,20 +89,26 @@ impl Vila {
     /// Monta a cena vista por `camera`.
     #[allow(clippy::too_many_arguments)]
     pub fn cena(&mut self, mt: &mut Motor, a: &Acervo, camera: Camera, giro_cam: f32, dt: f32, passo_a_passo: bool, mao: &Mao) -> Cena {
-        let clima = Clima::da_hora(self.hora_de_teatro.unwrap_or_else(|| self.mundo.relogio()));
+        // Na abertura o céu é sempre o mesmo.
+        let (clima, cai) = match self.hora_de_teatro {
+            Some(h) => (Clima::da_hora(h), (0.0, 0.0)),
+            None => (Clima::da_hora(self.mundo.relogio()).com_tempo(self.mundo.queda(), self.mundo.molhado, self.mundo.neve), self.mundo.queda()),
+        };
         self.noite = clima.noite;
         let mut c = Cena::nova(camera, clima);
         (c.t, c.dt) = (self.t, dt);
-        (c.vento, c.vento_forca) = (self.vento.normalize_or(Vec2::X), self.vento.length());
+        (c.vento, c.vento_forca) = (self.vento.normalize_or(Vec2::X), self.vento.length() * (1.0 + 0.6 * cai.0));
         let t12 = if passo_a_passo { (self.t * QPS).floor() / QPS } else { self.t };
-        self.cenario.conferir_lugares(mt, &self.mundo, a);
+        self.cenario.conferir(mt, &self.mundo, a, dt);
         self.cenario.acesa = self.hora_de_teatro.is_some();
-        self.cenario.compor(&mut c, &self.mundo, a, self.noite, t12, mt.w as f32 / mt.h as f32);
+        self.cenario.levando = if let Some(Previa { o: Objeto::Muda(k), .. }) = mao.previa { Some(k) } else { None };
+        // Com o céu fechado a vila acende as janelas de dia.
+        self.cenario.compor(&mut c, &self.mundo, a, self.noite.max(0.45 * cai.0.max(cai.1)), t12, mt.w as f32 / mt.h as f32);
         let ponte = atores::base_da_ponte(&self.mundo.mapa);
         let (mundo, atores) = (&self.mundo, &mut self.atores);
         let realce = atores::na_mao(mundo).or(mao.sobre);
         atores.compor(&mut c, mt, mundo, a, passo_a_passo, realce, &|p| atores::piso(mundo, ponte, p));
-        self.efeitos.compor(&mut c, mundo, a, atores, self.noite, t12, giro_cam);
+        self.efeitos.compor(&mut c, mundo, a, atores, self.noite, cai, t12, giro_cam);
 
         if mao.na_vila && mundo.mao.is_empty() && self.hora_de_teatro.is_none() && !self.cenario.inteiro {
             c.marcas.push(Marca::Sombra { p: vec2(mao.chao.x, mao.chao.z), raio: 0.50, cor: vec4(0.0, 0.0, 0.0, 0.30) });
@@ -115,21 +121,27 @@ impl Vila {
             let raio = l.tipo.raio() + 0.3;
             c.marcas.push(Marca::Anel { p: l.p, raio: raio / 0.86, tracos: (raio * 9.0).round().max(8.0), cor: vec4(1.0, 0.80, 0.36, 0.95) });
         }
+        let anel = |p: Vec2, raio: f32| Marca::Anel { p, raio: raio / 0.86, tracos: (raio * 14.0).round().max(8.0), cor: vec4(1.0, 0.93, 0.78, 0.9) };
         if let Some(p) = &mao.previa {
-            self.cenario.previa(&mut c, mundo, a, p.tipo, p.p, p.giro, p.cabe.is_ok());
+            self.cenario.previa(&mut c, mundo, a, p);
+        } else if let Some(f) = mao.arruma {
+            // O que a mão pegaria, ou o tanto de chão que o pincel cobre.
+            let alvo = match f {
+                Ferramenta::Mover => mao.aponta.and_then(|k| mundo.onde_esta(k)).map(|(p, _, raio)| (p, raio + 0.15)),
+                Ferramenta::Pincel(q) => mao.na_vila.then(|| (vec2(mao.chao.x, mao.chao.z), q.raio())),
+            };
+            c.marcas.extend(alvo.map(|(p, raio)| anel(p, raio)));
         } else if let Some(e) = mao.escolhido {
             let onde = match e {
                 Alvo::Gnomo(id) => mundo.gnomo(id).filter(|g| g.visivel()).map(|g| (g.p, 0.62)),
                 Alvo::Lugar(id) => lugar(id).map(|l| (l.p, l.tipo.raio() + 0.15)),
-                Alvo::Ladrao(_) => None,
+                Alvo::Ladrao(_) | Alvo::Inseto(_) => None,
             };
-            if let Some((p, raio)) = onde {
-                c.marcas.push(Marca::Anel { p, raio: raio / 0.86, tracos: (raio * 14.0).round().max(8.0), cor: vec4(1.0, 0.93, 0.78, 0.9) });
-            }
+            c.marcas.extend(onde.map(|(p, raio)| anel(p, raio)));
             if let Alvo::Lugar(id) = e
-                && let Some(l) = lugar(id).filter(|l| l.tipo.luz() > 0.0 && l.tipo != Tipo::Fogueira)
+                && let Some(l) = lugar(id).filter(|l| l.luz() > 0.0 && l.tipo != Tipo::Fogueira)
             {
-                c.marcas.push(Marca::Alcance { p: l.p, raio: l.tipo.luz(), cor: vec4(1.0, 0.85, 0.5, 0.35) });
+                c.marcas.push(Marca::Alcance { p: l.p, raio: l.luz(), cor: vec4(1.0, 0.85, 0.5, 0.35) });
             }
         }
 
@@ -144,7 +156,7 @@ impl Vila {
         let preso = atores::na_mao(&self.mundo);
         self.topos.extend(self.atores.capsulas.iter().filter_map(|k| self.atores.topo(k.quem).map(|t| (k.quem, if preso == Some(k.quem) { t + luva(t) } else { t }))));
         self.topos.extend(self.mundo.lugares.iter().filter_map(|l| {
-            let y = a.acha(l.modelo())?.limites.1.y;
+            let y = self.cenario.tamanho(l.id)?.1.y;
             Some((Alvo::Lugar(l.id), vec3(l.p.x, self.mundo.mapa.altura(l.p) + y, l.p.y)))
         }));
         c

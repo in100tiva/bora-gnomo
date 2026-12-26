@@ -16,7 +16,7 @@ mod icones;
 mod lampiao;
 mod mirante;
 mod moinho;
-mod oficina;
+pub mod oficina;
 mod relogio_bolso;
 mod sineta;
 
