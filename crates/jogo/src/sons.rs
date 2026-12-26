@@ -107,6 +107,8 @@ impl Sons {
             (Gesto::Dormir | Gesto::DormirSentado | Gesto::DormirEmPe, _) => (Ronco, 0.40),
             (Gesto::Bocejar, _) => (Bocejo, 0.55),
             (Gesto::Birra, _) => (Resmungo, 0.45),
+            (Gesto::Surrar, _) => (Paulada, 0.8),
+            (Gesto::Encharcar, _) => (Gasolina, 1.0),
             (Gesto::Correr, _) => (Passo, 0.22),
             (Gesto::Andar | Gesto::Carregar, _) => (Passo, 0.10),
             _ => return,
@@ -157,7 +159,13 @@ impl Sons {
             Evento::CutucouLadrao(id) => self.em(Acerto, 0.9, onde_l(id)),
             Evento::LadraoPegou { l, .. } => self.em(LadraoRouba, 0.9, onde_l(l)),
             Evento::LadraoRoubou { .. } => self.solto(LadraoRisada, 0.6),
-            Evento::LadraoCorreu { l, .. } => self.em(LadraoFoge, 0.9, onde_l(l)),
+            Evento::LadraoCaiu { l, .. } => self.em(Largar, 1.0, onde_l(l)),
+            Evento::Estaca { p, .. } => self.em(Machado, 1.0, chao(*p)),
+            Evento::LadraoSolto(id) => {
+                let p = onde_l(id);
+                self.em(LadraoFoge, 0.9, p);
+                self.em(Risada, 0.8, p);
+            }
             Evento::LampiaoApagou(id) => self.em(Fogueira, 0.7, lugar(id)),
             Evento::LampiaoAcendeu(id) => self.em(Tilintar, 0.7, lugar(id)),
             Evento::Tiro { de, grande, .. } => self.em(if *grande { Barril } else { Estilingue }, 0.9, chao(*de)),
@@ -204,7 +212,7 @@ impl Sons {
     }
 
     pub fn musica_da_hora(&mut self, m: &Mundo) {
-        let perigo = m.parte == Parte::Noite && m.ladroes.iter().any(|l| l.percebido && !matches!(l.fazer, Trama::Fugir));
+        let perigo = m.parte == Parte::Noite && m.ladroes.iter().any(|l| l.percebido && l.coragem > 0.0 && l.fazer != Trama::Fugir);
         self.musica(Some(match m.parte {
             _ if perigo => Musica::Perigo,
             Parte::Manha => Musica::Manha,

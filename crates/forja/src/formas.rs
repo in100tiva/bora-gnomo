@@ -118,11 +118,11 @@ pub fn superficie(nu: usize, nv: usize, f: impl Fn(f32, f32) -> Vec3) -> Malha {
     }
     let e = 1e-3;
     let mut m = Malha::nova();
-    for j in 0..=nv {
-        for i in 0..=nu {
+    for (j, vj) in vs.iter().enumerate() {
+        for (i, ui) in us.iter().enumerate() {
             let (u, v) = ((i as f32 / fu).clamp(2.0 * e, 1.0 - 2.0 * e), (j as f32 / fv).clamp(2.0 * e, 1.0 - 2.0 * e));
             let n = (f(u + e, v) - f(u - e, v)).cross(f(u, v + e) - f(u, v - e)).normalize_or(Vec3::Y);
-            m.v.push(Vert { p: at(i, j), n, uv: Vec2::new(us[i], vs[j]), ..Default::default() });
+            m.v.push(Vert { p: at(i, j), n, uv: Vec2::new(*ui, *vj), ..Default::default() });
         }
     }
     grade(&mut m, 0, nu, nv);
@@ -149,7 +149,7 @@ impl Malha {
     /// Troca o lado de fora.
     pub fn virar(mut self) -> Self {
         self.v.iter_mut().for_each(|v| v.n = -v.n);
-        self.i.chunks_exact_mut(3).for_each(|t| t.swap(1, 2));
+        self.i.as_chunks_mut::<3>().0.iter_mut().for_each(|t| t.swap(1, 2));
         self
     }
 }
@@ -567,7 +567,7 @@ mod testes {
     use super::*;
 
     fn volume(m: &Malha) -> f32 {
-        m.i.chunks_exact(3)
+        m.i.as_chunks::<3>().0.iter()
             .map(|t| {
                 let [a, b, c] = [0, 1, 2].map(|k| m.v[t[k] as usize].p);
                 a.dot(b.cross(c)) / 6.0
@@ -576,7 +576,7 @@ mod testes {
     }
     /// Toda face tem de concordar com as normais dos próprios vértices.
     fn coerente(nome: &str, m: &Malha) {
-        for t in m.i.chunks_exact(3) {
+        for t in m.i.as_chunks::<3>().0 {
             let [a, b, c] = [0, 1, 2].map(|k| m.v[t[k] as usize]);
             let n = (b.p - a.p).cross(c.p - a.p);
             if n.length() > 1e-7 {
@@ -612,7 +612,7 @@ mod testes {
     fn deformar_e_refinar_mantem_a_forma() {
         let m = caixa(4.0, 0.2, 0.6, 0.02).refinar(0.2);
         assert!((volume(&m) - 0.48).abs() < 0.02);
-        for t in m.i.chunks_exact(3) {
+        for t in m.i.as_chunks::<3>().0 {
             for e in 0..3 {
                 assert!(m.v[t[e] as usize].p.distance(m.v[t[(e + 1) % 3] as usize].p) <= 0.2001);
             }

@@ -9,7 +9,7 @@ mod varal;
 use letras::{Recorte, remendo};
 use varal::{Varal, fio, pregador, vara};
 
-pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[("letreiro", letreiro)];
+pub const CATALOGO: &[Verbete] = &[("letreiro", letreiro)];
 
 /// Em ordem de leitura.
 const NOMES: [&str; 11] = ["letra0", "letra1", "letra2", "letra3", "letra4", "letra5", "letra6", "letra7", "letra8", "letra9", "letra10"];

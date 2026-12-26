@@ -12,7 +12,7 @@ mod oficina;
 pub use canteiro::CANTEIROS;
 
 /// Nome e função de cada modelo, para a vitrine e para o jogo.
-pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
+pub const CATALOGO: &[Verbete] = &[
     ("galpao", galpao::galpao),
     ("estoque_lenha", estoque::lenha),
     ("estoque_cogumelo", estoque::cogumelos),

@@ -3,7 +3,7 @@
 use forja::prelude::*;
 
 /// Nome e receita, como o catálogo das crates de modelos. Entram no lugar dos de `engenhocas`.
-pub const ICONES: &[(&str, fn() -> Modelo)] = &[("ico_lenha", lenha), ("ico_tralha", tralha), ("ico_fe", fe)];
+pub const ICONES: &[Verbete] = &[("ico_lenha", lenha), ("ico_tralha", tralha), ("ico_fe", fe)];
 
 const VERMELHO: Vec3 = cor::hex(0xD63A26);
 const ACO: Vec3 = cor::hex(0xDCE0E0);

@@ -901,7 +901,7 @@ impl Motor {
         depois(&self.gpu, &mut e, saida);
         self.relogio.fechar(&mut e);
         self.gpu.fila.submit([e.finish()]);
-        self.relogio.pedir(&self.gpu);
+        self.relogio.pedir();
         self.vp_ant = vp_limpa;
         self.quadro += 1;
         self.contagem = cont;
@@ -929,8 +929,8 @@ impl Motor {
         (c.clima.estouro, c.clima.vinheta, c.clima.neblina_max, c.clima.raios, c.clima.folhagem) = (0.0, 0.0, 0.0, 0.0, 0.0);
         let mut s = self.foto(&c, 1);
         let z = self.gpu.ler_pixels(&self.alvos.prof);
-        for (p, z) in s.chunks_exact_mut(4).zip(z.chunks_exact(4)) {
-            if f32::from_le_bytes([z[0], z[1], z[2], z[3]]) >= 1.0 {
+        for (p, z) in s.as_chunks_mut::<4>().0.iter_mut().zip(z.as_chunks::<4>().0) {
+            if f32::from_le_bytes(*z) >= 1.0 {
                 p.fill(0);
             }
         }

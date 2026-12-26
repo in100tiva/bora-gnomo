@@ -2,6 +2,7 @@
 use crate::acervo::Acervo;
 use crate::atores::{self, Atores};
 use crate::camera::{INICIO, Orbita};
+use crate::cenario::Cenario;
 use gente::Dedos;
 use glam::{Quat, Vec2, Vec3, Vec3Swizzles, vec3};
 use motor::Camera;
@@ -133,7 +134,7 @@ impl Mao {
         self.previa = t.map(|tipo| Previa { tipo, p: self.chao.xz(), giro: 0.0, cabe: Ok(()) });
     }
 
-    fn achar(&self, o: Vec3, d: Vec3, m: &Mundo, a: &Acervo, atores: &Atores) -> Option<Alvo> {
+    fn achar(&self, o: Vec3, d: Vec3, m: &Mundo, a: &Acervo, atores: &Atores, cenario: &Cenario) -> Option<Alvo> {
         let mut melhor: Option<(f32, Alvo)> = None;
         let mut ver = |nota: f32, quem: Alvo| {
             if melhor.is_none_or(|x| nota < x.0) {
@@ -149,7 +150,7 @@ impl Mao {
                 ver(dist / c.raio + t * 0.03 - 10.0, c.quem);
             }
         }
-        for l in &m.lugares {
+        for l in m.lugares.iter().filter(|l| !cenario.sumiu(l.id)) {
             let Some(p) = a.acha(l.modelo()) else { continue };
             let base = vec3(l.p.x, m.mapa.altura(l.p), l.p.y);
             let r = (l.tipo.raio() * 0.8).min(2.2);
@@ -163,7 +164,7 @@ impl Mao {
 
     /// `livre` = o mouse não está em cima da interface.
     #[allow(clippy::too_many_arguments)]
-    pub fn passar(&mut self, e: &Entrada, livre: bool, orb: &mut Orbita, cam: &Camera, m: &mut Mundo, atores: &Atores, a: &Acervo, dt: f32) -> Vec<Feito> {
+    pub fn passar(&mut self, e: &Entrada, livre: bool, orb: &mut Orbita, cam: &Camera, m: &mut Mundo, atores: &Atores, cenario: &Cenario, a: &Acervo, dt: f32) -> Vec<Feito> {
         let mut feito = vec![];
         let (o, d) = cam.raio(e.px / e.tela, e.tela.x / e.tela.y);
         // O relevo é suave: três idas ao plano da altura achada bastam.
@@ -175,7 +176,7 @@ impl Mao {
         let anda = e.px - self.px;
         self.px = e.px;
         self.cutucou += dt;
-        self.sobre = if livre && self.previa.is_none() { self.achar(o, d, m, a, atores) } else { None };
+        self.sobre = if livre && self.previa.is_none() { self.achar(o, d, m, a, atores, cenario) } else { None };
 
         if livre && e.roda != 0.0 {
             orb.zoom(e.roda, c.xz());
@@ -199,7 +200,8 @@ impl Mao {
                 orb.girar(-anda.x * 0.22, anda.y * 0.10);
             }
             if e.dir.soltou || !e.dir.segura {
-                let toque = !*mexeu;
+                // Perder a janela tira o botão sem soltar, e largar assim não é clicar.
+                let toque = e.dir.soltou && !*mexeu;
                 self.dir = None;
                 if toque && !e.so_olha && self.previa.take().is_none() && m.largar_vagalume(c.xz()) {
                     feito.push(Feito::Vagalume);
@@ -238,7 +240,9 @@ impl Mao {
                 *t += dt;
                 let (quem, longe) = (*quem, e.px.distance(*px) > FOLGA);
                 let demorou = *t > TOQUE;
-                if e.esq.soltou || !e.esq.segura {
+                if !e.esq.soltou && !e.esq.segura {
+                    self.aperto = Aperto::Nada;
+                } else if e.esq.soltou {
                     self.aperto = Aperto::Nada;
                     self.cutucou = 0.0;
                     self.escolhido = quem.filter(|q| !matches!(q, Alvo::Ladrao(_)));

@@ -94,6 +94,12 @@ pub enum Vez {
     ParaVelho,
     /// Cutucado sem ter posto nenhum.
     Atoa,
+    /// Batendo no ladrão amarrado.
+    Castigo,
+    /// Com o galão na mão.
+    Gasolina,
+    /// Rindo do ladrão que já vai embora.
+    Solto,
 }
 
 type Lista = &'static [&'static str];
@@ -186,6 +192,9 @@ fn da_vez(v: Vez) -> (Lista, Humor) {
         Vez::Contra => (&["Cama? Então vou trabalhar!", "Dormir agora? Nem pensar.", "Tira essa cama daqui. Cadê a lenha?"], Humor::Bravo),
         Vez::Atoa => (&["Que foi? Eu nem fiz nada.", "Tô à toa. Me dá um posto?", "Oi, Dedo.", "Nem comecei e já tô errado?"], Humor::Neutro),
         Vez::ParaVelho => (&["No meu tempo a gente dormia melhor.", "Acorda, menino, que o sono é meu.", "Já vi três rios e uma lesma apressada."], Humor::Neutro),
+        Vez::Castigo => (&["Essa é pela minha lenha!", "Quem mandou mexer na vila?", "Bate que sai poeira!", "Meia se lava é assim!", "Me acordou, agora aguenta!", "Isso sim é serviço bom."], Humor::Bravo),
+        Vez::Gasolina => (&["Comum ou aditivada?", "Completa o tanque dele!", "Banho de gasolina, por conta da casa!", "Ninguém risca fósforo, hein?"], Humor::Feliz),
+        Vez::Solto => (&["Volta sempre, freguês!", "Vai secar lá no varal!", "Conta pro bando como foi!", "Tá limpinho. Pode ir."], Humor::Feliz),
     }
 }
 
@@ -222,6 +231,9 @@ mod testes {
             }
         }
         let mut d = Dado::novo(1);
+        for f in [Vez::Castigo, Vez::Gasolina, Vez::Solto].iter().flat_map(|v| da_vez(*v).0) {
+            assert!(f.chars().count() <= 48, "comprida demais: {f}");
+        }
         for v in [Vez::Acordado, Vez::Injusto, Vez::Birra, Vez::Pego, Vez::Conversa, Vez::Mole, Vez::Vespera] {
             assert!(!escolher(Jeito::Fujao, v, &mut d).0.is_empty());
         }

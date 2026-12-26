@@ -62,7 +62,7 @@ fn caixote() -> Malha {
         m.somar(deitar(prancha(2.12, 0.20, 0.07, Mat::Madeira, pinho * 0.9, 0.0, s), vec3(x, 0.44, z), vec3(x, 2.56, z), Vec3::X * f32::signum(x)));
     }
     let ripa = |larg: f32, a: Vec3, b: Vec3, cima: Vec3, quebra: f32, s: u64| {
-        let mat = if s % 3 == 0 { Mat::MadeiraVelha } else { Mat::Madeira };
+        let mat = if s.is_multiple_of(3) { Mat::MadeiraVelha } else { Mat::Madeira };
         deitar(prancha(a.distance(b), larg, 0.07, mat, claro, quebra, s), a, b, cima)
     };
     for i in 0..5 {

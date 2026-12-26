@@ -359,7 +359,7 @@ pub fn espalhar(alvo: &Malha, n: usize, semente: u64, aceita: impl Fn(Vec3, Vec3
     let mut soma = 0.0;
     let ac: Vec<f32> = alvo
         .i
-        .chunks_exact(3)
+        .as_chunks::<3>().0.iter()
         .map(|t| {
             let [a, b, c] = [0, 1, 2].map(|k| alvo.v[t[k] as usize].p);
             soma += (b - a).cross(c - a).length();
@@ -397,7 +397,7 @@ pub fn musgo_em(alvo: &Malha, n: usize, tam: f32, semente: u64, aceita: impl Fn(
     // Quanto falta para a borda da mancha mais perto: positivo dentro dela.
     let dentro = |p: Vec3, n: Vec3| meios.iter().filter(|m| m.n.dot(n) > 0.2).map(|m| m.uv.x * (1.0 + 0.55 * ruido3(p * 1.5 / tam, s)) - m.p.distance(p)).fold(-1.0, f32::max);
     let so = |m: Malha, vale: &dyn Fn([Vert; 3]) -> bool| {
-        let i = m.i.chunks_exact(3).filter(|t| vale([0, 1, 2].map(|k| m.v[t[k] as usize]))).flatten().copied().collect();
+        let i = m.i.as_chunks::<3>().0.iter().filter(|t| vale([0, 1, 2].map(|k| m.v[t[k] as usize]))).flatten().copied().collect();
         Malha { i, ..m }.compactar()
     };
     let perto = so(alvo.clone(), &|t| {

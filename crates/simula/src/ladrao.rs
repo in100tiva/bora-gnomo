@@ -57,6 +57,10 @@ pub enum Trama {
     Voar,
     /// Caiu do arremesso e está vendo estrela.
     Tonto,
+    /// Foi pego: no chão, à espera da turma.
+    Pego,
+    /// Amarrado, levando a surra. As partes estão em `Ladrao::ato`.
+    Estaca,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -85,6 +89,12 @@ pub struct Ladrao {
     /// A vila já deu o alarme por causa dele.
     pub percebido: bool,
     pub foi: bool,
+    /// Onde fincam a estaca dele, e para onde ele fica virado. Continua aqui quando ele foge dela.
+    #[serde(default)]
+    pub estaca: Option<(Vec2, f32)>,
+    /// Quanto já levou de gasolina, 0 a 1. Foge pingando.
+    #[serde(default)]
+    pub molhado: f32,
 }
 
 /// Plano da noite: por onde vêm, quem e quando.

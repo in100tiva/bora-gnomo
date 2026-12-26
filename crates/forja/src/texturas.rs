@@ -1133,7 +1133,7 @@ mod testes {
         const T: usize = 128;
         for m in MATERIAIS {
             let (mut soma, mut peso, mut estouro) = (0.0, 0.0, 0);
-            for c in gerar(m, T).cor.chunks_exact(4) {
+            for c in gerar(m, T).cor.as_chunks::<4>().0 {
                 let w = c[3] as f32 / 255.0;
                 soma += c[..3].iter().map(|&b| hex(b as u32).z * 2.0).sum::<f32>() / 3.0 * w;
                 peso += w;

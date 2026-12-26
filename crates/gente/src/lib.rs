@@ -20,7 +20,7 @@ pub use ladrao::{Meia, ladrao};
 pub use mao::{Dedos, mao};
 
 /// Nome e função de cada modelo, para a vitrine e para o jogo.
-pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
+pub const CATALOGO: &[Verbete] = &[
     ("gnomo_dorminhoco", || retrato(0)),
     ("gnomo_teimoso", || retrato(1)),
     ("gnomo_fingido", || retrato(2)),

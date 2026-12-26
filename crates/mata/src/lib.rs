@@ -12,7 +12,7 @@ mod moitas;
 mod pedras;
 
 /// Nome e função de cada modelo, para a vitrine e para o jogo.
-pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
+pub const CATALOGO: &[Verbete] = &[
     ("arvore_a", arvores::arvore_a),
     ("arvore_b", arvores::arvore_b),
     ("arvore_c", arvores::arvore_c),
@@ -35,9 +35,10 @@ pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
     ("casca_ovo", achados::casca_ovo),
 ];
 
-/// Mato miúdo, desenhado aos milhares: nome, malha e quantos nascem por u² de clareira.
-/// O motor mostra os dois lados de cada triângulo, então não use `dois_lados`.
-pub const MIUDO: &[(&str, fn() -> Malha, f32)] = &[
+/// Nome, malha e quantos nascem por u² de clareira.
+pub type Mato = (&'static str, fn() -> Malha, f32);
+/// Mato miúdo, desenhado aos milhares. O motor mostra os dois lados de cada triângulo, então não use `dois_lados`.
+pub const MIUDO: &[Mato] = &[
     ("grama_a", miudo::grama_a, 3.0),
     ("grama_b", miudo::grama_b, 3.4),
     ("grama_c", miudo::grama_c, 1.6),

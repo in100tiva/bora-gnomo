@@ -99,7 +99,7 @@ impl Malha {
             v.n = (nm * v.n).normalize_or(Vec3::Y);
         }
         if l.determinant() < 0.0 {
-            self.i.chunks_exact_mut(3).for_each(|t| t.swap(1, 2));
+            self.i.as_chunks_mut::<3>().0.iter_mut().for_each(|t| t.swap(1, 2));
         }
         self
     }
@@ -268,7 +268,7 @@ impl Malha {
         let lim = graus.to_radians().cos();
         let face: Vec<Vec3> = self
             .i
-            .chunks_exact(3)
+            .as_chunks::<3>().0.iter()
             .map(|t| {
                 let [a, b, c] = [0, 1, 2].map(|k| self.v[t[k] as usize].p);
                 (b - a).cross(c - a)
@@ -276,14 +276,14 @@ impl Malha {
             .collect();
         let chave = |p: Vec3| ((p * 2e4).round().as_ivec3()).to_array();
         let mut por_pos: HashMap<[i32; 3], Vec<usize>> = HashMap::new();
-        for (f, t) in self.i.chunks_exact(3).enumerate() {
+        for (f, t) in self.i.as_chunks::<3>().0.iter().enumerate() {
             for &k in t {
                 por_pos.entry(chave(self.v[k as usize].p)).or_default().push(f);
             }
         }
         let mut v = Vec::with_capacity(self.i.len());
         let mut novo: HashMap<(u32, [i32; 3]), u32> = HashMap::new();
-        for (f, t) in self.i.chunks_exact_mut(3).enumerate() {
+        for (f, t) in self.i.as_chunks_mut::<3>().0.iter_mut().enumerate() {
             let nf = face[f].normalize_or(Vec3::Y);
             for k in t.iter_mut() {
                 let velho = self.v[*k as usize];
@@ -308,7 +308,7 @@ impl Malha {
             let mut meio: HashMap<(u32, u32), u32> = HashMap::new();
             let mut saida = Vec::with_capacity(self.i.len() * 2);
             let mut mudou = false;
-            for t in self.i.chunks_exact(3) {
+            for t in self.i.as_chunks::<3>().0 {
                 let t = [t[0], t[1], t[2]];
                 let mut m = [None; 3];
                 for e in 0..3 {
@@ -353,14 +353,14 @@ impl Malha {
     pub fn dois_lados(self) -> Self {
         let mut dentro = self.clone();
         dentro.v.iter_mut().for_each(|v| v.n = -v.n);
-        dentro.i.chunks_exact_mut(3).for_each(|t| t.swap(1, 2));
+        dentro.i.as_chunks_mut::<3>().0.iter_mut().for_each(|t| t.swap(1, 2));
         self.com(dentro)
     }
 
     /// Remove triângulos cujo centro não passa no filtro.
     pub fn manter(mut self, f: impl Fn(Vec3) -> bool) -> Self {
         let v = &self.v;
-        let i: Vec<u32> = self.i.chunks_exact(3).filter(|t| f((v[t[0] as usize].p + v[t[1] as usize].p + v[t[2] as usize].p) / 3.0)).flatten().copied().collect();
+        let i: Vec<u32> = self.i.as_chunks::<3>().0.iter().filter(|t| f((v[t[0] as usize].p + v[t[1] as usize].p + v[t[2] as usize].p) / 3.0)).flatten().copied().collect();
         self.i = i;
         self.compactar()
     }

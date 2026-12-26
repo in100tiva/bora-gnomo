@@ -1,6 +1,7 @@
 //! Conversa com a placa de vídeo: abre o dispositivo e encurta a criação de recursos.
 use wgpu::util::DeviceExt;
 
+#[derive(Clone)]
 pub struct Gpu {
     pub instancia: wgpu::Instance,
     pub placa: wgpu::Adapter,
@@ -179,11 +180,10 @@ impl Gpu {
     /// ajustar luz e cor não exige recompilar o Rust.
     pub fn shader(&self, nome: &str, comum: &str, corpo: &str) -> wgpu::ShaderModule {
         let ler = |arq: &str, embutido: &str| -> String {
-            if cfg!(debug_assertions) {
-                if let Ok(t) = std::fs::read_to_string(format!("{}/src/shaders/{arq}.wgsl", env!("CARGO_MANIFEST_DIR"))) {
+            if cfg!(debug_assertions)
+                && let Ok(t) = std::fs::read_to_string(format!("{}/src/shaders/{arq}.wgsl", env!("CARGO_MANIFEST_DIR"))) {
                     return t;
                 }
-            }
             embutido.to_string()
         };
         let fonte = if comum.is_empty() { ler(nome, corpo) } else { ler("comum", comum) + "\n" + &ler(nome, corpo) };
@@ -236,7 +236,7 @@ impl Gpu {
             s.extend_from_slice(&d[i..i + a.w as usize * 4]);
         }
         if matches!(a.tex.format(), wgpu::TextureFormat::Bgra8Unorm | wgpu::TextureFormat::Bgra8UnormSrgb) {
-            s.chunks_exact_mut(4).for_each(|p| p.swap(0, 2));
+            s.as_chunks_mut::<4>().0.iter_mut().for_each(|p| p.swap(0, 2));
         }
         s
     }

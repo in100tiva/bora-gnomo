@@ -212,7 +212,7 @@ pub struct Tela {
     pub t: f32,
     pub dt: f32,
     pub rato: Rato,
-    /// O mouse está em cima da interface: o mundo não deve reagir.
+    /// O mouse está em cima do que a interface tapou no quadro anterior: o mundo não deve reagir.
     pub ocupada: bool,
     /// Avisos para o som deste quadro: a mão entrou em um botão, um botão foi apertado.
     pub passou: bool,
@@ -230,6 +230,11 @@ pub struct Tela {
     foco: Option<u64>,
     quente: Option<u64>,
     focaveis: Vec<(u64, Ret)>,
+    tapado: Vec<Ret>,
+    /// Onde o mouse estava, em pixels, na última vez em que o teclado mandou.
+    parado: Vec2,
+    /// O último clique do mouse: em quem (0 = em nenhum botão), quando e em que pixel.
+    clique: (u64, f32, Vec2),
     figuras: HashMap<String, [u32; 4]>,
     livres: Vec<[u32; 2]>,
     pipe: wgpu::RenderPipeline,
@@ -306,6 +311,9 @@ impl Tela {
             foco: None,
             quente: None,
             focaveis: vec![],
+            tapado: vec![],
+            parado: Vec2::ZERO,
+            clique: (0, -1.0, Vec2::ZERO),
             figuras: HashMap::new(),
             livres: (0..FIG * FIG).rev().map(|k| [k % FIG, k / FIG]).collect(),
             pipe,
@@ -330,17 +338,36 @@ impl Tela {
         self.t += dt;
         (self.passou, self.clicou, self.ouve) = (false, false, Ouve::Tudo);
         let p = rato.p / self.k;
-        if p.distance(self.rato.p) > 1.0 {
+        // O que a interface tapava no quadro anterior ainda vale: em 16 ms ela não saiu do lugar. O mouse é o de agora.
+        self.ocupada = self.tapado.drain(..).any(|r| r.tem(p));
+        // O segundo clique também não atravessa da interface para a vila, nem da vila para o que acabou de abrir em cima dela. Apertado na
+        // vila, o botão do mouse marca a hora a cada quadro: a pausa pode abrir antes de ele soltar.
+        if !self.ocupada && rato.apertou && self.clique.0 != 0 && self.t - self.clique.1 < 0.5 && rato.p.distance(self.clique.2) < 8.0 {
+            self.ocupada = true;
+        } else if !self.ocupada && (rato.segura || rato.soltou) {
+            self.clique = (0, self.t, rato.p);
+        }
+        // Quem manda é a última mão que se mexeu: o mouse tira o foco do teclado, mas o tremor da mesa não.
+        if rato.apertou || rato.p.distance(self.parado) > 3.0 || self.focaveis.is_empty() {
             self.foco = None;
+        }
+        if rato.anda != Vec2::ZERO || rato.confirma {
+            self.parado = rato.p;
         }
         self.rato = Rato { p, ..rato };
         if rato.anda != Vec2::ZERO && !self.focaveis.is_empty() {
-            let de = self.foco.and_then(|f| self.focaveis.iter().find(|x| x.0 == f)).map(|x| x.1.meio());
+            let de = self.foco.and_then(|f| self.focaveis.iter().find(|x| x.0 == f)).map(|x| x.1);
             let a = rato.anda;
             self.foco = match de {
                 None => Some(self.focaveis[0].0),
-                // Perto na direção pedida; desvio para o lado custa o triplo.
-                Some(de) => self.focaveis.iter().map(|(i, r)| (*i, r.meio() - de)).filter(|(_, d)| d.dot(a) > 4.0).min_by(|x, y| (x.1.dot(a) + x.1.perp_dot(a).abs() * 3.0).total_cmp(&(y.1.dot(a) + y.1.perp_dot(a).abs() * 3.0))).map(|x| x.0).or(self.foco),
+                // Perto na direção pedida, de beira a beira; desvio custa o triplo, e para os lados só se vai a quem divide alguma altura.
+                Some(de) => {
+                    let meia = |r: &Ret| vec2(r.w, r.h) * 0.5;
+                    let frente = |r: &Ret| (r.meio() - de.meio()).dot(a) - (meia(r) + meia(&de)).dot(a.abs());
+                    let lado = |r: &Ret| ((r.meio() - de.meio()).perp_dot(a).abs() - meia(r).dot(a.perp().abs())).max(0.0);
+                    let custo = |r: &Ret| frente(r) + lado(r) * 3.0;
+                    self.focaveis.iter().filter(|x| frente(&x.1) > -4.0 && (a.x == 0.0 || x.1.y < de.baixo() && de.y < x.1.baixo())).min_by(|x, y| custo(&x.1).total_cmp(&custo(&y.1))).map(|x| x.0).or(self.foco)
+                }
             };
             self.passou = true;
         }
@@ -350,7 +377,7 @@ impl Tela {
         self.focaveis.clear();
         self.pecas.clear();
         self.topo.clear();
-        (self.opaco, self.desloca, self.corte, self.ocupada) = (1.0, Vec2::ZERO, SEM_CORTE, false);
+        (self.opaco, self.desloca, self.corte) = (1.0, Vec2::ZERO, SEM_CORTE);
     }
 
     /// Valor que persegue `alvo` com pressa `v` (12 = rápido, 4 = manso).
@@ -575,7 +602,7 @@ impl Tela {
 
     /// Diz que `r` tapa o mundo: clique ali não passa.
     pub fn tapar(&mut self, r: Ret) {
-        self.ocupada |= r.mais(self.desloca).tem(self.rato.p);
+        self.tapado.push(r.mais(self.desloca));
     }
 
     /// O mouse está em cima de `r`, e o que se pinta agora reage a ele.
@@ -590,14 +617,19 @@ impl Tela {
         if ligado && self.ouve == Ouve::Tudo && self.opaco > 0.5 {
             self.focaveis.push((i, r.mais(self.desloca)));
         }
-        let sobre = ligado && (em_cima || self.foco == Some(i));
+        // Um só aceso por vez: o do teclado ou o que está debaixo do mouse.
+        let sobre = ligado && self.foco.map_or(em_cima, |f| f == i);
         if sobre && self.quente != Some(i) {
             self.quente = Some(i);
             self.passou = true;
         } else if !sobre && self.quente == Some(i) {
             self.quente = None;
         }
-        if em_cima && ligado && self.rato.apertou {
+        // Clique duplo: o segundo não vale para o que acabou de nascer debaixo da mão. Em pixels, porque o tamanho da interface
+        // pode ter mudado.
+        let px = self.rato.p * self.k;
+        let resto = self.clique.0 != i && self.t - self.clique.1 < 0.5 && px.distance(self.clique.2) < 8.0;
+        if em_cima && ligado && self.rato.apertou && !resto {
             self.ativo = Some(i);
         }
         let segura = self.ativo == Some(i) && self.rato.segura;
@@ -606,12 +638,19 @@ impl Tela {
             self.ativo = None;
         }
         self.clicou |= clicou;
+        if clicou && self.rato.soltou {
+            self.clique = (i, self.t, px);
+        }
         let calor = self.mola(i, if segura { 0.6 } else if sobre { 1.0 } else { 0.0 }, 16.0);
         Toque { sobre, clicou, segura, calor }
     }
     /// Contorno de quem está com o foco do teclado.
     pub fn em_foco(&self, i: u64) -> bool {
         self.foco == Some(i)
+    }
+    /// Onde está um botão que as setas alcançam, para as provas apontarem para ele.
+    pub fn onde(&self, i: u64) -> Option<Ret> {
+        self.focaveis.iter().find(|x| x.0 == i).map(|x| x.1)
     }
 
     /// Pinta por cima de tudo que já foi e ainda será pintado neste quadro (dica, mão).

@@ -45,7 +45,7 @@ lista! {
     Cutucar, Pegar, Soltar, Passo, Ronco, Bocejo, Susto, Resmungo, Risada, Assobio, Espirro, Machado, Serra, Cavar, Colher,
     Martelo, Largar, Tilintar, Fogueira, ObraPronta, GanhaLenha, GanhaCogumelo, GanhaTralha, GanhaLume, LadraoRisada,
     LadraoFoge, LadraoRouba, Alarme, Estilingue, Acerto, Coruja, Sapo, Moinho, PortaAbre, PortaFecha, Barril, Moita,
-    Nascimento, Despedida, Aniversario, Achou,
+    Nascimento, Despedida, Aniversario, Achou, Paulada, Gasolina,
 }
 
 lista! {

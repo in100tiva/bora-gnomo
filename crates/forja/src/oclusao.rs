@@ -33,7 +33,7 @@ impl Arvore {
     pub fn nova(m: &Malha) -> Self {
         let mut tri: Vec<_> = m
             .i
-            .chunks_exact(3)
+            .as_chunks::<3>().0.iter()
             .enumerate()
             .map(|(k, t)| {
                 let [a, b, c] = [0, 1, 2].map(|k| m.v[t[k] as usize].p);

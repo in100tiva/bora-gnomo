@@ -2,9 +2,9 @@
 //! mexendo no mouse de verdade.
 use crate::acervo::{Acervo, Progresso};
 use crate::camera::{INICIO, Olhar, Orbita};
-use crate::{figuras, guarda, icone};
+use crate::{figuras, guarda, icone, sistema};
 use crate::janela::{self, Passeio};
-use crate::jogo::{Fase, Jogo, texturas};
+use crate::jogo::{Fase, Jogo, montar, texturas};
 use crate::mao::{Botao, Mao};
 use crate::titulo::ABERTURA;
 use crate::vila::Vila;
@@ -12,9 +12,10 @@ use glam::{Vec2, Vec3, vec2, vec3};
 use motor::gpu::Alvo as Quadro;
 use motor::{Cena, Gpu, Id, Motor, Reserva, salvar_png};
 use painel::{Alvo, Folha, Opcoes, Pedido};
-use simula::{Fazer, Gnomo, Meia, Motivo, Mundo, Parte, Tipo, Trama, robo::Robo};
+use simula::{Ato, Evento, Fazer, Gnomo, Meia, Motivo, Mundo, Parte, Tipo, Trama, robo::Robo};
 use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::Ordering::Relaxed;
 use std::time::{Duration, Instant};
 use winit::keyboard::KeyCode;
 
@@ -197,7 +198,14 @@ fn foto(a: &Args) -> Result<(), String> {
             refem: None,
             percebido: true,
             foi: false,
+            estaca: None,
+            molhado: 0.0,
         });
+        // Já no chão, com a vila a caminho: `--segundos` diz em que parte do castigo sai a foto.
+        if a.tem("--pego") {
+            mundo.ladroes.last_mut().into_iter().for_each(|l| l.coragem = 0.5);
+            mundo.cutucar_ladrao(9000);
+        }
     }
     let t = Instant::now();
     let mut vila = Vila::nova(mundo, &mut mt, &acervo);
@@ -293,7 +301,8 @@ fn medir(mt: &mut Motor, cena: &Cena, a: &Acervo) {
             v.push(mt.relogio.ms.clone());
         }
         // Outros programas usam a mesma placa: o quarto mais rápido das medidas é o que vale.
-        let quarto = |f: &dyn Fn(&Vec<(&str, f32)>) -> f32| {
+        type Medida = Vec<(&'static str, f32)>;
+        let quarto = |f: &dyn Fn(&Medida) -> f32| {
             let mut x: Vec<f32> = v.iter().skip(4).map(f).collect();
             x.sort_by(f32::total_cmp);
             x[x.len() / 4]
@@ -448,6 +457,9 @@ impl Jogador {
         let v = self.vila();
         v.atores.capsulas.iter().find(|c| c.quem == Alvo::Gnomo(id)).map_or(Vec3::ZERO, |c| (c.a + c.b) * 0.5)
     }
+    fn ladrao(&self) -> Option<&simula::Ladrao> {
+        self.vila().mundo.ladroes.first()
+    }
     fn chao(&self, x: f32, z: f32) -> Vec3 {
         vec3(x, self.vila().mundo.mapa.altura(vec2(x, z)), z)
     }
@@ -470,7 +482,7 @@ fn robo(a: &Args) -> Result<(), String> {
     let pasta = PathBuf::from(a.texto("--robo").unwrap_or("robo"));
     std::fs::create_dir_all(&pasta).map_err(|e| e.to_string())?;
     let op = Opcoes { qualidade: a.num("--qualidade", 1.0) as u8, ..Opcoes::default() };
-    let mut r = Jogador { j: Jogo::novo(gpu, FORMATO, w, h, op, false, a.tem("--grava")), alvo, pasta, n: 0, so: a.texto("--so").map(str::to_string), falhas: vec![], filme: None };
+    let mut r = Jogador { j: Jogo::novo(montar(gpu, FORMATO, w, h, &op), op, false, a.tem("--grava")), alvo, pasta, n: 0, so: a.texto("--so").map(str::to_string), falhas: vec![], filme: None };
     r.j.e.px = vec2(w as f32, h as f32) * 0.5;
     r.anda(0.1);
     r.foto("carregando");
@@ -480,7 +492,7 @@ fn robo(a: &Args) -> Result<(), String> {
         r.filmar(arq)?;
     }
     // Cada cena roda sozinha, para poder olhar uma sem esperar as outras.
-    let cenas = a.texto("--cenas").unwrap_or("titulo,mao,dias,livro").to_string();
+    let cenas = a.texto("--cenas").unwrap_or("titulo,mao,dias,estaca,livro").to_string();
     if cenas.contains("titulo") {
         r.anda(2.0);
         r.foto("titulo");
@@ -510,6 +522,9 @@ fn robo(a: &Args) -> Result<(), String> {
     if cenas.contains("dias") {
         r.cena_dias(a.num("--de", 2.0) as u32, a.num("--ate", 99.0) as u32)?;
     }
+    if cenas.contains("estaca") {
+        r.cena_estaca()?;
+    }
     if cenas.contains("livro") {
         r.cena_livro();
     }
@@ -519,6 +534,8 @@ fn robo(a: &Args) -> Result<(), String> {
     // Só com `--grava`, porque joga na pasta `dados` de verdade.
     if a.tem("--grava") {
         r.cena_disco().map_err(|e| e.to_string())?;
+    } else {
+        println!("disco: só com --grava, que joga na pasta dados e guarda com outro nome a vila que estiver lá");
     }
     if let Some((mut ff, _)) = r.filme.take() {
         // Fechar a entrada avisa o ffmpeg que acabou.
@@ -548,6 +565,14 @@ impl Jogador {
     fn cena_mao(&mut self) {
         let r = self;
         r.foto("comeco");
+
+        // Outro programa toma a frente com o botão apertado: a janela perde o botão sem ele soltar.
+        r.leva(|r| r.gnomo(101), 0.35);
+        r.botao(true);
+        r.j.e.esq = Botao::default();
+        r.anda(0.1);
+        let n = r.mundo().contas.acordou;
+        r.confere(n == 0, "perder a janela com o botão apertado não é clicar");
 
         r.toca(|r| r.gnomo(101));
         r.anda(0.12);
@@ -621,25 +646,84 @@ impl Jogador {
         r.foto("pausa");
         let depois = r.mundo().t;
         r.confere(depois - antes < 0.1, "a pausa para o tempo");
+        // A régua da Música com o mouse fora da janela: ele não está em cima de nada, mas ainda leva a régua que já segurava.
+        let aponta = |r: &mut Jogador, nome| {
+            if let Some(b) = r.j.tela.onde(tela::id(nome)) {
+                r.j.e.px = b.meio() * r.j.tela.k;
+            }
+            r.anda(DT);
+        };
+        let px = r.j.e.px;
+        aponta(r, "Opções");
+        r.botao(true);
+        r.botao(false);
+        r.anda(0.6);
+        aponta(r, "Música");
+        r.j.dentro = false;
+        r.anda(DT);
+        r.confere(!r.j.tela.ocupada, "fora da janela a mão não está em cima de nada");
+        r.botao(true);
+        r.j.e.px.x = r.alvo.w as f32 + 40.0;
+        r.anda(DT);
+        r.botao(false);
+        r.confere(r.j.op.volumes[1] == 1.0, "a régua segue a mão que saiu da janela com o botão apertado");
+        (r.j.e.px, r.j.dentro) = (px, true);
         r.tecla(KeyCode::Escape, 0.4);
+        // Por cima da pausa: é quando se para o tempo para tirar a foto.
         r.tecla(KeyCode::KeyF, 0.1);
+        let de = r.j.orb.quer.alvo;
+        r.j.teclas.insert(KeyCode::KeyD);
+        r.anda(0.3);
+        r.j.teclas.clear();
+        let andou = r.j.orb.quer.alvo.distance(de) > 0.3;
+        r.confere(andou, "no modo foto aberto por cima da pausa as teclas levam a câmera");
         r.olhar(Olhar::novo(-7.0, 9.0, 9.0, 30.0, -8.0));
         r.foto("modo_foto");
         r.tecla(KeyCode::Escape, 0.1);
+        r.tecla(KeyCode::Escape, 0.4);
     }
 
-    /// Guardar, sair para o título e voltar; depois, um disco que recusa.
+    /// Guardar, sair para o título e voltar; depois, um disco que recusa e uma vila que não se deixa ler.
     fn cena_disco(&mut self) -> std::io::Result<()> {
         let r = self;
         let agora = |r: &Jogador| {
             let m = &r.vila().mundo;
             (m.dia, m.estoque, m.gnomos.len(), m.lugares.len())
         };
+        // O que já havia na pasta continua lá, com outro nome. A da rodada anterior tem a mesma semente e está mais adiante: ficaria no lugar.
+        guarda::aposentar_vila();
+        // Ir para outra janela grava: pode ser o sistema desligando, que fecha o jogo sem pedir.
+        let quando = || std::fs::metadata(guarda::pasta().join("vila.json")).and_then(|m| m.modified()).ok();
+        let velha = quando();
+        r.j.largar();
+        // A segunda espera a primeira chegar ao disco.
+        r.j.largar();
+        r.confere(quando() > velha, "ir para outra janela grava a vila");
         let antes = agora(r);
         r.j.pedir(Pedido::IrAoTitulo);
         r.espera();
         r.anda(0.6);
         r.foto("titulo_com_vila");
+        // Clique duplo em "Nova vila": o segundo não passa pelo botão que nasce debaixo da mão.
+        r.j.e.px = vec2(242.0, r.j.tela.h - 240.0) * r.j.tela.k;
+        for desce in [true, false, true, false] {
+            r.botao(desce);
+            r.anda(0.06);
+        }
+        let ficou = matches!(r.j.fase, Fase::Titulo);
+        r.confere(ficou, "clique duplo em Nova vila só abre a pergunta");
+        r.anda(0.5);
+        r.foto("titulo_pergunta");
+        r.tecla(KeyCode::Escape, 0.5);
+        // Vila nova pedida e abandonada no meio da abertura: a antiga continua no título.
+        r.j.pedir(Pedido::NovaVila);
+        r.espera();
+        r.anda(1.0);
+        let ainda = guarda::resumo().is_some();
+        r.confere(ainda, "a vila antiga só sai de cena quando a abertura acaba");
+        r.j.pedir(Pedido::IrAoTitulo);
+        r.espera();
+        r.anda(0.6);
         r.j.pedir(Pedido::Continuar);
         let depois = agora(r);
         r.confere(antes == depois, "a vila guardada volta igual");
@@ -647,17 +731,118 @@ impl Jogador {
         r.anda(0.2);
         // Uma pasta com o nome do arquivo novo impede o jogo de criar ele.
         let muro = guarda::pasta().join("vila.json.tmp");
+        let avisa = |r: &mut Jogador| r.mundo().eventos.iter().any(|e| matches!(e, Evento::Aviso { texto, .. } if texto.contains("não foi salva")));
         std::fs::create_dir(&muro)?;
         r.tecla(KeyCode::Space, 0.5);
         r.j.pedir(Pedido::Sair);
+        let avisou = avisa(r);
         r.anda(0.6);
         r.foto("disco_recusa");
-        let fica = !r.j.sair && !r.j.painel.parado();
+        let fica = avisou && !r.j.sair && !r.j.painel.parado();
         r.confere(fica, "vila que não grava segura a saída e fecha a pausa para mostrar o aviso");
         r.j.pedir(Pedido::Sair);
         let sai = r.j.sair;
         r.confere(sai, "quem manda sair de novo sai");
-        std::fs::remove_dir(muro)
+        // O disco volta, e ir para outra janela grava. Na falha seguinte o aviso tem de voltar, e se ler até no modo foto.
+        let volta = |r: &mut Jogador| {
+            let ido = std::fs::remove_dir(&muro);
+            r.j.largar();
+            while !r.j.discos.is_empty() {
+                r.anda(DT);
+            }
+            ido
+        };
+        r.j.sair = false;
+        volta(r)?;
+        std::fs::create_dir(&muro)?;
+        r.tecla(KeyCode::KeyF, 0.1);
+        r.j.pedir(Pedido::Sair);
+        let avisou = avisa(r);
+        r.anda(0.6);
+        r.foto("disco_recusa_na_foto");
+        let fica = avisou && !r.j.sair && !r.j.foto;
+        r.confere(fica, "disco que volta e falha de novo avisa de novo, mesmo no modo foto");
+        // A despedida esconde a tela. Quem manda sair no meio dela lê o aviso do mesmo jeito: a mão parada onde ele fica passa a ter algo embaixo.
+        volta(r)?;
+        let inteira = r.mundo().clone();
+        r.mundo().partida = Some(inteira.gnomos[0].id);
+        (r.mundo().parte, r.mundo().hora) = (Parte::Tarde, 1e4);
+        r.j.e.px = vec2(r.j.tela.w - 200.0, 260.0) * r.j.tela.k;
+        r.anda(1.0);
+        let some = !r.j.tela.ocupada;
+        std::fs::create_dir(&muro)?;
+        r.j.pedir(Pedido::Sair);
+        r.anda(0.8);
+        r.foto("disco_recusa_na_despedida");
+        let le = r.j.tela.ocupada && !r.j.sair;
+        r.confere(some && le, "no meio da despedida a recusa do disco também se lê");
+        *r.mundo() = inteira;
+        std::fs::remove_dir(muro)?;
+
+        // Amanhece, e a de ontem fica guardada. Depois a de hoje não se deixa ler: uma pasta com o nome do arquivo faz o papel do arquivo que
+        // outro programa segura.
+        let [hoje, ontem] = ["vila.json", "vila-ontem.json"].map(|nome| guarda::pasta().join(nome));
+        let titulo = |r: &mut Jogador| {
+            r.j.pedir(Pedido::IrAoTitulo);
+            r.espera();
+            r.anda(0.1);
+        };
+        let dia = r.mundo().dia;
+        (r.mundo().parte, r.mundo().hora) = (Parte::Noite, 1e4);
+        r.anda(0.1);
+        titulo(r);
+        let inteira = std::fs::read(&hoje)?;
+        let prende = || std::fs::remove_file(&hoje).and_then(|()| std::fs::create_dir(&hoje));
+        let solta = || std::fs::remove_dir(&hoje).and_then(|()| std::fs::write(&hoje, &inteira));
+        prende()?;
+        r.j.pedir(Pedido::Continuar);
+        r.espera();
+        r.anda(0.6);
+        r.foto("volta_de_ontem");
+        r.mundo().estoque[0] += 1;
+        let antes = agora(r);
+        titulo(r);
+        let ficou = hoje.is_dir();
+        r.j.pedir(Pedido::Continuar);
+        let depois = agora(r);
+        r.confere(ficou && antes.0 == dia && antes == depois, "sem se ler a vila de hoje, o que se joga vai para a de ontem");
+        solta()?;
+        titulo(r);
+        let mostra = r.j.resumo.is_some_and(|q| q.dia == dia + 1);
+        r.confere(mostra && std::fs::read(&hoje)? == inteira, "a vila mais adiante fica no disco, e é ela que o título mostra");
+
+        prende()?;
+        std::fs::remove_file(&ontem)?;
+        let avisos = sistema::AVISOS.load(Relaxed);
+        r.j.pedir(Pedido::Continuar);
+        let avisou = sistema::AVISOS.load(Relaxed) == avisos + 1;
+        r.confere(avisou && matches!(r.j.fase, Fase::Titulo), "vila que não se deixa ler diz por que não abre");
+        let avisou = guarda::resumo().is_none() && sistema::AVISOS.load(Relaxed) == avisos + 2;
+        r.confere(avisou, "e quem abre o jogo com ela assim também fica sabendo");
+        // Prendeu logo depois de gravada: o título não acha vila nenhuma, e o botão fica do mesmo jeito.
+        titulo(r);
+        r.confere(r.j.resumo.is_some(), "o botão Continuar fica no título, para quando ela se soltar");
+        // O título apareceu sem a vila, que não se deixava ler. Ela se solta antes de se pedir vila nova, ou no meio da abertura.
+        let mostra = |r: &Jogador| matches!(r.j.fase, Fase::Titulo) && r.j.resumo.is_some() && std::fs::read(&hoje).is_ok_and(|la| la == inteira);
+        r.j.resumo = None;
+        solta()?;
+        r.j.pedir(Pedido::NovaVila);
+        r.confere(mostra(r), "vila que se soltou não sai do caminho sem perguntar");
+        r.j.resumo = None;
+        prende()?;
+        r.j.pedir(Pedido::NovaVila);
+        r.espera();
+        solta()?;
+        r.tecla(KeyCode::Space, 0.1);
+        r.confere(mostra(r), "nem se ela se solta no meio da abertura");
+        r.espera();
+        guarda::aposentar_vila();
+        r.j.pedir(Pedido::Continuar);
+        r.confere(r.j.resumo.is_none(), "sem arquivo nenhum, o botão Continuar sai do título");
+        std::fs::write(&hoje, &inteira)?;
+        r.j.pedir(Pedido::Continuar);
+        r.confere(matches!(r.j.fase, Fase::Vila) && r.vila().mundo.dia == dia + 1, "e a vila abre quando se solta");
+        Ok(())
     }
 
     /// A vila vivendo sozinha, de perto: serve para julgar o que só existe em movimento.
@@ -697,6 +882,83 @@ impl Jogador {
             }
             r.anda(DT);
         }
+        Ok(())
+    }
+
+    /// Um ladrão de cada, pego com o mouse: a vila finca a estaca, amarra, bate, joga gasolina e solta.
+    fn cena_estaca(&mut self) -> Result<(), String> {
+        let r = self;
+        let dia = r.mundo().dia + 1;
+        adiantar(r.mundo(), dia, 21.0)?;
+        let hora = r.mundo().hora;
+        for (k, meia) in Meia::TODAS.into_iter().enumerate() {
+            let p = [vec2(5.0, 9.0), vec2(-4.5, 8.0), vec2(4.0, -8.5), vec2(-7.0, -3.0)][k];
+            let m = r.mundo();
+            m.ladroes.clear();
+            (m.hora, m.trama.fila) = (hora, vec![(0.0, meia, 0)]);
+            r.anda(DT);
+            r.mundo().ladroes.iter_mut().for_each(|l| (l.p, l.visto) = (p, 1.0));
+            r.j.painel.limpar();
+            // A mão já está ali: longe dela e da luz, a meia some no escuro.
+            r.j.e.px = vec2(r.alvo.w as f32, r.alvo.h as f32) * 0.5;
+            r.olhar(Olhar::novo(p.x, p.y, 8.5, 14.0, -4.0));
+            let nome = format!("{meia:?}").to_lowercase();
+            // Cliques, ou a mão que levanta e joga.
+            let corpo = |r: &Jogador| r.vila().atores.capsulas.iter().find(|c| matches!(c.quem, Alvo::Ladrao(_))).map_or(Vec3::ZERO, |c| (c.a + c.b) * 0.5);
+            if meia == Meia::Meiao {
+                r.leva(corpo, 0.3);
+                r.botao(true);
+                r.anda(0.35);
+                r.leva(|r| r.chao(p.x + 4.0, p.y), 0.15);
+                r.botao(false);
+            } else {
+                for _ in 0..8 {
+                    if r.ladrao().is_some_and(|l| l.coragem > 0.0) {
+                        r.toca(corpo);
+                    }
+                }
+            }
+            let (mut fotos, mut t) = (vec!["pego", "amarrar", "bater", "gasolina", "rir", "foge"].into_iter().peekable(), 0.0);
+            let (mut bateu, mut levou, mut jorrou) = (false, false, false);
+            while let Some(&quando) = fotos.peek() {
+                let Some(l) = r.ladrao() else { break };
+                let ja = match (quando, l.ato()) {
+                    // Com a vila cheia a turma chega antes disso, e ele já está na estaca.
+                    ("pego", _) => l.fazer == Trama::Estaca || l.fazer == Trama::Pego && l.t > 1.2,
+                    ("amarrar", Some((Ato::Amarrar, s))) => s > 1.0,
+                    ("bater", Some((Ato::Bater, s))) => s > 3.0,
+                    ("gasolina", Some((Ato::Gasolina, s))) => s > 1.12,
+                    ("rir", Some((Ato::Rir, s))) => s > 0.8,
+                    ("foge", _) => l.fazer == Trama::Fugir && l.t > 0.9 && l.molhado == 1.0,
+                    _ => false,
+                };
+                // Um clique no meio da surra também conta.
+                if quando == "bater" && !bateu && l.ato().is_some_and(|a| a.0 == Ato::Bater && a.1 > 1.0) {
+                    bateu = true;
+                    r.toca(corpo);
+                    // Tira a luva da frente, para a foto.
+                    r.j.e.px = vec2(0.03, 0.62) * vec2(r.alvo.w as f32, r.alvo.h as f32);
+                }
+                if ja {
+                    fotos.next();
+                    r.foto(&format!("estaca_{nome}_{quando}"));
+                }
+                if let Some(q) = r.ladrao().filter(|l| l.preso()).map(|l| l.p) {
+                    r.j.orb.mirar(q);
+                }
+                r.anda(DT);
+                let v = r.vila();
+                levou |= v.atores.batidas.iter().any(|b| b.gesto == gestos::Gesto::Surrar);
+                jorrou |= r.ladrao().and_then(|l| v.mundo.do_galao(l)).zip(r.j.acervo.as_ref()).is_some_and(|(id, a)| v.atores.bico(id, a).is_some());
+                t += DT;
+                if t > 60.0 {
+                    break;
+                }
+            }
+            let falta = fotos.peek().copied();
+            r.confere(falta.is_none() && levou && jorrou, &format!("{nome}: pega, vai para a estaca, apanha, toma o banho e foge{}", falta.map_or(String::new(), |f| format!(" (parou em {f})"))));
+        }
+        r.mundo().ladroes.clear();
         Ok(())
     }
 

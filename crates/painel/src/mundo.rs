@@ -226,7 +226,10 @@ impl Painel {
                     dica(t, &format!("Soltar {}", g.nome), &frases::soltar(m, g, lugar));
                 }
             }
-            Some(Preso::Ladrao(_)) => dica(t, "Arremesse", "Solte com a mão em movimento. Ele larga o que pegou."),
+            Some(Preso::Ladrao(id)) => {
+                let ja_apanhou = m.ladroes.iter().any(|l| l.id == *id && l.coragem <= 0.0);
+                dica(t, "Arremesse", if ja_apanhou { "Já apanhou. Quando cair, só foge." } else { "Solte com a mão em movimento. Caiu, vai para a estaca." });
+            }
             // De passagem a dica não pisca, e a ficha aberta já diz o que ela diria.
             None => match v.sobre.filter(|a| self.mirado.1 > DEMORA && v.escolhido != Some(*a)) {
                 Some(Alvo::Gnomo(id)) => {

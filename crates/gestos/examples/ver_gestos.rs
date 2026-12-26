@@ -14,13 +14,13 @@ use gestos::{Ator, Ferramenta, Gesto, Molas};
 use glam::Affine3A;
 
 #[rustfmt::skip]
-const TODOS: [Gesto; 45] = {
+const TODOS: [Gesto; 50] = {
     use Gesto::*;
     [
         Parado, Andar, Correr, Carregar, Descarregar, Furtivo, Escalar, Cortar, Serrar, Regar, Cavucar, Colher, Mexer, Rezar, Costurar, Construir,
         Vigiar, Atirar, Puxar, Bocejar, Deitar, Dormir, DormirSentado, DormirEmPe, Espreguicar, Acordar, Fingir, Espiar,
         Conversar, Admirar, Birra, Pendurado, Voar, Tombo, Levantar, Comemorar, Assustado, Tremer, Esconder, Comer, Sentar,
-        Dancar, Acenar, Despedir, Tchau,
+        Dancar, Acenar, Despedir, Tchau, Amarrar, Surrar, Encharcar, Amarrado, Apanhar,
     ]
 };
 
@@ -68,6 +68,9 @@ fn faz_de_conta(f: Ferramenta) -> Option<Malha> {
         Ferramenta::Agulha => lata(capsula(vec3(0.0, -0.26, 0.0), vec3(0.0, 0.79, 0.0), 0.016, 8), Vec3::ZERO),
         Ferramenta::Luneta => lata(cilindro(0.10, 0.80, 0.01, 14), vec3(0.0, -0.335, 0.0)),
         Ferramenta::Vassoura => pau(-0.31, 0.55, 0.034).com(lata(caixa(0.28, 0.30, 0.10, 0.02), vec3(0.0, 0.70, 0.0))),
+        Ferramenta::Galao => lata(caixa(0.15, 0.31, 0.28, 0.03), vec3(0.0, -0.205, 0.0))
+            .com(lata(capsula(vec3(0.0, 0.0, -0.10), vec3(0.0, 0.0, 0.03), 0.017, 8), Vec3::ZERO))
+            .com(lata(capsula(vec3(0.0, -0.09, 0.10), vec3(0.0, 0.007, 0.206), 0.028, 8), Vec3::ZERO)),
     })
 }
 
@@ -99,6 +102,9 @@ fn cenario(g: Gesto) -> Malha {
         Gesto::Puxar => bloco(0.03, 1.2, 0.03, vec3(0.0, 0.95, 0.19)),
         Gesto::Escalar => juntar((0..7).map(|k| bloco(0.56, 0.036, 0.036, vec3(0.0, 0.2245 * k as f32, 0.22)))),
         Gesto::DormirSentado => bloco(0.40, 0.70, 0.10, vec3(0.0, 0.35, -0.24)),
+        // O ladrão na frente de quem castiga, e a estaca atrás do ladrão.
+        Gesto::Amarrar | Gesto::Surrar | Gesto::Encharcar => pau(cilindro(0.24, 1.0, 0.02, 20), vec3(0.0, 0.0, 0.95), cor::FELTRO_AMEIXA),
+        Gesto::Amarrado | Gesto::Apanhar => pau(cilindro(0.085, 1.5, 0.02, 10), vec3(0.0, 0.0, -0.28), cor::MADEIRA),
         _ => Malha::nova(),
     }
 }

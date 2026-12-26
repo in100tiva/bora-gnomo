@@ -125,7 +125,7 @@ fn calha(comp: f32, larg: f32, alto: f32, capa: bool, c: Vec3, semente: u64) -> 
     let o = vec2(d.f() * 9.0, d.f() * 9.0);
     let ultimo = aneis.len() - 1;
     varrer(&aneis, |k, j, p| {
-        let de_cima = j < M || j > M * 2 + 1;
+        let de_cima = !(M..=M * 2 + 1).contains(&j);
         let (mat, cor) = if de_cima == capa { (Mat::Casca, c) } else { (Mat::Madeira, miolo) };
         // Na ponta quebrada aparece a madeira nova.
         let cor = if k == 0 || k == ultimo { cor::MADEIRA_CLARA } else { cor * (1.0 + 0.2 * ruido3(p * 1.7, s ^ 5)) };

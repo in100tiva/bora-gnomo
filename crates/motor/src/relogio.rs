@@ -53,8 +53,9 @@ impl Relogio {
         }
     }
 
-    /// Depois do envio: pede a leitura e recolhe a anterior se já chegou. Nunca espera a placa.
-    pub(crate) fn pedir(&mut self, g: &Gpu) {
+    /// Depois do envio: pede a leitura e recolhe a anterior se já chegou. Nunca espera a placa. Quem entrega a leitura é o
+    /// envio seguinte: chamar `poll` aqui fecharia o jogo, sem guardar a vila, se a placa caísse no meio do quadro.
+    pub(crate) fn pedir(&mut self) {
         let Some((_, _, m)) = &self.consulta else { return };
         let nomes = std::mem::take(&mut *self.nomes.lock().unwrap());
         if !nomes.is_empty() {
@@ -63,7 +64,6 @@ impl Relogio {
             let p = self.pronto.clone();
             m.slice(..).map_async(wgpu::MapMode::Read, move |r| p.store(r.is_ok(), Ordering::Release));
         }
-        g.dev.poll(wgpu::PollType::Poll).ok();
         if self.pronto.swap(false, Ordering::AcqRel) {
             if let Ok(d) = m.slice(..).get_mapped_range() {
                 let t: &[u64] = bytemuck::cast_slice(&d);
@@ -83,5 +83,15 @@ impl Relogio {
 
     pub fn total(&self) -> f32 {
         self.ms.iter().map(|x| x.1).sum()
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    #[test]
+    fn o_cronometro_nao_espera_a_placa() {
+        // `poll` com a placa perdida é pânico dentro do wgpu, e o jogo fecharia sem gravar.
+        let fonte = include_str!("relogio.rs").split("#[cfg(test)]").next().unwrap();
+        assert!(!fonte.contains(".poll("));
     }
 }

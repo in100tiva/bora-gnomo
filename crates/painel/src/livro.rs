@@ -243,7 +243,7 @@ impl Painel {
             ("Esconderijos descobertos", c.achou),
             ("Flagras de corpo mole", c.flagras),
             ("Cochilos que viraram luz", c.cochilos),
-            ("Ladrões espantados", c.espantou),
+            ("Ladrões pegos", c.espantou),
             ("Noites sem perder nada", c.noites_limpas),
             ("Coisas que o bando levou", c.roubado),
             ("Obras erguidas", c.obras),

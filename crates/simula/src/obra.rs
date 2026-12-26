@@ -186,7 +186,7 @@ const fn ficha(tipo: Tipo, dia: u32, custo: [u32; 5], obra: f32, max: u32, linha
 pub const OBRAS: [Ficha; 15] = [
     ficha(Tipo::Lampiao, 1, [5, 0, 2, 0, 0], 12.0, 12, "Guarda um vaga-lume por noite. Ladrão detesta luz."),
     ficha(Tipo::CasaCogumelo, 2, [14, 6, 5, 0, 0], 36.0, 5, "Mais duas camas, mais dois preguiçosos."),
-    ficha(Tipo::Estilingue, 2, [8, 0, 5, 0, 0], 20.0, 4, "Ponha um vigia. À noite ele espanta ladrão."),
+    ficha(Tipo::Estilingue, 2, [8, 0, 5, 0, 0], 20.0, 4, "Ponha um vigia. À noite ele derruba ladrão."),
     ficha(Tipo::Sineta, 3, [8, 0, 10, 0, 0], 18.0, 2, "Um toque acorda todo mundo em volta."),
     ficha(Tipo::Banquinho, 3, [12, 0, 4, 0, 0], 14.0, 2, "O velho senta aqui e cutuca por você."),
     ficha(Tipo::Cama, 3, [10, 0, 9, 0, 0], 22.0, 3, "Cochilo aqui rende metade a mais."),

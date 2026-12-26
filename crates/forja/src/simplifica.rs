@@ -56,7 +56,7 @@ impl Malha {
         let n = self.v.len();
         let mut quad = vec![Quad::default(); n];
         let mut faces: Vec<Vec<u32>> = vec![vec![]; n];
-        for (f, t) in self.i.chunks_exact(3).enumerate() {
+        for (f, t) in self.i.as_chunks::<3>().0.iter().enumerate() {
             let p = [0, 1, 2].map(|k| self.v[t[k] as usize].p.as_dvec3());
             let c = (p[1] - p[0]).cross(p[2] - p[0]);
             let area = c.length();
@@ -81,7 +81,7 @@ impl Malha {
             }
         }
         let mut lados: HashMap<(u32, u32), u32> = HashMap::new();
-        for t in self.i.chunks_exact(3) {
+        for t in self.i.as_chunks::<3>().0 {
             for e in 0..3 {
                 let (a, b) = (t[e], t[(e + 1) % 3]);
                 *lados.entry((a.min(b), a.max(b))).or_insert(0) += 1;
@@ -199,7 +199,7 @@ impl Malha {
                 }
             }
         }
-        let i = self.i.chunks_exact(3).zip(&viva).filter(|(_, v)| **v).flat_map(|(t, _)| t.to_vec()).collect();
+        let i = self.i.as_chunks::<3>().0.iter().zip(&viva).filter(|(_, v)| **v).flat_map(|(t, _)| t.to_vec()).collect();
         self.i = i;
         self.compactar()
     }

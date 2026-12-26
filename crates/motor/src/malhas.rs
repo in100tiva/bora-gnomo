@@ -149,7 +149,7 @@ impl Ilhas {
         }
         let mut visto = std::collections::HashMap::new();
         let ponto: Vec<u32> = m.v.iter().enumerate().map(|(k, v)| *visto.entry((v.p * 2000.0).round().as_ivec3()).or_insert(k as u32)).collect();
-        let ligas = (0..m.v.len() as u32).zip(ponto.iter().copied()).chain(m.i.chunks_exact(3).flat_map(|t| [(t[0], t[1]), (t[1], t[2])]));
+        let ligas = (0..m.v.len() as u32).zip(ponto.iter().copied()).chain(m.i.as_chunks::<3>().0.iter().flat_map(|t| [(t[0], t[1]), (t[1], t[2])]));
         for w in ligas {
             let (a, b) = (raiz(&mut pai, w.0), raiz(&mut pai, w.1));
             pai[a as usize] = b;
@@ -171,7 +171,7 @@ fn engrossar(mut m: Malha, cel: f32) -> Malha {
     // Espessura de cada ilha: num cilindro, duas vezes volume sobre área dá o raio.
     let mut corpo: std::collections::HashMap<u32, (f32, f32)> = Default::default();
     let mut lado = vec![Vec3::ZERO; m.v.len()];
-    for t in m.i.chunks_exact(3) {
+    for t in m.i.as_chunks::<3>().0 {
         let i = q.de[t[0] as usize];
         let (a, b) = q.caixa[&i];
         let p = [t[0], t[1], t[2]].map(|k| m.v[k as usize].p - (a + b) * 0.5);
@@ -213,7 +213,7 @@ fn desbastar(m: Malha, erro: f32) -> Malha {
         }
     }
     let i = std::mem::take(&mut m.i);
-    m.i = i.chunks_exact(3).filter(|t| !some.contains(&ilha[t[0] as usize])).flatten().copied().collect();
+    m.i = i.as_chunks::<3>().0.iter().filter(|t| !some.contains(&ilha[t[0] as usize])).flatten().copied().collect();
     enxugar(m)
 }
 
@@ -265,7 +265,7 @@ fn agrupar(m: &Malha, cel: f32) -> Malha {
         (v.n, v.cor, v.ao) = (n.normalize_or(v.n), cor / q, ao / q);
     }
     let mut feitos = HashSet::new();
-    for t in m.i.chunks_exact(3) {
+    for t in m.i.as_chunks::<3>().0 {
         let c = [t[0], t[1], t[2]].map(|k| qual[k as usize]);
         // O mesmo triângulo pode sobrar várias vezes: a menor célula na frente o identifica.
         let k = (0..3).min_by_key(|k| c[*k]).unwrap_or(0);

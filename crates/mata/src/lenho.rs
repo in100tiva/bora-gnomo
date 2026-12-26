@@ -224,7 +224,7 @@ impl Lenho {
     fn vestir(&self, m: Malha) -> Malha {
         let mut s = Malha::nova();
         let mut feito: HashMap<(u32, usize, i32, Mat), u32> = HashMap::new();
-        for t in m.i.chunks_exact(3) {
+        for t in m.i.as_chunks::<3>().0 {
             let v = [0, 1, 2].map(|k| m.v[t[k] as usize]);
             let meio = (v[0].p + v[1].p + v[2].p) / 3.0;
             let d = self.dono(meio);
@@ -257,7 +257,7 @@ impl Lenho {
 /// Traz as normais da escultura para perto das faces que sobraram depois de simplificar.
 fn alinhar(mut m: Malha) -> Malha {
     let mut soma = vec![Vec3::ZERO; m.v.len()];
-    for t in m.i.chunks_exact(3) {
+    for t in m.i.as_chunks::<3>().0 {
         let [a, b, c] = [0, 1, 2].map(|k| m.v[t[k] as usize].p);
         let n = (b - a).cross(c - a);
         t.iter().for_each(|&k| soma[k as usize] += n);

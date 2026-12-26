@@ -6,6 +6,7 @@ mod banquinho;
 mod bola_gude;
 mod caixinha_musica;
 mod cargas;
+mod castigo;
 mod catapulta;
 mod cesto_roldana;
 mod cogumelo_luz;
@@ -20,7 +21,7 @@ mod relogio_bolso;
 mod sineta;
 
 /// Nome e função de cada modelo, para a vitrine e para o jogo.
-pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
+pub const CATALOGO: &[Verbete] = &[
     // O que o jogador constrói.
     ("lampiao", lampiao::lampiao),
     ("lampiao_b", lampiao::lampiao_b),
@@ -51,6 +52,7 @@ pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
     ("vassoura", ferramentas::vassoura),
     ("agulha", ferramentas::agulha),
     ("luneta_mao", ferramentas::luneta_mao),
+    ("galao", castigo::galao),
     // Cargas: origem no meio.
     ("feixe_lenha", cargas::feixe_lenha),
     ("cesto_cogumelo", cargas::cesto_cogumelo),
@@ -60,6 +62,13 @@ pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
     ("vagalume", cargas::vagalume),
     ("bolota", cargas::bolota),
     ("carta", cargas::carta),
+    // O castigo de quem rouba: a estaca e as voltas de corda de cada meia.
+    ("estaca", castigo::estaca),
+    ("corda_fina", castigo::corda_fina),
+    ("corda_meiao", castigo::corda_meiao),
+    ("corda_pefrio", castigo::corda_pefrio),
+    ("corda_chule", castigo::corda_chule),
+    ("puxada", castigo::puxada),
     // Ícones: meio na origem, de frente para +Z.
     ("ico_cogumelo", icones::ico_cogumelo),
     ("ico_vagalume", icones::ico_vagalume),
@@ -95,6 +104,8 @@ mod testes {
             "bola_gude" | "cogumelo_luz" => (9_000, ""),
             "vagalume" => (1_500, "asa_e asa_d"),
             "bancada" => (2_600, ""),
+            "galao" => (1_500, "bico"),
+            n if n.starts_with("corda_") => (1_500, "estaca"),
             n if n.starts_with("ico_") => (3_000, ""),
             _ => (1_500, ""),
         }

@@ -4,7 +4,7 @@ use forja::ruido::Dado;
 pub use simula::falas::{conta, falta, juntar, porcao};
 use simula::ladrao::{QUATRO_MEIAS, planejar};
 use simula::mapa::LADOS;
-use simula::{Fazer, Gnomo, Ladrao, Lugar, Meia, Motivo, Mundo, Parte, Recurso, Tipo, Trama};
+use simula::{Ato, Fazer, Gnomo, Ladrao, Lugar, Meia, Motivo, Mundo, Parte, Recurso, Tipo, Trama};
 
 /// Segundos para ler uma frase sem pressa.
 pub fn leitura(s: &str) -> f32 {
@@ -55,6 +55,7 @@ pub fn fazendo(m: &Mundo, g: &Gnomo) -> String {
             Motivo::Fuga => "De saída para a mata".into(),
             Motivo::Chegada => "Chegando de mudança".into(),
             Motivo::Despedida => "A caminho do último cochilo".into(),
+            Motivo::Castigo(_) => "Indo bater no ladrão".into(),
         },
         Fazer::Trabalhar => servico(m, g),
         // Quem ainda não descobriu a mania lê o que a cena finge.
@@ -84,6 +85,14 @@ pub fn fazendo(m: &Mundo, g: &Gnomo) -> String {
         Fazer::Fora => "Sumiu na mata".into(),
         Fazer::Levado(_) => "O bando levou no barril".into(),
         Fazer::Despedir => "No último cochilo".into(),
+        Fazer::Castigar(id) => match m.ladroes.iter().find(|l| l.id == id).and_then(|l| Some((l, l.ato()?.0))) {
+            None => "De olho no ladrão caído",
+            Some((_, Ato::Amarrar)) => "Amarrando o ladrão",
+            Some((_, Ato::Bater)) => "Batendo no ladrão",
+            Some((l, Ato::Gasolina)) if m.do_galao(l) == Some(g.id) => "Jogando gasolina no ladrão",
+            Some(_) => "Rindo do ladrão",
+        }
+        .into(),
     }
 }
 
@@ -185,8 +194,16 @@ pub fn soltar(m: &Mundo, g: &Gnomo, l: Option<&Lugar>) -> String {
 pub fn ladrao(l: &Ladrao) -> &'static str {
     match l.fazer {
         Trama::Espiar => "Só espia. Volta outra noite.",
+        Trama::Fugir if l.molhado > 0.0 => "Foge pingando gasolina.",
         Trama::Fugir => "Está fugindo.",
         Trama::Tonto => "Vendo estrelas.",
+        Trama::Pego => "Caiu. A turma já vem com a estaca.",
+        Trama::Estaca => match l.ato() {
+            Some((Ato::Amarrar, _)) => "Vai para a estaca.",
+            Some((Ato::Bater, _)) => "Está apanhando. Clique e bata também.",
+            Some((Ato::Gasolina, _)) => "Tomando banho de gasolina.",
+            _ => "Pingando gasolina.",
+        },
         _ => l.meia.truque(),
     }
 }
@@ -234,11 +251,14 @@ pub fn bando(m: &Mundo) -> Option<(String, String)> {
         let quem = if m.trama.espia { format!("{}, só para espiar", nomes(fila)) } else { nomes(fila) };
         return Some((format!("Visita hoje {}", juntar(&lados)), frase(quem)));
     }
-    // De noite só aparece aqui quem a vila já percebeu.
-    let vistos = m.ladroes.iter().filter(|l| l.percebido || l.visto > 0.5).map(|l| l.meia);
+    // De noite só aparece aqui quem a vila já percebeu. Quem foi pego não dá mais trabalho, nem quando foge da estaca.
+    let pegos = m.ladroes.iter().filter(|l| l.coragem <= 0.0).map(|l| l.meia);
+    let soltos = m.ladroes.iter().filter(|l| l.coragem > 0.0);
+    let vistos = soltos.clone().filter(|l| l.percebido || l.visto > 0.5).map(|l| l.meia);
     let faltam = m.trama.fila.len() as u32;
     let a_caminho = if faltam > 0 { format!("Mais {faltam} a caminho") } else { "Não vem mais ninguém".into() };
-    Some(match (vistos.clone().count(), m.ladroes.len()) {
+    Some(match (vistos.clone().count(), soltos.count()) {
+        (0, 0) if pegos.clone().next().is_some() => (format!("A vila pegou: {}", nomes(pegos)), a_caminho),
         (0, 0) => (format!("{} {}", if faltam == 1 { "Vem" } else { "Vêm" }, juntar(&lados)), frase(nomes(fila))),
         (0, _) => ("Algo se mexe no escuro".into(), a_caminho),
         _ => (format!("Na vila: {}", nomes(vistos)), a_caminho),
@@ -275,7 +295,7 @@ pub fn sobre(m: &Mundo, r: Recurso) -> String {
         Recurso::Cogumelo => format!("Cada boca come um no café e outro na janta: {} por dia.", 2 * m.gnomos.len()),
         Recurso::Tralha => "Sai da toca. Prende uma coisa na outra.".into(),
         Recurso::Vagalume => format!("Cochilo de dia rende vaga-lume. Ao escurecer, a vila acende {}.", pede_luz(m)),
-        Recurso::Fe => "Vem de pedido atendido, esconderijo achado e ladrão espantado. Paga as runas da pedra.".into(),
+        Recurso::Fe => "Vem de pedido atendido, esconderijo achado e ladrão pego. Paga as runas da pedra.".into(),
     }
 }
 pub fn parte(m: &Mundo) -> &'static str {
@@ -323,6 +343,15 @@ mod testes {
         assert_eq!(bando(&m), Some(("Visita hoje pelo norte e pelo sul".into(), "Duas Meias-Finas e um Chulé".into())));
         m.trama.fila.clear();
         assert!(bando(&m).is_none());
+
+        // Pego, sai da conta de quem anda solto, e não volta para ela quando foge da estaca.
+        (m.parte, m.trama.fila) = (Parte::Noite, vec![(0.0, Meia::Fina, 0)]);
+        m.passar(0.1);
+        m.cutucar_ladrao(m.ladroes[0].id);
+        for fazer in [m.ladroes[0].fazer, Trama::Fugir] {
+            m.ladroes[0].fazer = fazer;
+            assert_eq!(bando(&m), Some(("A vila pegou: uma Meia-Fina".into(), "Não vem mais ninguém".into())));
+        }
     }
 
     #[test]

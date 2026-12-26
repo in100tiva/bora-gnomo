@@ -4,23 +4,24 @@ use forja::esqueleto::{Medidas, Osso::*};
 use glam::{Affine3A, Quat, Vec3, vec3};
 
 #[rustfmt::skip]
-const TODOS: [Gesto; 45] = {
+const TODOS: [Gesto; 50] = {
     use Gesto::*;
     [
         Parado, Andar, Correr, Carregar, Descarregar, Furtivo, Escalar, Cortar, Serrar, Regar, Cavucar, Colher, Mexer, Rezar, Costurar, Construir,
         Vigiar, Atirar, Puxar, Bocejar, Deitar, Dormir, DormirSentado, DormirEmPe, Espreguicar, Acordar, Fingir, Espiar,
         Conversar, Admirar, Birra, Pendurado, Voar, Tombo, Levantar, Comemorar, Assustado, Tremer, Esconder, Comer, Sentar,
-        Dancar, Acenar, Despedir, Tchau,
+        Dancar, Acenar, Despedir, Tchau, Amarrar, Surrar, Encharcar, Amarrado, Apanhar,
     ]
 };
 const ANDANTES: [Gesto; 4] = [Gesto::Andar, Gesto::Correr, Gesto::Carregar, Gesto::Furtivo];
 /// Nestes, sempre há um pé no chão.
 #[rustfmt::skip]
-const EM_PE: [Gesto; 27] = {
+const EM_PE: [Gesto; 31] = {
     use Gesto::*;
     [
         Parado, Andar, Carregar, Descarregar, Furtivo, Cortar, Serrar, Regar, Cavucar, Mexer, Costurar, Construir, Vigiar, Atirar, Bocejar,
         DormirEmPe, Espreguicar, Fingir, Espiar, Conversar, Admirar, Birra, Tremer, Esconder, Acenar, Rezar, Tchau,
+        Amarrar, Surrar, Encharcar, Amarrado,
     ]
 };
 
@@ -113,7 +114,7 @@ fn passagens_emendam() {
     use Gesto::*;
     let rep = corpo(GNOMOS[0]);
     for a in atores() {
-        for (sai, entra) in [(Deitar, Dormir), (Acordar, Parado), (Tombo, Levantar), (Levantar, Parado), (Espreguicar, Parado)] {
+        for (sai, entra) in [(Deitar, Dormir), (Acordar, Parado), (Tombo, Levantar), (Levantar, Parado), (Espreguicar, Parado), (Apanhar, Amarrado)] {
             let d = diferenca(&pose(sai, duracao(sai), &rep, &a), &pose(entra, 0.0, &rep, &a), &rep);
             assert!(d < 1e-3, "{sai:?} não emenda em {entra:?}: {d}");
         }
@@ -347,6 +348,47 @@ fn colher_passa_por_cima_da_borda() {
             }
             let v = palma(&pose(Gesto::Colher, 0.0, rep, &a), rep, MaoD);
             assert!(v.z > 0.53, "a mão não passa da borda no corpo {n} com {a:?}: {v}");
+        }
+    }
+}
+
+#[test]
+fn surra_e_banho_acertam_o_ladrao() {
+    // Ele está a 0,95 u. Criança não entra na roda.
+    for (n, rep) in GNOMOS.map(corpo).iter().enumerate().take(5) {
+        for a in atores() {
+            let na_batida = |g: Gesto, volta: f32| pose(g, volta * duracao(g) + batida(g).unwrap() + 1e-4, rep, &a);
+            // Onde a concha e o martelo ficam no cabo, na pancada de cima e na de lado.
+            for volta in [0.0, 1.0] {
+                let v = na_batida(Gesto::Surrar, volta).ponto(rep, Item, vec3(0.0, 0.52, 0.0));
+                assert!(v.x.abs() < 0.10 && (0.42..0.78).contains(&v.y) && (0.48..0.70).contains(&v.z), "bate em {v} no corpo {n} com {a:?}");
+            }
+            // Ponta e rumo do bico no galão de `engenhocas`.
+            let p = na_batida(Gesto::Encharcar, 0.0);
+            let bico = p.ponto(rep, Item, vec3(0.0, 0.007, 0.206));
+            let rumo = p.mundo(rep)[Item as usize].transform_vector3(vec3(0.0, 0.684, 0.730));
+            let acerta = (0.50..0.70).contains(&bico.z) && (0.1..0.5).contains(&rumo.y) && rumo.z > 0.85;
+            assert!(acerta, "jorra de {bico} para {rumo} no corpo {n} com {a:?}");
+        }
+    }
+}
+
+#[test]
+fn o_tronco_do_ladrao_nao_sai_da_corda() {
+    for (n, rep) in LADROES.map(corpo).iter().enumerate() {
+        for a in atores() {
+            let preso = pose(Gesto::Amarrado, 0.0, rep, &a);
+            for g in [Gesto::Amarrado, Gesto::Apanhar] {
+                for t in quadros(g, 1) {
+                    let p = pose(g, t, rep, &a);
+                    for o in [Quadril, Barriga, Peito] {
+                        for v in [Vec3::X, Vec3::Y, Vec3::Z].map(|v| v * 0.2) {
+                            let d = p.ponto(rep, o, v).distance(preso.ponto(rep, o, v));
+                            assert!(d < 0.03, "{g:?} em {t}: {o:?} anda {d} no corpo {n} com {a:?}");
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -6,7 +6,7 @@ use gestos::{Ator, Ferramenta, Gesto, Molas, SOLTA, SUBIDA, batida, duracao, fer
 use glam::{Affine3A, Mat3, Quat, Vec2, Vec3, vec2, vec3, vec4};
 use motor::{Cena, Corpo, Id, Marca, Motor, Particula, malhas::Pronta};
 use painel::Alvo;
-use simula::{Evento, Fase, Fazer, Gnomo, Jeito, Ladrao, Lugar, Meia, Mundo, Mapa, Preso, Recurso, Tipo, Trama, vida};
+use simula::{Ato, Evento, Fase, Fazer, Gnomo, Jeito, Ladrao, Lugar, Meia, Mundo, Mapa, Preso, Recurso, Tipo, Trama, graus, vida};
 use std::collections::{HashMap, HashSet};
 use std::sync::mpsc::{Receiver, Sender, channel};
 
@@ -117,8 +117,11 @@ impl Boneco {
         }
     }
 
-    /// Avança um quadro. `pulo` = é hora de mostrar a próxima pose.
-    fn passar(&mut self, (mut gesto, mut t): (Gesto, f32), mut onde: Affine3A, dt: f32, pulo: bool, quem: Alvo, lugar: Option<Tipo>, batidas: &mut Vec<Batida>) {
+    /// Avança um quadro. `quadros` = quantos quadros de boneco passaram; zero segura a pose.
+    #[allow(clippy::too_many_arguments)]
+    fn passar(&mut self, (mut gesto, mut t): (Gesto, f32), mut onde: Affine3A, dt: f32, quadros: f32, quem: Alvo, lugar: Option<Tipo>, batidas: &mut Vec<Batida>) {
+        let novo = self.novo;
+        let pulo = quadros > 0.0 || novo;
         let no_ar = matches!(gesto, Gesto::Pendurado | Gesto::Voar);
         let degrau = self.saltar(&mut onde, passo(gesto) > 0.0, no_ar, dt);
         // Tabuleiro da ponte e barranco.
@@ -138,9 +141,9 @@ impl Boneco {
         }
         (self.m_ant, self.ossos_ant) = (self.m, self.ossos);
         if gesto != self.gesto {
-            self.antes = Some(self.limpa.clone());
-            // Susto, tombo e mão do céu não esperam: a pose vira de uma vez.
-            self.mistura = if matches!(gesto, Gesto::Acordar | Gesto::Assustado | Gesto::Tombo | Gesto::Pendurado | Gesto::Voar) { 1.6 } else { 0.0 };
+            self.antes = (!novo).then(|| self.limpa.clone());
+            // Susto, tombo, paulada e mão do céu não esperam: a pose vira de uma vez.
+            self.mistura = if matches!(gesto, Gesto::Acordar | Gesto::Assustado | Gesto::Tombo | Gesto::Pendurado | Gesto::Voar | Gesto::Apanhar) { 1.6 } else { 0.0 };
             (self.gesto, self.tg) = (gesto, t - 1e-3);
         }
         if gesto == Gesto::Pendurado {
@@ -171,6 +174,7 @@ impl Boneco {
                 let p = match gesto {
                     Gesto::Colher => vec3(0.0, 0.3, 0.6),
                     Gesto::Descarregar => vec3(0.0, 0.6, 1.5),
+                    Gesto::Surrar => vec3(0.0, 0.6, 0.68),
                     _ => vec3(0.0, 0.1, 0.3),
                 };
                 batidas.push(Batida { gesto, p: onde.transform_point3(p), lugar, quem });
@@ -180,7 +184,7 @@ impl Boneco {
 
         if pulo {
             let mut p = pose(gesto, t, &self.rep, &self.ator);
-            self.mistura += 1.0;
+            self.mistura += quadros;
             match &self.antes {
                 Some(a) if self.mistura < MISTURA => p = a.misturar(&p, self.mistura / MISTURA),
                 _ => self.antes = None,
@@ -194,6 +198,10 @@ impl Boneco {
             self.m = onde;
             self.ossos = p.matrizes(&self.rep);
             self.mundo = p.mundo(&self.rep);
+        }
+        // Quem acabou de aparecer não vem de lugar nenhum: sem isto, deixaria um rastro.
+        if novo {
+            self.ossos_ant = self.ossos;
         }
     }
 
@@ -239,12 +247,18 @@ impl Boneco {
         self.m * self.mundo[o as usize]
     }
 
-    fn compor(&self, cena: &mut Cena, realce: f32, opacidade: f32) {
+    /// Levou uma pancada. A cabeça tomba um lado de cada vez.
+    fn apanhar(&mut self) {
+        self.ator.fase = (self.ator.fase + 0.5).fract();
+        self.fora = Some((Gesto::Apanhar, 0.0));
+    }
+
+    fn compor(&self, cena: &mut Cena, realce: f32, opacidade: f32, tinta: Vec3) {
         let Some(malha) = self.malha else { return };
         let ini = cena.ossos.len() as u32;
         cena.ossos.extend(self.ossos);
         cena.ossos.extend(self.ossos_ant);
-        cena.corpos.push(Corpo { ant: self.m_ant, ossos: Some((ini, N as u32)), realce, opacidade, sombra: opacidade > 0.7, ..Corpo::novo(malha, self.m) });
+        cena.corpos.push(Corpo { ant: self.m_ant, ossos: Some((ini, N as u32)), realce, opacidade, tinta, sombra: opacidade > 0.7, ..Corpo::novo(malha, self.m) });
     }
 
     fn capsula(&self, quem: Alvo) -> Capsula {
@@ -277,15 +291,20 @@ const VOO: f32 = 4.0 / QPS;
 /// Quanto o gorro herdado é maior que o de fábrica.
 const HERANCA: f32 = 1.28;
 
+/// Um corpo pronto e de quem ele é.
+type Feito = (Molde, Pronta);
+
 pub struct Atores {
     gnomos: HashMap<u32, Boneco>,
     ladroes: HashMap<u32, Boneco>,
     prontas: HashMap<Molde, Id>,
     pedidas: HashSet<Molde>,
     /// Corpos que ficaram prontos em outro fio.
-    canal: (Sender<(Molde, Pronta)>, Receiver<(Molde, Pronta)>),
+    canal: (Sender<Feito>, Receiver<Feito>),
     pub batidas: Vec<Batida>,
     pub capsulas: Vec<Capsula>,
+    /// Quem fugiu há pouco: a estaca vazia ainda está afundando, com a corda, a poça e a luz.
+    pub vazias: Vec<Ladrao>,
     /// Segundos que a simulação andou neste quadro: é por eles que os pés se movem.
     pub passo: f32,
     tique: f32,
@@ -318,13 +337,14 @@ fn sorte(semente: u64, k: u64) -> f32 {
 
 impl Atores {
     pub fn novo() -> Atores {
-        Atores { gnomos: HashMap::new(), ladroes: HashMap::new(), prontas: HashMap::new(), pedidas: HashSet::new(), canal: channel(), batidas: vec![], capsulas: vec![], passo: 0.0, tique: 0.0 }
+        Atores { gnomos: HashMap::new(), ladroes: HashMap::new(), prontas: HashMap::new(), pedidas: HashSet::new(), canal: channel(), batidas: vec![], capsulas: vec![], vazias: vec![], passo: 0.0, tique: 0.0 }
     }
 
     /// Partida nova: esquece onde cada um estava. O corpo de quem não mora nela sai na próxima vez que vestir.
     pub fn esquecer(&mut self) {
         self.gnomos.clear();
         self.ladroes.clear();
+        self.vazias.clear();
     }
 
     /// Pede a outro fio a malha de quem ainda não tem corpo e recebe as que ficaram prontas. Devolve quanto da
@@ -370,6 +390,12 @@ impl Atores {
         match e {
             Evento::Chegou(g) => faz(g, Gesto::Acenar, 0.0),
             Evento::Revelou(g) => faz(g, Gesto::Tchau, 0.0),
+            // Quem clica no ladrão amarrado bate também.
+            Evento::CutucouLadrao(id) => {
+                if let Some(b) = self.ladroes.get_mut(id).filter(|b| matches!(b.gesto, Gesto::Amarrado | Gesto::Apanhar)) {
+                    b.apanhar();
+                }
+            }
             _ => {}
         }
     }
@@ -406,6 +432,11 @@ impl Atores {
         };
         Some(Vec3::from(b.osso(Osso::Gorro1).translation) + Vec3::Y * 0.42)
     }
+    /// Ponta do bico do galão, se é ele que o gnomo `id` tem na mão.
+    pub fn bico(&self, id: u32, a: &Acervo) -> Option<Vec3> {
+        let b = self.gnomos.get(&id).filter(|b| b.gesto == Gesto::Encharcar)?;
+        Some(b.osso(Osso::Item).transform_point3(a.acha("galao")?.ponto("bico")?))
+    }
 
     /// Move todo mundo e põe na cena. `passo_a_passo` mostra 12 poses por segundo.
     #[allow(clippy::too_many_arguments)]
@@ -417,7 +448,9 @@ impl Atores {
         self.ladroes.retain(|id, _| mundo.ladroes.iter().any(|l| l.id == *id));
         let antes = (self.tique * QPS).floor();
         self.tique += cena.dt;
-        let bate = !passo_a_passo || (self.tique * QPS).floor() > antes;
+        let quadros = if passo_a_passo { (self.tique * QPS).floor() - antes } else { cena.dt * QPS };
+        // Quem está na mão se mexe em todo quadro da tela.
+        let quadros = |na_mao: bool| if na_mao { quadros.max(1.0) } else { quadros };
 
         for g in &mundo.gnomos {
             let Some(malha) = self.prontas.get(&molde(g)).or_else(|| (0..3).find_map(|f| self.prontas.get(&(g.semente, f)))).copied() else { continue };
@@ -454,9 +487,9 @@ impl Atores {
                 b.escada = Some(Escada { base, alto, sobe: y > b.ali.0.y, de: b.m, t: 0.0 });
             }
             let onde = Affine3A::from_rotation_translation(Quat::from_rotation_y(g.giro.to_radians()), vec3(g.p.x, y, g.p.y));
-            b.passar((gesto, t), onde, cena.dt, bate || na_mao, Alvo::Gnomo(g.id), lugar.map(|l| l.tipo), &mut self.batidas);
+            b.passar((gesto, t), onde, cena.dt, quadros(na_mao), Alvo::Gnomo(g.id), lugar.map(|l| l.tipo), &mut self.batidas);
             let quem = Alvo::Gnomo(g.id);
-            b.compor(cena, if realce == Some(quem) { 0.55 } else { 0.0 }, 1.0);
+            b.compor(cena, if realce == Some(quem) { 0.55 } else { 0.0 }, 1.0, Vec3::ONE);
             if g.visivel() {
                 self.capsulas.push(b.capsula(quem));
             }
@@ -475,6 +508,18 @@ impl Atores {
             cena.empurra.push(vec4(g.p.x, g.p.y, 0.55, if g.alto > 0.6 { 0.0 } else { 1.0 }));
         }
 
+        // Quem levou paulada neste quadro.
+        let levou = |b: &Batida| match (b.gesto, b.quem) {
+            (Gesto::Surrar, Alvo::Gnomo(id)) => mundo.gnomo(id).and_then(|g| if let Fazer::Castigar(l) = g.fazer { Some(l) } else { None }),
+            _ => None,
+        };
+        let apanhou: Vec<u32> = self.batidas.iter().filter_map(levou).collect();
+        // Quem já está na mão, ou fora da vila, deixa a estaca afundando.
+        self.vazias.retain(|v| v.t < 2.2 && !mundo.ladroes.iter().any(|l| l.id == v.id && l.estaca.is_some()));
+        for l in &mut self.vazias {
+            l.t += self.passo;
+            na_estaca(cena, a, l, chao);
+        }
         for l in &mundo.ladroes {
             let (nome, med) = corpo_da_meia(l.meia);
             let Some(peca) = a.acha(nome) else { continue };
@@ -484,12 +529,24 @@ impl Atores {
             });
             b.malha = Some(peca.id);
             b.andado += l.vel * self.passo;
+            if apanhou.contains(&l.id) {
+                b.apanhar();
+            } else if l.fazer != Trama::Estaca {
+                // Solto, a pancada acaba na hora: ele já corre, ou está na mão.
+                b.fora = None;
+            }
+            // Na pausa e na foto a pancada para no meio, como o resto da vila.
+            let dt = if self.passo > 0.0 { cena.dt } else { 0.0 };
             let na_mao = matches!(l.fazer, Trama::Mao | Trama::Voar);
             let y = chao(l.p) + l.alto + if l.fazer == Trama::Mao { b.alto } else { 0.0 };
             let onde = Affine3A::from_rotation_translation(Quat::from_rotation_y(l.giro.to_radians()), vec3(l.p.x, y, l.p.y));
             let quem = Alvo::Ladrao(l.id);
-            b.passar(gesto_do_ladrao(l, b.andado), onde, cena.dt, bate || na_mao, quem, None, &mut self.batidas);
-            b.compor(cena, if realce == Some(quem) { 0.55 } else { 0.0 }, l.visto.clamp(0.12, 1.0));
+            b.passar(gesto_do_ladrao(l, b.andado), onde, dt, quadros(na_mao), quem, None, &mut self.batidas);
+            b.compor(cena, if realce == Some(quem) { 0.55 } else { 0.0 }, l.visto.clamp(0.12, 1.0), Vec3::ONE.lerp(MOLHADO, l.molhado));
+            na_estaca(cena, a, l, chao);
+            if l.fazer == Trama::Fugir && l.estaca.is_some() && l.t < 2.2 {
+                self.vazias.push(l.clone());
+            }
             if l.visto > 0.25 {
                 self.capsulas.push(b.capsula(quem));
             }
@@ -505,7 +562,8 @@ impl Atores {
                     cena.particulas.push(Particula { p, tam: 0.045, cor: vec4(1.0, 0.66, 0.16, f), tipo: motor::cena::Tipo::Ponto, semente: 0.0, luz: 5.0 * f, giro: 0.0, estica: 1.0 });
                 }
             }
-            if let (Some(saco), None) = (a.acha("saco_ladrao"), l.refem) {
+            // Quem foi pego largou o saco.
+            if let (Some(saco), None) = (a.acha("saco_ladrao").filter(|_| l.coragem > 0.0), l.refem) {
                 let s = if l.saque.is_some() { 1.0 } else { 0.55 };
                 let m = b.osso(Osso::Peito) * Affine3A::from_scale_rotation_translation(Vec3::splat(s), Quat::IDENTITY, vec3(0.06, 0.02, -0.30));
                 cena.corpos.push(Corpo { opacidade: l.visto, sombra: l.visto > 0.7, ..Corpo::novo(saco.id, m) });
@@ -529,6 +587,40 @@ fn pose_de_retrato(med: &Medidas) -> (Vec<Affine3A>, Vec3) {
     let o = p.matrizes(&rep);
     let meio = Vec3::from(p.mundo(&rep)[Osso::Cabeca as usize].translation) + Vec3::Y * 0.30;
     (o.iter().chain(&o).copied().collect(), meio)
+}
+
+/// Cor que a gasolina deixa no feltro.
+const MOLHADO: Vec3 = vec3(0.60, 0.42, 0.20);
+
+/// Segundos depois da estaca em que jogam o laço.
+const LACO: f32 = 0.35;
+
+/// A estaca, a corda e a poça, de quando fincam até pouco depois de soltarem o ladrão.
+fn na_estaca(cena: &mut Cena, a: &Acervo, l: &Ladrao, chao: &dyn Fn(Vec2) -> f32) {
+    let fugiu = l.fazer == Trama::Fugir;
+    let (Some((p, giro)), Some(estaca), Some(corda)) = (l.estaca.filter(|_| fugiu || l.fazer == Trama::Estaca), a.acha("estaca"), a.acha(corda_da_meia(l.meia))) else { return };
+    // Vazia, a estaca fica mais um pouco e afunda.
+    let fica = if fugiu { 1.0 - ((l.t - 1.4) / 0.4).clamp(0.0, 1.0) } else { 1.0 };
+    if fica <= 0.0 {
+        return;
+    }
+    let raiz = onde(vec3(p.x, chao(p), p.y), giro, 1.0);
+    let mut poe = |peca: &crate::acervo::Peca, escala: Vec3, p: Vec3| {
+        cena.corpos.push(Corpo::novo(peca.id, raiz * Affine3A::from_scale_rotation_translation(escala, Quat::IDENTITY, p)));
+    };
+    // Cai do alto e crava de uma vez. O ponto da corda diz a que distância das costas ela fica.
+    let cai = if fugiu { 0.0 } else { (1.0 - l.t / 0.08).max(0.0) };
+    poe(estaca, vec3(1.0, fica, 1.0), corda.ponto("estaca").unwrap_or(vec3(0.0, 0.0, -0.4)) + Vec3::Y * 1.5 * cai);
+    // O laço cai por cima dele e aperta. Solta, a corda fica largada no pé da estaca.
+    if fugiu {
+        poe(corda, vec3(1.15, 0.10 * fica, 1.15), Vec3::Y * 0.02);
+    } else if l.t > LACO {
+        let folga = (1.0 - (l.t - LACO) / 0.5).max(0.0).powi(2);
+        poe(corda, vec3(1.0 + 0.5 * folga, 1.0, 1.0 + 0.5 * folga), Vec3::Y * 0.6 * folga);
+    }
+    if l.molhado > 0.0 {
+        cena.marcas.push(Marca::Sombra { p, raio: (0.4 + 0.75 * l.molhado) * fica, cor: vec4(0.26, 0.14, 0.02, 0.75) });
+    }
 }
 
 /// Existe na cena agora? Quem dorme em casa, passeia na mata ou foi levado, não.
@@ -615,6 +707,20 @@ fn gesto_do(g: &Gnomo, m: &Mundo, andado: f32, l: Option<&Lugar>) -> (Gesto, f32
         Fazer::Tombo if t < duracao(Gesto::Tombo) => (Gesto::Tombo, t),
         Fazer::Tombo => (Gesto::Levantar, t - duracao(Gesto::Tombo)),
         Fazer::Despedir => (Gesto::Despedir, t),
+        Fazer::Castigar(id) => {
+            let Some(l) = m.ladroes.iter().find(|l| l.id == id) else { return (Gesto::Parado, t) };
+            // Cada canto da roda na sua vez, um de cada lado: ninguém bate junto.
+            let vez = l.estaca.map_or(0.0, |(p, giro)| (graus(g.p - p) - giro).rem_euclid(360.0) / 360.0);
+            let da_vez = |q: Gesto, s: f32| (q, s + vez * duracao(q));
+            match l.ato() {
+                Some((Ato::Amarrar, s)) => da_vez(Gesto::Amarrar, s),
+                Some((Ato::Bater, s)) => da_vez(Gesto::Surrar, s),
+                Some((Ato::Gasolina, s)) if m.do_galao(l) == Some(g.id) => (Gesto::Encharcar, s),
+                Some(_) => (Gesto::Comemorar, t),
+                // Quem chega primeiro acena para os outros virem logo.
+                None => (Gesto::Acenar, t),
+            }
+        }
         Fazer::Parado if m.costurando(g) => (Gesto::Costurar, t),
         Fazer::Parado | Fazer::Fora | Fazer::Levado(_) => (Gesto::Parado, t + sorte(g.semente, 6) * 8.0),
     }
@@ -631,7 +737,10 @@ fn gesto_do_ladrao(l: &Ladrao, andado: f32) -> (Gesto, f32) {
         Trama::Fugir => anda(Gesto::Correr),
         Trama::Mao => (Gesto::Pendurado, l.t),
         Trama::Voar => (Gesto::Voar, l.t),
-        Trama::Tonto => (Gesto::Tombo, l.t),
+        // Acabou o tombo e a turma não chegou: encolhe e olha para os lados.
+        Trama::Pego if l.t > duracao(Gesto::Tombo) => (Gesto::Esconder, l.t - duracao(Gesto::Tombo)),
+        Trama::Tonto | Trama::Pego => (Gesto::Tombo, l.t),
+        Trama::Estaca => (Gesto::Amarrado, l.t),
     }
 }
 
@@ -642,6 +751,14 @@ fn segurar(cena: &mut Cena, a: &Acervo, b: &Boneco, g: &Gnomo, lugar: Option<&Lu
         Ferramenta::Nenhuma if b.gesto == Gesto::Colher => {
             let muda = a.acha("canteiro").and_then(|p| p.partes.iter().find(|x| x.nome == "muda6"));
             cena.corpos.extend(muda.map(|x| Corpo::novo(x.id, item)));
+            return;
+        }
+        // A ponta da corda vai esticada das mãos até o laço, que está 0,95 u à frente.
+        Ferramenta::Nenhuma if b.gesto == Gesto::Amarrar => {
+            let raiz = onde(vec3(g.p.x, chao, g.p.y), g.giro, 1.0);
+            let mao = raiz.inverse().transform_point3a((b.osso(Osso::MaoE).translation + b.osso(Osso::MaoD).translation) * 0.5);
+            let m = raiz * Affine3A::from_scale_rotation_translation(vec3(1.0, 1.0, 0.85 - mao.z), Quat::IDENTITY, vec3(mao.x, 0.0, mao.z));
+            cena.corpos.extend(a.acha("puxada").map(|p| Corpo::novo(p.id, m)));
             return;
         }
         Ferramenta::Nenhuma if matches!(b.gesto, Gesto::Carregar | Gesto::Descarregar) => match g.carga.map(|c| c.0) {
@@ -659,7 +776,10 @@ fn segurar(cena: &mut Cena, a: &Acervo, b: &Boneco, g: &Gnomo, lugar: Option<&Lu
         Ferramenta::Martelo => "martelo",
         Ferramenta::Agulha => "agulha",
         Ferramenta::Luneta => "luneta_mao",
+        // Cada um bate com o que achou primeiro.
+        Ferramenta::Vassoura if b.gesto == Gesto::Surrar => ["vassoura", "concha", "martelo"][(sorte(g.semente, 8) * 3.0) as usize],
         Ferramenta::Vassoura => "vassoura",
+        Ferramenta::Galao => "galao",
     };
     let k = if b.gesto == Gesto::Descarregar { (b.tela - SOLTA) / VOO } else { 0.0 };
     // O cesto da roldana engole a carga; no galpão ela assenta e some entre as outras.
@@ -711,6 +831,15 @@ fn corpo_da_meia(m: Meia) -> (&'static str, Medidas) {
     };
     (nome, q.medidas())
 }
+/// A corda tem as voltas do tamanho da barriga de cada meia.
+fn corda_da_meia(m: Meia) -> &'static str {
+    match m {
+        Meia::Fina => "corda_fina",
+        Meia::Meiao => "corda_meiao",
+        Meia::PeFrio => "corda_pefrio",
+        Meia::Chule => "corda_chule",
+    }
+}
 /// Malha, ossos e caixa do corpo inteiro de um ladrão, para o aviso da noite.
 pub fn ladrao_para_retrato(a: &Acervo, meia: Meia) -> Option<(Id, Vec<Affine3A>, (Vec3, Vec3))> {
     let (nome, med) = corpo_da_meia(meia);
@@ -732,4 +861,25 @@ pub fn alvo_de(p: &Preso) -> Alvo {
 /// Altura das duas margens onde a ponte se apoia.
 pub fn base_da_ponte(mapa: &Mapa) -> f32 {
     (mapa.altura(vec2(14.1, -4.4)) + mapa.altura(vec2(20.3, -4.4))) * 0.5
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn trocar_de_pose_leva_o_mesmo_tempo_com_e_sem_massinha() {
+        // Segundos até a pose nova ficar sozinha.
+        let leva = |quadros: f32| {
+            let mut b = Boneco::novo(&Medidas::default(), Ator::default());
+            let mut ainda = |g| {
+                b.passar((g, 0.5), Affine3A::IDENTITY, quadros / QPS, quadros, Alvo::Gnomo(1), None, &mut vec![]);
+                b.antes.is_some()
+            };
+            ainda(Gesto::Parado);
+            (1..200).find(|_| !ainda(Gesto::Cortar)).map_or(f32::MAX, |n| n as f32 * quadros / QPS)
+        };
+        // No passo dos bonecos e num monitor de 144 quadros por segundo.
+        assert!((leva(1.0) - leva(QPS / 144.0)).abs() < 0.02);
+    }
 }

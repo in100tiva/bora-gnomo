@@ -42,6 +42,11 @@ impl Mundo {
         if matches!(f, Fazer::Mao | Fazer::Voar | Fazer::Tombo | Fazer::Despedir | Fazer::Birra | Fazer::Acordar) || !g.visivel() {
             return false;
         }
+        if g.castiga() {
+            // Para bater em ladrão ninguém precisa de cutucão.
+            self.falar(i, Vez::Castigo, true);
+            return true;
+        }
         let terceiro = agora - g.toques[0] < 30.0;
         g.toques = [g.toques[1], agora];
         if terceiro && j != Jeito::Teimoso {
@@ -207,11 +212,7 @@ impl Mundo {
         }
         let dormia = matches!(g.fazer, Fazer::Cochilar | Fazer::Dormir(_));
         let empacado = g.fazer == Fazer::Empacar;
-        if let Fazer::Conversar(o) = g.fazer
-            && let Some(k) = self.indice(o)
-        {
-            self.mudar(k, Fazer::Parado, 1.2);
-        }
+        self.deixar_a_prosa(i);
         self.sair_do_canto(i);
         if empacado {
             self.revelar(i);
@@ -227,14 +228,24 @@ impl Mundo {
         true
     }
 
+    /// Se estava de conversa, o outro para de falar sozinho.
+    pub(crate) fn deixar_a_prosa(&mut self, i: usize) {
+        if let Fazer::Conversar(o) = self.gnomos[i].fazer
+            && let Some(k) = self.indice(o)
+        {
+            self.mudar(k, Fazer::Parado, 1.2);
+        }
+    }
+
     pub fn pegar_ladrao(&mut self, id: u32) -> bool {
         let Some(k) = self.ladroes.iter().position(|l| l.id == id) else { return false };
-        if !self.mao.is_empty() || matches!(self.ladroes[k].fazer, Trama::Voar | Trama::Mao) {
+        // Quem já é da vila, no chão ou na estaca, não sai de lá nem pela mão.
+        if !self.mao.is_empty() || matches!(self.ladroes[k].fazer, Trama::Voar | Trama::Mao) || self.ladroes[k].preso() {
             return false;
         }
         self.largar_saque(k);
         let l = &mut self.ladroes[k];
-        (l.fazer, l.t, l.alto, l.vel) = (Trama::Mao, 0.0, PENDURA, 0.0);
+        (l.fazer, l.t, l.alto, l.vel, l.estaca) = (Trama::Mao, 0.0, PENDURA, 0.0, None);
         self.mao.push(Preso::Ladrao(id));
         true
     }
@@ -472,7 +483,8 @@ impl Mundo {
         }
         let lugar = self.lugares.iter().any(|l| l.p.distance(p) < r + l.tipo.raio() * 0.85);
         let pilha = self.mapa.enfeites.iter().any(|e| (e.nome.starts_with("estoque") || matches!(e.nome, "varal" | "mesa_costura")) && e.p.distance(p) < r + 0.9);
-        if lugar || pilha { Err("Já tem coisa aqui") } else { Ok(()) }
+        let estaca = self.ladroes.iter().filter(|l| l.preso()).any(|l| l.estaca.is_some_and(|e| e.0.distance(p) < r + 1.0));
+        if lugar || pilha || estaca { Err("Já tem coisa aqui") } else { Ok(()) }
     }
 
     pub fn construir(&mut self, t: Tipo, p: Vec2, giro: f32) -> Result<u32, String> {

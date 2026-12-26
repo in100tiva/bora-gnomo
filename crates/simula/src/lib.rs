@@ -4,6 +4,7 @@
 //! (`cutucar`, `pegar`, `soltar`, `construir`…) e lê de volta o estado e a lista de `Evento`.
 //! Com a mesma semente e as mesmas ações, o resultado é sempre o mesmo.
 pub mod caminho;
+pub mod castigo;
 pub mod desejo;
 pub mod falas;
 pub mod gente;
@@ -16,6 +17,7 @@ pub mod obra;
 pub mod robo;
 pub mod vida;
 
+pub use castigo::Ato;
 pub use desejo::{DESEJOS, Desejo};
 pub use gente::{Fase, Fazer, Gnomo, Jeito, Motivo};
 pub use ladrao::{Ladrao, Meia, Noite, Trama};
@@ -68,7 +70,12 @@ pub enum Evento {
     CutucouLadrao(u32),
     LadraoPegou { l: u32, r: Recurso, n: u32 },
     LadraoRoubou { l: u32, r: Recurso, n: u32 },
-    LadraoCorreu { l: u32, largou: bool },
+    /// Perdeu a coragem e foi pego.
+    LadraoCaiu { l: u32, largou: bool },
+    /// A vila fincou a estaca e pôs o ladrão nela.
+    Estaca { l: u32, p: Vec2 },
+    /// Acabou o castigo.
+    LadraoSolto(u32),
     LampiaoApagou(u32),
     LampiaoAcendeu(u32),
     Tiro { de: Vec2, para: Vec2, grande: bool },

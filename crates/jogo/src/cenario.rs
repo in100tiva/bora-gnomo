@@ -8,7 +8,7 @@ use glam::{Affine3A, Quat, Vec2, Vec3, vec2, vec3};
 use motor::{Camera, Cena, Corpo, Id, Lampada, Marca, Motor, Planta, Terreno};
 use rayon::prelude::*;
 use simula::mapa::{AGUA, LADO, MARGEM};
-use simula::{Evento, Fazer, Lugar, Mapa, Mundo, Tipo};
+use simula::{Evento, Fazer, Lugar, Mapa, Mundo, Tipo, Trama};
 use std::collections::HashMap;
 use std::f32::consts::TAU;
 
@@ -26,6 +26,8 @@ pub fn espia(t: f32) -> f32 {
     degrau(2.0, 2.2, c) * (1.0 - degrau(3.6, 3.75, c))
 }
 const CICLO: f32 = 4.2;
+/// Quanto some a casa na frente de quem interessa. Na frente da estaca some inteira.
+const VIDRO: f32 = 0.6;
 
 /// Em pé no chão, virado para `giro` graus.
 pub fn onde(p: Vec3, giro: f32, escala: f32) -> Affine3A {
@@ -50,9 +52,10 @@ struct Fixo {
 }
 
 impl Fixo {
-    /// Está entre a câmera e o que se olha? E algum pedaço aparece na tela? A árvore que tapa sai da frente; as
-    /// dos lados ficam e fazem moldura. Raiz e tronco caído são baixos: só tapam quando a câmera encosta neles.
-    fn vista(&self, c: &Camera) -> (bool, bool) {
+    /// Está entre a câmera e o que se olha? E algum pedaço aparece na tela, de `aspecto` = largura sobre altura? A árvore
+    /// que tapa sai da frente; as dos lados ficam e fazem moldura. Raiz e tronco caído são baixos: só tapam quando a
+    /// câmera encosta neles.
+    fn vista(&self, c: &Camera, aspecto: f32) -> (bool, bool) {
         let (olho, alvo) = (vec2(c.olho.x, c.olho.z), vec2(c.alvo.x, c.alvo.z));
         let (frente, longe) = ((alvo - olho).normalize_or(Vec2::Y), olho.distance(alvo));
         let d = self.p - olho;
@@ -63,13 +66,13 @@ impl Fixo {
         let tapa = fundo > -copa && fundo < if self.alta { longe - 5.0 } else { longe * 0.45 } && lado < meia_tela * 0.95 + copa;
         // Ao lado da câmera só o tronco pode entrar na tela; lá no fundo, da raiz ao galho.
         let r = self.copa * (0.5 + (fundo / longe).clamp(0.0, 1.0));
-        (tapa, fundo > -r && lado < meia_tela + r)
+        (tapa, fundo > -r && lado < meia_tela * (aspecto / 1.78).max(1.0) + r)
     }
     /// Sai da frente da câmera de agora e da que ela vai ser no fim do movimento, `chega`. Fora da tela muda de
     /// uma vez: esmaecendo, o tronco ainda apareceria quando a câmera recua por dentro dele.
-    fn esmaecer(&mut self, c: &Camera, chega: &Camera, some: f32) {
-        let (tapa, aparece) = self.vista(c);
-        let quer = if tapa || self.vista(chega).0 { 0.0 } else { 1.0 };
+    fn esmaecer(&mut self, c: &Camera, chega: &Camera, aspecto: f32, some: f32) {
+        let (tapa, aparece) = self.vista(c, aspecto);
+        let quer = if tapa || self.vista(chega, aspecto).0 { 0.0 } else { 1.0 };
         let o = &mut self.corpo.opacidade;
         *o += (quer - *o) * if aparece { some } else { 1.0 };
         if (quer - *o).abs() < 0.02 {
@@ -85,7 +88,7 @@ struct Vivo {
     /// Segundos desde o último solavanco (sino, tiro, corda).
     desde: f32,
     aceso: f32,
-    /// 1 = translúcida, porque está na frente do que a câmera olha.
+    /// Quanto dela some, porque está na frente do que a câmera olha.
     vidro: f32,
 }
 
@@ -105,8 +108,8 @@ pub struct Cenario {
     vivos: HashMap<u32, Vivo>,
     /// Os lugares que a máscara e o mato já conhecem.
     vistos: Vec<(u32, Tipo)>,
-    /// Meias ladras à vista: a casa que estiver na frente delas fica translúcida.
-    fugindo: Vec<Vec3>,
+    /// Meias ladras à vista, e quanto some a casa que estiver na frente de cada uma.
+    fugindo: Vec<(Vec3, f32)>,
     /// No modo foto nada fica translúcido.
     pub inteiro: bool,
     /// Cena de teatro: todas as casas com a luz acesa.
@@ -337,8 +340,13 @@ impl Cenario {
         }
     }
 
-    /// Põe tudo na cena. `noite` de 0 a 1 acende as velas; `t12` é o relógio que anda aos pulos.
-    pub fn compor(&mut self, cena: &mut Cena, mundo: &Mundo, a: &Acervo, noite: f32, t12: f32) {
+    /// A obra saiu inteira da frente do castigo?
+    pub fn sumiu(&self, id: u32) -> bool {
+        self.vivos.get(&id).is_some_and(|v| v.vidro > 0.9)
+    }
+
+    /// Põe tudo na cena. `noite` de 0 a 1 acende as velas; `t12` é o relógio que anda aos pulos; `aspecto` é o da tela.
+    pub fn compor(&mut self, cena: &mut Cena, mundo: &Mundo, a: &Acervo, noite: f32, t12: f32, aspecto: f32) {
         let tapado = |f: &Fixo| f.raio < 1.6 && mundo.lugares.iter().skip(simula::mapa::COMECO.len()).any(|l| l.p.distance(f.p) < l.tipo.raio() * 0.8 + f.raio * 0.5);
         let c = cena.camera;
         // Num corte de cena nada esmaece: cada coisa já entra como tem que ficar.
@@ -346,7 +354,7 @@ impl Cenario {
         self.some = if corte { 1.0 } else { 1.0 - (-7.0 * cena.dt).exp() };
         let chega = self.chega.take().unwrap_or(c);
         for f in self.fixos.iter_mut().filter(|f| f.copa > 0.0) {
-            f.esmaecer(&c, &chega, self.some);
+            f.esmaecer(&c, &chega, aspecto, self.some);
         }
         cena.corpos.extend(self.fixos.iter().filter(|f| !tapado(f)).map(|f| Corpo { aceso: noite, ..f.corpo }));
         cena.lampadas.extend(self.velas.iter().map(|(l, m)| lampada(l, m, noite, t12)));
@@ -366,7 +374,13 @@ impl Cenario {
                 cena.corpos.push(Corpo::novo(p.id, m * Affine3A::from_rotation_translation(Quat::from_axis_angle(p.eixo, g), p.pivo)));
             }
         }
-        self.fugindo = mundo.ladroes.iter().filter(|l| l.visto > 0.5).map(|l| vec3(l.p.x, mundo.mapa.altura(l.p) + 0.6, l.p.y)).collect();
+        let em = |p: Vec2| vec3(p.x, mundo.mapa.altura(p) + 0.6, p.y);
+        self.fugindo = mundo.ladroes.iter().filter(|l| l.visto > 0.5).map(|l| (em(l.p), VIDRO)).collect();
+        // Do castigo, visto de perto, nada fica na frente até a estaca sumir.
+        let castigo = mundo.ladroes.iter().filter(|l| l.preso() || (l.fazer == Trama::Fugir && l.t < 1.8)).filter_map(|l| Some(em(l.estaca?.0)));
+        // A roda tem quase 1 u para cada lado: quem tapa só uma beirada também sai.
+        let lado = (c.alvo - c.olho).cross(Vec3::Y).normalize_or(Vec3::X) * 1.1;
+        self.fugindo.extend(castigo.filter(|p| c.olho.distance(*p) < 20.0).flat_map(|p| [p, p + lado, p - lado]).map(|p| (p, 1.0)));
         for l in &mundo.lugares {
             self.lugar(cena, mundo, a, l, noite, t12);
         }
@@ -410,9 +424,14 @@ impl Cenario {
         let (min, max) = peca.limites;
         let grande = max.y > 1.6 && (max.x - min.x).max(max.z - min.z) > 1.6;
         let c = &cena.camera;
-        let quer = !self.inteiro && l.tipo != Tipo::Fogueira && grande && ((c.olho.distance(c.alvo) < 20.0 && tapa(c.olho, c.alvo, &m, (min, max))) || self.fugindo.iter().any(|p| tapa(c.olho, *p, &m, (min, max))));
-        v.vidro += (f32::from(u8::from(quer)) - v.vidro) * self.some;
-        let opacidade = if v.vidro < 0.02 { 1.0 } else { 1.0 - 0.6 * v.vidro };
+        let mira = (c.alvo, if c.olho.distance(c.alvo) < 20.0 { VIDRO } else { 0.0 });
+        let some = self.fugindo.iter().chain([&mira]).filter(|q| tapa(c.olho, q.0, &m, (min, max))).fold(0.0, |s, q| q.1.max(s));
+        // Com gente em cima ou dentro, ela só fica translúcida: sem a torre, o vigia ficaria no ar.
+        let gente = escondido || mundo.gnomos.iter().any(|g| g.alto > 0.0 && (g.cama == Some(l.id) || g.posto.is_some_and(|p| p.lugar == l.id)));
+        let some = if gente { some.min(VIDRO) } else { some };
+        let quer = if self.inteiro || l.tipo == Tipo::Fogueira || !grande { 0.0 } else { some };
+        v.vidro += (quer - v.vidro) * self.some;
+        let opacidade = if v.vidro < 0.02 { 1.0 } else { 1.0 - v.vidro };
         cena.corpos.push(Corpo { aceso, erguido, opacidade, ..Corpo::novo(peca.id, m) });
         cena.lampadas.extend(peca.luzes.iter().map(|x| lampada(x, &m, aceso, t12)));
 
@@ -481,6 +500,7 @@ impl Cenario {
     }
 
     /// Prévia de uma obra na mão do jogador.
+    #[allow(clippy::too_many_arguments)]
     pub fn previa(&self, cena: &mut Cena, mundo: &Mundo, a: &Acervo, tipo: Tipo, p: Vec2, giro: f32, cabe: bool) {
         let Some(peca) = a.acha(tipo.no_feitio(mundo.feitio(tipo))) else { return };
         let m = onde(vec3(p.x, mundo.mapa.altura(p), p.y), giro, 1.0);
@@ -543,6 +563,20 @@ mod testes {
     use crate::camera::{INICIO, LONGE, Olhar, Orbita, PERTO};
 
     #[test]
+    fn em_tela_larga_a_arvore_da_beira_ainda_conta_como_vista() {
+        let c = Orbita::nova(INICIO).camera(0.0, 0.0);
+        let direita = (c.alvo - c.olho).cross(Vec3::Y).normalize();
+        for aspecto in [1.78, 21.0 / 9.0] {
+            // Do meio para o lado, na altura do que se olha, até sair da tela.
+            for p in (0..80).map(|k| c.alvo + direita * (k as f32 * 0.25)) {
+                let f = Fixo { corpo: Corpo::novo(Id(0), Affine3A::IDENTITY), p: vec2(p.x, p.z), raio: 3.0, copa: 2.6, alta: true };
+                let na_tela = c.na_tela(p, aspecto).is_some_and(|(uv, _)| (uv.x - 0.5).abs() < 0.5);
+                assert!(!na_tela || f.vista(&c, aspecto).1, "a {:.1} do meio, numa tela {aspecto:.2}", p.distance(c.alvo));
+            }
+        }
+    }
+
+    #[test]
     fn camera_recua_sem_tronco_na_frente() {
         const DT: f32 = 1.0 / 60.0;
         let fim_da_abertura = crate::titulo::ABERTURA[4].ate;
@@ -551,13 +585,13 @@ mod testes {
             for (de, ate) in [(fim_da_abertura, INICIO), (Olhar { dist: PERTO, ..INICIO }, INICIO), (INICIO, Olhar { dist: LONGE, ..INICIO })] {
                 let mut arvores: Vec<Fixo> = mapa.arvores.iter().map(|a| Fixo { corpo: Corpo::novo(Id(0), Affine3A::IDENTITY), p: a.p, raio: 3.0, copa: 2.6 * a.escala, alta: true }).collect();
                 let mut orb = Orbita::nova(de);
-                arvores.iter_mut().for_each(|f| f.esmaecer(&orb.camera(0.0, 0.0), &orb.destino(), 1.0));
+                arvores.iter_mut().for_each(|f| f.esmaecer(&orb.camera(0.0, 0.0), &orb.destino(), 1.78, 1.0));
                 orb.quer = ate;
                 for quadro in 0..60 {
                     orb.passar(DT, &mapa, None);
                     let c = orb.camera(0.0, 0.0);
                     for f in &mut arvores {
-                        f.esmaecer(&c, &orb.destino(), 1.0 - (-7.0 * DT).exp());
+                        f.esmaecer(&c, &orb.destino(), 1.78, 1.0 - (-7.0 * DT).exp());
                         // O miolo do tronco, do chão a 20 u, no meio da tela e bem antes do que se olha.
                         let tapa = (0..20).filter_map(|y| c.na_tela(vec3(f.p.x, y as f32, f.p.y), 1.78)).any(|(uv, d)| (uv - 0.5).abs().max_element() < 0.4 && d < c.olho.distance(c.alvo) * 0.7);
                         assert!(!tapa || f.corpo.opacidade < 0.1, "vila {semente}, de {} a {}, quadro {quadro}: tronco em {} com {:.2}", de.dist, ate.dist, f.p, f.corpo.opacidade);

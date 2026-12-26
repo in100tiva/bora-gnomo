@@ -198,7 +198,7 @@ impl Aba {
             let r = mistura(r_pe / self.r, 0.965, v);
             let barriga = 0.17 * (1.0 - v) - 0.03 * (v * PI).sin();
             // Uma coluna desce e a vizinha some na sombra; na beira as duas morrem na pele do chapéu.
-            let dobra = if k % 2 == 0 { -0.055 } else { 0.03 } * (v * PI).sin().max(0.0).powf(0.5);
+            let dobra = if k.is_multiple_of(2) { -0.055 } else { 0.03 } * (v * PI).sin().max(0.0).powf(0.5);
             self.por(-u * 360.0, r, barriga + dobra - 0.02)
         })
         .normais(25.0)

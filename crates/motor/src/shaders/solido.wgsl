@@ -150,7 +150,11 @@ fn projeta(ac: ptr<function, Tres>, w: f32, uv: vec2f, ux: vec2f, uy: vec2f, kx:
   var o = guardar(s, acende, v.pos.xy, v.antes);
   // Fora da tela: quem lê entende que não há quadro anterior.
   if (v.k.w > 0.5) { o.vel = vec2f(9.0); }
-  // Pontilhado: quem junta os quadros precisa saber que ali há duas imagens misturadas.
-  else if (v.mat.z < 0.99) { o.vel = vec2f(0.0, 9.0); }
+  // Pontilhado: quem junta os quadros precisa saber que ali há duas imagens misturadas. Só vale para o que está parado:
+  // ali o movimento é refeito pela câmera.
+  else if (v.mat.z < 0.99) {
+    let fixo = q.vp_ant * vec4f(v.p, 1.0);
+    if (distance(fixo.xy / fixo.w, v.antes.xy / v.antes.w) < 2e-4) { o.vel = vec2f(0.0, 9.0); }
+  }
   return o;
 }

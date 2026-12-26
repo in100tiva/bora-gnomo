@@ -18,7 +18,7 @@ use motor::*;
 use rayon::prelude::*;
 use std::path::PathBuf;
 
-pub type Catalogo = [(&'static str, fn() -> Modelo)];
+pub type Catalogo = [Verbete];
 
 /// Pasta de compilação (`…/bora-gnomo`), onde ficam as fotos e o cache.
 pub fn pasta() -> PathBuf {

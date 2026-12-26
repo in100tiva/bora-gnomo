@@ -390,20 +390,20 @@ mod testes {
         let m = b.esculpir(0.06);
         let vol: f32 = m
             .i
-            .chunks_exact(3)
+            .as_chunks::<3>().0.iter()
             .map(|t| {
                 let [a, b, c] = [0, 1, 2].map(|k| m.v[t[k] as usize].p);
                 a.dot(b.cross(c)) / 6.0
             })
             .sum();
-        assert!((vol - 0.5236).abs() < 0.02, "volume {vol}");
+        assert!((vol - std::f32::consts::FRAC_PI_6).abs() < 0.02, "volume {vol}");
         for v in &m.v {
             assert!((v.p.distance(vec3(0.3, 1.0, -0.2)) - 0.5).abs() < 0.004);
             assert!(v.n.dot((v.p - vec3(0.3, 1.0, -0.2)).normalize()) > 0.98);
         }
         // Fechada: cada aresta aparece uma vez em cada sentido.
         let mut ar = std::collections::HashMap::new();
-        for t in m.i.chunks_exact(3) {
+        for t in m.i.as_chunks::<3>().0 {
             for e in 0..3 {
                 *ar.entry((t[e], t[(e + 1) % 3])).or_insert(0) += 1;
             }

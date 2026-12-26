@@ -63,8 +63,8 @@ impl Mapa {
         let lin: Vec<f32> = (0..256).map(|k| hex(k).z * 2.0).collect();
         let f = |b: u8| b as f32 / 255.0;
         Mapa {
-            cor: x.cor.chunks_exact(4).map(|c| Vec4::new(lin[c[0] as usize], lin[c[1] as usize], lin[c[2] as usize], f(c[3]))).collect(),
-            rel: x.rel.chunks_exact(4).map(|c| Vec4::new(f(c[0]) * 2.0 - 1.0, f(c[1]) * 2.0 - 1.0, f(c[2]), if m.de_chao() { 1.0 } else { f(c[3]) })).collect(),
+            cor: x.cor.as_chunks::<4>().0.iter().map(|c| Vec4::new(lin[c[0] as usize], lin[c[1] as usize], lin[c[2] as usize], f(c[3]))).collect(),
+            rel: x.rel.as_chunks::<4>().0.iter().map(|c| Vec4::new(f(c[0]) * 2.0 - 1.0, f(c[1]) * 2.0 - 1.0, f(c[2]), if m.de_chao() { 1.0 } else { f(c[3]) })).collect(),
             ficha: m.ficha(),
             tom: cor_tipica(m),
         }

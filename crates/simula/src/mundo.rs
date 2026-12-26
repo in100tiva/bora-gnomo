@@ -192,7 +192,7 @@ impl Mundo {
             && Tipo::TODOS[..9].iter().all(|t| m.lugares.iter().any(|l| l.tipo == *t))
             && m.lugares.iter().all(|l| l.p.is_finite() && l.p.length() < 40.0 && l.giro.is_finite() && l.obra.is_finite())
             && m.gnomos.iter().all(|g| g.p.is_finite() && g.t.is_finite() && g.posto.is_none_or(|p| id_ok(p.lugar)))
-            && m.ladroes.iter().all(|l| l.p.is_finite() && l.lado < LADOS.len())
+            && m.ladroes.iter().all(|l| l.p.is_finite() && l.lado < LADOS.len() && l.estaca.is_none_or(|e| e.0.is_finite() && e.1.is_finite()))
             && m.trama.lado < LADOS.len()
             && m.trama.fila.iter().all(|f| f.2 < LADOS.len());
         if !certo {
@@ -422,9 +422,9 @@ impl Mundo {
             self.contas.noites_limpas += 1;
         }
         self.dia += 1;
-        self.ladroes.clear();
+        // Quem já caiu na mão, na sua ou na da vila, não escapa só porque o sol nasceu.
+        self.ladroes.retain(|l| l.preso() || l.molhado > 0.0 || matches!(l.fazer, Trama::Mao | Trama::Voar | Trama::Tonto));
         self.soltos.clear();
-        self.mao.retain(|p| matches!(p, Preso::Gnomo(_)));
         let boas: Vec<u32> = self.lugares.iter().filter(|l| l.aceso).map(|l| l.id).collect();
         self.lugares.iter_mut().filter(|l| l.tipo != Tipo::Fogueira).for_each(|l| l.aceso = false);
 
@@ -444,7 +444,7 @@ impl Mundo {
                     g.p = porta.unwrap_or(g.p);
                 }
                 Fazer::Fora | Fazer::Levado(_) => self.voltar_da_mata(i),
-                Fazer::Mao | Fazer::Voar => {}
+                Fazer::Mao | Fazer::Voar | Fazer::Castigar(_) => {}
                 _ => g.ate = g.ate.min(g.t + d.entre(0.0, 8.0)),
             }
         }

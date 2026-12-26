@@ -13,7 +13,7 @@ const PENTA: [f32; 10] = [67.0, 69.0, 71.0, 74.0, 76.0, 79.0, 81.0, 83.0, 86.0, 
 pub fn variantes(e: Efeito) -> u32 {
     match e {
         Passo => 10,
-        Cutucar | FeGanha | Ronco | Machado | Martelo | Moita | Clicar | Passar => 5,
+        Cutucar | FeGanha | Ronco | Machado | Martelo | Moita | Clicar | Passar | Paulada => 5,
         Amanhece | Anoitece | ObraPronta | Alarme | Nascimento | Despedida | Aniversario => 2,
         Bocejo | Espirro | Coruja | Fogueira | Moinho | PortaAbre | PortaFecha | LadraoFoge | LadraoRouba | Erro | DesejoNovo | DesejoAtendido | Assobio | Achou | AbrirPainel | FecharPainel => 3,
         _ => 4,
@@ -36,7 +36,7 @@ fn volume(e: Efeito) -> f32 {
         Clicar | AbrirPainel | FecharPainel | VirarPagina | Moita | Tilintar => -28.0,
         Fogueira | Coruja | Sapo | Moinho | Colher | PortaAbre => -27.0,
         Serra | Cavar | Erro | PortaFecha => -26.0,
-        Ronco | Assobio | Largar | Barril | Estilingue | Resmungo => -24.5,
+        Ronco | Assobio | Largar | Barril | Estilingue | Resmungo | Paulada | Gasolina => -24.5,
         DesejoNovo | FeGanha | GanhaLenha | GanhaCogumelo | GanhaTralha | GanhaLume | Bocejo => -24.0,
         Aniversario | ObraPronta | Alarme | Nascimento | Susto => -20.5,
         _ => -22.5,
@@ -635,6 +635,36 @@ fn desenhar(e: Efeito, v: usize, t: &mut Tela) {
                     ..Default::default()
                 }
             });
+        }
+        Paulada => {
+            // Vassoura em meia velha, como quem bate tapete: o baque, o ar que sai e o pó.
+            t.bate(0.0, 2.6, &[(128.0 * k, 0.8, 0.07), (236.0 * k, 0.45, 0.05), (505.0 * k, 0.22, 0.03), (1130.0 * k, 0.08, 0.016)]);
+            t.sopra(0.0, 0.14, |x| (mistura(1700.0, 480.0, (x / 0.06).min(1.0)) * k, 0.7, 0.9 * degrau(0.0, 0.003, x) * (-x / 0.024).exp()));
+            t.graos(0.05, 0.18, 5, (1200.0, 4200.0), 0.10);
+            // "Ai!" Nem toda pancada pega em cheio.
+            if v % 5 > 2 {
+                let f = 540.0 * k;
+                t.boca(0.05, 0.24, 1.46, |x| Boca {
+                    f0: f * curva(&[(0.0, 1.25), (0.07, 1.6), (0.24, 0.95)], x),
+                    voz: 0.5 * sino((x / 0.24).powf(0.6)),
+                    sopro: 0.15 * sino(x / 0.24),
+                    f: entre_vogais(VA, VI, degrau(0.08, 0.16, x)),
+                    ..Default::default()
+                });
+            }
+        }
+        Gasolina => {
+            // O galão engasga, "glub, glub", e o jorro estala no feltro.
+            for i in 0..3 {
+                let (x, f) = (0.02 + 0.16 * i as f32 + t.d.f() * 0.04, t.d.entre(150.0, 195.0) * k);
+                t.rolha(x, f, f * 2.1, 0.055, 0.5);
+            }
+            t.sopra(0.10, 0.66, |x| (mistura(2600.0, 1100.0, x / 0.66) * k, 0.7, 0.34 * degrau(0.0, 0.09, x) * degrau(0.66, 0.32, x)));
+            t.graos(0.20, 0.62, 24, (700.0, 3800.0), 0.34);
+            for i in 0..2 + v % 2 {
+                let (x, f) = (0.80 + 0.12 * i as f32 + t.d.f() * 0.05, t.d.entre(820.0, 1150.0) * k);
+                t.rolha(x, f, f * 1.8, 0.03, 0.12);
+            }
         }
     }
 }

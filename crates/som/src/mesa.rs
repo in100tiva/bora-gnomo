@@ -69,6 +69,11 @@ pub fn lados(pan: f32) -> [f32; 2] {
     [c, s]
 }
 
+/// Curva da troca de música, um quarto de seno: duas pela metade somam quase a força de uma inteira.
+fn subida(x: f32) -> f32 {
+    (x * std::f32::consts::FRAC_PI_2).sin()
+}
+
 #[derive(Clone, Copy)]
 pub enum Pedido {
     Nada,
@@ -338,10 +343,10 @@ impl Mesa {
                 }
                 *pos = 0;
             }
-            // Saindo do silêncio não há troca a fazer: entra quase inteira, para não comer as primeiras notas.
-            let passo = BLOCO as f32 / TAXA / if sobe && outras <= 0.0 { 0.35 } else { TROCA };
+            // Saindo do silêncio não há troca a fazer: entra inteira, para não comer as primeiras notas.
+            let passo = if antes <= 0.0 && outras <= 0.0 { 1.0 } else { BLOCO as f32 / TAXA / TROCA };
             *ganho = (antes + if sobe { passo } else { -passo }).clamp(0.0, 1.0);
-            let (de, ate) = (degrau(0.0, 1.0, antes) * volume[0], degrau(0.0, 1.0, *ganho) * volume[1]);
+            let (de, ate) = (subida(antes) * volume[0], subida(*ganho) * volume[1]);
             for ((k, o), v) in self.fita[3..].iter_mut().enumerate().zip(s[*pos..].iter().chain(s)) {
                 let g = mistura(de, ate, k as f32 / FITA as f32) / 32768.0;
                 *o = [o[0] + v[0] as f32 * g, o[1] + v[1] as f32 * g];
@@ -450,14 +455,21 @@ mod testes {
             m.banco.fazer_musica(k);
         }
         p.musica(Some(Musica::Titulo));
+        anda(&mut m, 480);
+        assert_eq!(m.musicas[Musica::Titulo as usize].1, 1.0, "comeu as primeiras notas");
         anda(&mut m, 96_000);
         p.musica(Some(Musica::Noite));
-        let mut seg = 0.0;
+        // Força ouvida das duas juntas: 1 = uma música inteira.
+        let forca = |m: &Mesa| m.musicas.iter().map(|x| subida(x.1).powi(2)).sum::<f32>().sqrt();
+        let (mut seg, mut antes) = (0.0, forca(&m));
         while m.musicas[Musica::Noite as usize].1 < 1.0 || m.musicas[Musica::Titulo as usize].1 > 0.0 {
             anda(&mut m, 480);
             seg += 0.01;
             assert!(seg < 5.0, "a troca não acaba");
-            assert!(m.musicas.iter().map(|x| x.1).sum::<f32>() > 0.35, "buraco na troca");
+            let agora = forca(&m);
+            assert!(agora > 0.45, "a troca afunda até {agora}");
+            assert!((agora - antes).abs() < 0.03, "a música pula de {antes} para {agora}");
+            antes = agora;
         }
         assert!((2.0..4.0).contains(&seg), "troca de {seg} s");
         p.musica(None);

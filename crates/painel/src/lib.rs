@@ -23,6 +23,8 @@ mod pausa;
 mod pecas;
 mod rolo;
 mod titulo;
+#[cfg(test)]
+mod mao;
 
 pub use icones::ICONES;
 
@@ -48,6 +50,12 @@ pub struct Opcoes {
 impl Default for Opcoes {
     fn default() -> Self {
         Opcoes { volumes: [0.8, 0.7, 0.8, 0.8], desfoque: 1.0, passo_a_passo: true, qualidade: 1, tela_cheia: false, tamanho: 1.0, borda: false }
+    }
+}
+impl Opcoes {
+    /// O arquivo pode ter sido mexido à mão: fora do limite a interface não cabe na janela.
+    pub fn no_limite(self) -> Self {
+        Opcoes { volumes: self.volumes.map(|v| v.clamp(0.0, 1.0)), desfoque: self.desfoque.clamp(0.0, 1.0), qualidade: self.qualidade.min(2), tamanho: self.tamanho.clamp(0.85, 1.4), ..self }
     }
 }
 
@@ -117,6 +125,11 @@ pub enum Folha {
 pub struct Resumo {
     pub dia: u32,
     pub moradores: u32,
+}
+impl Resumo {
+    pub fn de(m: &Mundo) -> Self {
+        Resumo { dia: m.dia, moradores: m.gnomos.len() as u32 }
+    }
 }
 
 /// Como fotografar um modelo para virar figura.
@@ -384,6 +397,13 @@ mod testes {
         }
         p.pausa();
         assert!(!p.parado());
+    }
+
+    #[test]
+    fn opcoes_mexidas_a_mao_voltam_para_o_limite() {
+        let o = Opcoes { volumes: [9.0, -1.0, 0.5, 1.0], desfoque: 7.0, qualidade: 77, tamanho: 2.0, ..Opcoes::default() }.no_limite();
+        assert_eq!((o.volumes, o.desfoque, o.qualidade, o.tamanho), ([1.0, 0.0, 0.5, 1.0], 1.0, 2, 1.4));
+        assert_eq!(Opcoes::default().no_limite(), Opcoes::default());
     }
 
     #[test]

@@ -51,7 +51,7 @@ O primeiro é mais curto. A partida grava sozinha a cada amanhecer.
 | **Cogumelo** | Lata de cogumelos (11 s) | Café e janta |
 | **Tralha** | Toca da tralha (17 s) | Obras com peça de gente grande |
 | **Vaga-lume** | Cochilo de dia (um a cada 12 s) | Um por lampião e um por casa, toda noite |
-| **Fé** | Desejos, ladrão espantado, gnomo achado, pedra das runas | Runas |
+| **Fé** | Desejos, ladrão pego, gnomo achado, pedra das runas | Runas |
 
 O galpão tranca 10 de cada. Só o que passa disso pode ser roubado.
 
@@ -83,7 +83,7 @@ A mania começa escondida. O jogador descobre quando usa o truque certo, e ela e
 
 São pés de meia que perderam o par e roubam para achar o outro.
 
-| Ladrão | O que faz | Como espantar |
+| Ladrão | O que faz | Como pegar |
 |---|---|---|
 | Meia-Fina | Corre, enche o saco e foge | Um cutucão |
 | Meião | Pesado. Leva barril com gnomo dentro | Pegue e arremesse |
@@ -96,6 +96,19 @@ São pés de meia que perderam o par e roubam para achar o outro.
 - **Dia 10:** Noite das Quatro Meias, com oito. Depois cresce devagar, com folga a cada quatro noites.
 
 Não existe derrota. O bando leva no máximo um quinto do que havia de cada coisa.
+
+### A estaca
+
+Todo ladrão pego larga o que levava e cai no chão, vendo estrela. Até quatro gnomos vêm correndo:
+
+1. Fincam uma estaca e amarram o ladrão nela (1,6 s).
+2. Batem nele com vassoura, concha e martelo (6,8 s). Clique no ladrão e você bate também.
+3. Um joga um galão de gasolina enquanto os outros pulam (3,6 s). Ninguém risca fósforo.
+4. Riem e soltam. Ele foge pingando para a mata.
+
+- **Quem vem:** os livres mais perto, mesmo dormindo. Criança não vem. Quem está de vigia só sai do posto se não houver outro.
+- **Vários pegos:** cada um espera a sua turma, e o castigo segue mesmo se o dia nascer no meio.
+- **Ninguém pode vir:** depois de 40 s no chão, ele foge.
 
 ## O que se constrói
 

@@ -13,7 +13,7 @@ pub use casa_cogumelo::{CASAS_COGUMELO, casa_cogumelo, casa_cogumelo_b, casa_cog
 pub use rede::rede;
 
 /// Nome e função de cada modelo, para a vitrine e para o jogo.
-pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
+pub const CATALOGO: &[Verbete] = &[
     ("bota", bota),
     ("casa_cogumelo", casa_cogumelo),
     ("casa_cogumelo_b", casa_cogumelo_b),

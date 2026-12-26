@@ -127,7 +127,7 @@ pub fn cabedal(forma: &Arc<Barro>, porta: [f32; 4], janelas: &[Assento]) -> Malh
     // Língua: um degrau abaixo, mais escura.
     b.livre(MEIO, 4.4, |p| na_abertura(p + MEIO)).fundir(0.04).cavar();
     let lingua = pele(-0.07);
-    b.livre(MEIO, 4.4, move |p| lingua(p)).cor(cor::hex(0x7A5237));
+    b.livre(MEIO, 4.4, lingua).cor(cor::hex(0x7A5237));
     let quarto = pele(0.045);
     b.livre(MEIO, 4.4, move |p| {
         let q = p + MEIO;

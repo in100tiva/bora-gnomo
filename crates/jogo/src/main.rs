@@ -33,7 +33,7 @@ fn main() {
         let _ = std::fs::write(&arq, format!("{e}\n"));
         avisar(&format!("O jogo parou por um defeito. A vila está salva até o último amanhecer.\n\nO detalhe ficou em {}", arq.display()));
     }));
-    let Some(_trava) = guarda::trancar() else { return avisar("O jogo já está aberto.") };
+    let Some(_trava) = guarda::trancar() else { return avisar("O jogo já está aberto. Se não há janela dele, ele ainda está se fechando: espere uns segundos e abra de novo.") };
     if let Err(e) = janela::rodar(None) {
         avisar(&format!("Não deu para abrir o jogo: {e}"));
         std::process::exit(1);

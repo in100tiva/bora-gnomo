@@ -1,15 +1,15 @@
 //! Efeitos de teatro: algodão, faísca, vaga-lume, poeira, folha que cai e letra de feltro.
 use crate::acervo::Acervo;
 use crate::atores::{Atores, Batida, QPS};
-use crate::cenario::vagalume;
+use crate::cenario::{Cenario, vagalume};
 use forja::cor;
 use forja::ruido::Dado;
 use gestos::Gesto;
 use glam::{Affine3A, EulerRot, Quat, Vec2, Vec3, Vec4, vec2, vec3, vec4};
 use motor::cena::Tipo as Forma;
-use motor::{Cena, Corpo, Marca, Particula};
+use motor::{Cena, Corpo, Lampada, Marca, Particula};
 use painel::Alvo;
-use simula::{Evento, Fazer, Mundo, Recurso, Tipo, Trama, rumo};
+use simula::{Ato, Evento, Fazer, Mundo, Recurso, Tipo, Trama, rumo};
 use std::collections::HashMap;
 use std::f32::consts::{PI, TAU};
 
@@ -63,6 +63,7 @@ pub struct Efeitos {
 }
 
 const ALGODAO: Vec3 = vec3(0.86, 0.80, 0.70);
+const GASOLINA: Vec3 = cor::hex(0xEDA42C);
 fn luz_de_vagalume() -> Vec3 {
     cor::hex(0xC9F26B)
 }
@@ -193,7 +194,11 @@ impl Efeitos {
                     self.onda(vec2(p.x, p.z), 1.0, 0.3, vec4(1.0, 0.45, 0.30, 0.9));
                 }
             }
-            Evento::LadraoCorreu { l, .. } => {
+            Evento::Estaca { p, .. } => {
+                self.algodao(chao(*p) + Vec3::Y * 0.1, 10, 2.4, 0.17, vec3(0.50, 0.38, 0.26));
+                self.onda(*p, 1.4, 0.4, vec4(0.9, 0.8, 0.65, 0.5));
+            }
+            Evento::LadraoCaiu { l, .. } => {
                 self.selo(Alvo::Ladrao(*l), "ico_exclama");
                 if let Some(p) = ladrao(l) {
                     self.algodao(p + Vec3::Y * 0.2, 7, 2.2, 0.14, vec3(0.50, 0.42, 0.40));
@@ -252,6 +257,11 @@ impl Efeitos {
             }
             Gesto::Correr => self.algodao(b.p - Vec3::Y * 0.05, 1, 0.5, 0.075, vec3(0.50, 0.38, 0.26)),
             Gesto::Birra => self.algodao(b.p, 2, 0.8, 0.09, vec3(0.50, 0.38, 0.26)),
+            // Meia velha solta pó.
+            Gesto::Surrar => {
+                self.algodao(b.p, 3, 1.3, 0.11, vec3(0.66, 0.60, 0.54));
+                self.faiscas(b.p, 3, 1.8, cor::hex(0xFFC46B), 2.4);
+            }
             _ => {}
         }
     }
@@ -267,8 +277,9 @@ impl Efeitos {
         ja
     }
 
-    pub fn passar(&mut self, dt: f32, m: &Mundo, a: &Acervo, noite: f32, vento: Vec2) {
-        for l in m.lugares.iter().filter(|l| l.pronto()) {
+    #[allow(clippy::too_many_arguments)]
+    pub fn passar(&mut self, dt: f32, m: &Mundo, a: &Acervo, atores: &Atores, cenario: &Cenario, noite: f32, vento: Vec2) {
+        for l in m.lugares.iter().filter(|l| l.pronto() && !cenario.sumiu(l.id)) {
             let Some(q) = a.acha(l.modelo()).and_then(|p| p.ponto("fumaca")) else { continue };
             // Chaminé só solta fumaça com gente em casa, de noite ou de manhã cedo.
             let forte = l.tipo == Tipo::Fogueira;
@@ -311,6 +322,40 @@ impl Efeitos {
                 (g.cresce, g.ar, g.peso) = (1.4, 0.6, -0.08);
             }
         }
+        for l in m.ladroes.iter().filter(|l| atores.passo > 0.0 && (l.estaca.is_some() || l.molhado > 0.0)) {
+            let pe = vec3(l.p.x, m.mapa.altura(l.p) + l.alto, l.p.y);
+            if let (Some((Ato::Gasolina, s)), Some(bico)) = (l.ato(), m.do_galao(l).and_then(|id| atores.bico(id, a))) {
+                // Quadros desde a jogada: o jorro voa, estala no peito dele e, com o galão de boca para baixo, sai o resto.
+                let q = (s - gestos::batida(Gesto::Encharcar).unwrap_or(0.0)).rem_euclid(gestos::duracao(Gesto::Encharcar)) * QPS;
+                if q < 4.0 && self.hora((l.id, 5), 0.02, dt) {
+                    for _ in 0..3 {
+                        let d = &mut self.dado;
+                        let (peito, voa, tam, k) = (pe + vec3(d.mm(0.10), d.entre(0.60, 0.92), d.mm(0.10)), d.entre(0.24, 0.30), d.entre(0.060, 0.095), d.entre(0.0, 0.02));
+                        let v = (peito - bico) / voa + Vec3::Y * 5.5 * voa;
+                        let x = self.grao(bico + v * k, v, GASOLINA, Forma::Cisco, tam, 0.9);
+                        // Já nasce do tamanho final, para o jorro sair inteiro do bico.
+                        (x.peso, x.ar, x.t) = (11.0, 0.0, 0.1);
+                    }
+                }
+                if (3.0..8.0).contains(&q) && self.hora((l.id, 7), 0.02, dt) {
+                    let (v, y, tam) = (self.para_todo_lado(1.5, 2.3), self.dado.entre(0.60, 0.95), self.dado.entre(0.032, 0.060));
+                    let x = self.grao(pe + Vec3::Y * y + v.with_y(0.0) * 0.1, v, GASOLINA, Forma::Cisco, tam, 0.7);
+                    (x.peso, x.ar) = (11.0, 0.4);
+                }
+                if (5.0..9.0).contains(&q) && self.hora((l.id, 5), 0.05, dt) {
+                    let (v, tam) = (vec3(self.dado.mm(0.15), -0.3, self.dado.mm(0.15)), self.dado.entre(0.035, 0.055));
+                    let x = self.grao(bico, v, GASOLINA, Forma::Cisco, tam, 0.6);
+                    (x.peso, x.ar) = (11.0, 0.0);
+                }
+            }
+            // E pinga, na estaca e na fuga.
+            if l.molhado > 0.2 && self.hora((l.id, 6), 0.09 / l.molhado, dt) {
+                let d = &mut self.dado;
+                let (p, tam) = (pe + vec3(d.mm(0.24), d.entre(0.25, 0.9), d.mm(0.24)), d.entre(0.034, 0.056));
+                let x = self.grao(p, Vec3::ZERO, GASOLINA, Forma::Cisco, tam, 0.6);
+                (x.peso, x.ar) = (9.0, 0.2);
+            }
+        }
         for g in m.gnomos.iter().filter(|g| g.fazer == Fazer::Despedir) {
             if self.hora((g.id, 3), 0.07, dt) {
                 let q = rumo(self.dado.f() * 360.0) * self.dado.f().sqrt() * 2.4;
@@ -351,6 +396,7 @@ impl Efeitos {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn compor(&self, cena: &mut Cena, m: &Mundo, a: &Acervo, atores: &Atores, noite: f32, t12: f32, giro_cam: f32) {
         let t = cena.t;
         cena.particulas.extend(self.graos.iter().map(|g| {
@@ -389,6 +435,25 @@ impl Efeitos {
                 let q = vec2(s.x, s.y) + vec2((t * 1.3 + k).sin(), (t * 1.1 + k * 2.0).cos()) * 0.55;
                 let p = vec3(q.x, m.mapa.altura(q) + 1.25 + 0.2 * (t * 2.3 + k).sin(), q.y);
                 vagalume(cena, bicho, p, (t * 40.0 + k * 90.0) % 360.0, (s.z / 3.0).min(1.0), t, 1.0);
+            }
+            // Dois vêm ver o castigo por cima dos chapéus, e é a luz deles que mostra a cena no escuro.
+            for l in m.ladroes.iter().filter(|l| l.fazer == Trama::Estaca).chain(&atores.vazias) {
+                let f = noite * if l.fazer == Trama::Estaca { (l.t / 1.2).min(1.0) } else { 1.0 - l.t / 2.2 };
+                let Some((estaca, giro)) = l.estaca.filter(|_| f > 0.02) else { continue };
+                for k in [-1.0, 1.0] {
+                    let q = estaca + rumo(giro + k * 34.0) * 1.30 + vec2((t * 1.3 + k).sin(), (t * 1.1 + k * 2.0).cos()) * 0.18;
+                    let p = vec3(q.x, m.mapa.altura(q) + 2.15 + 0.12 * (t * 2.3 + k).sin(), q.y);
+                    vagalume(cena, bicho, p, giro + 180.0 + k * 34.0, f, t, 1.0);
+                    cena.lampadas.push(Lampada { p, cor: vec3(1.0, 0.82, 0.42) * 2.6 * f, raio: 4.5 });
+                }
+            }
+        }
+        // Estrelas em volta da cabeça de quem caiu.
+        for l in m.ladroes.iter().filter(|l| matches!(l.fazer, Trama::Tonto | Trama::Pego)) {
+            let Some(p) = atores.topo(Alvo::Ladrao(l.id)) else { continue };
+            for k in 0..4 {
+                let r = t12 * 5.0 + k as f32 * TAU / 4.0;
+                cena.particulas.push(Particula { p: p + vec3(0.34 * r.cos(), 0.05 * (r * 2.0).sin() - 0.12, 0.34 * r.sin()), tam: 0.045, cor: vec4(1.0, 0.78, 0.36, 1.0), tipo: Forma::Ponto, semente: 0.0, luz: 2.6, giro: 0.0, estica: 1.0 });
             }
         }
         self.folhas(cena, m, a, t12);

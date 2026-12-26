@@ -166,6 +166,8 @@ impl Mundo {
             Fazer::Voar => self.voar(i, dt),
             Fazer::Mao | Fazer::Fora | Fazer::Levado(_) | Fazer::Despedir => {}
             Fazer::Dormir(_) if self.parte == Parte::Noite => {}
+            // O ladrão sumiu: não se bate no ar.
+            Fazer::Castigar(id) if !self.ladroes.iter().any(|l| l.id == id && l.preso()) => self.decidir(i),
             _ if !acabou => {}
             Fazer::Bocejar => self.amolecer(i),
             Fazer::Descarregar(l) => self.descarregar(i, l),
@@ -189,7 +191,7 @@ impl Mundo {
             Fase::Adulto => 1.9,
             Fase::Velho => 1.15,
         };
-        let pressa = if matches!(m, Motivo::Fuga) {
+        let pressa = if matches!(m, Motivo::Fuga | Motivo::Castigo(_)) {
             1.55
         } else if g.animo > 0.0 {
             1.5
@@ -238,6 +240,11 @@ impl Mundo {
                     let fora = d.normalize_or(rumo(k as f32 * 77.0));
                     empurra += (fora + fora.perp() * 0.6) * (raio - perto);
                 }
+            }
+            // Nem se passa por dentro de quem está na estaca.
+            for l in self.ladroes.iter().filter(|l| l.preso() && l.p.distance(p) < 0.8) {
+                let fora = (p - l.p).normalize_or(Vec2::Y);
+                empurra += (fora + fora.perp() * 0.6) * (0.8 - l.p.distance(p));
             }
             let q = p + empurra * 4.0 * dt;
             if self.grade.aberto(q) {
@@ -321,6 +328,7 @@ impl Mundo {
                 self.gnomos[i].giro = graus(p - self.gnomos[i].p);
                 self.mudar(i, Fazer::Parado, falta);
             }
+            Motivo::Castigo(l) => self.entrar_na_roda(i, l),
         }
     }
 
@@ -427,7 +435,7 @@ impl Mundo {
     }
 
     /// Ninguém está em `p`, nem a caminho?
-    fn vazio(&self, i: usize, p: Vec2) -> bool {
+    pub(crate) fn vazio(&self, i: usize, p: Vec2) -> bool {
         !self.gnomos.iter().enumerate().any(|(k, o)| k != i && o.rota.last().copied().unwrap_or(o.p).distance(p) < 0.8)
     }
 

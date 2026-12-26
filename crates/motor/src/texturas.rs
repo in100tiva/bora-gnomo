@@ -3,14 +3,28 @@ use forja::material::{MATERIAIS, Textura, gerar};
 use forja::ruido::{Dado, degrau, embaralha, fbm2};
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
+use std::io::Write;
 use std::path::Path;
+
+/// Grava ao lado, espera o disco e só então troca o nome: queda de luz no meio não deixa arquivo pela metade nem estraga o
+/// que já existia.
+pub fn gravar(arq: &Path, dados: &[u8]) -> std::io::Result<()> {
+    let meio = arq.with_added_extension("tmp");
+    let mut f = std::fs::File::create(&meio)?;
+    f.write_all(dados)?;
+    // Sem isto o nome novo pode chegar ao disco antes do conteúdo.
+    f.sync_all()?;
+    drop(f);
+    std::fs::rename(meio, arq)
+}
 
 /// Texturas de todos os materiais com `lado` pontos. Guarda o resultado em `pasta`; `chave` muda
 /// quando as receitas mudam.
 pub fn com_cache(pasta: &Path, chave: u64, lado: usize) -> Vec<Textura> {
     let arq = pasta.join(format!("tex{lado}-{chave:016x}.bin"));
     let t = lado * lado * 4;
-    if let Some(d) = std::fs::read(&arq).ok().filter(|d| d.len() == t * 2 * MATERIAIS.len()) {
+    // O último byte é a fresta de um material, que nunca é zero. Zerado, a luz caiu antes de o fim do arquivo chegar ao disco.
+    if let Some(d) = std::fs::read(&arq).ok().filter(|d| d.len() == t * 2 * MATERIAIS.len() && d.last() != Some(&0)) {
         return d.chunks_exact(t * 2).map(|c| Textura { cor: c[..t].to_vec(), rel: c[t..].to_vec() }).collect();
     }
     let v: Vec<Textura> = MATERIAIS.iter().map(|m| gerar(*m, lado)).collect();
@@ -21,7 +35,7 @@ pub fn com_cache(pasta: &Path, chave: u64, lado: usize) -> Vec<Textura> {
             let _ = std::fs::remove_file(e.path());
         }
     }
-    let _ = std::fs::write(&arq, v.iter().flat_map(|t| [&t.cor[..], &t.rel[..]]).collect::<Vec<_>>().concat());
+    let _ = gravar(&arq, &v.iter().flat_map(|t| [&t.cor[..], &t.rel[..]]).collect::<Vec<_>>().concat());
     v
 }
 
@@ -112,9 +126,25 @@ mod testes {
     }
 
     #[test]
+    fn textura_zerada_pela_queda_de_luz_e_refeita() {
+        let pasta = std::env::temp_dir().join(format!("texturas-teste-{}", std::process::id()));
+        let boa = com_cache(&pasta, 1, 16);
+        let arq = pasta.join(format!("tex16-{:016x}.bin", 1));
+        let certo = std::fs::read(&arq).unwrap();
+        // O nome e o tamanho chegaram ao disco; a segunda metade do conteúdo, não.
+        let mut z = certo.clone();
+        z[certo.len() / 2..].fill(0);
+        std::fs::write(&arq, z).unwrap();
+        let volta = com_cache(&pasta, 1, 16);
+        assert!(volta.iter().zip(&boa).all(|(a, b)| a.cor == b.cor && a.rel == b.rel), "aceitou textura zerada");
+        assert_eq!(std::fs::read(&arq).unwrap(), certo);
+        std::fs::remove_dir_all(pasta).unwrap();
+    }
+
+    #[test]
     fn folhagem_tem_luz_e_sombra() {
         let (n, d) = ruido();
-        let claros = d.chunks_exact(4).filter(|p| p[1] > 150).count() as f32 / (n * n) as f32;
+        let claros = d.as_chunks::<4>().0.iter().filter(|p| p[1] > 150).count() as f32 / (n * n) as f32;
         assert!((0.15..0.7).contains(&claros), "fração de luz {claros}");
     }
 }

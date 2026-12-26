@@ -1,19 +1,35 @@
 //! A janela: leva mouse e teclado até o jogo e mostra cada quadro.
 use crate::camera::Olhar;
-use crate::jogo::{Fase, Jogo, fundo};
+use crate::jogo::{Fase, Jogo, fundo, montar};
 use crate::mao::Botao;
 use crate::{guarda, sistema};
 use glam::{Vec2, vec2};
-use motor::Gpu;
+use motor::{Gpu, Motor};
 use painel::Opcoes;
 use std::sync::Arc;
-use std::time::Instant;
+use std::thread::JoinHandle;
+use std::time::{Duration, Instant};
+use tela::Tela;
 use winit::application::ApplicationHandler;
 use winit::dpi::{PhysicalPosition, PhysicalSize};
 use winit::event::{ElementState, MouseButton, MouseScrollDelta, TouchPhase, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
 use winit::keyboard::PhysicalKey;
 use winit::window::{Fullscreen, Window, WindowId};
+
+/// A janela já na tela e o motor ainda se montando em outro fio. Na primeira vez são uns segundos, e janela que não
+/// atende nesse tempo ganha do sistema um "não está respondendo".
+struct Abrindo {
+    janela: Arc<Window>,
+    sup: wgpu::Surface<'static>,
+    cfg: wgpu::SurfaceConfiguration,
+    gpu: Gpu,
+    op: Opcoes,
+    /// Onde o mouse está, para o primeiro clique valer. Fora da janela até ele dizer.
+    px: Vec2,
+    dentro: bool,
+    fio: JoinHandle<(Motor, Tela)>,
+}
 
 struct Aberta {
     janela: Arc<Window>,
@@ -29,24 +45,23 @@ struct Aberta {
     calada: bool,
 }
 
-impl Aberta {
-    /// `prova` = janela de teste: sem som e sem encostar na partida do jogador.
-    fn nova(el: &ActiveEventLoop, prova: bool) -> Result<Aberta, String> {
+impl Abrindo {
+    /// `prova` = janela de teste: escondida, sem som e sem encostar na partida do jogador.
+    fn nova(el: &ActiveEventLoop, prova: bool) -> Result<Abrindo, String> {
         let op = guarda::opcoes().filter(|_| !prova);
         let cheia = op.as_ref().is_some_and(|o| o.tela_cheia);
-        // Quase a tela toda, em qualquer monitor.
-        let tela = el.primary_monitor().map_or(PhysicalSize::new(1920, 1080), |m| m.size());
+        // Quase a tela toda, no monitor principal.
+        let principal = el.primary_monitor();
+        let (canto, tela) = principal.as_ref().map_or((PhysicalPosition::new(0, 0), PhysicalSize::new(1920, 1080)), |m| (m.position(), m.size()));
         let at = sistema::vestir(Window::default_attributes())
             .with_title(sistema::NOME)
             .with_inner_size(PhysicalSize::new(tela.width * 5 / 6, tela.height * 5 / 6))
-            .with_position(PhysicalPosition::new(tela.width / 12, tela.height / 24))
+            .with_position(lugar(canto, tela))
             .with_min_inner_size(PhysicalSize::new(960, 540))
-            .with_fullscreen(cheia.then_some(Fullscreen::Borderless(None)))
+            .with_fullscreen(cheia.then_some(Fullscreen::Borderless(principal)))
             // Aparece já pintada, para não piscar branca.
             .with_visible(cheia);
         let janela = Arc::new(el.create_window(at).map_err(|e| e.to_string())?);
-        // Quem aparece é a luva do jogador.
-        janela.set_cursor_visible(false);
         let (gpu, sup) = Gpu::abrir(|i| i.create_surface(janela.clone()).ok())?;
         let sup = sup.ok_or("a janela não aceitou desenho")?;
         let cap = sup.get_capabilities(&gpu.placa);
@@ -66,18 +81,45 @@ impl Aberta {
             view_formats: vec![],
         };
         sup.configure(&gpu.dev, &cfg);
-        // Na primeira vez as texturas levam uns segundos: até lá, um fundo liso.
-        if let wgpu::CurrentSurfaceTexture::Success(q) | wgpu::CurrentSurfaceTexture::Suboptimal(q) = sup.get_current_texture() {
-            gpu.fila.submit([fundo(&gpu, &q.texture.create_view(&Default::default())).finish()]);
-            gpu.fila.present(q);
-        }
-        // A janela de teste fica escondida: quem está usando o computador não tem nada com isso.
-        janela.set_visible(!prova);
         let op = op.unwrap_or_else(|| Opcoes { qualidade: if gpu.dedicada() { 2 } else { 1 }, ..Opcoes::default() });
-        let jogo = Jogo::novo(gpu, formato, cfg.width, cfg.height, op, !prova, !prova);
-        Ok(Aberta { janela, sup, cfg, jogo, cheia, antes: Instant::now(), dedo: None, pousou: false, calada: false })
+        let (g, o, w, h) = (gpu.clone(), op.clone(), cfg.width, cfg.height);
+        let fio = std::thread::spawn(move || montar(g, formato, w, h, &o));
+        let a = Abrindo { janela, sup, cfg, gpu, op, px: Vec2::NEG_ONE, dentro: false, fio };
+        a.pintar();
+        // A janela de teste fica escondida: quem está usando o computador não tem nada com isso.
+        a.janela.set_visible(!prova);
+        Ok(a)
     }
+    /// Um fundo liso, da cor da tela de espera.
+    fn pintar(&self) {
+        if let wgpu::CurrentSurfaceTexture::Success(q) | wgpu::CurrentSurfaceTexture::Suboptimal(q) = self.sup.get_current_texture() {
+            self.gpu.fila.submit([fundo(&self.gpu, &q.texture.create_view(&Default::default())).finish()]);
+            self.gpu.fila.present(q);
+        }
+    }
+    fn atender(&mut self, ev: WindowEvent) {
+        mouse(&ev, &mut self.px, &mut self.dentro, self.cfg.width, self.cfg.height);
+        match ev {
+            WindowEvent::Resized(t) if t.width > 0 && t.height > 0 => {
+                (self.cfg.width, self.cfg.height) = (t.width, t.height);
+                self.sup.configure(&self.gpu.dev, &self.cfg);
+            }
+            WindowEvent::RedrawRequested => self.pintar(),
+            _ => {}
+        }
+    }
+    fn pronta(self, prova: bool) -> Result<Aberta, String> {
+        let mut jogo = Jogo::novo(self.fio.join().map_err(|_| "o motor não se montou")?, self.op, !prova, !prova);
+        // A janela pode ter mudado de tamanho na espera, e o jogador pode ter ido para outra.
+        jogo.redimensionar(self.cfg.width, self.cfg.height);
+        (jogo.e.px, jogo.dentro, jogo.em_foco) = (self.px, self.dentro, self.janela.has_focus());
+        // Daqui em diante quem aparece é a luva do jogador.
+        self.janela.set_cursor_visible(false);
+        Ok(Aberta { cheia: jogo.op.tela_cheia, janela: self.janela, sup: self.sup, cfg: self.cfg, jogo, antes: Instant::now(), dedo: None, pousou: false, calada: false })
+    }
+}
 
+impl Aberta {
     fn quadro(&mut self) {
         use wgpu::CurrentSurfaceTexture as S;
         let quadro = match self.sup.get_current_texture() {
@@ -122,7 +164,8 @@ impl Aberta {
     }
 
     fn redimensionar(&mut self, w: u32, h: u32) {
-        if w > 0 && h > 0 {
+        // Voltar de minimizada repete o tamanho que já se tinha: refazer tudo daria um tranco à toa.
+        if w > 0 && h > 0 && (w, h) != (self.cfg.width, self.cfg.height) {
             (self.cfg.width, self.cfg.height) = (w, h);
             self.sup.configure(&self.jogo.mt.gpu.dev, &self.cfg);
             self.jogo.redimensionar(w, h);
@@ -130,9 +173,35 @@ impl Aberta {
     }
 }
 
+/// Onde o mouse está e se é dentro da janela, que mede `w` por `h`.
+fn mouse(ev: &WindowEvent, px: &mut Vec2, dentro: &mut bool, w: u32, h: u32) {
+    match ev {
+        // Com o botão apertado ele continua avisando de fora dela.
+        WindowEvent::CursorMoved { position, .. } => {
+            *px = vec2(position.x as f32, position.y as f32);
+            *dentro = px.cmpge(Vec2::ZERO).all() && px.cmplt(vec2(w as f32, h as f32)).all();
+        }
+        // Quem vai a outra janela e volta com o mouse parado só avisa a saída e a entrada, no Windows. O lugar é o de antes.
+        WindowEvent::CursorEntered { .. } => *dentro = true,
+        WindowEvent::CursorLeft { .. } => *dentro = false,
+        _ => {}
+    }
+}
 fn apertar(b: &mut Botao, s: ElementState) {
     let desce = s == ElementState::Pressed;
     (b.apertou, b.soltou, b.segura) = (b.apertou || desce, b.soltou || !desce, desce);
+}
+/// De quem é o toque depois deste aviso. Dono é quem encosta: caneta que só paira também avisa, e vai embora sem se despedir.
+fn dono(antes: Option<u64>, fase: TouchPhase, id: u64) -> Option<u64> {
+    match fase {
+        TouchPhase::Started => Some(id),
+        TouchPhase::Moved => antes,
+        TouchPhase::Ended | TouchPhase::Cancelled => None,
+    }
+}
+/// Canto da janela, um pouco para dentro do monitor principal. No Linux a posição conta do canto de todos os monitores juntos.
+fn lugar(canto: PhysicalPosition<i32>, tela: PhysicalSize<u32>) -> PhysicalPosition<i32> {
+    PhysicalPosition::new(canto.x + tela.width as i32 / 12, canto.y + tela.height as i32 / 24)
 }
 
 /// Passeio na janela de verdade: a câmera anda sozinha pela vila e no fim sai a conta do que o jogador sentiria.
@@ -189,6 +258,7 @@ impl Passeio {
 
 #[derive(Default)]
 struct App {
+    abrindo: Option<Abrindo>,
     aberta: Option<Aberta>,
     erro: Option<String>,
     passeio: Option<Passeio>,
@@ -196,9 +266,9 @@ struct App {
 
 impl ApplicationHandler for App {
     fn resumed(&mut self, el: &ActiveEventLoop) {
-        if self.aberta.is_none() {
-            match Aberta::nova(el, self.passeio.is_some()) {
-                Ok(j) => self.aberta = Some(j),
+        if self.aberta.is_none() && self.abrindo.is_none() {
+            match Abrindo::nova(el, self.passeio.is_some()) {
+                Ok(a) => self.abrindo = Some(a),
                 Err(e) => {
                     self.erro = Some(e);
                     el.exit();
@@ -208,22 +278,32 @@ impl ApplicationHandler for App {
     }
 
     fn window_event(&mut self, el: &ActiveEventLoop, _: WindowId, ev: WindowEvent) {
+        if ev == WindowEvent::CloseRequested
+            && let Some(a) = self.abrindo.take()
+        {
+            // Sumir da tela é já; o programa acaba quando o outro fio soltar a placa.
+            a.janela.set_visible(false);
+            let _ = a.fio.join();
+            return el.exit();
+        }
+        if let Some(a) = &mut self.abrindo {
+            return a.atender(ev);
+        }
         let Some(a) = &mut self.aberta else { return };
         let j = &mut a.jogo;
+        mouse(&ev, &mut j.e.px, &mut j.dentro, a.cfg.width, a.cfg.height);
         match ev {
             WindowEvent::CloseRequested => {
                 j.fechar();
                 if j.sair {
                     el.exit();
+                } else {
+                    // Mandaram fechar pela barra de tarefas, com a janela minimizada ou atrás de outra: sem vir à frente, ninguém leria o aviso.
+                    a.janela.set_minimized(false);
+                    a.janela.focus_window();
                 }
             }
             WindowEvent::Resized(t) => a.redimensionar(t.width, t.height),
-            WindowEvent::CursorMoved { position, .. } => {
-                j.e.px = vec2(position.x as f32, position.y as f32);
-                // Com o botão apertado o mouse continua avisando de fora da janela.
-                j.dentro = j.e.px.cmpge(Vec2::ZERO).all() && j.e.px.cmplt(vec2(a.cfg.width as f32, a.cfg.height as f32)).all();
-            }
-            WindowEvent::CursorLeft { .. } => j.dentro = false,
             WindowEvent::Touch(t) if a.dedo.is_none_or(|d| d == t.id) => {
                 (j.e.px, j.dentro) = (vec2(t.location.x as f32, t.location.y as f32), true);
                 let solta = matches!(t.phase, TouchPhase::Ended | TouchPhase::Cancelled);
@@ -234,7 +314,7 @@ impl ApplicationHandler for App {
                     }
                     apertar(&mut j.e.esq, ElementState::Released);
                 }
-                a.dedo = (!solta).then_some(t.id);
+                a.dedo = dono(a.dedo, t.phase, t.id);
             }
             WindowEvent::MouseInput { state, button, .. } => match button {
                 MouseButton::Left => apertar(&mut j.e.esq, state),
@@ -262,12 +342,13 @@ impl ApplicationHandler for App {
             WindowEvent::Focused(f) => {
                 j.em_foco = f;
                 if !f {
-                    // Fora da janela nada fica apertado para sempre.
+                    // Fora da janela nada fica apertado para sempre, e largar assim não é clicar.
                     j.teclas.clear();
-                    for b in [&mut j.e.esq, &mut j.e.dir] {
-                        if b.segura {
-                            apertar(b, ElementState::Released);
-                        }
+                    (j.e.esq, j.e.dir) = Default::default();
+                    // O sistema toma o dedo sem avisar que ele saiu.
+                    (a.dedo, a.pousou) = (None, false);
+                    if self.passeio.is_none() {
+                        j.largar();
                     }
                 }
             }
@@ -279,17 +360,35 @@ impl ApplicationHandler for App {
                 if a.jogo.sair {
                     el.exit();
                 }
+                // Enquanto se arrasta a janela, o Windows só entrega pedidos de pintura: sem este, o jogo congelaria.
+                if self.passeio.is_none() && a.janela.is_minimized() != Some(true) {
+                    a.janela.request_redraw();
+                }
             }
             _ => {}
         }
     }
 
     fn about_to_wait(&mut self, el: &ActiveEventLoop) {
+        if let Some(a) = self.abrindo.take_if(|a| a.fio.is_finished()) {
+            match a.pronta(self.passeio.is_some()) {
+                Ok(a) => self.aberta = Some(a),
+                Err(e) => {
+                    self.erro = Some(e);
+                    el.exit();
+                }
+            }
+        }
         match (&mut self.aberta, &mut self.passeio) {
+            (None, _) => el.set_control_flow(ControlFlow::wait_duration(Duration::from_millis(15))),
             // O Windows não pede desenho a uma janela invisível.
             (Some(a), Some(p)) => {
+                el.set_control_flow(ControlFlow::Poll);
                 a.quadro();
-                if p.passo(&mut a.jogo) {
+                if a.jogo.sair {
+                    self.erro = Some("o jogo se fechou no meio do passeio".into());
+                }
+                if p.passo(&mut a.jogo) || a.jogo.sair {
                     el.exit();
                 }
             }
@@ -300,7 +399,6 @@ impl ApplicationHandler for App {
                     a.janela.request_redraw();
                 }
             }
-            _ => {}
         }
     }
 }
@@ -310,8 +408,49 @@ pub fn rodar(passeio: Option<Passeio>) -> Result<(), String> {
     el.set_control_flow(ControlFlow::Poll);
     let mut app = App { passeio, ..App::default() };
     el.run_app(&mut app).map_err(|e| e.to_string())?;
-    if let Some(p) = &mut app.passeio {
-        p.conta();
+    if let Some(e) = app.erro {
+        return Err(e);
     }
-    app.erro.map_or(Ok(()), Err)
+    app.passeio.iter_mut().for_each(Passeio::conta);
+    Ok(())
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use winit::event::DeviceId;
+
+    #[test]
+    fn o_mouse_que_volta_sem_se_mexer_vale_onde_estava() {
+        let (device_id, mut px, mut dentro) = (DeviceId::dummy(), Vec2::NEG_ONE, false);
+        let mut chega = |ev| {
+            mouse(&ev, &mut px, &mut dentro, 1600, 900);
+            (px.x, dentro)
+        };
+        let anda = |x| WindowEvent::CursorMoved { device_id, position: PhysicalPosition::new(x, 30.0) };
+        assert_eq!(chega(anda(700.0)), (700.0, true));
+        assert_eq!(chega(WindowEvent::CursorLeft { device_id }), (700.0, false));
+        assert_eq!(chega(WindowEvent::CursorEntered { device_id }), (700.0, true));
+        // A régua arrastada para fora da janela.
+        assert_eq!(chega(anda(1640.0)), (1640.0, false));
+    }
+
+    #[test]
+    fn caneta_que_so_paira_nao_vira_dona_do_toque() {
+        use TouchPhase::*;
+        let mut d: Option<u64> = None;
+        for (fase, id, fica) in [(Moved, 5, None), (Started, 9, Some(9)), (Moved, 9, Some(9)), (Ended, 9, None), (Moved, 12, None), (Started, 13, Some(13))] {
+            // O mesmo filtro do evento: só o dono, ou qualquer um quando não há dono.
+            assert!(d.is_none_or(|x| x == id), "{fase:?} de {id} seria ignorado: o dono ainda é {d:?}");
+            d = dono(d, fase, id);
+            assert_eq!(d, fica);
+        }
+    }
+
+    #[test]
+    fn a_janela_nasce_no_monitor_principal() {
+        for ((x, y), (w, h), certo) in [((0, 0), (1920, 1080), (160, 45)), ((1920, 0), (1920, 1080), (2080, 45)), ((-2560, -200), (2560, 1440), (-2347, -140))] {
+            assert_eq!(lugar(PhysicalPosition::new(x, y), PhysicalSize::new(w, h)), PhysicalPosition::new(certo.0, certo.1));
+        }
+    }
 }

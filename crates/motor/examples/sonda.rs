@@ -143,7 +143,7 @@ fn medir(ad: &wgpu::Adapter) {
                 let mut rp = e.begin_render_pass(&wgpu::RenderPassDescriptor {
                     label: None,
                     color_attachments: &[Some(wgpu::RenderPassColorAttachment { view: &alvo, depth_slice: None, resolve_target: None, ops: wgpu::Operations { load: wgpu::LoadOp::Clear(wgpu::Color::BLACK), store: wgpu::StoreOp::Store } })],
-                    depth_stencil_attachment: prof.then(|| wgpu::RenderPassDepthStencilAttachment { view: &z, depth_ops: Some(wgpu::Operations { load: wgpu::LoadOp::Clear(1.0), store: wgpu::StoreOp::Store }), stencil_ops: None }),
+                    depth_stencil_attachment: prof.then_some(wgpu::RenderPassDepthStencilAttachment { view: &z, depth_ops: Some(wgpu::Operations { load: wgpu::LoadOp::Clear(1.0), store: wgpu::StoreOp::Store }), stencil_ops: None }),
                     timestamp_writes: Some(wgpu::RenderPassTimestampWrites { query_set: &qs, beginning_of_pass_write_index: Some(0), end_of_pass_write_index: Some(1) }),
                     ..Default::default()
                 });
@@ -158,7 +158,7 @@ fn medir(ad: &wgpu::Adapter) {
             dev.poll(wgpu::PollType::wait_indefinitely()).unwrap();
             {
                 let d = ler.slice(..).get_mapped_range().expect("mapa");
-                let t: Vec<u64> = d.chunks_exact(8).map(|c| u64::from_le_bytes(c.try_into().unwrap())).collect();
+                let t: Vec<u64> = d.as_chunks::<8>().0.iter().map(|c| u64::from_le_bytes(*c)).collect();
                 tempos.push((t[1].wrapping_sub(t[0])) as f32 * fila.get_timestamp_period() / 1e6);
             }
             ler.unmap();

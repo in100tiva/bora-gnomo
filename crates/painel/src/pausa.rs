@@ -111,7 +111,8 @@ fn regua(t: &mut Tela, r: Ret, nome: &str, v: &mut f32) {
     let trilho = ret(x + 16.0, r.meio().y - 5.0, r.dir() - x - 16.0 - 72.0, 10.0);
     let i = id(nome);
     let q = t.toque(i, ret(x, r.y, trilho.w + 32.0, r.h), true);
-    if q.segura {
+    // Toque rápido aperta e solta no mesmo quadro. O Enter também clica, e não pode levar o botão para onde o mouse ficou.
+    if q.segura || q.clicou && t.rato.soltou {
         // De cinco em cinco, para o mesmo volume poder ser escolhido de novo.
         *v = ((t.rato.p.x - trilho.x) / trilho.w * 20.0).round().clamp(0.0, 20.0) / 20.0;
     } else if q.clicou && t.em_foco(i) {

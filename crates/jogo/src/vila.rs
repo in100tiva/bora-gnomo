@@ -82,11 +82,12 @@ impl Vila {
         for b in &self.atores.batidas {
             self.efeitos.batida(b);
         }
-        self.efeitos.passar(dt, &self.mundo, a, self.noite, self.vento);
+        self.efeitos.passar(dt, &self.mundo, a, &self.atores, &self.cenario, self.noite, self.vento);
         ev
     }
 
     /// Monta a cena vista por `camera`.
+    #[allow(clippy::too_many_arguments)]
     pub fn cena(&mut self, mt: &mut Motor, a: &Acervo, camera: Camera, giro_cam: f32, dt: f32, passo_a_passo: bool, mao: &Mao) -> Cena {
         let clima = Clima::da_hora(self.hora_de_teatro.unwrap_or_else(|| self.mundo.relogio()));
         self.noite = clima.noite;
@@ -96,7 +97,7 @@ impl Vila {
         let t12 = if passo_a_passo { (self.t * QPS).floor() / QPS } else { self.t };
         self.cenario.conferir_lugares(mt, &self.mundo, a);
         self.cenario.acesa = self.hora_de_teatro.is_some();
-        self.cenario.compor(&mut c, &self.mundo, a, self.noite, t12);
+        self.cenario.compor(&mut c, &self.mundo, a, self.noite, t12, mt.w as f32 / mt.h as f32);
         let ponte = atores::base_da_ponte(&self.mundo.mapa);
         let (mundo, atores) = (&self.mundo, &mut self.atores);
         let realce = atores::na_mao(mundo).or(mao.sobre);

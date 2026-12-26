@@ -19,7 +19,7 @@ fn prancha(nome: &'static str, col: usize, passo: f32, giro: f32, aceita: impl F
     Modelo::novo(nome, m)
 }
 
-const FERRAMENTAS: [&str; 9] = ["machado", "serrote", "martelo", "regador", "enxada", "concha", "vassoura", "agulha", "luneta_mao"];
+const FERRAMENTAS: [&str; 10] = ["machado", "serrote", "martelo", "regador", "enxada", "concha", "vassoura", "agulha", "luneta_mao", "galao"];
 const CARGAS: [&str; 8] = ["feixe_lenha", "cesto_cogumelo", "saco_tralha", "saco_ladrao", "bola_algodao", "vagalume", "bolota", "carta"];
 
 fn icones() -> Modelo {

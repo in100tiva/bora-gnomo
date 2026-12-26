@@ -65,7 +65,7 @@ impl Malha {
         if self.vazia() || r.nao_finitos > 0 {
             return r;
         }
-        for t in self.i.chunks_exact(3) {
+        for t in self.i.as_chunks::<3>().0 {
             let [a, b, c] = [0, 1, 2].map(|k| self.v[t[k] as usize]);
             let n = (b.p - a.p).cross(c.p - a.p);
             if n.length() > 1e-7 && n.normalize().dot((a.n + b.n + c.n).normalize_or_zero()) < -0.05 {
@@ -79,26 +79,25 @@ impl Malha {
             let q = *pos.entry((v.p * 1e3).round().as_ivec3().to_array()).or_insert(k as u32);
             g.unir(q, k as u32);
         }
-        for t in self.i.chunks_exact(3) {
+        for t in self.i.as_chunks::<3>().0 {
             g.unir(t[0], t[1]);
             g.unir(t[0], t[2]);
         }
-        let dono: Vec<u32> = self.i.chunks_exact(3).map(|t| g.raiz(t[0])).collect();
+        let dono: Vec<u32> = self.i.as_chunks::<3>().0.iter().map(|t| g.raiz(t[0])).collect();
         if dono.iter().all(|d| *d == dono[0]) {
             return r;
         }
         // Dois pedaços estão presos se um atravessa o outro ou se passam a menos de `folga`.
         let arv = Arvore::nova(self);
-        for (f, t) in self.i.chunks_exact(3).enumerate() {
+        for (f, t) in self.i.as_chunks::<3>().0.iter().enumerate() {
             let outro = |k: u32| dono[k as usize] != dono[f];
             for e in 0..3 {
                 let (a, b) = (self.v[t[e] as usize].p, self.v[t[(e + 1) % 3] as usize].p);
                 let l = a.distance(b);
-                if l > 1e-5 {
-                    if let Some(q) = arv.acertar_se(a, (b - a) / l, l, outro) {
+                if l > 1e-5
+                    && let Some(q) = arv.acertar_se(a, (b - a) / l, l, outro) {
                         g.unir(dono[f], dono[q.tri as usize]);
                     }
-                }
                 if let Some((_, k, _)) = arv.mais_perto(a, folga, outro) {
                     g.unir(dono[f], dono[k as usize]);
                 }

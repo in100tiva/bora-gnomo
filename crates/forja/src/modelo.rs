@@ -44,6 +44,9 @@ pub struct Modelo {
     pub pegada: Vec<Vec3>,
 }
 
+/// Uma linha dos catálogos: o nome do modelo e a função que o esculpe.
+pub type Verbete = (&'static str, fn() -> Modelo);
+
 impl Modelo {
     pub fn novo(nome: &'static str, malha: Malha) -> Self {
         Modelo { nome, malha, ..Default::default() }

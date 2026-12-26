@@ -26,7 +26,7 @@ pub mod prelude {
     pub use crate::formas::*;
     pub use crate::malha::{Malha, Vert, juntar};
     pub use crate::material::Mat;
-    pub use crate::modelo::{Luz, Modelo, Parte, Ponto};
+    pub use crate::modelo::{Luz, Modelo, Parte, Ponto, Verbete};
     pub use crate::oclusao::Arvore;
     pub use crate::ruido::*;
     pub use glam::{Mat4, Quat, Vec2, Vec3, vec2, vec3};

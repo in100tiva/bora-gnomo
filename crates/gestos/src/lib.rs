@@ -6,6 +6,7 @@
 //!
 //! O jogo chama [`pose`] 12 vezes por segundo e [`seguir`] a cada quadro, para o gorro, a barba e o
 //! cachecol. [`batida`] diz quando tocar o som e soltar a poeira.
+mod castigo;
 mod corpo;
 mod marcha;
 mod molas;
@@ -72,6 +73,16 @@ pub enum Gesto {
     Acenar,
     Despedir,
     Tchau,
+    /// A corda vai reta das mãos até o ladrão, 0,46 u acima do chão.
+    Amarrar,
+    /// Bate em quem está 0,95 u à frente, uma volta de cima e outra de lado. Serve para vassoura, concha e martelo.
+    Surrar,
+    /// O galão despeja da batida até uns 4 quadros depois; daí em diante, de bico para baixo, só sai o resto.
+    Encharcar,
+    /// O ladrão preso na estaca. O tronco não sai do lugar, para a corda em volta dele ser um modelo parado.
+    Amarrado,
+    /// Uma pancada por cima de `Amarrado`. O lado para onde a cabeça vai depende só da `fase`.
+    Apanhar,
 }
 
 /// Quem faz o gesto.
@@ -108,6 +119,8 @@ pub enum Ferramenta {
     Agulha,
     Luneta,
     Vassoura,
+    /// A pegada é a alça, em cima: o corpo desce até -0,36 em Y e o bico sai para +Z, 43 graus para cima.
+    Galao,
 }
 
 /// Uma linha da tabela de gestos. Tempos em quadros de 1/12 s.
@@ -194,6 +207,11 @@ const fn ficha(g: Gesto) -> Ficha {
         Gesto::Acenar => volta(12.0, vida::acenar).solto(),
         Gesto::Despedir => uma_vez(60.0, sono::despedir),
         Gesto::Tchau => uma_vez(24.0, vida::tchau),
+        Gesto::Amarrar => volta(16.0, castigo::amarrar),
+        Gesto::Surrar => volta(14.0, castigo::surrar).bate(8.0).com(Vassoura),
+        Gesto::Encharcar => volta(22.0, castigo::encharcar).bate(10.0).com(Galao),
+        Gesto::Amarrado => volta(36.0, castigo::amarrado),
+        Gesto::Apanhar => uma_vez(7.0, castigo::apanhar),
     }
 }
 

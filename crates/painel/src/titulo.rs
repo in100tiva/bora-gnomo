@@ -17,6 +17,8 @@ impl Painel {
         };
         let (sair, opcoes) = (sobe(56.0), sobe(56.0));
         let feltro_ou = |principal| if principal { Corte::Principal } else { Corte::Feltro };
+        // O botão que confirma nasce debaixo da mão: só liga com a pergunta assentada, e o clique duplo não passa por ele.
+        let assentou = abre(t, "pergunta", self.nova) == 1.0;
         if let (true, Some(v)) = (self.nova, vila) {
             let frase = format!("A vila do dia {} sai de cena. Fica uma cópia dela na pasta do jogo.", v.dia);
             let linhas = t.quebrar(&corpo(20.0, TINTA), &frase, W - 48.0).len();
@@ -24,7 +26,7 @@ impl Painel {
             t.pano(r, &etiqueta());
             t.paragrafo(vec2(r.x + 24.0, r.y + 22.0), &corpo(20.0, TINTA), &frase, r.w - 48.0, 26.0);
             let miudo = |s, c| Botao { tam: 21.0, ..Botao::novo(s, c) };
-            if botao(t, id("comecar outra"), ret(r.x + 22.0, r.baixo() - 70.0, 168.0, 48.0), &miudo("Começar outra", Corte::Principal)) {
+            if botao(t, id("comecar outra"), ret(r.x + 22.0, r.baixo() - 70.0, 168.0, 48.0), &Botao { ligado: assentou, ..miudo("Começar outra", Corte::Principal) }) {
                 self.nova = false;
                 ped.push(Pedido::NovaVila);
             }

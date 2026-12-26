@@ -112,7 +112,7 @@ struct Fonte {
     receitas: Vec<Receita>,
 }
 
-fn catalogo(c: &'static [(&'static str, fn() -> Modelo)]) -> Vec<Receita> {
+fn catalogo(c: &'static [Verbete]) -> Vec<Receita> {
     c.iter().map(|&(n, f)| (n.to_string(), Box::new(f) as _)).collect()
 }
 fn solta(nome: String, f: impl Fn() -> Malha + Send + Sync + 'static) -> Receita {
@@ -173,7 +173,7 @@ fn ler(arq: &Path, quantas: usize) -> Option<Vec<(Peca, Vec<Pronta>)>> {
             Some((p, malhas?))
         })
         .collect::<Option<_>>()?;
-    (v.len() == quantas).then_some(v)
+    (v.len() == quantas && resto.is_empty()).then_some(v)
 }
 
 fn gravar(arq: &Path, v: &[(Peca, Vec<Pronta>)]) -> std::io::Result<()> {
@@ -184,10 +184,7 @@ fn gravar(arq: &Path, v: &[(Peca, Vec<Pronta>)]) -> std::io::Result<()> {
         malhas.iter().for_each(|m| m.gravar(&mut s));
         s.extend_from_slice(&p.carimbo.a);
     }
-    // Grava ao lado e troca o nome: queda de luz no meio não deixa arquivo pela metade.
-    let meio = arq.with_extension("tmp");
-    std::fs::write(&meio, s)?;
-    std::fs::rename(meio, arq)
+    motor::texturas::gravar(arq, &s)
 }
 
 pub struct Acervo {
@@ -224,10 +221,9 @@ impl Acervo {
                         let _ = std::fs::remove_file(e.path());
                     }
                 }
-                // Falha ao guardar só custa esculpir de novo na próxima vez.
-                if let Err(e) = gravar(&arq, &v) {
-                    eprintln!("não consegui guardar {}: {e}", arq.display());
-                }
+                // Falha ao guardar só custa esculpir de novo na próxima vez. Sem `eprintln!`: o disco cheio que recusa o arquivo recusa também
+                // a frase, e ela entraria em pânico.
+                let _ = gravar(&arq, &v);
                 v
             })
             .collect();
@@ -272,6 +268,12 @@ mod testes {
         assert!(volta[0].0.carimbo.abertura(Vec2::ZERO) < 0.5 && volta[0].0.carimbo.abertura(Vec2::splat(2.0)) > 0.95);
         let d = std::fs::read(&arq).unwrap();
         std::fs::write(&arq, &d[..d.len() - 9]).unwrap();
+        assert!(ler(&arq, 1).is_none());
+        // Queda de luz: a ficha chegou ao disco e as malhas são só zeros. Aceitar deixaria a peça invisível para sempre.
+        let ficha = 4 + u32::from_le_bytes(d[..4].try_into().unwrap()) as usize;
+        let mut z = d.clone();
+        z[ficha..].fill(0);
+        std::fs::write(&arq, z).unwrap();
         assert!(ler(&arq, 1).is_none());
         std::fs::remove_file(arq).unwrap();
     }

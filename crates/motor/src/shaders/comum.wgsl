@@ -92,9 +92,12 @@ fn sombra_sol(p: vec3f, n: vec3f, px: vec2f) -> f32 {
   s += tapa(c.xy + gira(vec2f(-0.4516, 0.4137), g) * busca, c.z);
   s += tapa(c.xy + gira(vec2f(0.0692, -0.7876), g) * busca, c.z);
   s += tapa(c.xy + gira(vec2f(0.5691, 0.7424), g) * busca, c.z);
+  // A sombra some aos poucos antes da beira do mapa: cortada de uma vez, ela acaba numa linha reta no meio da mata.
+  let b = abs(c.xy - 0.5);
+  let some = smoothstep(0.455, 0.495, max(b.x, b.y));
   // Ninguém tapa, ou todos tapam: não há borda para alisar.
   if (s.y < 0.5) { return 1.0; }
-  if (s.y > 3.5) { return 0.0; }
+  if (s.y > 3.5) { return some; }
   // A profundidade cobre 2x o lado do mapa.
   let dist = (c.z - s.x / s.y) * q.mapa.y * 2.0;
   let raio = clamp(dist * q.sol_dir.w * 0.11 / q.mapa.y, q.mapa.z / q.mapa.y * 0.9, busca);
@@ -104,7 +107,7 @@ fn sombra_sol(p: vec3f, n: vec3f, px: vec2f) -> f32 {
   luz += passa_sol(c.xy + gira(vec2f(0.4647, 0.6061), g) * raio, c.z);
   luz += passa_sol(c.xy + gira(vec2f(-0.8528, -0.1508), g) * raio, c.z);
   luz += passa_sol(c.xy + gira(vec2f(0.8078, -0.5139), g) * raio, c.z);
-  return luz / 6.0;
+  return max(luz / 6.0, some);
 }
 
 // Manchas de luz entre as folhas da copa, projetadas na direção do sol.

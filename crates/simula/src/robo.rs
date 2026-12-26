@@ -282,7 +282,7 @@ mod testes {
                     assert!(g.alto <= 0.0 || !matches!(g.fazer, Fazer::Andar(_)), "{} anda no ar", g.nome);
                     let la_em_cima = g.posto.and_then(|p| m.lugar(p.lugar)).is_some_and(|l| matches!(l.tipo, Tipo::Mirante | Tipo::Banquinho));
                     assert!(g.alto <= 0.0 || g.cama.is_some() || la_em_cima || g.fazer != Fazer::Cochilar, "{} dorme no degrau", g.nome);
-                    let parado = |f: Fazer| matches!(f, Fazer::Descarregar(_) | Fazer::Construir(_) | Fazer::Comer | Fazer::Sentar | Fazer::Conversar(_));
+                    let parado = |f: Fazer| matches!(f, Fazer::Descarregar(_) | Fazer::Construir(_) | Fazer::Comer | Fazer::Sentar | Fazer::Conversar(_) | Fazer::Castigar(_));
                     junto += DT * m.gnomos[..i].iter().filter(|o| parado(o.fazer) && parado(g.fazer) && g.p.distance(o.p) < 0.7).count() as f32;
                 }
             }
@@ -324,7 +324,9 @@ mod testes {
         let texto = include_str!("../partida-antiga.json");
         let mut m = Mundo::abrir(texto, Moldes::de_teste()).expect("a partida antiga abre");
         assert!(m.dia == 7 && m.gnomos.len() == 8 && m.ladroes.len() == 1);
-        jogar(&mut m, &mut Robo::novo(1.4, false), 1);
+        let antes = m.contas.espantou;
+        jogar(&mut m, &mut Robo::novo(1.4, false), 9);
+        assert!(m.contas.espantou > antes, "ninguém foi pego na vila antiga");
         // Sem um campo qualquer também abre, menos os três sem os quais não há vila.
         let v: serde_json::Map<String, serde_json::Value> = serde_json::from_str(texto).expect("json");
         let sem = |c: &str| serde_json::to_string(&v.iter().filter(|x| x.0 != c).collect::<std::collections::BTreeMap<_, _>>()).expect("json");

@@ -102,7 +102,7 @@ pub fn assar(m: Malha) -> Malha {
         _ => 0,
     };
     juntar((0..3).map(|k| {
-        let i = m.i.chunks_exact(3).filter(|t| parte(&m.v[t[0] as usize]) == k).flatten().copied().collect();
+        let i = m.i.as_chunks::<3>().0.iter().filter(|t| parte(&m.v[t[0] as usize]) == k).flatten().copied().collect();
         Malha { i, ..m.clone() }.compactar().assar_ao(0.35, 0.85, k == 0)
     }))
 }

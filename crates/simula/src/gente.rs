@@ -80,6 +80,8 @@ pub enum Motivo {
     Fuga,
     Chegada,
     Despedida,
+    /// Vai bater no ladrão deste número.
+    Castigo(u32),
 }
 
 #[derive(Clone, Copy, PartialEq, Debug, Default, Serialize, Deserialize)]
@@ -120,6 +122,8 @@ pub enum Fazer {
     /// Dentro do barril que o Meião levou.
     Levado(u32),
     Despedir,
+    /// Em volta da estaca, com o ladrão deste número.
+    Castigar(u32),
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

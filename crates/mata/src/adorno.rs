@@ -22,7 +22,7 @@ fn almofada(p: Vec3, tam: f32, s: u32) -> f32 {
 pub fn manta(corpo: &Malha, aresta: f32, tufo: f32, semente: u32, esp: impl Fn(Vec3, Vec3) -> f32) -> Malha {
     let filtra = |m: Malha, lim: f32| {
         let e: Vec<f32> = m.v.iter().map(|v| esp(v.p, v.n)).collect();
-        let i = m.i.chunks_exact(3).filter(|t| t.iter().any(|&k| e[k as usize] > lim)).flatten().copied().collect();
+        let i = m.i.as_chunks::<3>().0.iter().filter(|t| t.iter().any(|&k| e[k as usize] > lim)).flatten().copied().collect();
         Malha { i, ..m }.compactar()
     };
     let m = filtra(filtra(corpo.clone(), -0.06).refinar(aresta), 0.0);

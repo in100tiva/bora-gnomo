@@ -31,8 +31,8 @@ pub fn varrer(aneis: &[Vec<Vec3>], vert: impl Fn(usize, usize, Vec3) -> Vert) ->
     for (k, a) in aneis.iter().enumerate() {
         m.v.extend(a.iter().enumerate().map(|(j, &p)| Vert { p, ..vert(k, j, p) }));
     }
-    for k in 0..aneis.len() - 1 {
-        for j in (0..n - 1).filter(|&j| aneis[k][j] != aneis[k][j + 1]) {
+    for (k, anel) in aneis[..aneis.len() - 1].iter().enumerate() {
+        for j in (0..n - 1).filter(|&j| anel[j] != anel[j + 1]) {
             let a = (k * n + j) as u32;
             let n = n as u32;
             m.i.extend([a, a + 1, a + n + 1, a, a + n + 1, a + n]);

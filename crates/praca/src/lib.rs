@@ -15,7 +15,7 @@ mod varal;
 pub use fogueira::chamas;
 
 /// Nome e função de cada modelo, para a vitrine e para o jogo.
-pub const CATALOGO: &[(&str, fn() -> Modelo)] = &[
+pub const CATALOGO: &[Verbete] = &[
     ("fogueira", fogueira::fogueira),
     ("fogueira_acesa", fogueira::fogueira_acesa),
     ("toca_tralha", tralha::toca_tralha),

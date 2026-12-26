@@ -113,7 +113,7 @@ impl Mundo {
         }
         l.coragem -= dano;
         if l.coragem <= 0.0 {
-            self.correr(k);
+            self.cair(k);
         }
     }
 
@@ -133,18 +133,19 @@ impl Mundo {
         saque.is_some()
     }
 
-    /// Perdeu a coragem: larga tudo e some pelo lado de onde veio.
-    fn correr(&mut self, k: usize) {
+    /// Perdeu a coragem: larga tudo e cai na mão da vila.
+    fn cair(&mut self, k: usize) {
         let largou = self.largar_saque(k);
         let l = &mut self.ladroes[k];
         let (id, p) = (l.id, l.p);
-        self.eventos.push(Evento::LadraoCorreu { l: id, largou });
+        self.eventos.push(Evento::LadraoCaiu { l: id, largou });
         self.contas.espantou += 1;
         self.ganhar(Recurso::Fe, 1, p, 1.2);
-        self.fugir_ladrao(k);
+        self.prender(k);
     }
 
-    fn fugir_ladrao(&mut self, k: usize) {
+    /// Some pelo lado de onde veio.
+    pub(crate) fn fugir_ladrao(&mut self, k: usize) {
         let l = &self.ladroes[k];
         let rota = self.grade.rota(l.p, LADOS[l.lado].1);
         let l = &mut self.ladroes[k];
@@ -176,6 +177,8 @@ impl Mundo {
             refem: None,
             percebido: false,
             foi: false,
+            estaca: None,
+            molhado: 0.0,
         });
         self.trama.veio += u32::from(!self.trama.espia);
         self.mirar(self.ladroes.len() - 1);
@@ -242,7 +245,7 @@ impl Mundo {
         let mao = self.mao_p.distance(p) < 2.6;
         let l = &mut self.ladroes[k];
         l.t += dt;
-        let quer: f32 = if mirante || mao { 1.0 } else { luz };
+        let quer: f32 = if mirante || mao || l.preso() { 1.0 } else { luz };
         l.visto += (quer - l.visto).clamp(-dt * 1.5, dt * 3.0);
         let no_claro = self.soltos.iter().any(|s| s.xy().distance(p) < CLARAO);
         if meia == Meia::PeFrio && no_claro {
@@ -261,15 +264,19 @@ impl Mundo {
                 if l.alto <= 0.0 {
                     (l.alto, l.fazer, l.t) = (0.0, Trama::Tonto, 0.0);
                     l.p = self.grade.perto(l.p);
+                    if std::mem::take(&mut l.coragem) > 0.0 {
+                        self.cair(k);
+                    }
                 }
             }
             Trama::Tonto => {
                 if l.t > 1.4 {
-                    // Quem já fugia não conta de novo como espantado.
-                    let ja_correu = std::mem::take(&mut l.coragem) <= 0.0;
-                    if ja_correu { self.fugir_ladrao(k) } else { self.correr(k) }
+                    // Quem já foi pego uma vez só foge.
+                    let ja_caiu = std::mem::take(&mut l.coragem) <= 0.0;
+                    if ja_caiu { self.fugir_ladrao(k) } else { self.cair(k) }
                 }
             }
+            Trama::Pego | Trama::Estaca => self.castigar(k, dt),
             Trama::Espiar => {
                 if self.andar_ladrao(k, dt, 0.6) && self.ladroes[k].t > 16.0 {
                     self.fugir_ladrao(k);
